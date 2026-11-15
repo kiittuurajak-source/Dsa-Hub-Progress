@@ -679,7 +679,7 @@ export default function Home(){
     const row:any={user_id:session.user.id,question_id:type==='custom'?id:Number(id),code2:code,code2_updated_at:now,code2_passed_hash:hashCode(code),code2_passed_at:now};
     patchProgress(type,id,{code2:code,code2_updated_at:now,code2_passed_hash:row.code2_passed_hash,code2_passed_at:now});
     const {error}=await supa!.from(table).upsert(row);
-    if(error){ if(isOfflineError(error)) queueWrite(session.user.id,table,row); else { setNotice('Method 2 verified on this device — run the new SQL to sync it'); setTimeout(()=>setNotice(''),2500); } }
+    if(error){ if(isOfflineError(error)) queueWrite(session.user.id,table,row); else { setNotice('Method 2 saved on this device — run the new SQL to sync it'); setTimeout(()=>setNotice(''),2500); } }
   }
   async function syncActivity(type:'dsa'|'placement'|'custom',oldSolved:boolean,newSolved:boolean,oldSolvedAt:string|null){
     if(type==='custom' || oldSolved===newSolved) return;
@@ -890,59 +890,6 @@ function hashCode(code:string):string{
   for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193); }
   return (h>>>0).toString(16)+'-'+t.length;
 }
-// Swap the value of `let key = ...;` for another test case's input so the same code can be checked on every case.
-function replaceInputDeclaration(code:string,key:string,valueJson:string):string|null{
-  if(!/^[A-Za-z_$][\w$]*$/.test(key)) return null;
-  const m=new RegExp('(^|[\\n;{}]\\s*)((?:let|const|var)\\s+'+key.replace(/\$/g,'\\$')+'\\s*=\\s*)','m').exec(code);
-  if(!m) return null;
-  const start=m.index+m[0].length;
-  let i=start,depth=0,quote:string|null=null;
-  for(;i<code.length;i++){
-    const c=code[i];
-    if(quote){ if(c==='\\'){ i++; continue; } if(c===quote) quote=null; continue; }
-    if(c==='"'||c==="'"||c==='`'){ quote=c; continue; }
-    if(c==='('||c==='['||c==='{') depth++;
-    else if(c===')'||c===']'||c==='}') depth--;
-    else if((c===';'||c==='\n'||c===',') && depth<=0) break;
-  }
-  return code.slice(0,start)+valueJson+code.slice(i);
-}
-// Stricter than outputMatchesExpected (used for Method 1): whole values must match, "15" does not match 5.
-function outputMatchesStrict(logs:string[],expected:any):boolean{
-  if(expected===undefined||expected===null) return false;
-  const lines=logs.map(l=>l.trim()).filter(Boolean);
-  if(lines.length===0) return false;
-  const compact=(x:string)=>x.replace(/\s+/g,'').replace(/'/g,'"');
-  const text=lines.join('\n');
-  const esc=(x:string)=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const hasToken=(tok:string)=>new RegExp('(^|[^\\w.\\-])'+esc(tok)+'($|[^\\w.\\-])').test(text);
-  if(Array.isArray(expected)){ const e=compact(JSON.stringify(expected)); return lines.some(l=>compact(l)===e) || compact(text)===e; }
-  if(typeof expected==='object'){
-    return Object.values(expected).every(v=>typeof v==='object'&&v!==null ? compact(text).includes(compact(JSON.stringify(v))) : hasToken(String(v)));
-  }
-  const e=String(expected);
-  return lines.some(l=>l===e || l.replace(/^["']|["']$/g,'')===e) || hasToken(e);
-}
-type CaseResult={pass:boolean;input:any;expected:any;actual?:string;error?:string};
-// Runs the code on EVERY test case (case 1 = the code as written, the others with their inputs swapped in).
-async function validateAllCases(code:string,testCases:TestCase[]):Promise<CaseResult[]>{
-  const results:CaseResult[]=[];
-  for(let i=0;i<testCases.length;i++){
-    const tc=testCases[i];
-    let variant=code;
-    if(i>0){
-      const inp=tc.input;
-      const pairs:[string,any][]=(inp&&typeof inp==='object'&&!Array.isArray(inp))?Object.entries(inp):[['input',inp]];
-      let missing:string|null=null;
-      for(const [k,v] of pairs){ const next=replaceInputDeclaration(variant,k,JSON.stringify(v)); if(next===null){ missing=k; break; } variant=next; }
-      if(missing){ results.push({pass:false,input:tc.input,expected:tc.expected,error:`Could not find "let ${missing} = …" in your code. Keep the input variables at the top (one "let name = value;" per line) so every test case can be checked.`}); continue; }
-    }
-    const res=await runInWorker(variant);
-    if(!res.ok){ results.push({pass:false,input:tc.input,expected:tc.expected,error:(res.error||'Runtime error')+(res.line?` (line ${res.line})`:'')}); continue; }
-    results.push({pass:outputMatchesStrict(res.logs,tc.expected),input:tc.input,expected:tc.expected,actual:res.logs.slice(0,3).join(' | ')});
-  }
-  return results;
-}
 // When a load from the server has no Method 2 data for a question (column not created yet, or an unsynced local
 // edit), keep what this device has — never lose a Method 2 solution because of a refresh.
 function keepLocalCode2(next:Record<string,any>,prev:Record<string,any>){
@@ -1015,7 +962,6 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const [lastRun,setLastRun]=useState<{1:string|null;2:string|null}>({1:null,2:null});
   const [running,setRunning]=useState(false);
   const [submitting2,setSubmitting2]=useState(false);
-  const [val2,setVal2]=useState<{code:string;results:CaseResult[]}|null>(null);
   const [notice2,setNotice2]=useState('');
   const [saveState,setSaveState]=useState<'saved'|'saving'>('saved');
   const [hintIndex,setHintIndex]=useState(0);
@@ -1038,7 +984,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     skip1Ref.current=true; skip2Ref.current=true;
     setCode1(pick(p?.code,p?.code_updated_at,read(storageKey),starter1));
     setCode2(pick(p?.code2,p?.code2_updated_at,read(storageKey2),starter2));
-    setOut({1:null,2:null}); setLastRun({1:null,2:null}); setVal2(null); setHintIndex(0); setMethod(1);
+    setOut({1:null,2:null}); setLastRun({1:null,2:null}); setHintIndex(0); setMethod(1);
     setLoaded(true);
   },[storageKey]);
   // Method 1 autosave (existing behaviour)
@@ -1076,22 +1022,18 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     setOut(o=>({...o,[m]:res})); setLastRun(l=>({...l,[m]:c})); setRunning(false);
   };
   runRef.current=run;
-  // Method 2 Submit: checks the code against EVERY test case (not just the sample). The tick is only earned when all pass.
+  // Method 2 Submit: completely independent of Method 1 and of the test cases. It simply executes the code,
+  // shows the real output / console.log lines / runtime error, and saves the code. A wrong answer or a
+  // runtime error never blocks it - there is no expected output to compare with.
   const submit2=async()=>{
     if(submitting2||running) return;
     const c=code2;
-    if(!c.trim() || c.trim()===starter2.trim()){ setNotice2('Write your Method 2 solution first.'); setTimeout(()=>setNotice2(''),2200); return; }
-    setSubmitting2(true); setVal2(null);
+    if(!c.trim()){ setNotice2('Write your Method 2 solution first.'); setTimeout(()=>setNotice2(''),2200); return; }
+    setSubmitting2(true);
     try{
-      let results:CaseResult[];
-      if(qType==='custom' || testCases.length===0){
-        const res=await runInWorker(c);
-        setOut(o=>({...o,2:res})); setLastRun(l=>({...l,2:c}));
-        results=[{pass:res.ok,input:null,expected:null,error:res.ok?undefined:(res.error||'Runtime error')}];
-      } else { results=await validateAllCases(c,testCases); }
-      setVal2({code:c,results});
-      if(results.length>0 && results.every(r=>r.pass)) await onMethod2Passed(c);   // saves the code + its fingerprint
-      else if(c.trim()) onSaveCode2(c);
+      const res=await runInWorker(c);
+      setOut(o=>({...o,2:res})); setLastRun(l=>({...l,2:c}));
+      await onMethod2Passed(c);   // saves the code + marks this version as submitted (whatever the output was)
     } finally { setSubmitting2(false); }
   };
   const doReset=()=>{
@@ -1101,7 +1043,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       skip1Ref.current=true; setCode1(starter1); setOut(o=>({...o,1:null})); setLastRun(l=>({...l,1:null}));
       try{ localStorage.setItem(storageKey,JSON.stringify({code:starter1,updatedAt:now})); }catch{}
     } else {
-      skip2Ref.current=true; setCode2(starter2); setOut(o=>({...o,2:null})); setLastRun(l=>({...l,2:null})); setVal2(null);
+      skip2Ref.current=true; setCode2(starter2); setOut(o=>({...o,2:null})); setLastRun(l=>({...l,2:null}));
       try{ localStorage.setItem(storageKey2,JSON.stringify({code:starter2,updatedAt:now})); }catch{}
       onSaveCode2('',{clear:true});                 // explicit reset: clears the saved Method 2 solution and its tick
     }
@@ -1135,15 +1077,14 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
 
   // ---- status ----
   const matched1=qType==='custom' ? !!(out[1]?.ok && code1===lastRun[1]) : (out[1]?.ok && sampleCase && code1===lastRun[1] ? outputMatchesExpected(out[1]!.logs,sampleCase.expected) : false);
-  const matched2=qType==='custom' ? !!(out[2]?.ok && code2===lastRun[2]) : !!(out[2]?.ok && sampleCase && code2===lastRun[2] && outputMatchesStrict(out[2]!.logs,sampleCase.expected));
+  const matched2=!!(out[2]?.ok && code2===lastRun[2]);   // Method 2: 'ran without errors' only - no expected-output check
   const matched=method===1?matched1:matched2;
   const m2Saved=code2.trim()!=='' && code2.trim()!==starter2.trim();
   const m2Passed=m2Saved && !!p?.code2_passed_hash && p.code2_passed_hash===hashCode(code2);
   const m2Stale=!!p?.code2_passed_hash && !m2Passed;           // passed once, but the code has changed since
   const m2Status:'empty'|'saved'|'stale'|'passed'=m2Passed?'passed':m2Stale?'stale':m2Saved?'saved':'empty';
-  const m2Title={empty:'Method 2 is empty',saved:'Method 2 saved — not verified yet',stale:'Code changed — submit again to verify',passed:'All test cases passed'}[m2Status];
+  const m2Title={empty:'Method 2 is empty',saved:'Method 2 saved — not submitted yet',stale:'Code changed since last submit',passed:'Method 2 submitted'}[m2Status];
   const activeOut=out[method];
-  const valShown=method===2 && val2 && val2.code===code2 ? val2.results : null;
   const [mobileView,setMobileView]=useState<'problem'|'code'>('problem');
   return <div className="overlay editor-overlay"><div className="editor-modal" data-mobile-view={mobileView}>
     <button className="mobile-view-toggle" onClick={()=>setMobileView(v=>v==='problem'?'code':'problem')}>
@@ -1195,27 +1136,16 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
           options={{minimap:{enabled:false},fontSize:13,tabSize:2,automaticLayout:true,scrollBeyondLastLine:false,wordWrap:'on',padding:{top:8,bottom:8},smoothScrolling:animations,cursorSmoothCaretAnimation:animations?'on':'off',cursorBlinking:animations?'blink':'solid'}}
         /> : <div className="editor-loading">Loading your saved code…</div>}
       </div>
-      {method===2 && m2Stale && <div className="method-note" role="status">Method 2 changed after your last successful submit — submit again to verify it.</div>}
+      {method===2 && m2Stale && <div className="method-note" role="status">Method 2 changed after your last submit — submit again to save this version.</div>}
       {notice2 && <div className="method-note warn" role="status">{notice2}</div>}
       <div className="editor-io-panel">
-        <div className="editor-io-label">OUTPUT · METHOD {method} {matched && <span className="match-tick"><Check size={13}/> {qType==='custom'?'Ran successfully':method===1?'Matches expected output':'Matches sample output'}</span>}</div>
+        <div className="editor-io-label">OUTPUT · METHOD {method} {matched && <span className="match-tick"><Check size={13}/> {qType==='custom'?'Ran successfully':method===1?'Matches expected output':'Ran successfully'}</span>}</div>
         <div className="editor-io-box editor-output">
           {!activeOut && <span className="ghost">Run your code to see output here.</span>}
           {activeOut && activeOut.ok && <><div className={`output-status ${matched?'ok':''}`}>{matched?<><Check size={13}/> Code executed successfully</>:'Code executed'}</div>{activeOut.logs.length===0?<div className="ghost">(no console output — use console.log to print your answer)</div>:activeOut.logs.map((l,i)=><div key={i}>{l}</div>)}</>}
           {activeOut && !activeOut.ok && <><div className="output-status err">⚠ {activeOut.error}{activeOut.line?` (around line ${activeOut.line} in your code)`:''}</div>{activeOut.logs.map((l,i)=><div key={i}>{l}</div>)}</>}
         </div>
       </div>
-      {valShown && <div className="m2-results" role="status">
-        <div className="info-label">METHOD 2 · {valShown.filter(r=>r.pass).length}/{valShown.length} TEST CASES PASSED{valShown.every(r=>r.pass)?' ✓':''}</div>
-        <div className="tc-list">{valShown.map((r,i)=><div key={i} className={`tc-item ${r.pass?'pass':'fail'}`}>
-          <div className="tc-head">{r.pass?<Check size={14}/>:<X size={14}/>} Test case {i+1} {r.pass?'passed':'failed'}</div>
-          {!r.pass && <div className="tc-detail">
-            {r.input!==null && <div><span>Input:</span> <code>{JSON.stringify(r.input)}</code></div>}
-            {r.expected!==null && <div><span>Expected:</span> <code>{JSON.stringify(r.expected)}</code></div>}
-            {r.error?<div><span>Problem:</span> <code>{r.error}</code></div>:<div><span>Your output:</span> <code>{r.actual||'(nothing printed)'}</code></div>}
-          </div>}
-        </div>)}</div>
-      </div>}
       <div className="smart-hint-panel"><div className="info-label"><Lightbulb size={13}/> SMART HINT</div><p>{hintIndex===0?'Click "Show next hint" below for a progressive hint — it won\'t give away the full solution.':hints[hintIndex-1]}</p></div>
       <div className="editor-hint-row">
         <span className="save-line">{saveState==='saving'?'Saving…':'Saved ✓'}</span>
@@ -1226,7 +1156,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
           {confirmReset && <span className="reset-confirm">Reset {method===2?'Method 2':'your'} code? <button className="notes-btn" onClick={()=>setConfirmReset(false)}>Cancel</button><button className="danger-btn" onClick={doReset}>Reset</button></span>}
           {method===1
             ? <button className="primary submit-btn" disabled={!matched1} title={matched1?'Mark this question solved':'Run your code and match the expected output first'} onClick={()=>onSubmitSolved(code1)}><Check size={15}/> Submit</button>
-            : <button className="primary submit-btn submit2" disabled={submitting2||running} title="Checks Method 2 against all test cases" onClick={submit2}>{submitting2?<><span className="mini-spin"/> Checking…</>:<><Check size={15}/> Submit</>}</button>}
+            : <button className="primary submit-btn submit2" disabled={submitting2||running} title="Runs Method 2, shows its output and saves it" onClick={submit2}>{submitting2?<><span className="mini-spin"/> Running…</>:<><Check size={15}/> Submit</>}</button>}
         </div>
       </div>
     </div>
