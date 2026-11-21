@@ -148,9 +148,9 @@ function priorityTone(p?:string){return p==='TOP PRIORITY'?'top':p==='HIGH'?'hig
 
 
 function themeFromLocal():Theme { if(typeof window==='undefined') return 'sepia'; const v=localStorage.getItem('dph-theme'); return (THEMES.includes(v as Theme)?v:'sepia') as Theme; }
-type Theme='light'|'mist'|'sepia'|'coffee'|'dark'|'space'|'universe';
-const THEMES:Theme[]=['light','mist','sepia','coffee','dark','space','universe'];
-const THEME_LABEL:Record<Theme,string>={light:'Light',mist:'Mist',sepia:'Sepia',coffee:'Coffee',dark:'Dark',space:'Space',universe:'SpaceVerse'};
+type Theme='light'|'mist'|'sepia'|'coffee'|'dark'|'space'|'universe'|'linear'|'cyberpunk'|'brutalism'|'apple';
+const THEMES:Theme[]=['light','mist','sepia','coffee','dark','space','universe','linear','cyberpunk','brutalism','apple'];
+const THEME_LABEL:Record<Theme,string>={light:'Light',mist:'Mist',sepia:'Sepia',coffee:'Coffee',dark:'Dark',space:'Space',universe:'SpaceVerse',linear:'Dark Minimal',cyberpunk:'Cyberpunk',brutalism:'Neo-Brutalism',apple:'Apple Minimal'};
 // SpaceVerse background. Built to be light: ONE static full-screen layer (nebula + stars + vignette painted once),
 // plus a few small animated pieces (planets, comet, twinkling stars). Only the planets follow the mouse (parallax).
 // Mounted only while the theme is SpaceVerse AND animations are ON; in Performance Mode it is not rendered at all.
@@ -287,7 +287,18 @@ export default function Home(){
   const dsa=dsaQuestions as unknown as DsaQuestion[];
   const placement=placementQuestions as unknown as PlacementQuestion[];
 
-  useEffect(()=>{ document.documentElement.dataset.theme=theme; localStorage.setItem('dph-theme',theme); },[theme]);
+  // Smooth theme switching: while the theme changes, <html> gets data-theme-switching for a moment so the CSS can
+  // cross-fade colours. Not applied on first load (previous theme === current theme), and never in Performance Mode.
+  const prevThemeRef=useRef<Theme>(theme);
+  useEffect(()=>{
+    const d=document.documentElement;
+    d.dataset.theme=theme; localStorage.setItem('dph-theme',theme);
+    if(prevThemeRef.current===theme) return;
+    prevThemeRef.current=theme;
+    d.dataset.themeSwitching='1';
+    const t=setTimeout(()=>{ delete d.dataset.themeSwitching; },450);
+    return ()=>clearTimeout(t);
+  },[theme]);
   const sessionRef=useRef<any>(null); sessionRef.current=session;
   const latestRef=useRef<any>({}); latestRef.current={progress,placementProgress,customProgress};
   const uidRef=useRef<string|null>(null);       // user we have already bootstrapped data for
@@ -785,6 +796,10 @@ const CHART_COLORS:Record<Theme,{solved:string;remaining:string}>={
   dark:{solved:'#31c07a',remaining:'#2b352b'},
   space:{solved:'#8b9cff',remaining:'#2a3170'},
   universe:{solved:'#7aa2ff',remaining:'#232a66'},
+  linear:{solved:'#8b7cf6',remaining:'#25262d'},
+  cyberpunk:{solved:'#00ff9f',remaining:'#14394a'},
+  brutalism:{solved:'#ff3d81',remaining:'#ffe066'},
+  apple:{solved:'#0071e3',remaining:'#e5e5ea'},
 };
 function Dashboard({displayName,dsaSolved,placementSolved,dsaStreak,placementStreak,lastDsa,lastPlacement,dsaChart,pChart,combinedActivity,setModule,theme,animations,thought,onNextThought,onCopyThought,thoughtCopied}:any){
   const colors=CHART_COLORS[(theme as Theme)]||CHART_COLORS.sepia;
@@ -860,6 +875,10 @@ const MONACO_THEME_MAP:Record<Theme,{base:'vs'|'vs-dark';name:string;colors:Reco
   dark:{base:'vs-dark',name:'dph-dark',colors:{'editor.background':'#171c17','editor.foreground':'#eef1ea'}},
   space:{base:'vs-dark',name:'dph-space',colors:{'editor.background':'#0d1130','editor.foreground':'#e9ecff'}},
   universe:{base:'vs-dark',name:'dph-universe',colors:{'editor.background':'#080b24','editor.foreground':'#eaf0ff'}},
+  linear:{base:'vs-dark',name:'dph-linear',colors:{'editor.background':'#0c0d0f','editor.foreground':'#e8e9ed','editorLineNumber.foreground':'#575a66','editorCursor.foreground':'#8b7cf6','editor.selectionBackground':'#6d5fec55','editor.lineHighlightBackground':'#ffffff08'}},
+  cyberpunk:{base:'vs-dark',name:'dph-cyberpunk',colors:{'editor.background':'#04060c','editor.foreground':'#d9fff2','editorLineNumber.foreground':'#2d6d62','editorCursor.foreground':'#00ff9f','editor.selectionBackground':'#00ff9f33','editor.lineHighlightBackground':'#00ff9f0d'}},
+  brutalism:{base:'vs',name:'dph-brutalism',colors:{'editor.background':'#ffffff','editor.foreground':'#000000','editorLineNumber.foreground':'#555555','editorCursor.foreground':'#000000','editor.selectionBackground':'#ffde5988','editor.lineHighlightBackground':'#fff3b8'}},
+  apple:{base:'vs',name:'dph-apple',colors:{'editor.background':'#ffffff','editor.foreground':'#1d1d1f','editorLineNumber.foreground':'#aeaeb2','editorCursor.foreground':'#0071e3','editor.selectionBackground':'#0071e326','editor.lineHighlightBackground':'#f5f5f7'}},
 };
 function starterCodeFor(q:any,sampleCase?:TestCase,method:1|2=1){
   const cat=q.topic||q.section;
