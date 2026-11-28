@@ -808,3 +808,10 @@ html[data-theme=apple] .toast{animation:ap-rise .35s cubic-bezier(.22,.8,.24,1)}
 /* ---- Performance Mode (Animation Effects OFF) for the new themes ---- */
 html[data-motion=off][data-theme=apple] .topbar::before{background:rgba(251,251,253,.97)}
 html[data-motion=off][data-theme=brutalism] .panel,html[data-motion=off][data-theme=brutalism] .hero,html[data-motion=off][data-theme=brutalism] .stat-card{box-shadow:6px 6px 0 #000!important}
+
+/* ---- Editor language dropdown (JavaScript / Java / Python) ---- */
+.lang-select{appearance:auto;-webkit-appearance:menulist;border:1px solid var(--border);cursor:pointer;line-height:1.2;min-height:34px;padding:5px 8px;max-width:130px}
+.lang-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang-select option{background:var(--panel2);color:var(--text);font-weight:600}
+@media(max-width:760px){.method-tab{padding:0 10px}}
+@media(min-width:761px){.editor-tabs-row{padding-right:46px}}   /* keeps Run Code clear of the modal's close (X) button */

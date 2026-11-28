@@ -27,7 +27,7 @@ import { format, subDays } from 'date-fns';
 import {
   Archive, ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList,
   Code2, Copy, Download, Eye, Filter, Flame, Grid2X2, Lightbulb, ListFilter, LogOut, Menu, Palette,
-  NotebookPen, Play, Plus, RefreshCw, RotateCcw, Search, Settings, Sparkles, Target, WifiOff, X, Zap
+  NotebookPen, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 // The code editor (Monaco) is served from this app (public/monaco, copied on npm install)
@@ -69,8 +69,20 @@ async function warmUpEditor(force?:boolean):Promise<boolean>{
       await w.getSyntacticDiagnostics(model.uri.toString());
       await w.getCompletionsAtPosition(model.uri.toString(),20);
     }catch{}
+    // also load the Java / Python syntax highlighting once, so those tabs open offline as well
+    try{ for(const lg of ['java','python']){ monaco.editor.createModel('',lg).dispose(); } }catch{}
     ed.dispose(); model.dispose(); host.remove();
     localStorage.setItem(KEY,'1');
+    return true;
+  }catch{ return false; }
+}
+// Python (Pyodide) is ~12 MB, so it is only pre-loaded when the student taps "Save for offline" (the service worker
+// caches it). Otherwise it is cached automatically the first time Python is run.
+async function warmUpPython():Promise<boolean>{
+  try{
+    if(typeof window==='undefined' || !navigator.onLine) return false;
+    const files=['/pyodide/pyodide.mjs','/pyodide/pyodide.asm.mjs','/pyodide/pyodide.asm.wasm','/pyodide/python_stdlib.zip','/pyodide/pyodide-lock.json','/py-worker.js'];
+    await Promise.all(files.map(u=>fetch(u).then(r=>{ if(!r.ok) throw new Error(u); return r.arrayBuffer(); })));
     return true;
   }catch{ return false; }
 }
@@ -492,7 +504,7 @@ export default function Home(){
         // instead of clobbering it — the upcoming load(uid) will pick up
         // whatever the server currently has. Code writes are timestamped via
         // code_updated_at independently of the row's other progress fields.
-        const tsCol = item.row.code2!==undefined ? 'code2_updated_at' : item.row.code!==undefined ? 'code_updated_at' : (item.table.endsWith('_notes') ? 'updated_at' : (item.table.endsWith('_progress') ? 'last_viewed_at' : null));
+        const tsCol = item.row.java_code!==undefined ? 'java_updated_at' : item.row.python_code!==undefined ? 'python_updated_at' : item.row.code2!==undefined ? 'code2_updated_at' : item.row.code!==undefined ? 'code_updated_at' : (item.table.endsWith('_notes') ? 'updated_at' : (item.table.endsWith('_progress') ? 'last_viewed_at' : null));
         if(tsCol && item.row.question_id!==undefined){
           const {data:serverRow,error:selErr}=await supa.from(item.table).select(tsCol).eq('user_id',uid).eq('question_id',item.row.question_id).maybeSingle();
           if(selErr && isOfflineError(selErr)){ remaining.push(item); continue; }
@@ -504,6 +516,11 @@ export default function Home(){
         if(error && /code2/i.test(error.message||'')){
           // Method 2 columns not created in the database yet: still sync everything else
           const {code2:_a,code2_updated_at:_b,code2_passed_hash:_c,code2_passed_at:_d,...rest}=item.row;
+          if(Object.keys(rest).length>2){ ({error}=await supa.from(item.table).upsert(rest)); } else { error=null as any; }
+        }
+        if(error && /java_|python_/i.test(error.message||'')){
+          // Java / Python columns not created in the database yet: still sync everything else
+          const rest:any={...item.row}; for(const k of Object.keys(rest)){ if(/^(java|python)_/.test(k)) delete rest[k]; }
           if(Object.keys(rest).length>2){ ({error}=await supa.from(item.table).upsert(rest)); } else { error=null as any; }
         }
         if(error) remaining.push(item); else anySynced=true;
@@ -534,16 +551,16 @@ export default function Home(){
       ]);
       const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp]=results as any[];
       if(results.some((r:any)=>r.error && isOfflineError(r.error))) throw new Error('offline');
-      const nextProgress=Object.fromEntries((dprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at}] ));
-      const nextPlacementProgress=Object.fromEntries((pprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at}] ));
+      const nextProgress=Object.fromEntries((dprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
+      const nextPlacementProgress=Object.fromEntries((pprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
       const nextActivity=Object.fromEntries((dact.data||[]).map((r:any)=>[r.date,r.dsa_solved_count]));
       const nextPlacementActivity=Object.fromEntries((pact.data||[]).map((r:any)=>[r.date,r.placement_solved_count]));
       const nextNotes=Object.fromEntries([...(dnotes.data||[]).map((r:any)=>[`dsa-${r.question_id}`,r.note_text]),...(pnotes.data||[]).map((r:any)=>[`placement-${r.question_id}`,r.note_text])]);
       const nextCustom=cq.data||[];
       const nextCustomProgress=Object.fromEntries((cp.data||[]).map((r:any)=>[r.question_id,r]));
-      const mProgress=keepLocalCode2(nextProgress,latestRef.current.progress||{});
-      const mPlacement=keepLocalCode2(nextPlacementProgress,latestRef.current.placementProgress||{});
-      const mCustom=keepLocalCode2(nextCustomProgress,latestRef.current.customProgress||{});
+      const mProgress=keepLocalLang(keepLocalCode2(nextProgress,latestRef.current.progress||{}),latestRef.current.progress||{});
+      const mPlacement=keepLocalLang(keepLocalCode2(nextPlacementProgress,latestRef.current.placementProgress||{}),latestRef.current.placementProgress||{});
+      const mCustom=keepLocalLang(keepLocalCode2(nextCustomProgress,latestRef.current.customProgress||{}),latestRef.current.customProgress||{});
       const name=profile.data?.display_name||displayName;
       hydrated.current=true;
       setDisplayName(name);
@@ -601,6 +618,7 @@ export default function Home(){
       const ok=await load(uid,{silent:true});
       if(!ok){ setNotice('Could not reach the server — try again'); setTimeout(()=>setNotice(''),2500); return; }
       await warmUpEditor(true);
+      await warmUpPython();
       localStorage.setItem('dph_offline_saved_at',new Date().toISOString());
       setNotice('Saved for offline ✓'); setTimeout(()=>setNotice(''),1800);
     } finally { setSavingOffline(false); await refreshOfflineStatus(); }
@@ -692,6 +710,30 @@ export default function Home(){
     const {error}=await supa!.from(table).upsert(row);
     if(error){ if(isOfflineError(error)) queueWrite(session.user.id,table,row); else { setNotice('Method 2 saved on this device — run the new SQL to sync it'); setTimeout(()=>setNotice(''),2500); } }
   }
+
+  // ---- Java / Python persistence: own columns per language, so JavaScript Method 1 / Method 2 are never touched ----
+  async function saveLangCode(type:'dsa'|'placement'|'custom',id:string,lang:ExtraLang,code:string,opts?:{clear?:boolean}){
+    if(!session) return;
+    const clear=!!opts?.clear; const c=LANG_COLS[lang];
+    if(!clear && (!code || !code.trim())) return;          // never overwrite a saved solution with an empty one by accident
+    const table=type==='dsa'?'dsa_progress':type==='placement'?'placement_progress':'custom_question_progress';
+    const now=new Date().toISOString();
+    const row:any={user_id:session.user.id,question_id:type==='custom'?id:Number(id),[c.code]:clear?'':code,[c.ts]:now};
+    if(clear){ row[c.hash]=null; row[c.at]=null; }
+    patchProgress(type,id,{[c.code]:row[c.code],[c.ts]:now,...(clear?{[c.hash]:null,[c.at]:null}:{})});
+    const {error}=await supa!.from(table).upsert(row);
+    if(error && isOfflineError(error)) queueWrite(session.user.id,table,row);
+  }
+  async function markLangSubmitted(type:'dsa'|'placement'|'custom',id:string,lang:ExtraLang,code:string){
+    if(!session) return;
+    const c=LANG_COLS[lang];
+    const table=type==='dsa'?'dsa_progress':type==='placement'?'placement_progress':'custom_question_progress';
+    const now=new Date().toISOString();
+    const row:any={user_id:session.user.id,question_id:type==='custom'?id:Number(id),[c.code]:code,[c.ts]:now,[c.hash]:hashCode(code),[c.at]:now};
+    patchProgress(type,id,{[c.code]:code,[c.ts]:now,[c.hash]:row[c.hash],[c.at]:now});
+    const {error}=await supa!.from(table).upsert(row);
+    if(error){ if(isOfflineError(error)) queueWrite(session.user.id,table,row); else { setNotice(`${LANG_LABEL[lang]} Method saved on this device — run the new SQL to sync it`); setTimeout(()=>setNotice(''),2500); } }
+  }
   async function syncActivity(type:'dsa'|'placement'|'custom',oldSolved:boolean,newSolved:boolean,oldSolvedAt:string|null){
     if(type==='custom' || oldSolved===newSolved) return;
     const table=type==='dsa'?'activity_log':'placement_activity';
@@ -773,7 +815,7 @@ export default function Home(){
     {selectedQuestion && notesOpen && <NotesDrawer selected={selected!} q={selectedQuestion as any} initial={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>{setNotesOpen(false);setSelected(null)}} onSave={saveNote}/>}
     {editOpen && selected?.type==='custom' && selectedQuestion && <EditQuestion q={selectedQuestion as CustomQuestion} onClose={()=>setEditOpen(false)} onSave={async(values:any)=>{const {data,error}=await supa!.from('custom_questions').update(values).eq('id',selected.id).eq('user_id',session.user.id).select().single();if(error){setNotice(error.message);return;}setCustom(v=>v.map(x=>x.id===selected.id?data:x));setEditOpen(false);setNotice('Question updated');setTimeout(()=>setNotice(''),1400)}} onDelete={async()=>{const {error}=await supa!.from('custom_questions').delete().eq('id',selected.id).eq('user_id',session.user.id);if(error){setNotice(error.message);return;}setCustom(v=>v.filter(x=>x.id!==selected.id));setEditOpen(false);setSelected(null);setNotice('Question deleted');setTimeout(()=>setNotice(''),1400)}}/>}
     {addOpen && <AddQuestion onClose={()=>setAddOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,user_id:session.user.id}).select().single();if(error){setNotice(error.message);return;}setCustom(v=>[data,...v]);setAddOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
-    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} animations={animations}/>}
+    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} animations={animations}/>}
   </div></>
 }
 
@@ -825,7 +867,17 @@ function ProblemPage({title,subtitle,badge,questions,progress,filters,setFilters
   useEffect(()=>{ const el=moreRef.current; if(!el||typeof IntersectionObserver==='undefined') return; const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting) setLimit(l=>l+60); },{rootMargin:'500px'}); io.observe(el); return ()=>io.disconnect(); },[hasMore,limit]);
   return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">{type==='placement'?'COMPANY TRACK':'PRACTICE TRACK'}</div><h1>{title}</h1><p>{subtitle}</p></div><div className="title-actions">{badge&&<Badge tone="purple">{badge}</Badge>}{addQuestion&&<button className="primary" onClick={addQuestion}><Plus size={17}/> Add Question</button>}</div></div><section className="panel filters"><div className="filter-search"><Search size={17}/><input placeholder="Search title, topic, pattern…" value={filters.search} onChange={e=>setFilters((v:any)=>({...v,search:e.target.value}))}/></div><Select label="Difficulty" value={filters.difficulty} options={['All','Easy','Medium','Hard']} onChange={(v)=>setFilters((x:any)=>({...x,difficulty:v}))}/><Select label={type==='placement'?'Topic':'Section'} value={filters.section} options={['All',...topics]} onChange={(v)=>setFilters((x:any)=>({...x,section:v}))}/><Select label="Pattern" value={filters.pattern} options={['All',...patterns]} onChange={(v)=>setFilters((x:any)=>({...x,pattern:v}))}/>{type==='placement'&&<Select label="Source" value={filters.source} options={['All',...sources]} onChange={(v)=>setFilters((x:any)=>({...x,source:v}))}/>}{type==='placement'&&<Select label="Priority" value={filters.priority} options={['All','TOP PRIORITY','HIGH','MEDIUM','LOW']} onChange={(v)=>setFilters((x:any)=>({...x,priority:v}))}/>}<Select label="Status" value={filters.status} options={['All','Unsolved','Solved','Hint Used','Solution Seen']} onChange={(v)=>setFilters((x:any)=>({...x,status:v}))}/><button className="icon-reset" onClick={()=>setFilters(EMPTY_FILTERS)} title="Reset filters"><RefreshCw size={16}/></button></section><div className="list-meta"><span>{questions.length} results</span><span><Filter size={14}/> filters combine live</span></div><section className="panel question-list">{questions.length===0?<div className="empty">No questions match your filters.</div>:questions.slice(0,limit).map((q:any)=><QuestionRow key={q.id} q={q} p={progress[String(q.id)]} type={type} onToggle={onToggle} onNotes={onNotes} onDetail={onDetail} onEditor={onEditor}/>)}{hasMore&&<div className="list-more" ref={moreRef}><button className="thought-btn" onClick={()=>setLimit(l=>l+60)}>Show 60 more · {questions.length-limit} remaining</button></div>}</section></div>}
 function Select({label,value,options,onChange}:{label:string;value:string;options:string[];onChange:(v:string)=>void}){return <label className="select-wrap"><span>{label}</span><select value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o}>{o}</option>)}</select><ChevronDown size={14}/></label>}
-function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const rowClass=`question-row ${(type==='placement'||type==='dsa')?'has-editor':''} ${p?.solved?'solved-row':p?.solution_seen?'solution-seen':p?.hint_used?'hint-seen':''}`;return <div className={rowClass}><StatusButtons p={p} onToggle={(k)=>onToggle(type,String(q.id),k)}/><div className="qid">{type==='custom'?`Q${q.serial??''}`:`Q${q.id}`}</div><div className="qmain"><strong>{q.title}</strong><div className="chips"><Badge tone="muted">{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{type==='placement'&&<Badge tone="purple">{q.source}</Badge>}{type==='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}{p?.code2 ? (p.code2_passed_hash===hashCode(p.code2) ? <span title="Method 2 passed all test cases"><Badge tone="green">2 Methods ✓</Badge></span> : <span title="Method 2 solution saved"><Badge tone="purple">2 Methods</Badge></span>) : null}</div></div>{type==='placement'?<PriorityBadge priority={q.priority}/>:<span/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><div className="row-actions"><button className="notes-btn" onClick={()=>onNotes(q.id)}><NotebookPen size={15}/> Notes</button>{onEditor&&<button className="notes-btn editor-btn" onClick={()=>onEditor(q.id)}><Code2 size={15}/> Editor</button>}</div><button className="row-arrow" onClick={()=>onDetail(q.id)}><ArrowRight size={16}/></button></div>}
+// "Java Method ✓" / "Python Method ✓" next to the existing JavaScript status. A ✓ means the current code was submitted;
+// without it the badge just says a solution is saved. Nothing is shown until the language has a saved solution.
+function LangBadges({p}:{p?:ProgressRow}){
+  const one=(lang:ExtraLang)=>{
+    const c=LANG_COLS[lang]; const code=(p as any)?.[c.code]; if(!code) return null;
+    const done=(p as any)[c.hash]===hashCode(code); const name=`${LANG_LABEL[lang]} Method`;
+    return <span key={lang} title={done?`${name} submitted`:`${name} solution saved — not submitted yet`}><Badge tone={done?'green':'purple'}>{done?`${name} ✓`:name}</Badge></span>;
+  };
+  return <>{one('java')}{one('python')}</>;
+}
+function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const rowClass=`question-row ${(type==='placement'||type==='dsa')?'has-editor':''} ${p?.solved?'solved-row':p?.solution_seen?'solution-seen':p?.hint_used?'hint-seen':''}`;return <div className={rowClass}><StatusButtons p={p} onToggle={(k)=>onToggle(type,String(q.id),k)}/><div className="qid">{type==='custom'?`Q${q.serial??''}`:`Q${q.id}`}</div><div className="qmain"><strong>{q.title}</strong><div className="chips"><Badge tone="muted">{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{type==='placement'&&<Badge tone="purple">{q.source}</Badge>}{type==='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}{p?.code2 ? (p.code2_passed_hash===hashCode(p.code2) ? <span title="Method 2 passed all test cases"><Badge tone="green">2 Methods ✓</Badge></span> : <span title="Method 2 solution saved"><Badge tone="purple">2 Methods</Badge></span>) : null}<LangBadges p={p}/></div></div>{type==='placement'?<PriorityBadge priority={q.priority}/>:<span/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><div className="row-actions"><button className="notes-btn" onClick={()=>onNotes(q.id)}><NotebookPen size={15}/> Notes</button>{onEditor&&<button className="notes-btn editor-btn" onClick={()=>onEditor(q.id)}><Code2 size={15}/> Editor</button>}</div><button className="row-arrow" onClick={()=>onDetail(q.id)}><ArrowRight size={16}/></button></div>}
 
 function NotesPage({dsa,placement,custom,progress,placementProgress,customProgress,notes,onOpen}:any){const rows=[...dsa.filter((q:any)=>notes[`dsa-${q.id}`]).map((q:any)=>({type:'dsa',id:q.id,title:q.title,meta:q.section})),...placement.filter((q:any)=>notes[`placement-${q.id}`]).map((q:any)=>({type:'placement',id:q.id,title:q.title,meta:q.topic})),...custom.filter((q:any)=>notes[`custom-${q.id}`]).map((q:any)=>({type:'custom',id:q.id,title:q.title,meta:q.topic}))];return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h1>Bookmarks / Notes</h1><p>Your saved notes across DSA, Placement and My Questions.</p></div></div><section className="panel notes-list">{rows.length===0?<div className="empty">No saved notes yet. Open any question and start writing.</div>:rows.map(r=><button key={`${r.type}-${r.id}`} className="saved-note" onClick={()=>onOpen(r.type,r.id)}><NotebookPen size={17}/><div><strong>{r.title}</strong><span>{r.meta}</span></div><ArrowRight size={16}/></button>)}</section></div>}
 function ProgressPage({dsa,placement,progress,placementProgress,activity,placementActivity}:any){const easy=dsa.filter((q:any)=>q.difficulty==='Easy'&&progress[String(q.id)]?.solved).length;const med=dsa.filter((q:any)=>q.difficulty==='Medium'&&progress[String(q.id)]?.solved).length;const hard=dsa.filter((q:any)=>q.difficulty==='Hard'&&progress[String(q.id)]?.solved).length;const pe=placement.filter((q:any)=>placementProgress[String(q.id)]?.solved).length;return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">ANALYTICS</div><h1>Progress</h1><p>Official DSA and Placement metrics stay completely independent.</p></div></div><div className="stats-grid"><StatCard title="DSA solved" value={`${Object.values(progress).filter((p:any)=>p.solved).length} / 355`} meta={`${Math.round(Object.values(progress).filter((p:any)=>p.solved).length/355*100)}%`} icon={<Target/>} tone="purple"/><StatCard title="Easy / Medium / Hard" value={`${easy} / ${med} / ${hard}`} meta="DSA solved by difficulty" icon={<ListFilter/>} tone="green"/><StatCard title="Placement solved" value={`${pe} / 281`} meta={`${Math.round(pe/281*100)}%`} icon={<Flame/>} tone="amber"/><StatCard title="Active days" value={`${Object.values(activity).filter(Boolean).length} / ${Object.values(placementActivity).filter(Boolean).length}`} meta="DSA / Placement" icon={<Zap/>} tone="red"/></div><div className="two-col"><section className="panel"><div className="panel-head"><div><h2>DSA completion by section</h2><p>Real-time from your progress rows.</p></div></div><ProgressBars items={dsa} progress={progress}/></section><section className="panel"><div className="panel-head"><div><h2>Placement completion by topic</h2><p>Real-time from your placement rows.</p></div></div><ProgressBars items={placement} placement progress={placementProgress}/></section></div></div>}
@@ -933,6 +985,141 @@ function outputMatchesExpected(logs:string[],expected:any):boolean{
   const asStr=Array.isArray(expected)?JSON.stringify(expected):String(expected);
   return text.includes(asStr);
 }
+
+// ---------- Java & Python (editor languages besides JavaScript) ----------
+type Lang='javascript'|'java'|'python';
+type ExtraLang='java'|'python';
+type RunOut={ok:boolean;logs:string[];error?:string;line?:number|null;infra?:boolean};
+// Database columns / local storage of each extra language. JavaScript keeps using code / code2 exactly as before.
+const LANG_COLS:Record<ExtraLang,{code:string;ts:string;hash:string;at:string}>={
+  java:{code:'java_code',ts:'java_updated_at',hash:'java_passed_hash',at:'java_passed_at'},
+  python:{code:'python_code',ts:'python_updated_at',hash:'python_passed_hash',at:'python_passed_at'},
+};
+const LANG_LABEL:Record<ExtraLang,string>={java:'Java',python:'Python'};
+function langFields(r:any){ return {java_code:r.java_code,java_updated_at:r.java_updated_at,java_passed_hash:r.java_passed_hash,java_passed_at:r.java_passed_at,python_code:r.python_code,python_updated_at:r.python_updated_at,python_passed_hash:r.python_passed_hash,python_passed_at:r.python_passed_at}; }
+// Same idea as keepLocalCode2: a refresh must never lose a Java / Python solution this device still has.
+function keepLocalLang(next:Record<string,any>,prev:Record<string,any>){
+  const out={...next};
+  for(const l of ['java','python'] as ExtraLang[]){
+    const c=LANG_COLS[l];
+    for(const [id,pr] of Object.entries(prev||{})){
+      const pv:any=pr; if(!pv||!pv[c.code]) continue;
+      const nx=out[id];
+      if(!nx){ out[id]=pv; continue; }
+      const localNewer=pv[c.ts] && (!nx[c.ts] || new Date(pv[c.ts])>new Date(nx[c.ts]));
+      if(nx[c.code]===undefined || (!nx[c.code] && localNewer) || (nx[c.code] && localNewer)){
+        out[id]={...nx,[c.code]:pv[c.code],[c.ts]:pv[c.ts],[c.hash]:pv[c.hash],[c.at]:pv[c.at]};
+      }
+    }
+  }
+  return out;
+}
+// Server copy (any device) vs this browser's unsynced draft: the newer one wins; the starter is only a last resort.
+function pickCode(serverCode:string|null|undefined,serverTs:string|null|undefined,draft:any,starter:string):string{
+  if(serverCode && draft?.code) return (serverTs && draft.updatedAt && new Date(serverTs)>new Date(draft.updatedAt))?serverCode:draft.code;
+  if(serverCode) return serverCode;
+  if(draft?.code) return draft.code;
+  return starter;
+}
+function langStatus(code:string,starter:string,passedHash?:string|null):'empty'|'saved'|'stale'|'passed'{
+  const saved=code.trim()!=='' && code.trim()!==starter.trim();
+  const passed=saved && !!passedHash && passedHash===hashCode(code);
+  const stale=!!passedHash && !passed;
+  return passed?'passed':stale?'stale':saved?'saved':'empty';
+}
+const JAVA_KEYWORDS=new Set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null var record'.split(' '));
+const PY_KEYWORDS=new Set('False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield'.split(' '));
+const safeName=(n:string,kw:Set<string>)=>{ let x=n.replace(/[^A-Za-z0-9_]/g,'_'); if(!/^[A-Za-z_]/.test(x)) x='_'+x; return kw.has(x)?x+'_':x; };
+// JSON value -> Java declaration (int / long / double / boolean / String and arrays of them). null when it has no simple Java form.
+function javaDecl(name:string,v:any):string|null{
+  const depthOf=(x:any):{d:number;leaves:any[]}|null=>{
+    if(!Array.isArray(x)) return (typeof x==='number'||typeof x==='string'||typeof x==='boolean')?{d:0,leaves:[x]}:null;
+    if(x.length===0) return {d:1,leaves:[]};
+    let d=-1; const leaves:any[]=[];
+    for(const e of x){ const r=depthOf(e); if(!r) return null; if(d===-1) d=r.d; else if(d!==r.d) return null; leaves.push(...r.leaves); }
+    return {d:d+1,leaves};
+  };
+  const info=depthOf(v); if(!info) return null;
+  const kinds=new Set(info.leaves.map(x=>typeof x==='boolean'?'boolean':typeof x==='string'?'String':Number.isInteger(x)?(Math.abs(x)<=2147483647?'int':'long'):'double'));
+  let base='int';
+  if(kinds.has('String')){ if(kinds.size>1) return null; base='String'; }
+  else if(kinds.has('boolean')){ if(kinds.size>1) return null; base='boolean'; }
+  else if(kinds.has('double')) base='double'; else if(kinds.has('long')) base='long';
+  if(info.leaves.some(x=>typeof x==='number'&&!Number.isInteger(x)&&base!=='double')) return null;
+  if(info.leaves.some(x=>typeof x==='number'&&!Number.isSafeInteger(x)&&Number.isInteger(x))) return null;
+  const leaf=(x:any)=>base==='String'?JSON.stringify(x):base==='boolean'?String(x):base==='long'?String(x)+'L':base==='double'?(Number.isInteger(x)?x.toFixed(1):String(x)):String(x);
+  const lit=(x:any):string=>Array.isArray(x)?'{'+x.map(lit).join(', ')+'}':leaf(x);
+  const id=safeName(name,JAVA_KEYWORDS);
+  return info.d===0?`${base} ${id} = ${lit(v)};`:`${base}${'[]'.repeat(info.d)} ${id} = ${lit(v)};`;
+}
+function pyLit(v:any):string{
+  if(v===null||v===undefined) return 'None';
+  if(typeof v==='boolean') return v?'True':'False';
+  if(typeof v==='number'||typeof v==='string') return JSON.stringify(v);
+  if(Array.isArray(v)) return '['+v.map(pyLit).join(', ')+']';
+  return '{'+Object.entries(v).map(([k,x])=>`${JSON.stringify(k)}: ${pyLit(x)}`).join(', ')+'}';
+}
+function sampleEntries(sampleCase?:TestCase):[string,any][]{
+  if(!sampleCase) return [];
+  const inp:any=sampleCase.input;
+  return (inp && typeof inp==='object' && !Array.isArray(inp))?Object.entries(inp):[['input',inp]];
+}
+function starterLangCode(q:any,sampleCase:TestCase|undefined,lang:ExtraLang):string{
+  const cat=q.topic||q.section;
+  const meta=`// ${q.title}\n// ${cat?`Topic: ${cat} · `:''}Pattern: ${q.pattern}\n`;
+  const entries=sampleEntries(sampleCase);
+  if(lang==='java'){
+    const decl=entries.map(([k,v])=>javaDecl(k,v)||`// ${k} = ${JSON.stringify(v)}   (no simple Java type — declare it yourself)`).map(l=>'        '+l).join('\n');
+    return `// Java Method — solve the same question in Java\n${meta}\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n${decl?decl+'\n':''}\n        // Write your code here — use System.out.println() to print your answer\n    }\n}\n`;
+  }
+  const decl=entries.map(([k,v])=>`${safeName(k,PY_KEYWORDS)} = ${pyLit(v)}`).join('\n');
+  return `# Python Method — solve the same question in Python\n${meta.replace(/^\/\//gm,'#')}\n${decl?decl+'\n':''}\n# Write your code here — use print() to print your answer\n\n`;
+}
+// ---- Python: real CPython (Pyodide / WebAssembly) in a Web Worker, served from /pyodide — works offline once cached ----
+let pyWorker:Worker|null=null, pyReady:Promise<void>|null=null, pyRunId=0;
+function killPython(){ try{ pyWorker?.terminate(); }catch{} pyWorker=null; pyReady=null; }
+function ensurePython():Promise<void>{
+  if(pyWorker && pyReady) return pyReady;
+  const w=new Worker('/py-worker.js',{type:'module'});
+  pyWorker=w;
+  pyReady=new Promise<void>((resolve,reject)=>{
+    const t=setTimeout(()=>{ reject(new Error('timed out while loading the Python runtime')); },120000);
+    w.onmessage=(e:MessageEvent)=>{ if(e.data?.type==='ready'){ clearTimeout(t); resolve(); } else if(e.data?.type==='init-error'){ clearTimeout(t); reject(new Error(e.data.error)); } };
+    w.onerror=(ev:ErrorEvent)=>{ clearTimeout(t); reject(new Error(ev.message||'the Python worker could not start')); };
+  });
+  w.postMessage({type:'init'});
+  return pyReady;
+}
+async function runPython(code:string,onLoading?:(note:string)=>void,timeoutMs=5000):Promise<RunOut>{
+  try{
+    const cold=!pyWorker;
+    if(cold) onLoading?.('Starting Python… (first run loads the runtime, later runs are instant)');
+    await ensurePython();
+  }catch(e:any){ killPython(); return {ok:false,logs:[],infra:true,error:'Python could not start: '+(e?.message||e)}; }
+  onLoading?.('');
+  const w=pyWorker!; const id=++pyRunId;
+  return new Promise<RunOut>((resolve)=>{
+    let done=false;
+    const finish=(r:RunOut)=>{ if(done) return; done=true; clearTimeout(timer); resolve(r); };
+    const timer=setTimeout(()=>{ killPython(); finish({ok:false,logs:[],error:'Execution timed out (possible infinite loop).'}); },timeoutMs);
+    w.onmessage=(e:MessageEvent)=>{ const d=e.data; if(d?.type==='result' && d.id===id) finish({ok:!!d.ok,logs:d.logs||[],error:d.error,line:d.line??null}); };
+    w.onerror=(ev:ErrorEvent)=>{ killPython(); finish({ok:false,logs:[],infra:true,error:'Python stopped unexpectedly: '+(ev.message||'unknown error')}); };
+    w.postMessage({type:'run',id,code});
+  });
+}
+// ---- Java: executed by the server route /api/run (a browser cannot run a JVM) ----
+async function runJava(code:string):Promise<RunOut>{
+  if(typeof navigator!=='undefined' && navigator.onLine===false) return {ok:false,logs:[],infra:true,error:'Java runs on the server, so it needs an internet connection. JavaScript and Python still work offline.'};
+  const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),45000);
+  try{
+    const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:'java',code}),signal:ctrl.signal});
+    const d=await r.json().catch(()=>null);
+    if(!d) return {ok:false,logs:[],infra:true,error:`The Java runner sent an unexpected response (HTTP ${r.status}).`};
+    return {ok:!!d.ok,logs:d.logs||[],error:d.error,line:d.line??null,infra:!!d.infra};
+  }catch(e:any){ return {ok:false,logs:[],infra:true,error:e?.name==='AbortError'?'The Java run took too long.':'Could not reach the Java runner: '+(e?.message||e)}; }
+  finally{ clearTimeout(t); }
+}
+function runLanguage(lang:ExtraLang,code:string,onLoading?:(note:string)=>void):Promise<RunOut>{ return lang==='java'?runJava(code):runPython(code,onLoading); }
 const WORKER_PREAMBLE_LINES=4;
 function extractErrorLine(stack:string|undefined):number|null{
   if(!stack) return null;
@@ -963,7 +1150,7 @@ self.postMessage({ok:true,logs:__logs});
     worker.onerror=(e)=>finish({ok:false,logs:[],error:e.message,stack:e.filename?`:${e.lineno}:${e.colno}`:''});
   });
 }
-function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSubmitSolved,animations=true}:{q:any;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;animations?:boolean}){
+function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSaveLang,onLangSubmitted,onSubmitSolved,animations=true}:{q:any;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSaveLang:(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>void;onLangSubmitted:(lang:ExtraLang,code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;animations?:boolean}){
   const storageKey=`${qType}_editor_${userId}_${q.id}`;      // Method 1 local draft (unchanged)
   const storageKey2=`${qType}_editor2_${userId}_${q.id}`;    // Method 2 local draft
   const examples=testCases.slice(0,3);
@@ -990,6 +1177,18 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const editorRef=useRef<any>(null);
   const skip1Ref=useRef(true), skip2Ref=useRef(true);
   const runRef=useRef<()=>void>(()=>{});
+  // ---- Java / Python tabs: their own code, local drafts, outputs and submit status. JavaScript Method 1 / 2 are untouched. ----
+  const storageKeyJ=`${qType}_editorJ_${userId}_${q.id}`, storageKeyP=`${qType}_editorP_${userId}_${q.id}`;
+  const starterJ=useMemo(()=>starterLangCode(q,sampleCase,'java'),[qType,q.id]);
+  const starterP=useMemo(()=>starterLangCode(q,sampleCase,'python'),[qType,q.id]);
+  const [lang,setLang]=useState<Lang>('javascript');            // JavaScript (Method 1) is always the default
+  const [codeJ,setCodeJ]=useState<string>('');
+  const [codeP,setCodeP]=useState<string>('');
+  const [outL,setOutL]=useState<{java:RunOut|null;python:RunOut|null}>({java:null,python:null});
+  const [lastRunL,setLastRunL]=useState<{java:string|null;python:string|null}>({java:null,python:null});
+  const [submittingL,setSubmittingL]=useState(false);
+  const [runNote,setRunNote]=useState('');
+  const skipJRef=useRef(true), skipPRef=useRef(true);
   // Resolve the starting code of BOTH methods ONCE per question: server copy (any device) vs this browser's own
   // unsynced draft — the newer one wins. Never falls back to the starter while a saved copy exists.
   useEffect(()=>{
@@ -1006,6 +1205,36 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     setOut({1:null,2:null}); setLastRun({1:null,2:null}); setHintIndex(0); setMethod(1);
     setLoaded(true);
   },[storageKey]);
+  useEffect(()=>{
+    const read=(key:string)=>{ try{ const raw=localStorage.getItem(key); return raw?JSON.parse(raw):null; }catch{ return null; } };
+    skipJRef.current=true; skipPRef.current=true;
+    setCodeJ(pickCode(p?.java_code,p?.java_updated_at,read(storageKeyJ),starterJ));
+    setCodeP(pickCode(p?.python_code,p?.python_updated_at,read(storageKeyP),starterP));
+    setOutL({java:null,python:null}); setLastRunL({java:null,python:null}); setLang('javascript');
+  },[storageKey]);
+  // Java / Python autosave (own draft + own database columns). Only real edits are saved, never an untouched starter.
+  useEffect(()=>{
+    if(!loaded) return;
+    if(skipJRef.current){ skipJRef.current=false; return; }
+    setSaveState('saving');
+    const t=setTimeout(()=>{
+      try{ localStorage.setItem(storageKeyJ,JSON.stringify({code:codeJ,updatedAt:new Date().toISOString()})); }catch{}
+      if(codeJ.trim() && codeJ.trim()!==starterJ.trim()) onSaveLang('java',codeJ);
+      setSaveState('saved');
+    },700);
+    return ()=>clearTimeout(t);
+  },[codeJ,loaded,storageKeyJ]);
+  useEffect(()=>{
+    if(!loaded) return;
+    if(skipPRef.current){ skipPRef.current=false; return; }
+    setSaveState('saving');
+    const t=setTimeout(()=>{
+      try{ localStorage.setItem(storageKeyP,JSON.stringify({code:codeP,updatedAt:new Date().toISOString()})); }catch{}
+      if(codeP.trim() && codeP.trim()!==starterP.trim()) onSaveLang('python',codeP);
+      setSaveState('saved');
+    },700);
+    return ()=>clearTimeout(t);
+  },[codeP,loaded,storageKeyP]);
   // Method 1 autosave (existing behaviour)
   useEffect(()=>{
     if(!loaded) return;
@@ -1032,9 +1261,33 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     return ()=>clearTimeout(t);
   },[code2,loaded,storageKey2]);
 
+  const runLang=async()=>{
+    const l=lang as ExtraLang; const c=l==='java'?codeJ:codeP;
+    setRunning(true); setOutL(o=>({...o,[l]:null})); setRunNote('');
+    const res=await runLanguage(l,c,setRunNote);
+    setOutL(o=>({...o,[l]:res})); setLastRunL(x=>({...x,[l]:c})); setRunning(false); setRunNote('');
+  };
+  // Java / Python Submit: same rules as JavaScript Method 2 — run the code, show the real output / error, save it and
+  // mark this version as submitted. A wrong answer or an error never blocks it. (If the code could not be executed at all —
+  // offline, runner not set up — it is saved but NOT marked submitted.)
+  const submitLang=async()=>{
+    if(submittingL||running||submitting2) return;
+    const l=lang as ExtraLang; const c=l==='java'?codeJ:codeP; const st=l==='java'?starterJ:starterP; const name=`${LANG_LABEL[l]} Method`;
+    if(!c.trim()){ setNotice2(`Write your ${name} solution first.`); setTimeout(()=>setNotice2(''),2200); return; }
+    setSubmittingL(true); setOutL(o=>({...o,[l]:null})); setRunNote('');
+    try{
+      const res=await runLanguage(l,c,setRunNote);
+      setOutL(o=>({...o,[l]:res})); setLastRunL(x=>({...x,[l]:c})); setRunNote('');
+      if(res.infra){
+        if(c.trim()!==st.trim()) onSaveLang(l,c);
+        setNotice2(`Couldn't run your code, so ${name} was not marked as submitted. Your code is saved.`); setTimeout(()=>setNotice2(''),4500);
+      } else await onLangSubmitted(l,c);
+    } finally { setSubmittingL(false); }
+  };
   const code=method===1?code1:code2;
   const run=async()=>{
-    if(running||submitting2) return;
+    if(running||submitting2||submittingL) return;
+    if(lang!=='javascript'){ await runLang(); return; }
     const m=method, c=m===1?code1:code2;            // runs ONLY the selected method's code
     setRunning(true); setOut(o=>({...o,[m]:null}));
     const res=await runInWorker(c);
@@ -1058,6 +1311,15 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const doReset=()=>{
     setConfirmReset(false);
     const now=new Date().toISOString();
+    if(lang!=='javascript'){
+      const l=lang as ExtraLang; const st=l==='java'?starterJ:starterP;
+      if((l==='java'?codeJ:codeP)!==st) (l==='java'?skipJRef:skipPRef).current=true;
+      (l==='java'?setCodeJ:setCodeP)(st);
+      setOutL(o=>({...o,[l]:null})); setLastRunL(x=>({...x,[l]:null}));
+      try{ localStorage.setItem(l==='java'?storageKeyJ:storageKeyP,JSON.stringify({code:st,updatedAt:now})); }catch{}
+      onSaveLang(l,'',{clear:true});               // explicit reset: clears the saved solution and its submitted tick
+      return;
+    }
     if(method===1){
       skip1Ref.current=true; setCode1(starter1); setOut(o=>({...o,1:null})); setLastRun(l=>({...l,1:null}));
       try{ localStorage.setItem(storageKey,JSON.stringify({code:starter1,updatedAt:now})); }catch{}
@@ -1091,19 +1353,35 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       ed.executeEdits('toolbar',[{range:ed.getSelection(),text,forceMoveMarkers:true}]); ed.pushUndoStop(); ed.focus(); say('Pasted');
     }catch{ ed.focus(); say('Browser blocked clipboard access — long-press in the editor and choose Paste'); }
   };
+  // Explicit Save for whichever tab is open (autosave keeps working too).
+  const saveNow=()=>{
+    const now=new Date().toISOString();
+    let c:string, key:string, starter:string, doSave:(x:string)=>void, label:string;
+    if(lang==='java'){ c=codeJ; key=storageKeyJ; starter=starterJ; doSave=(x)=>onSaveLang('java',x); label='Java Method'; }
+    else if(lang==='python'){ c=codeP; key=storageKeyP; starter=starterP; doSave=(x)=>onSaveLang('python',x); label='Python Method'; }
+    else if(method===1){ c=code1; key=storageKey; starter=''; doSave=(x)=>onSaveCode(x); label='Method 1'; }
+    else { c=code2; key=storageKey2; starter=starter2; doSave=(x)=>onSaveCode2(x); label='Method 2'; }
+    try{ localStorage.setItem(key,JSON.stringify({code:c,updatedAt:now})); }catch{}
+    if(c.trim() && c.trim()!==starter.trim()){ doSave(c); say(`${label} saved`); } else say('Nothing to save yet — write some code first');
+    setSaveState('saved');
+  };
   const beforeMount=(monaco:any)=>{ Object.values(MONACO_THEME_MAP).forEach(t=>monaco.editor.defineTheme(t.name,{base:t.base,inherit:true,rules:[],colors:t.colors})); const ts=monaco.languages?.typescript ?? monaco.typescript; ts?.javascriptDefaults?.setDiagnosticsOptions?.({noSemanticValidation:false,noSyntaxValidation:false}); };
   const monacoThemeName=MONACO_THEME_MAP[theme]?.name||'dph-sepia';
 
   // ---- status ----
   const matched1=qType==='custom' ? !!(out[1]?.ok && code1===lastRun[1]) : (out[1]?.ok && sampleCase && code1===lastRun[1] ? outputMatchesExpected(out[1]!.logs,sampleCase.expected) : false);
   const matched2=!!(out[2]?.ok && code2===lastRun[2]);   // Method 2: 'ran without errors' only - no expected-output check
-  const matched=method===1?matched1:matched2;
+  const matchedL=lang!=='javascript' && !!(outL[lang]?.ok && (lang==='java'?codeJ:codeP)===lastRunL[lang]);   // Java / Python: 'ran without errors' only
+  const matched=lang!=='javascript'?matchedL:(method===1?matched1:matched2);
   const m2Saved=code2.trim()!=='' && code2.trim()!==starter2.trim();
   const m2Passed=m2Saved && !!p?.code2_passed_hash && p.code2_passed_hash===hashCode(code2);
   const m2Stale=!!p?.code2_passed_hash && !m2Passed;           // passed once, but the code has changed since
   const m2Status:'empty'|'saved'|'stale'|'passed'=m2Passed?'passed':m2Stale?'stale':m2Saved?'saved':'empty';
   const m2Title={empty:'Method 2 is empty',saved:'Method 2 saved — not submitted yet',stale:'Code changed since last submit',passed:'Method 2 submitted'}[m2Status];
-  const activeOut=out[method];
+  const jStatus=langStatus(codeJ,starterJ,p?.java_passed_hash), pStatus=langStatus(codeP,starterP,p?.python_passed_hash);
+  const langTitle=(name:string,st:string)=>(({empty:`${name} is empty`,saved:`${name} saved — not submitted yet`,stale:'Code changed since last submit',passed:`${name} submitted`}) as Record<string,string>)[st];
+  const shownCode=lang==='java'?codeJ:lang==='python'?codeP:code;
+  const activeOut:RunOut|null=lang==='javascript'?out[method]:outL[lang];
   const [mobileView,setMobileView]=useState<'problem'|'code'>('problem');
   return <div className="overlay editor-overlay"><div className="editor-modal" data-mobile-view={mobileView}>
     <button className="mobile-view-toggle" onClick={()=>setMobileView(v=>v==='problem'?'code':'problem')}>
@@ -1127,13 +1405,21 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     <div className="editor-right">
       <div className="editor-tabs-row">
         <div className="method-tabs" role="tablist" aria-label="Solution method">
-          <span className="editor-lang">JavaScript</span>
-          <button role="tab" aria-selected={method===1} className={`method-tab ${method===1?'on':''}`} onClick={()=>setMethod(1)}>Method 1{p?.solved&&<span className="m-ico ok" title="Solved" aria-label="Solved"><Check size={12}/></span>}</button>
-          <button role="tab" aria-selected={method===2} className={`method-tab ${method===2?'on':''}`} onClick={()=>setMethod(2)}>Method 2
+          <select className="editor-lang lang-select" value={lang} aria-label="Language" onChange={(e)=>setLang(e.target.value as Lang)}>
+            <option value="javascript">JavaScript</option><option value="java">Java</option><option value="python">Python</option>
+          </select>
+          <button role="tab" aria-selected={lang==='javascript'&&method===1} className={`method-tab ${lang==='javascript'&&method===1?'on':''}`} onClick={()=>{ setLang('javascript'); setMethod(1); }}>Method 1{p?.solved&&<span className="m-ico ok" title="Solved" aria-label="Solved"><Check size={12}/></span>}</button>
+          <button role="tab" aria-selected={lang==='javascript'&&method===2} className={`method-tab ${lang==='javascript'&&method===2?'on':''}`} onClick={()=>{ setLang('javascript'); setMethod(2); }}>Method 2
             <span className={`m-ico m-${m2Status}`} title={m2Title} aria-label={m2Title}>{m2Status==='passed'?<Check size={12}/>:m2Status==='stale'?'!':null}</span>
           </button>
+          <button role="tab" aria-selected={lang==='java'} className={`method-tab ${lang==='java'?'on':''}`} onClick={()=>setLang('java')}>Java Method
+            <span className={`m-ico m-${jStatus}`} title={langTitle('Java Method',jStatus)} aria-label={langTitle('Java Method',jStatus)}>{jStatus==='passed'?<Check size={12}/>:jStatus==='stale'?'!':null}</span>
+          </button>
+          <button role="tab" aria-selected={lang==='python'} className={`method-tab ${lang==='python'?'on':''}`} onClick={()=>setLang('python')}>Python Method
+            <span className={`m-ico m-${pStatus}`} title={langTitle('Python Method',pStatus)} aria-label={langTitle('Python Method',pStatus)}>{pStatus==='passed'?<Check size={12}/>:pStatus==='stale'?'!':null}</span>
+          </button>
         </div>
-        <button className="primary" disabled={running||submitting2} onClick={run}><Play size={15}/> {running?'Running…':'Run Code'}</button>
+        <button className="primary" disabled={running||submitting2||submittingL} onClick={run}><Play size={15}/> {running?'Running…':'Run Code'}</button>
       </div>
       <div className="editor-tools" role="toolbar" aria-label="Editor tools">
         <button className="thought-btn" onClick={selAll}>Select all</button>
@@ -1145,23 +1431,24 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       <div className="editor-shell">
         {loaded ? <MonacoEditor
           height="100%"
-          language="javascript"
+          language={lang}
           theme={monacoThemeName}
-          path={`${qType}-${q.id}-m${method}.js`}
-          value={code}
+          path={lang==='java'?`${qType}-${q.id}-java.java`:lang==='python'?`${qType}-${q.id}-python.py`:`${qType}-${q.id}-m${method}.js`}
+          value={shownCode}
           beforeMount={beforeMount}
           onMount={(editor:any)=>{ editorRef.current=editor; editor.addCommand(2048|3,()=>runRef.current()); }}
-          onChange={(v:string|undefined)=>{ const val=v||''; const uri=String(editorRef.current?.getModel?.()?.uri||''); if(uri.endsWith('-m2.js')) setCode2(val); else setCode1(val); }}
-          options={{minimap:{enabled:false},fontSize:13,tabSize:2,automaticLayout:true,scrollBeyondLastLine:false,wordWrap:'on',padding:{top:8,bottom:8},smoothScrolling:animations,cursorSmoothCaretAnimation:animations?'on':'off',cursorBlinking:animations?'blink':'solid'}}
+          onChange={(v:string|undefined)=>{ const val=v||''; const uri=String(editorRef.current?.getModel?.()?.uri||''); if(uri.endsWith('-java.java')) setCodeJ(val); else if(uri.endsWith('-python.py')) setCodeP(val); else if(uri.endsWith('-m2.js')) setCode2(val); else setCode1(val); }}
+          options={{minimap:{enabled:false},fontSize:13,tabSize:lang==='javascript'?2:4,automaticLayout:true,scrollBeyondLastLine:false,wordWrap:'on',padding:{top:8,bottom:8},smoothScrolling:animations,cursorSmoothCaretAnimation:animations?'on':'off',cursorBlinking:animations?'blink':'solid'}}
         /> : <div className="editor-loading">Loading your saved code…</div>}
       </div>
-      {method===2 && m2Stale && <div className="method-note" role="status">Method 2 changed after your last submit — submit again to save this version.</div>}
+      {lang!=='javascript' && (lang==='java'?jStatus:pStatus)==='stale' && <div className="method-note" role="status">{LANG_LABEL[lang]} Method changed after your last submit — submit again to save this version.</div>}
+      {lang==='javascript' && method===2 && m2Stale && <div className="method-note" role="status">Method 2 changed after your last submit — submit again to save this version.</div>}
       {notice2 && <div className="method-note warn" role="status">{notice2}</div>}
       <div className="editor-io-panel">
-        <div className="editor-io-label">OUTPUT · METHOD {method} {matched && <span className="match-tick"><Check size={13}/> {qType==='custom'?'Ran successfully':method===1?'Matches expected output':'Ran successfully'}</span>}</div>
+        <div className="editor-io-label">OUTPUT · {lang==='javascript'?`METHOD ${method}`:`${LANG_LABEL[lang].toUpperCase()} METHOD`} {matched && <span className="match-tick"><Check size={13}/> {lang!=='javascript'||qType==='custom'?'Ran successfully':method===1?'Matches expected output':'Ran successfully'}</span>}</div>
         <div className="editor-io-box editor-output">
-          {!activeOut && <span className="ghost">Run your code to see output here.</span>}
-          {activeOut && activeOut.ok && <><div className={`output-status ${matched?'ok':''}`}>{matched?<><Check size={13}/> Code executed successfully</>:'Code executed'}</div>{activeOut.logs.length===0?<div className="ghost">(no console output — use console.log to print your answer)</div>:activeOut.logs.map((l,i)=><div key={i}>{l}</div>)}</>}
+          {!activeOut && <span className="ghost">{(running||submittingL)&&runNote?runNote:'Run your code to see output here.'}</span>}
+          {activeOut && activeOut.ok && <><div className={`output-status ${matched?'ok':''}`}>{matched?<><Check size={13}/> Code executed successfully</>:'Code executed'}</div>{activeOut.logs.length===0?<div className="ghost">{lang==='java'?'(no output — use System.out.println() to print your answer)':lang==='python'?'(no output — use print() to print your answer)':'(no console output — use console.log to print your answer)'}</div>:activeOut.logs.map((l,i)=><div key={i}>{l}</div>)}</>}
           {activeOut && !activeOut.ok && <><div className="output-status err">⚠ {activeOut.error}{activeOut.line?` (around line ${activeOut.line} in your code)`:''}</div>{activeOut.logs.map((l,i)=><div key={i}>{l}</div>)}</>}
         </div>
       </div>
@@ -1169,11 +1456,14 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       <div className="editor-hint-row">
         <span className="save-line">{saveState==='saving'?'Saving…':'Saved ✓'}</span>
         <div className="editor-hint-actions">
-          <button className="primary run-sticky" disabled={running||submitting2} onClick={run}><Play size={14}/> Run</button>
+          <button className="primary run-sticky" disabled={running||submitting2||submittingL} onClick={run}><Play size={14}/> Run</button>
+          <button className="notes-btn" onClick={saveNow}><Save size={14}/> Save</button>
           {hintIndex<hints.length && <button className="notes-btn" onClick={()=>setHintIndex(v=>v+1)}><Lightbulb size={14}/> Show next hint ({hintIndex}/{hints.length})</button>}
           {!confirmReset && <button className="notes-btn" onClick={()=>setConfirmReset(true)}><RotateCcw size={14}/> Reset Code</button>}
-          {confirmReset && <span className="reset-confirm">Reset {method===2?'Method 2':'your'} code? <button className="notes-btn" onClick={()=>setConfirmReset(false)}>Cancel</button><button className="danger-btn" onClick={doReset}>Reset</button></span>}
-          {method===1
+          {confirmReset && <span className="reset-confirm">Reset {lang!=='javascript'?`your ${LANG_LABEL[lang]}`:method===2?'Method 2':'your'} code? <button className="notes-btn" onClick={()=>setConfirmReset(false)}>Cancel</button><button className="danger-btn" onClick={doReset}>Reset</button></span>}
+          {lang!=='javascript'
+            ? <button className="primary submit-btn submit2" disabled={submittingL||running} title="Runs your code, shows its output and saves it" onClick={submitLang}>{submittingL?<><span className="mini-spin"/> Running…</>:<><Check size={15}/> Submit</>}</button>
+            : method===1
             ? <button className="primary submit-btn" disabled={!matched1} title={matched1?'Mark this question solved':'Run your code and match the expected output first'} onClick={()=>onSubmitSolved(code1)}><Check size={15}/> Submit</button>
             : <button className="primary submit-btn submit2" disabled={submitting2||running} title="Runs Method 2, shows its output and saves it" onClick={submit2}>{submitting2?<><span className="mini-spin"/> Running…</>:<><Check size={15}/> Submit</>}</button>}
         </div>
