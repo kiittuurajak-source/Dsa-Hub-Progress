@@ -7,6 +7,7 @@
 
 const SHELL_CACHE = 'dph-shell-v1';
 const EDITOR_CACHE = 'dph-editor-v1'; // self-hosted Monaco editor files (public/monaco)
+const PYTHON_CACHE = 'dph-python-v1'; // self-hosted Python runtime (public/pyodide)
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -15,7 +16,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((names) =>
-      Promise.all(names.filter((n) => n !== SHELL_CACHE && n !== EDITOR_CACHE).map((n) => caches.delete(n)))
+      Promise.all(names.filter((n) => n !== SHELL_CACHE && n !== EDITOR_CACHE && n !== PYTHON_CACHE).map((n) => caches.delete(n)))
     ).then(() => self.clients.claim())
   );
 });
@@ -33,6 +34,20 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/monaco/')) {
     event.respondWith(
       caches.open(EDITOR_CACHE).then(async (cache) => {
+        const cached = await cache.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res && res.status === 200) cache.put(req, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+
+  // Python runtime (Pyodide, ~12 MB): cache-first, so Python keeps working offline after the first run.
+  if (url.pathname.startsWith('/pyodide/')) {
+    event.respondWith(
+      caches.open(PYTHON_CACHE).then(async (cache) => {
         const cached = await cache.match(req);
         if (cached) return cached;
         const res = await fetch(req);
@@ -63,7 +78,7 @@ self.addEventListener('fetch', (event) => {
 
   // Pages / navigations: network-first, falling back to the last cached
   // copy when offline so the app shell still loads.
-  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname === '/manifest.json') {
+  if (req.mode === 'navigate' || url.pathname === '/' || url.pathname === '/manifest.json' || url.pathname === '/py-worker.js') {
     event.respondWith(
       caches.open(SHELL_CACHE).then(async (cache) => {
         try {
