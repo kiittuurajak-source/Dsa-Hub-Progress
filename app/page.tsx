@@ -23,11 +23,11 @@ function parseHowSteps(how?:string):string[]{
 }
 import { supabaseBrowser } from '@/lib/supabase';
 import type { CustomQuestion, DsaQuestion, PlacementQuestion, ProgressRow, TestCase } from '@/lib/types';
-import { format, subDays } from 'date-fns';
+import { addDays, addMonths, addYears, differenceInYears, format, startOfDay, subDays, subMonths } from 'date-fns';
 import {
   Archive, ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList,
   Code2, Copy, Download, Eye, Filter, Flame, Grid2X2, Lightbulb, ListFilter, LogOut, Menu, Palette,
-  NotebookPen, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
+  BookCheck, NotebookPen, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 // The code editor (Monaco) is served from this app (public/monaco, copied on npm install)
@@ -124,7 +124,7 @@ async function editorFilesCached():Promise<boolean>{
 }
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my';
+type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered';
 // ---------- Offline-first: local cache + write outbox ----------
 type OutboxItem = { key:string; table:string; row:any; ts:number };
 function cacheKey(uid:string){ return `dph_cache_${uid}`; }
@@ -208,26 +208,41 @@ function StatusButtons({p,onToggle}:{p:ProgressRow|undefined;onToggle:(key:'solv
   </div>
 }
 
-const HEAT_START=new Date(2026,8,11); // 11 Sep 2026
-const HEAT_END=new Date(2027,8,1);    // 1 Sep 2027
-function buildHeatWeeks(activity:Record<string,number>){
-  const gridStart=new Date(HEAT_START); gridStart.setDate(gridStart.getDate()-gridStart.getDay());
-  const gridEnd=new Date(HEAT_END); gridEnd.setDate(gridEnd.getDate()+(6-gridEnd.getDay()));
+// ---- Activity heatmap: no fixed dates. It starts on the day the account started (the account's creation date, or a start date
+// chosen in Settings, e.g. after resetting progress) and shows either the current 2 months or the current year since that start. ----
+type HeatRange='year'|'2m';
+function parseDay(v:string):Date{ const [y,m,d]=v.split('-').map(Number); return new Date(y,(m||1)-1,d||1); }
+function heatWindow(accountStart:Date,range:HeatRange,today:Date=new Date()):{start:Date;end:Date}{
+  const t=startOfDay(today), s=startOfDay(accountStart);
+  if(range==='2m'){
+    // the last 2 months ending today; a young account shows its first 2 months instead, so the grid is never cut off
+    const firstEnd=subDays(addMonths(s,2),1);
+    const end=t<firstEnd?firstEnd:t;
+    let start=addDays(subMonths(end,2),1); if(start<s) start=s;
+    return {start,end};
+  }
+  // Year: the 12-month block, counted from the start date, that contains today
+  const start=addYears(s,Math.max(0,differenceInYears(t,s)));
+  return {start,end:subDays(addYears(start,1),1)};
+}
+function buildHeatWeeks(activity:Record<string,number>,rangeStart:Date,rangeEnd:Date){
+  const gridStart=new Date(rangeStart); gridStart.setDate(gridStart.getDate()-gridStart.getDay());
+  const gridEnd=new Date(rangeEnd); gridEnd.setDate(gridEnd.getDate()+(6-gridEnd.getDay()));
   const weeks:{date:Date;key:string;count:number;inRange:boolean}[][]=[];
   let cur=new Date(gridStart);
   while(cur<=gridEnd){
     const week:{date:Date;key:string;count:number;inRange:boolean}[]=[];
     for(let d=0;d<7;d++){
       const key=format(cur,'yyyy-MM-dd');
-      week.push({date:new Date(cur),key,count:activity[key]||0,inRange:cur>=HEAT_START&&cur<=HEAT_END});
+      week.push({date:new Date(cur),key,count:activity[key]||0,inRange:cur>=rangeStart&&cur<=rangeEnd});
       cur=new Date(cur); cur.setDate(cur.getDate()+1);
     }
     weeks.push(week);
   }
   return weeks;
 }
-function Heatmap({activity}:{activity:Record<string,number>}){
-  const weeks=useMemo(()=>buildHeatWeeks(activity),[activity]);
+function Heatmap({activity,start,end}:{activity:Record<string,number>;start:Date;end:Date}){
+  const weeks=useMemo(()=>buildHeatWeeks(activity,start,end),[activity,start,end]);
   const monthLabels=useMemo(()=>{let lastMonth=-1;return weeks.map(week=>{const first=week.find(d=>d.date.getDate()<=7)||week[0];const m=first.date.getMonth();if(m!==lastMonth){lastMonth=m;return format(first.date,'MMM').toUpperCase();}return '';});},[weeks]);
   const wrapRef=useRef<HTMLDivElement>(null);
   const [tip,setTip]=useState<{x:number;y:number;label:string;pinned:boolean}|null>(null);
@@ -235,7 +250,7 @@ function Heatmap({activity}:{activity:Record<string,number>}){
     const x=Math.min(Math.max(e.clientX,70),window.innerWidth-70);
     setTip({x, y:e.clientY-14, label:`${format(d.date,'dd MMM yyyy')} • ${d.count} solved`, pinned});
   };
-  return <div className="heatmap-wrap" ref={wrapRef}>
+  return <div className={`heatmap-wrap ${weeks.length<=14?'heatmap-compact':''}`} ref={wrapRef} style={{['--wk' as any]:weeks.length}}>
     <div className="heatmap-months" style={{gridTemplateColumns:`repeat(${weeks.length},1fr)`}}>{monthLabels.map((m,i)=><span key={i}>{m}</span>)}</div>
     <div className="heatmap-grid-weeks" style={{gridTemplateColumns:`repeat(${weeks.length},1fr)`}}>
       {weeks.map((week,wi)=><div className="heat-col" key={wi}>{week.map(d=><div key={d.key} className={`heat ${d.inRange?`c${Math.min(4,d.count)}`:'out-range'}`}
@@ -249,6 +264,16 @@ function Heatmap({activity}:{activity:Record<string,number>}){
     {tip && <div className="heat-tooltip" style={{left:tip.x,top:tip.y}} onClick={()=>setTip(null)}>{tip.label}</div>}
     <div className="legend"><span>Less</span><i className="heat c0"/><i className="heat c1"/><i className="heat c2"/><i className="heat c3"/><i className="heat c4"/><span>More</span></div>
   </div>
+}
+
+// Dashboard Activity card: 2 Months / Year switch (remembered on this device) + the heatmap for the chosen window.
+function ActivityPanel({activity,accountStart}:{activity:Record<string,number>;accountStart:Date}){
+  const [range,setRange]=useState<HeatRange>(()=>{ try{ return localStorage.getItem('dph-heat-range')==='2m'?'2m':'year'; }catch{ return 'year'; } });
+  const win=useMemo(()=>heatWindow(accountStart,range),[accountStart,range]);
+  const pick=(r:HeatRange)=>{ setRange(r); try{ localStorage.setItem('dph-heat-range',r); }catch{} };
+  return <section className="panel"><div className="panel-head heat-head"><div><h2>Activity</h2><p>Combined DSA + Placement — {format(win.start,'d MMM yyyy')} to {format(win.end,'d MMM yyyy')}</p></div>
+    <div className="heat-controls"><div className="seg" role="group" aria-label="Heatmap range"><button className={range==='2m'?'on':''} onClick={()=>pick('2m')}>2 Months</button><button className={range==='year'?'on':''} onClick={()=>pick('year')}>Year</button></div><Badge>Less → More</Badge></div></div>
+    <Heatmap activity={activity} start={win.start} end={win.end}/></section>;
 }
 
 export default function Home(){
@@ -288,6 +313,7 @@ export default function Home(){
   const [notesOpen,setNotesOpen]=useState(false);
   const [editorSel,setEditorSel]=useState<{type:'dsa'|'placement'|'custom';id:string}|null>(null);
   const [addOpen,setAddOpen]=useState(false);
+  const [addCoveredOpen,setAddCoveredOpen]=useState(false);
   const [editOpen,setEditOpen]=useState(false);
   const [mobileOpen,setMobileOpen]=useState(false);
   const [displayName,setDisplayName]=useState('Student');
@@ -518,9 +544,9 @@ export default function Home(){
           const {code2:_a,code2_updated_at:_b,code2_passed_hash:_c,code2_passed_at:_d,...rest}=item.row;
           if(Object.keys(rest).length>2){ ({error}=await supa.from(item.table).upsert(rest)); } else { error=null as any; }
         }
-        if(error && /java_|python_/i.test(error.message||'')){
+        if(error && /java_|python_|heatmap_start/i.test(error.message||'')){
           // Java / Python columns not created in the database yet: still sync everything else
-          const rest:any={...item.row}; for(const k of Object.keys(rest)){ if(/^(java|python)_/.test(k)) delete rest[k]; }
+          const rest:any={...item.row}; for(const k of Object.keys(rest)){ if(/^(java|python)_|^heatmap_start$/.test(k)) delete rest[k]; }
           if(Object.keys(rest).length>2){ ({error}=await supa.from(item.table).upsert(rest)); } else { error=null as any; }
         }
         if(error) remaining.push(item); else anySynced=true;
@@ -562,6 +588,10 @@ export default function Home(){
       const mPlacement=keepLocalLang(keepLocalCode2(nextPlacementProgress,latestRef.current.placementProgress||{}),latestRef.current.placementProgress||{});
       const mCustom=keepLocalLang(keepLocalCode2(nextCustomProgress,latestRef.current.customProgress||{}),latestRef.current.customProgress||{});
       const name=profile.data?.display_name||displayName;
+      if(profile.data && Object.prototype.hasOwnProperty.call(profile.data,'heatmap_start')){
+        const hv=(profile.data as any).heatmap_start||null; setHeatPref(hv);
+        try{ if(hv) localStorage.setItem('dph_heatstart_'+uid,hv); else localStorage.removeItem('dph_heatstart_'+uid); }catch{}
+      }
       hydrated.current=true;
       setDisplayName(name);
       setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom);
@@ -768,13 +798,43 @@ export default function Home(){
   const dsaFiltered=useMemo(()=>filterQuestions(dsa,filters,progress,'dsa'),[filters,progress]);
   const pFiltered=useMemo(()=>filterQuestions(placement,placementFilters,placementProgress,'placement'),[placementFilters,placementProgress]);
   // Sr. No. for My Questions: assigned automatically by creation order (oldest = Q1)
-  const customNumbered=useMemo(()=>{const order=[...custom].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)));const rank:Record<string,number>={};order.forEach((c,i)=>{rank[c.id]=i+1});return custom.map(c=>({...c,serial:rank[c.id]}));},[custom]);
-  const cFiltered=useMemo(()=>filterCustom(customNumbered,filters,customProgress),[customNumbered,filters,customProgress]);
+  const customNumbered=useMemo(()=>{const order=[...custom].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)));const rank:Record<string,number>={};const n:Record<string,number>={}; order.forEach((c)=>{ const k=c.kind==='covered'?'covered':'custom'; n[k]=(n[k]||0)+1; rank[c.id]=n[k]; });return custom.map(c=>({...c,serial:rank[c.id]}));},[custom]);
+  const myList=useMemo(()=>customNumbered.filter(c=>c.kind!=='covered'),[customNumbered]);
+  const coveredList=useMemo(()=>customNumbered.filter(c=>c.kind==='covered'),[customNumbered]);
+  const cFiltered=useMemo(()=>filterCustom(myList,filters,customProgress),[myList,filters,customProgress]);
+  const covFiltered=useMemo(()=>filterCustom(coveredList,filters,customProgress),[coveredList,filters,customProgress]);
   const editorQuestion=editorSel?(editorSel.type==='dsa'?dsa.find(x=>String(x.id)===editorSel.id):editorSel.type==='placement'?placement.find(x=>String(x.id)===editorSel.id):customNumbered.find(x=>x.id===editorSel.id)):null;
   const editorProgress=editorSel?(editorSel.type==='dsa'?progress:editorSel.type==='placement'?placementProgress:customProgress)[editorSel.id]:undefined;
 
   const dsaChart=sectionChart(dsa,progress,'section'); const pChart=sectionChart(placement,placementProgress,'topic');
   const combinedActivity:Record<string,number>={};Object.keys({...activity,...placementActivity}).forEach(k=>{combinedActivity[k]=(activity[k]||0)+(placementActivity[k]||0)});
+
+  // Heatmap start: a date picked in Settings (profiles.heatmap_start, also kept on this device) or else the account's creation date.
+  const [heatPref,setHeatPref]=useState<string|null>(null);
+  const [createdAt,setCreatedAt]=useState<string|null>(null);
+  useEffect(()=>{
+    const uid=session?.user?.id; if(!uid) return;
+    try{
+      if(session.user.created_at) localStorage.setItem('dph_created_'+uid,session.user.created_at);
+      setCreatedAt(session.user.created_at||localStorage.getItem('dph_created_'+uid)||null);
+      setHeatPref(localStorage.getItem('dph_heatstart_'+uid)||null);
+    }catch{}
+  },[session?.user?.id]);
+  const firstActive=Object.keys(combinedActivity).filter(k=>combinedActivity[k]>0).sort()[0]||'';
+  const created=createdAt&&!isNaN(new Date(createdAt).getTime())?format(startOfDay(new Date(createdAt)),'yyyy-MM-dd'):'';
+  const heatStartKey=heatPref||created||firstActive||format(new Date(),'yyyy-MM-dd');   // last two: creation date unknown (offline, first launch)
+  const heatStart=useMemo(()=>parseDay(heatStartKey),[heatStartKey]);
+  async function saveHeatStart(v:string|null){
+    const uid=session?.user?.id; if(!uid||!supa) return;
+    setHeatPref(v);
+    try{ if(v) localStorage.setItem('dph_heatstart_'+uid,v); else localStorage.removeItem('dph_heatstart_'+uid); }catch{}
+    const row={id:uid,heatmap_start:v};
+    const {error}=await supa.from('profiles').upsert(row);
+    if(error){
+      if(isOfflineError(error)) queueWrite(uid,'profiles',row);
+      else { setNotice('Start date saved on this device — run the new SQL to sync it'); setTimeout(()=>setNotice(''),2500); }
+    }
+  }
 
   const sceneEl=(theme==='universe' && animations)?<UniverseScene paused={!!editorSel}/>:null;
   if(!supa) return <>{sceneEl}<AuthRequired onRefresh={()=>location.reload()}/></>;
@@ -794,26 +854,29 @@ export default function Home(){
         <NavButton active={module==='notes'} icon={<NotebookPen size={18}/>} text="Bookmarks / Notes" onClick={()=>{setModule('notes');setMobileOpen(false)}}/>
         <NavButton active={module==='progress'} icon={<Archive size={18}/>} text="Progress" onClick={()=>{setModule('progress');setMobileOpen(false)}}/>
         <NavButton active={module==='my'} icon={<ClipboardList size={18}/>} text="My Questions" onClick={()=>{setModule('my');setMobileOpen(false)}}/>
+        <NavButton active={module==='covered'} icon={<BookCheck size={18}/>} text="Covered Questions" onClick={()=>{setModule('covered');setMobileOpen(false)}}/>
         <NavButton active={module==='settings'} icon={<Settings size={18}/>} text="Settings" onClick={()=>{setModule('settings');setMobileOpen(false)}}/>
       </nav>
       <div className="sidebar-bottom"><button className="nav-button logout" onClick={logout}><LogOut size={18}/><span>Logout</span></button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
       <div className="content">
-        {module==='dashboard' && <Dashboard displayName={displayName} dsaSolved={dsaSolved} placementSolved={placementSolved} dsaStreak={dsaStreak} placementStreak={pStreak} lastDsa={lastDsa} lastPlacement={lastPlacement} dsaChart={dsaChart} pChart={pChart} combinedActivity={combinedActivity} setModule={setModule} theme={theme} animations={animations} thought={thoughtIdx>=0?THOUGHTS[thoughtIdx]:null} onNextThought={nextThought} onCopyThought={copyThought} thoughtCopied={thoughtCopied}/>}        
+        {module==='dashboard' && <Dashboard heatStart={heatStart} displayName={displayName} dsaSolved={dsaSolved} placementSolved={placementSolved} dsaStreak={dsaStreak} placementStreak={pStreak} lastDsa={lastDsa} lastPlacement={lastPlacement} dsaChart={dsaChart} pChart={pChart} combinedActivity={combinedActivity} setModule={setModule} theme={theme} animations={animations} thought={thoughtIdx>=0?THOUGHTS[thoughtIdx]:null} onNextThought={nextThought} onCopyThought={copyThought} thoughtCopied={thoughtCopied}/>}        
         {module==='dsa' && <ProblemPage title="DSA Problems" subtitle="355 curated" questions={dsaFiltered} progress={progress} filters={filters} setFilters={setFilters} type="dsa" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'dsa',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('dsa',String(id))} onEditor={(id:any)=>setEditorSel({type:'dsa',id:String(id)})}/>} 
         {module==='placement' && <ProblemPage title="Placement Preparation" subtitle="Unthinkable Solutions LLP • Daffodil Software" badge="281 curated questions" questions={pFiltered} progress={placementProgress} filters={placementFilters} setFilters={setPlacementFilters} type="placement" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'placement',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('placement',String(id))} onEditor={(id:any)=>setEditorSel({type:'placement',id:String(id)})}/>} 
-        {module==='my' && <ProblemPage title="My Questions" subtitle="Practice and track any additional questions you want to add." badge={`${custom.length} total`} questions={cFiltered} progress={customProgress} filters={filters} setFilters={setFilters} type="custom" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'custom',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('custom',String(id))} onEditor={(id:any)=>setEditorSel({type:'custom',id:String(id)})} addQuestion={()=>setAddOpen(true)}/>} 
+        {module==='my' && <ProblemPage title="My Questions" subtitle="Practice and track any additional questions you want to add." badge={`${myList.length} total`} questions={cFiltered} progress={customProgress} filters={filters} setFilters={setFilters} type="custom" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'custom',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('custom',String(id))} onEditor={(id:any)=>setEditorSel({type:'custom',id:String(id)})} addQuestion={()=>setAddOpen(true)}/>} 
+        {module==='covered' && <ProblemPage title="Covered Questions" subtitle="Questions you have already covered — add them here, practise with the code editor and keep your solutions." eyebrow="COVERED" badge={`${coveredList.length} total`} questions={covFiltered} progress={customProgress} filters={filters} setFilters={setFilters} type="custom" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'custom',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('custom',String(id))} onEditor={(id:any)=>setEditorSel({type:'custom',id:String(id)})} addQuestion={()=>setAddCoveredOpen(true)}/>}
         {module==='notes' && <NotesPage dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
         {module==='progress' && <ProgressPage dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
-        {module==='settings' && <SettingsPage theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
+        {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
       </div>
     </main>
     {notice && <div className="toast"><Zap size={15}/>{notice}</div>}
     {selectedQuestion && !notesOpen && <DetailDrawer selected={selected!} q={selectedQuestion as any} p={selected!.type==='dsa'?progress[selected!.id]:selected!.type==='placement'?placementProgress[selected!.id]:customProgress[selected!.id]} note={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>setSelected(null)} onToggle={toggleStatus} onOpenNotes={()=>setNotesOpen(true)} onEdit={selected?.type==='custom'?()=>setEditOpen(true):undefined}/>}    
     {selectedQuestion && notesOpen && <NotesDrawer selected={selected!} q={selectedQuestion as any} initial={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>{setNotesOpen(false);setSelected(null)}} onSave={saveNote}/>}
     {editOpen && selected?.type==='custom' && selectedQuestion && <EditQuestion q={selectedQuestion as CustomQuestion} onClose={()=>setEditOpen(false)} onSave={async(values:any)=>{const {data,error}=await supa!.from('custom_questions').update(values).eq('id',selected.id).eq('user_id',session.user.id).select().single();if(error){setNotice(error.message);return;}setCustom(v=>v.map(x=>x.id===selected.id?data:x));setEditOpen(false);setNotice('Question updated');setTimeout(()=>setNotice(''),1400)}} onDelete={async()=>{const {error}=await supa!.from('custom_questions').delete().eq('id',selected.id).eq('user_id',session.user.id);if(error){setNotice(error.message);return;}setCustom(v=>v.filter(x=>x.id!==selected.id));setEditOpen(false);setSelected(null);setNotice('Question deleted');setTimeout(()=>setNotice(''),1400)}}/>}
+    {addCoveredOpen && <AddCoveredQuestion onClose={()=>setAddCoveredOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,kind:'covered',user_id:session.user.id}).select().single();if(error){setNotice(/kind/i.test(error.message)?'Covered Questions needs the new database column — run supabase/schema.sql in Supabase first':error.message);setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddCoveredOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
     {addOpen && <AddQuestion onClose={()=>setAddOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,user_id:session.user.id}).select().single();if(error){setNotice(error.message);return;}setCustom(v=>[data,...v]);setAddOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
     {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} animations={animations}/>}
   </div></>
@@ -843,7 +906,7 @@ const CHART_COLORS:Record<Theme,{solved:string;remaining:string}>={
   brutalism:{solved:'#ff3d81',remaining:'#ffe066'},
   apple:{solved:'#0071e3',remaining:'#e5e5ea'},
 };
-function Dashboard({displayName,dsaSolved,placementSolved,dsaStreak,placementStreak,lastDsa,lastPlacement,dsaChart,pChart,combinedActivity,setModule,theme,animations,thought,onNextThought,onCopyThought,thoughtCopied}:any){
+function Dashboard({heatStart,displayName,dsaSolved,placementSolved,dsaStreak,placementStreak,lastDsa,lastPlacement,dsaChart,pChart,combinedActivity,setModule,theme,animations,thought,onNextThought,onCopyThought,thoughtCopied}:any){
   const colors=CHART_COLORS[(theme as Theme)]||CHART_COLORS.sepia;
   return <div className="page-stack">
   <section className="hero"><div><div className="eyebrow">DAILY PROGRESS</div><h1>Welcome back, {displayName}!</h1><p>Track your DSA preparation, placement readiness, and consistency from one workspace.</p></div><div className="hero-side"><div className="hero-date"><span>Today</span><strong>{format(new Date(),'dd MMM yyyy')}</strong></div></div>
@@ -855,17 +918,17 @@ function Dashboard({displayName,dsaSolved,placementSolved,dsaStreak,placementStr
     </div>}</section>
   <div className="stats-grid"><StatCard title="DSA Problems Solved" value={`${dsaSolved} / 355`} meta={`${Math.round(dsaSolved/355*100)}% complete`} icon={<Target/>} tone="purple"/><StatCard title="Placement Solved" value={`${placementSolved} / 281`} meta={`${Math.round(placementSolved/281*100)}% complete`} icon={<Flame/>} tone="amber"/><StatCard title="DSA Streak" value={`${dsaStreak} days`} meta="active-day streak" icon={<Zap/>} tone="green"/><StatCard title="Placement Streak" value={`${placementStreak} days`} meta="active-day streak" icon={<Sparkles/>} tone="red"/></div>
   <div className="two-col"><ChartCard title="DSA Problem Overview" subtitle="Solved vs remaining by section" data={dsaChart} colors={colors} animate={animations}/><ChartCard title="Placement Overview" subtitle="Solved vs remaining by topic" data={pChart} colors={colors} animate={animations}/></div>
-  <section className="panel"><div className="panel-head"><div><h2>Activity</h2><p>Combined DSA + Placement — 11 Sep 2026 to 1 Sep 2027</p></div><Badge>Less → More</Badge></div><Heatmap activity={combinedActivity}/></section>
+  <ActivityPanel activity={combinedActivity} accountStart={heatStart}/>
   <section className="panel recent"><div className="panel-head"><div><h2>Continue where you left off</h2><p>Latest solved item across both tracks</p></div><button className="ghost" onClick={()=>setModule(lastPlacement?'placement':'dsa')}>Open track <ArrowRight size={15}/></button></div><div className="recent-grid">{lastDsa && <div className="recent-item"><Badge tone="purple">DSA</Badge><strong>Q{lastDsa.id} · {lastDsa.title}</strong><span>{lastDsa.section}</span></div>}{lastPlacement && <div className="recent-item"><Badge tone="amber">Placement</Badge><strong>Q{lastPlacement.id} · {lastPlacement.title}</strong><span>{lastPlacement.topic}</span></div>}{!lastDsa&&!lastPlacement&&<div className="empty">Solve your first question to populate this stream.</div>}</div></section>
 </div>}
 function StatCard({title,value,meta,icon,tone}:{title:string;value:string;meta:string;icon:React.ReactNode;tone:string}){return <div className={`stat-card tone-${tone}`}><div className="stat-icon">{icon}</div><div><span>{title}</span><strong>{value}</strong><small>{meta}</small></div></div>}
 function ChartCard({title,subtitle,data,colors,animate}:any){return <section className="panel chart-panel"><div className="panel-head"><div><h2>{title}</h2><p>{subtitle}</p></div></div><div className="chart"><ResponsiveContainer width="100%" height="100%"><BarChart data={data} margin={{left:-16,right:12,top:8,bottom:30}}><CartesianGrid strokeDasharray="3 3" vertical={false}/><XAxis dataKey="name" angle={-30} textAnchor="end" height={55} tick={{fontSize:10}}/><YAxis tick={{fontSize:10}}/><Tooltip isAnimationActive={!!animate}/><Bar isAnimationActive={!!animate} dataKey="solved" stackId="a" name="Solved" fill={colors?.solved||"#1f5c3f"} radius={[5,5,0,0]}/><Bar isAnimationActive={!!animate} dataKey="remaining" stackId="a" name="Remaining" fill={colors?.remaining||"#ece2c9"} radius={[5,5,0,0]}/></BarChart></ResponsiveContainer></div></section>}
 
-function ProblemPage({title,subtitle,badge,questions,progress,filters,setFilters,type,onToggle,onNotes,onDetail,onEditor,addQuestion}:any){const topics=[...new Set(questions.map((q:any)=>q.section||q.topic))] as string[];const patterns=[...new Set(questions.map((q:any)=>q.pattern))] as string[];const sources=(type==='placement'?[...new Set(questions.map((q:any)=>q.source))]:[]) as string[];
+function ProblemPage({title,subtitle,eyebrow,badge,questions,progress,filters,setFilters,type,onToggle,onNotes,onDetail,onEditor,addQuestion}:any){const topics=[...new Set(questions.map((q:any)=>q.section||q.topic))] as string[];const patterns=[...new Set(questions.map((q:any)=>q.pattern))] as string[];const sources=(type==='placement'?[...new Set(questions.map((q:any)=>q.source))]:[]) as string[];
   const [limit,setLimit]=useState(60); const moreRef=useRef<HTMLDivElement>(null); const hasMore=questions.length>limit;
   useEffect(()=>{ setLimit(60); },[filters]);
   useEffect(()=>{ const el=moreRef.current; if(!el||typeof IntersectionObserver==='undefined') return; const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting) setLimit(l=>l+60); },{rootMargin:'500px'}); io.observe(el); return ()=>io.disconnect(); },[hasMore,limit]);
-  return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">{type==='placement'?'COMPANY TRACK':'PRACTICE TRACK'}</div><h1>{title}</h1><p>{subtitle}</p></div><div className="title-actions">{badge&&<Badge tone="purple">{badge}</Badge>}{addQuestion&&<button className="primary" onClick={addQuestion}><Plus size={17}/> Add Question</button>}</div></div><section className="panel filters"><div className="filter-search"><Search size={17}/><input placeholder="Search title, topic, pattern…" value={filters.search} onChange={e=>setFilters((v:any)=>({...v,search:e.target.value}))}/></div><Select label="Difficulty" value={filters.difficulty} options={['All','Easy','Medium','Hard']} onChange={(v)=>setFilters((x:any)=>({...x,difficulty:v}))}/><Select label={type==='placement'?'Topic':'Section'} value={filters.section} options={['All',...topics]} onChange={(v)=>setFilters((x:any)=>({...x,section:v}))}/><Select label="Pattern" value={filters.pattern} options={['All',...patterns]} onChange={(v)=>setFilters((x:any)=>({...x,pattern:v}))}/>{type==='placement'&&<Select label="Source" value={filters.source} options={['All',...sources]} onChange={(v)=>setFilters((x:any)=>({...x,source:v}))}/>}{type==='placement'&&<Select label="Priority" value={filters.priority} options={['All','TOP PRIORITY','HIGH','MEDIUM','LOW']} onChange={(v)=>setFilters((x:any)=>({...x,priority:v}))}/>}<Select label="Status" value={filters.status} options={['All','Unsolved','Solved','Hint Used','Solution Seen']} onChange={(v)=>setFilters((x:any)=>({...x,status:v}))}/><button className="icon-reset" onClick={()=>setFilters(EMPTY_FILTERS)} title="Reset filters"><RefreshCw size={16}/></button></section><div className="list-meta"><span>{questions.length} results</span><span><Filter size={14}/> filters combine live</span></div><section className="panel question-list">{questions.length===0?<div className="empty">No questions match your filters.</div>:questions.slice(0,limit).map((q:any)=><QuestionRow key={q.id} q={q} p={progress[String(q.id)]} type={type} onToggle={onToggle} onNotes={onNotes} onDetail={onDetail} onEditor={onEditor}/>)}{hasMore&&<div className="list-more" ref={moreRef}><button className="thought-btn" onClick={()=>setLimit(l=>l+60)}>Show 60 more · {questions.length-limit} remaining</button></div>}</section></div>}
+  return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">{eyebrow||(type==='placement'?'COMPANY TRACK':'PRACTICE TRACK')}</div><h1>{title}</h1><p>{subtitle}</p></div><div className="title-actions">{badge&&<Badge tone="purple">{badge}</Badge>}{addQuestion&&<button className="primary" onClick={addQuestion}><Plus size={17}/> Add Question</button>}</div></div><section className="panel filters"><div className="filter-search"><Search size={17}/><input placeholder="Search title, topic, pattern…" value={filters.search} onChange={e=>setFilters((v:any)=>({...v,search:e.target.value}))}/></div><Select label="Difficulty" value={filters.difficulty} options={['All','Easy','Medium','Hard']} onChange={(v)=>setFilters((x:any)=>({...x,difficulty:v}))}/><Select label={type==='placement'?'Topic':'Section'} value={filters.section} options={['All',...topics]} onChange={(v)=>setFilters((x:any)=>({...x,section:v}))}/><Select label="Pattern" value={filters.pattern} options={['All',...patterns]} onChange={(v)=>setFilters((x:any)=>({...x,pattern:v}))}/>{type==='placement'&&<Select label="Source" value={filters.source} options={['All',...sources]} onChange={(v)=>setFilters((x:any)=>({...x,source:v}))}/>}{type==='placement'&&<Select label="Priority" value={filters.priority} options={['All','TOP PRIORITY','HIGH','MEDIUM','LOW']} onChange={(v)=>setFilters((x:any)=>({...x,priority:v}))}/>}<Select label="Status" value={filters.status} options={['All','Unsolved','Solved','Hint Used','Solution Seen']} onChange={(v)=>setFilters((x:any)=>({...x,status:v}))}/><button className="icon-reset" onClick={()=>setFilters(EMPTY_FILTERS)} title="Reset filters"><RefreshCw size={16}/></button></section><div className="list-meta"><span>{questions.length} results</span><span><Filter size={14}/> filters combine live</span></div><section className="panel question-list">{questions.length===0?<div className="empty">No questions match your filters.</div>:questions.slice(0,limit).map((q:any)=><QuestionRow key={q.id} q={q} p={progress[String(q.id)]} type={type} onToggle={onToggle} onNotes={onNotes} onDetail={onDetail} onEditor={onEditor}/>)}{hasMore&&<div className="list-more" ref={moreRef}><button className="thought-btn" onClick={()=>setLimit(l=>l+60)}>Show 60 more · {questions.length-limit} remaining</button></div>}</section></div>}
 function Select({label,value,options,onChange}:{label:string;value:string;options:string[];onChange:(v:string)=>void}){return <label className="select-wrap"><span>{label}</span><select value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o}>{o}</option>)}</select><ChevronDown size={14}/></label>}
 // "Java Method ✓" / "Python Method ✓" next to the existing JavaScript status. A ✓ means the current code was submitted;
 // without it the badge just says a solution is saved. Nothing is shown until the language has a saved solution.
@@ -877,12 +940,12 @@ function LangBadges({p}:{p?:ProgressRow}){
   };
   return <>{one('java')}{one('python')}</>;
 }
-function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const rowClass=`question-row ${(type==='placement'||type==='dsa')?'has-editor':''} ${p?.solved?'solved-row':p?.solution_seen?'solution-seen':p?.hint_used?'hint-seen':''}`;return <div className={rowClass}><StatusButtons p={p} onToggle={(k)=>onToggle(type,String(q.id),k)}/><div className="qid">{type==='custom'?`Q${q.serial??''}`:`Q${q.id}`}</div><div className="qmain"><strong>{q.title}</strong><div className="chips"><Badge tone="muted">{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{type==='placement'&&<Badge tone="purple">{q.source}</Badge>}{type==='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}{p?.code2 ? (p.code2_passed_hash===hashCode(p.code2) ? <span title="Method 2 passed all test cases"><Badge tone="green">2 Methods ✓</Badge></span> : <span title="Method 2 solution saved"><Badge tone="purple">2 Methods</Badge></span>) : null}<LangBadges p={p}/></div></div>{type==='placement'?<PriorityBadge priority={q.priority}/>:<span/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><div className="row-actions"><button className="notes-btn" onClick={()=>onNotes(q.id)}><NotebookPen size={15}/> Notes</button>{onEditor&&<button className="notes-btn editor-btn" onClick={()=>onEditor(q.id)}><Code2 size={15}/> Editor</button>}</div><button className="row-arrow" onClick={()=>onDetail(q.id)}><ArrowRight size={16}/></button></div>}
+function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const rowClass=`question-row ${(type==='placement'||type==='dsa')?'has-editor':''} ${p?.solved?'solved-row':p?.solution_seen?'solution-seen':p?.hint_used?'hint-seen':''}`;return <div className={rowClass}><StatusButtons p={p} onToggle={(k)=>onToggle(type,String(q.id),k)}/><div className="qid">{type==='custom'?`Q${q.serial??''}`:`Q${q.id}`}</div><div className="qmain"><strong>{q.title}</strong><div className="chips">{(q.section||q.topic)&&<Badge tone="muted">{q.section||q.topic}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{type==='placement'&&<Badge tone="purple">{q.source}</Badge>}{type==='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}{p?.code2 ? (p.code2_passed_hash===hashCode(p.code2) ? <span title="Method 2 passed all test cases"><Badge tone="green">2 Methods ✓</Badge></span> : <span title="Method 2 solution saved"><Badge tone="purple">2 Methods</Badge></span>) : null}<LangBadges p={p}/></div></div>{type==='placement'?<PriorityBadge priority={q.priority}/>:<span/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><div className="row-actions"><button className="notes-btn" onClick={()=>onNotes(q.id)}><NotebookPen size={15}/> Notes</button>{onEditor&&<button className="notes-btn editor-btn" onClick={()=>onEditor(q.id)}><Code2 size={15}/> Editor</button>}</div><button className="row-arrow" onClick={()=>onDetail(q.id)}><ArrowRight size={16}/></button></div>}
 
 function NotesPage({dsa,placement,custom,progress,placementProgress,customProgress,notes,onOpen}:any){const rows=[...dsa.filter((q:any)=>notes[`dsa-${q.id}`]).map((q:any)=>({type:'dsa',id:q.id,title:q.title,meta:q.section})),...placement.filter((q:any)=>notes[`placement-${q.id}`]).map((q:any)=>({type:'placement',id:q.id,title:q.title,meta:q.topic})),...custom.filter((q:any)=>notes[`custom-${q.id}`]).map((q:any)=>({type:'custom',id:q.id,title:q.title,meta:q.topic}))];return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h1>Bookmarks / Notes</h1><p>Your saved notes across DSA, Placement and My Questions.</p></div></div><section className="panel notes-list">{rows.length===0?<div className="empty">No saved notes yet. Open any question and start writing.</div>:rows.map(r=><button key={`${r.type}-${r.id}`} className="saved-note" onClick={()=>onOpen(r.type,r.id)}><NotebookPen size={17}/><div><strong>{r.title}</strong><span>{r.meta}</span></div><ArrowRight size={16}/></button>)}</section></div>}
 function ProgressPage({dsa,placement,progress,placementProgress,activity,placementActivity}:any){const easy=dsa.filter((q:any)=>q.difficulty==='Easy'&&progress[String(q.id)]?.solved).length;const med=dsa.filter((q:any)=>q.difficulty==='Medium'&&progress[String(q.id)]?.solved).length;const hard=dsa.filter((q:any)=>q.difficulty==='Hard'&&progress[String(q.id)]?.solved).length;const pe=placement.filter((q:any)=>placementProgress[String(q.id)]?.solved).length;return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">ANALYTICS</div><h1>Progress</h1><p>Official DSA and Placement metrics stay completely independent.</p></div></div><div className="stats-grid"><StatCard title="DSA solved" value={`${Object.values(progress).filter((p:any)=>p.solved).length} / 355`} meta={`${Math.round(Object.values(progress).filter((p:any)=>p.solved).length/355*100)}%`} icon={<Target/>} tone="purple"/><StatCard title="Easy / Medium / Hard" value={`${easy} / ${med} / ${hard}`} meta="DSA solved by difficulty" icon={<ListFilter/>} tone="green"/><StatCard title="Placement solved" value={`${pe} / 281`} meta={`${Math.round(pe/281*100)}%`} icon={<Flame/>} tone="amber"/><StatCard title="Active days" value={`${Object.values(activity).filter(Boolean).length} / ${Object.values(placementActivity).filter(Boolean).length}`} meta="DSA / Placement" icon={<Zap/>} tone="red"/></div><div className="two-col"><section className="panel"><div className="panel-head"><div><h2>DSA completion by section</h2><p>Real-time from your progress rows.</p></div></div><ProgressBars items={dsa} progress={progress}/></section><section className="panel"><div className="panel-head"><div><h2>Placement completion by topic</h2><p>Real-time from your placement rows.</p></div></div><ProgressBars items={placement} placement progress={placementProgress}/></section></div></div>}
 function ProgressBars({items,progress}:any){const groups:any={};items.forEach((q:any)=>{const k=q.section||q.topic;if(!groups[k])groups[k]={total:0,solved:0};groups[k].total++;if(progress[String(q.id)]?.solved)groups[k].solved++;});return <div className="progress-bars">{Object.entries(groups).map(([k,v]:any)=><div className="bar-row" key={k}><div className="bar-label"><span>{k}</span><strong>{v.solved}/{v.total}</strong></div><div className="track"><div className="fill" style={{width:`${v.solved/v.total*100}%`}}/></div></div>)}</div>}
-function SettingsPage({theme,setTheme,displayName,animPref,reducedMotion,onAnimChange,onSaveName,offlineStatus,savingOffline,onSaveOffline}:any){
+function SettingsPage({heatStart,heatIsCustom,onHeatStart,theme,setTheme,displayName,animPref,reducedMotion,onAnimChange,onSaveName,offlineStatus,savingOffline,onSaveOffline}:any){
   const ofs=offlineStatusText(offlineStatus||{data:false,editor:false,pending:0,savedAt:null});
   const [draft,setDraft]=useState<string>(displayName);
   const [msg,setMsg]=useState<{ok:boolean;text:string}|null>(null);
@@ -900,6 +963,8 @@ function SettingsPage({theme,setTheme,displayName,animPref,reducedMotion,onAnimC
       {reducedMotion && <div className="setting-note">Your device has “reduce motion” turned on, so animations stay off.</div>}
       <div className="setting-row"><div><strong>Offline access</strong><span>Save your latest data and the code editor on this device so the site works without internet. Safe to tap again — nothing gets duplicated.</span><span className={`offline-line ${ofs.ready?'ok':''}`}>{ofs.text}</span></div>
         <button className="offline-save-btn" disabled={savingOffline} onClick={onSaveOffline}>{savingOffline?<><span className="mini-spin"/> Saving…</>:<><Download size={15}/> Save for offline</>}</button></div>
+      <div className="setting-row"><div><strong>Heatmap start date</strong><span>The Activity heatmap begins on this day. By default it is the day your account was created — pick a new date if you reset your progress and want a fresh start.</span><span>Currently: {format(heatStart,'d MMM yyyy')}{heatIsCustom?'':' (account start)'}</span></div>
+        <div className="heat-start-edit"><input type="date" value={format(heatStart,'yyyy-MM-dd')} max={format(new Date(),'yyyy-MM-dd')} aria-label="Heatmap start date" onChange={e=>{ if(e.target.value) onHeatStart(e.target.value); }}/><button className="notes-btn" onClick={()=>onHeatStart(format(new Date(),'yyyy-MM-dd'))}>Start from today</button>{heatIsCustom && <button className="notes-btn" onClick={()=>onHeatStart(null)}>Use account start</button>}</div></div>
       <div className="setting-row name-row"><div><strong>Display name</strong><span>Shown in your dashboard greeting and avatar.</span></div>
         <div className="name-edit"><input value={draft} maxLength={40} aria-label="Display name" onChange={e=>{setDraft(e.target.value);setMsg(null);}} onKeyDown={e=>{ if(e.key==='Enter' && changed && !saving && draft.trim()) save(); }}/><button className="primary" disabled={!changed||saving||!draft.trim()} onClick={save}>{saving?'Saving…':'Save'}</button></div></div>
       {msg && <div className={`setting-note ${msg.ok?'ok':'err'}`}>{msg.text}</div>}
@@ -1393,6 +1458,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       <h2>{q.title}</h2>
       <div className="chips editor-left-chips">{qType==='placement'&&<PriorityBadge priority={q.priority}/>}{(q.topic||q.section)&&<Badge>{q.topic||q.section}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{q.source&&<Badge tone="purple">{q.source}</Badge>}</div>
       {description && <p className="editor-description">{description}</p>}
+      {!description && qType==='custom' && <p className="editor-description ghost">No problem statement was added for this question — write your solution in the editor.</p>}
       <WhatToDo steps={howSteps}/>
       {examples.length===0 && qType!=='custom' && <div className="info-box"><span className="ghost">No sample examples available for this question yet.</span></div>}
       {examples.map((ex,i)=><div className="info-box example-box" key={i}>
@@ -1474,6 +1540,20 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
 
 
 function AddQuestion({onClose,onSave}:any){const [f,setF]=useState({title:'',difficulty:'Medium',topic:'',pattern:'',statement:'',source:'',link:'',tags:''});return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">CUSTOM PRACTICE</div><h2>Add question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="form-grid"><label>Question title<input value={f.title} onChange={e=>setF({...f,title:e.target.value})}/></label><label>Difficulty<select value={f.difficulty} onChange={e=>setF({...f,difficulty:e.target.value})}><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Topic / Section<input value={f.topic} onChange={e=>setF({...f,topic:e.target.value})}/></label><label>Pattern<input value={f.pattern} onChange={e=>setF({...f,pattern:e.target.value})}/></label><label className="full">Problem statement<textarea value={f.statement} onChange={e=>setF({...f,statement:e.target.value})}/></label><label>Source<input value={f.source} onChange={e=>setF({...f,source:e.target.value})}/></label><label>Link<input value={f.link} onChange={e=>setF({...f,link:e.target.value})}/></label><label className="full">Tags<input value={f.tags} onChange={e=>setF({...f,tags:e.target.value})}/></label></div><button className="primary wide" disabled={!f.title.trim()} onClick={()=>onSave({title:f.title,difficulty:f.difficulty,topic:f.topic,pattern:f.pattern,statement:f.statement,source:f.source||null,link:f.link||null,tags:f.tags.split(',').map((x:string)=>x.trim()).filter(Boolean)})}><Plus size={17}/> Save Question</button></aside></div>}
+// Covered Questions: the short form — title, difficulty, topic / section and pattern. Save adds the question straight away.
+function AddCoveredQuestion({onClose,onSave}:any){
+  const [f,setF]=useState({title:'',difficulty:'Medium',topic:'',pattern:''});
+  const [saving,setSaving]=useState(false);
+  const submit=async()=>{ if(!f.title.trim()||saving) return; setSaving(true); await onSave({title:f.title.trim(),difficulty:f.difficulty,topic:f.topic.trim(),pattern:f.pattern.trim(),statement:'',source:null,link:null,tags:[]}); setSaving(false); };
+  return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">COVERED QUESTION</div><h2>Add question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div>
+    <div className="form-grid">
+      <label className="full">Question title<input value={f.title} autoFocus onChange={e=>setF({...f,title:e.target.value})} onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></label>
+      <label>Difficulty<select value={f.difficulty} onChange={e=>setF({...f,difficulty:e.target.value})}><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+      <label>Topic / Section<input value={f.topic} onChange={e=>setF({...f,topic:e.target.value})} onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></label>
+      <label className="full">Pattern<input value={f.pattern} onChange={e=>setF({...f,pattern:e.target.value})} onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></label>
+    </div>
+    <button className="primary wide" disabled={!f.title.trim()||saving} onClick={submit}>{saving?<><span className="mini-spin"/> Saving…</>:<><Plus size={17}/> Save Question</>}</button></aside></div>;
+}
 function EditQuestion({q,onClose,onSave,onDelete}:any){const [f,setF]=useState({title:q.title,difficulty:q.difficulty,topic:q.topic,pattern:q.pattern,statement:q.statement||'',source:q.source||'',link:q.link||'',tags:(q.tags||[]).join(', ')});return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">CUSTOM PRACTICE</div><h2>Edit question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="form-grid"><label>Question title<input value={f.title} onChange={e=>setF({...f,title:e.target.value})}/></label><label>Difficulty<select value={f.difficulty} onChange={e=>setF({...f,difficulty:e.target.value})}><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Topic / Section<input value={f.topic} onChange={e=>setF({...f,topic:e.target.value})}/></label><label>Pattern<input value={f.pattern} onChange={e=>setF({...f,pattern:e.target.value})}/></label><label className="full">Problem statement<textarea value={f.statement} onChange={e=>setF({...f,statement:e.target.value})}/></label><label>Source<input value={f.source} onChange={e=>setF({...f,source:e.target.value})}/></label><label>Link<input value={f.link} onChange={e=>setF({...f,link:e.target.value})}/></label><label className="full">Tags<input value={f.tags} onChange={e=>setF({...f,tags:e.target.value})}/></label></div><div className="edit-footer"><button className="danger-btn" onClick={onDelete}>Delete</button><button className="primary" disabled={!f.title.trim()} onClick={()=>onSave({title:f.title,difficulty:f.difficulty,topic:f.topic,pattern:f.pattern,statement:f.statement,source:f.source||null,link:f.link||null,tags:f.tags.split(',').map((x:string)=>x.trim()).filter(Boolean),updated_at:new Date().toISOString()})}>Save changes</button></div></aside></div>}
 
 function Login({supa}:any){const [mode,setMode]=useState<'login'|'register'|'reset'>('login');const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [name,setName]=useState('');const [msg,setMsg]=useState('');const submit=async()=>{setMsg('');let r:any;if(mode==='register')r=await supa.auth.signUp({email,password,options:{data:{display_name:name||'Student'}}});else if(mode==='reset')r=await supa.auth.resetPasswordForEmail(email,{redirectTo:`${location.origin}/update-password`});else r=await supa.auth.signInWithPassword({email,password});setMsg(r.error?.message|| (mode==='reset'?'Reset email sent. Check your inbox.':mode==='register'?'Account created — check email verification if enabled.':''));};return <div className="auth-screen"><div className="auth-card"><div className="brand auth-brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>DSA Progress Hub</strong><small>DSA + Placement workspace</small></div></div><div className="auth-tabs"><button className={mode==='login'?'on':''} onClick={()=>setMode('login')}>Login</button><button className={mode==='register'?'on':''} onClick={()=>setMode('register')}>Register</button><button className={mode==='reset'?'on':''} onClick={()=>setMode('reset')}>Reset</button></div>{mode==='register'&&<input placeholder="Display name" value={name} onChange={e=>setName(e.target.value)}/>}<input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/>{mode!=='reset'&&<input type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/>}<button className="primary wide" onClick={submit}>{mode==='login'?'Login':mode==='register'?'Create account':'Send reset email'}</button>{msg&&<p className="auth-msg">{msg}</p>}<p className="auth-foot">Your official DSA (355) and Placement (281) progress are stored separately.</p></div></div>}
