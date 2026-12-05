@@ -22,12 +22,16 @@ function parseHowSteps(how?:string):string[]{
   return how.split(/\d+\.\s+/).map(s=>s.trim()).filter(Boolean);
 }
 import { supabaseBrowser } from '@/lib/supabase';
+import { TechnicalRound, TechnicalProgressSection, TechnicalSavedSection } from '@/components/TechnicalRound';
+import type { TechView, TechOpen } from '@/components/TechnicalRound';
+import { MAX_REVISIONS, EMPTY_TECH_ROW, techKey } from '@/lib/technicalTypes';
+import type { TechProgress, TechRow, TechSubject, TechSubjectKey } from '@/lib/technicalTypes';
 import type { CustomQuestion, DsaQuestion, PlacementQuestion, ProgressRow, TestCase } from '@/lib/types';
 import { addDays, addMonths, addYears, differenceInYears, format, startOfDay, subDays, subMonths } from 'date-fns';
 import {
   Archive, ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList,
   Code2, Copy, Download, Eye, Filter, Flame, Grid2X2, Lightbulb, ListFilter, LogOut, Menu, Palette,
-  BookCheck, NotebookPen, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
+  BookCheck, GraduationCap, NotebookPen, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 // The code editor (Monaco) is served from this app (public/monaco, copied on npm install)
@@ -124,7 +128,7 @@ async function editorFilesCached():Promise<boolean>{
 }
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered';
+type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered'|'technical';
 // ---------- Offline-first: local cache + write outbox ----------
 type OutboxItem = { key:string; table:string; row:any; ts:number };
 function cacheKey(uid:string){ return `dph_cache_${uid}`; }
@@ -142,8 +146,9 @@ function queueWrite(uid:string,table:string,row:any){
   // offline hint/solved toggle and a separately-queued code save for the same
   // question both survive as one consolidated upsert instead of one clobbering
   // the other.
-  const idKey=`${table}:${row.question_id ?? row.date}`;
-  const existingIdx=items.findIndex(i=>`${i.table}:${i.row.question_id ?? i.row.date}`===idKey);
+  const rowId=(t:string,r:any)=>`${t}:${r.subject?r.subject+'/':''}${r.question_id ?? r.date}`;   // technical rows: subject + question id
+  const idKey=rowId(table,row);
+  const existingIdx=items.findIndex(i=>rowId(i.table,i.row)===idKey);
   if(existingIdx>=0){ items[existingIdx]={key:idKey,table,row:{...items[existingIdx].row,...row},ts:Date.now()}; }
   else { items.push({key:idKey,table,row,ts:Date.now()}); }
   saveOutbox(uid,items);
@@ -307,6 +312,13 @@ export default function Home(){
   const [notes,setNotes]=useState<Record<string,string>>({});
   const [custom,setCustom]=useState<CustomQuestion[]>([]);
   const [customProgress,setCustomProgress]=useState<Record<string,ProgressRow>>({});
+  // Technical Round: saved rows (subject + question id), the lazily loaded question data, and where the student is in the pages
+  const [techProgress,setTechProgress]=useState<TechProgress>({});
+  const techRef=useRef<TechProgress>({});
+  const techChain=useRef<Record<string,Promise<void>>>({});
+  const [techData,setTechData]=useState<TechSubject[]|null>(null);
+  const [techView,setTechView]=useState<TechView>({subject:null,category:null});
+  const [techOpen,setTechOpen]=useState<TechOpen>(null);
   const [loading,setLoading]=useState(true);
   const [notice,setNotice]=useState('');
   const [selected,setSelected]=useState<{type:'dsa'|'placement'|'custom';id:string}|null>(null);
@@ -338,14 +350,14 @@ export default function Home(){
     return ()=>clearTimeout(t);
   },[theme]);
   const sessionRef=useRef<any>(null); sessionRef.current=session;
-  const latestRef=useRef<any>({}); latestRef.current={progress,placementProgress,customProgress};
+  const latestRef=useRef<any>({}); latestRef.current={progress,placementProgress,customProgress,techProgress};
   const uidRef=useRef<string|null>(null);       // user we have already bootstrapped data for
   const hydrated=useRef(false);                 // true once state holds real (cached or fetched) data
   const pullingRef=useRef(false);
   const lastPullRef=useRef(0);
 
   function applyCache(c:any){
-    setDisplayName(c.displayName||'Student'); setProgress(c.progress||{}); setPlacementProgress(c.placementProgress||{}); setActivity(c.activity||{}); setPlacementActivity(c.placementActivity||{}); setNotes(c.notes||{}); setCustom(c.custom||[]); setCustomProgress(c.customProgress||{});
+    setDisplayName(c.displayName||'Student'); setProgress(c.progress||{}); setPlacementProgress(c.placementProgress||{}); setActivity(c.activity||{}); setPlacementActivity(c.placementActivity||{}); setNotes(c.notes||{}); setCustom(c.custom||[]); setCustomProgress(c.customProgress||{}); techRef.current=c.techProgress||{}; setTechProgress(c.techProgress||{});
   }
 
   // Keep the local saved copy in sync with every change (including offline edits), but never before real
@@ -355,11 +367,11 @@ export default function Home(){
   useEffect(()=>{
     const uid=session?.user?.id;
     if(!uid || !hydrated.current) return;
-    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress};
+    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress};
     snapRef.current={uid,snap};
     const t=setTimeout(()=>{ if(snapRef.current){ saveCache(snapRef.current.uid,snapRef.current.snap); snapRef.current=null; } },600);
     return ()=>clearTimeout(t);
-  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress]);
+  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress]);
   useEffect(()=>{
     const flush=()=>{ const sn=snapRef.current; if(sn){ saveCache(sn.uid,sn.snap); snapRef.current=null; } };
     const onHide=()=>{ if(document.visibilityState==='hidden') flush(); };
@@ -530,9 +542,11 @@ export default function Home(){
         // instead of clobbering it — the upcoming load(uid) will pick up
         // whatever the server currently has. Code writes are timestamped via
         // code_updated_at independently of the row's other progress fields.
-        const tsCol = item.row.java_code!==undefined ? 'java_updated_at' : item.row.python_code!==undefined ? 'python_updated_at' : item.row.code2!==undefined ? 'code2_updated_at' : item.row.code!==undefined ? 'code_updated_at' : (item.table.endsWith('_notes') ? 'updated_at' : (item.table.endsWith('_progress') ? 'last_viewed_at' : null));
+        const tsCol = item.table==='technical_progress' ? 'updated_at' : item.row.java_code!==undefined ? 'java_updated_at' : item.row.python_code!==undefined ? 'python_updated_at' : item.row.code2!==undefined ? 'code2_updated_at' : item.row.code!==undefined ? 'code_updated_at' : (item.table.endsWith('_notes') ? 'updated_at' : (item.table.endsWith('_progress') ? 'last_viewed_at' : null));
         if(tsCol && item.row.question_id!==undefined){
-          const {data:serverRow,error:selErr}=await supa.from(item.table).select(tsCol).eq('user_id',uid).eq('question_id',item.row.question_id).maybeSingle();
+          let guard=supa.from(item.table).select(tsCol).eq('user_id',uid).eq('question_id',item.row.question_id);
+          if(item.row.subject) guard=guard.eq('subject',item.row.subject);
+          const {data:serverRow,error:selErr}=await guard.maybeSingle();
           if(selErr && isOfflineError(selErr)){ remaining.push(item); continue; }
           const serverTs=(serverRow as any)?.[tsCol];
           const localTs=item.row[tsCol];
@@ -573,9 +587,10 @@ export default function Home(){
         supa!.from('dsa_notes').select('*').eq('user_id',uid),
         supa!.from('placement_notes').select('*').eq('user_id',uid),
         supa!.from('custom_questions').select('*').eq('user_id',uid).order('created_at',{ascending:false}),
-        supa!.from('custom_question_progress').select('*').eq('user_id',uid)
+        supa!.from('custom_question_progress').select('*').eq('user_id',uid),
+        supa!.from('technical_progress').select('*').eq('user_id',uid)
       ]);
-      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp]=results as any[];
+      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp,tp]=results as any[];
       if(results.some((r:any)=>r.error && isOfflineError(r.error))) throw new Error('offline');
       const nextProgress=Object.fromEntries((dprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
       const nextPlacementProgress=Object.fromEntries((pprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
@@ -587,6 +602,9 @@ export default function Home(){
       const mProgress=keepLocalLang(keepLocalCode2(nextProgress,latestRef.current.progress||{}),latestRef.current.progress||{});
       const mPlacement=keepLocalLang(keepLocalCode2(nextPlacementProgress,latestRef.current.placementProgress||{}),latestRef.current.placementProgress||{});
       const mCustom=keepLocalLang(keepLocalCode2(nextCustomProgress,latestRef.current.customProgress||{}),latestRef.current.customProgress||{});
+      const nextTech:TechProgress={};
+      for(const r of (tp?.data||[])){ const n=Number(r.revision_count)||0; nextTech[techKey(r.subject,r.question_id)]={subject:r.subject,question_id:r.question_id,revision_count:n,completed:n>=MAX_REVISIONS,bookmarked:!!r.bookmarked,notes:r.notes||'',revised_at:r.revised_at,updated_at:r.updated_at}; }
+      const mTech=keepLocalTech(nextTech,latestRef.current.techProgress||{});   // (a missing table just gives no rows — local changes are kept and synced later)
       const name=profile.data?.display_name||displayName;
       if(profile.data && Object.prototype.hasOwnProperty.call(profile.data,'heatmap_start')){
         const hv=(profile.data as any).heatmap_start||null; setHeatPref(hv);
@@ -594,8 +612,8 @@ export default function Home(){
       }
       hydrated.current=true;
       setDisplayName(name);
-      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom);
-      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom});
+      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom); techRef.current=mTech; setTechProgress(mTech);
+      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom,techProgress:mTech});
     }catch(e){
       ok=false;
       // No connection: keep what is on screen. Only when nothing is on screen yet
@@ -764,6 +782,44 @@ export default function Home(){
     const {error}=await supa!.from(table).upsert(row);
     if(error){ if(isOfflineError(error)) queueWrite(session.user.id,table,row); else { setNotice(`${LANG_LABEL[lang]} Method saved on this device — run the new SQL to sync it`); setTimeout(()=>setNotice(''),2500); } }
   }
+
+  // ---- Technical Round: revisions, bookmarks and notes. One row per user + subject + question, saved with upsert ----
+  function techWrite(subject:TechSubjectKey,id:number,patch:{revision_count?:number;bookmarked?:boolean;notes?:string}){
+    const uid=session?.user?.id; if(!uid||!supa) return;
+    const key=techKey(subject,id); const now=new Date().toISOString();
+    const prev=techRef.current[key]||EMPTY_TECH_ROW(subject,id);
+    const next:TechRow={...prev,...patch,updated_at:now};
+    const row:any={user_id:uid,subject,question_id:id,updated_at:now,...patch};   // (completed is derived by the database from revision_count)
+    if(patch.revision_count!==undefined){
+      next.completed=patch.revision_count>=MAX_REVISIONS;
+      next.revised_at=patch.revision_count>0?now:null; row.revised_at=next.revised_at;
+    }
+    techRef.current={...techRef.current,[key]:next};   // synchronous, so quick repeated clicks always build on the latest count
+    setTechProgress(techRef.current);
+    const send=async()=>{
+      const {error}=await supa!.from('technical_progress').upsert(row,{onConflict:'user_id,subject,question_id'});
+      if(error){
+        queueWrite(uid,'technical_progress',row);    // kept on this device and retried until it is saved
+        if(!isOfflineError(error)){ setNotice(/technical_progress/i.test(error.message)?'Technical Round is saved on this device — run the new SQL (supabase/schema.sql) to sync it':error.message); setTimeout(()=>setNotice(''),3200); }
+      }
+    };
+    techChain.current[key]=(techChain.current[key]||Promise.resolve()).then(send,send);   // writes for one question go out in order
+  }
+  const techHandlers={
+    onRevise:(subject:TechSubjectKey,id:number)=>{ const cur=techRef.current[techKey(subject,id)]?.revision_count||0; if(cur>=MAX_REVISIONS) return; techWrite(subject,id,{revision_count:cur+1}); },
+    onResetRevisions:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{revision_count:0}),
+    onBookmark:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{bookmarked:!techRef.current[techKey(subject,id)]?.bookmarked}),
+    onSaveNotes:(subject:TechSubjectKey,id:number,text:string)=>techWrite(subject,id,{notes:text}),
+  };
+  // the question data (5 JSON files) is loaded the first time a page that needs it is opened
+  useEffect(()=>{
+    if(techData) return;
+    if(module==='technical'||module==='progress'||module==='notes'){ import('@/lib/technicalRound').then(m=>setTechData(m.TECH_SUBJECTS)).catch(()=>{}); }
+  },[module,techData]);
+  function openTechQuestion(subject:TechSubjectKey,id:number){
+    const q=techData?.find(s=>s.key===subject)?.categories.flatMap(c=>c.questions).find(x=>x.id===id);
+    setTechView({subject,category:q?q.category:null}); setTechOpen({subject,id}); setModule('technical');
+  }
   async function syncActivity(type:'dsa'|'placement'|'custom',oldSolved:boolean,newSolved:boolean,oldSolvedAt:string|null){
     if(type==='custom' || oldSolved===newSolved) return;
     const table=type==='dsa'?'activity_log':'placement_activity';
@@ -851,6 +907,7 @@ export default function Home(){
         <NavButton active={module==='dashboard'} icon={<Grid2X2 size={18}/>} text="Dashboard" onClick={()=>{setModule('dashboard');setMobileOpen(false)}}/>
         <NavButton active={module==='dsa'} icon={<Target size={18}/>} text="DSA Problems" onClick={()=>{setModule('dsa');setMobileOpen(false)}}/>
         <NavButton active={module==='placement'} icon={<Flame size={18}/>} text="Placement" onClick={()=>{setModule('placement');setMobileOpen(false)}}/>
+        <NavButton active={module==='technical'} icon={<GraduationCap size={18}/>} text="Technical Round" onClick={()=>{setModule('technical');setTechView({subject:null,category:null});setTechOpen(null);setMobileOpen(false)}}/>
         <NavButton active={module==='notes'} icon={<NotebookPen size={18}/>} text="Bookmarks / Notes" onClick={()=>{setModule('notes');setMobileOpen(false)}}/>
         <NavButton active={module==='progress'} icon={<Archive size={18}/>} text="Progress" onClick={()=>{setModule('progress');setMobileOpen(false)}}/>
         <NavButton active={module==='my'} icon={<ClipboardList size={18}/>} text="My Questions" onClick={()=>{setModule('my');setMobileOpen(false)}}/>
@@ -860,15 +917,16 @@ export default function Home(){
       <div className="sidebar-bottom"><button className="nav-button logout" onClick={logout}><LogOut size={18}/><span>Logout</span></button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
       <div className="content">
         {module==='dashboard' && <Dashboard heatStart={heatStart} displayName={displayName} dsaSolved={dsaSolved} placementSolved={placementSolved} dsaStreak={dsaStreak} placementStreak={pStreak} lastDsa={lastDsa} lastPlacement={lastPlacement} dsaChart={dsaChart} pChart={pChart} combinedActivity={combinedActivity} setModule={setModule} theme={theme} animations={animations} thought={thoughtIdx>=0?THOUGHTS[thoughtIdx]:null} onNextThought={nextThought} onCopyThought={copyThought} thoughtCopied={thoughtCopied}/>}        
         {module==='dsa' && <ProblemPage title="DSA Problems" subtitle="355 curated" questions={dsaFiltered} progress={progress} filters={filters} setFilters={setFilters} type="dsa" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'dsa',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('dsa',String(id))} onEditor={(id:any)=>setEditorSel({type:'dsa',id:String(id)})}/>} 
         {module==='placement' && <ProblemPage title="Placement Preparation" subtitle="Unthinkable Solutions LLP • Daffodil Software" badge="281 curated questions" questions={pFiltered} progress={placementProgress} filters={placementFilters} setFilters={setPlacementFilters} type="placement" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'placement',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('placement',String(id))} onEditor={(id:any)=>setEditorSel({type:'placement',id:String(id)})}/>} 
         {module==='my' && <ProblemPage title="My Questions" subtitle="Practice and track any additional questions you want to add." badge={`${myList.length} total`} questions={cFiltered} progress={customProgress} filters={filters} setFilters={setFilters} type="custom" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'custom',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('custom',String(id))} onEditor={(id:any)=>setEditorSel({type:'custom',id:String(id)})} addQuestion={()=>setAddOpen(true)}/>} 
         {module==='covered' && <ProblemPage title="Covered Questions" subtitle="Questions you have already covered — add them here, practise with the code editor and keep your solutions." eyebrow="COVERED" badge={`${coveredList.length} total`} questions={covFiltered} progress={customProgress} filters={filters} setFilters={setFilters} type="custom" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'custom',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('custom',String(id))} onEditor={(id:any)=>setEditorSel({type:'custom',id:String(id)})} addQuestion={()=>setAddCoveredOpen(true)}/>}
-        {module==='notes' && <NotesPage dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
-        {module==='progress' && <ProgressPage dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
+        {module==='technical' && <TechnicalRound subjects={techData} progress={techProgress} view={techView} setView={setTechView} open={techOpen} setOpen={setTechOpen} handlers={techHandlers}/>}
+        {module==='notes' && <NotesPage techData={techData} techProgress={techProgress} onOpenTech={openTechQuestion} dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
+        {module==='progress' && <ProgressPage techData={techData} techProgress={techProgress} dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
         {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
       </div>
     </main>
@@ -942,8 +1000,8 @@ function LangBadges({p}:{p?:ProgressRow}){
 }
 function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const rowClass=`question-row ${(type==='placement'||type==='dsa')?'has-editor':''} ${p?.solved?'solved-row':p?.solution_seen?'solution-seen':p?.hint_used?'hint-seen':''}`;return <div className={rowClass}><StatusButtons p={p} onToggle={(k)=>onToggle(type,String(q.id),k)}/><div className="qid">{type==='custom'?`Q${q.serial??''}`:`Q${q.id}`}</div><div className="qmain"><strong>{q.title}</strong><div className="chips">{(q.section||q.topic)&&<Badge tone="muted">{q.section||q.topic}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{type==='placement'&&<Badge tone="purple">{q.source}</Badge>}{type==='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}{p?.code2 ? (p.code2_passed_hash===hashCode(p.code2) ? <span title="Method 2 passed all test cases"><Badge tone="green">2 Methods ✓</Badge></span> : <span title="Method 2 solution saved"><Badge tone="purple">2 Methods</Badge></span>) : null}<LangBadges p={p}/></div></div>{type==='placement'?<PriorityBadge priority={q.priority}/>:<span/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><div className="row-actions"><button className="notes-btn" onClick={()=>onNotes(q.id)}><NotebookPen size={15}/> Notes</button>{onEditor&&<button className="notes-btn editor-btn" onClick={()=>onEditor(q.id)}><Code2 size={15}/> Editor</button>}</div><button className="row-arrow" onClick={()=>onDetail(q.id)}><ArrowRight size={16}/></button></div>}
 
-function NotesPage({dsa,placement,custom,progress,placementProgress,customProgress,notes,onOpen}:any){const rows=[...dsa.filter((q:any)=>notes[`dsa-${q.id}`]).map((q:any)=>({type:'dsa',id:q.id,title:q.title,meta:q.section})),...placement.filter((q:any)=>notes[`placement-${q.id}`]).map((q:any)=>({type:'placement',id:q.id,title:q.title,meta:q.topic})),...custom.filter((q:any)=>notes[`custom-${q.id}`]).map((q:any)=>({type:'custom',id:q.id,title:q.title,meta:q.topic}))];return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h1>Bookmarks / Notes</h1><p>Your saved notes across DSA, Placement and My Questions.</p></div></div><section className="panel notes-list">{rows.length===0?<div className="empty">No saved notes yet. Open any question and start writing.</div>:rows.map(r=><button key={`${r.type}-${r.id}`} className="saved-note" onClick={()=>onOpen(r.type,r.id)}><NotebookPen size={17}/><div><strong>{r.title}</strong><span>{r.meta}</span></div><ArrowRight size={16}/></button>)}</section></div>}
-function ProgressPage({dsa,placement,progress,placementProgress,activity,placementActivity}:any){const easy=dsa.filter((q:any)=>q.difficulty==='Easy'&&progress[String(q.id)]?.solved).length;const med=dsa.filter((q:any)=>q.difficulty==='Medium'&&progress[String(q.id)]?.solved).length;const hard=dsa.filter((q:any)=>q.difficulty==='Hard'&&progress[String(q.id)]?.solved).length;const pe=placement.filter((q:any)=>placementProgress[String(q.id)]?.solved).length;return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">ANALYTICS</div><h1>Progress</h1><p>Official DSA and Placement metrics stay completely independent.</p></div></div><div className="stats-grid"><StatCard title="DSA solved" value={`${Object.values(progress).filter((p:any)=>p.solved).length} / 355`} meta={`${Math.round(Object.values(progress).filter((p:any)=>p.solved).length/355*100)}%`} icon={<Target/>} tone="purple"/><StatCard title="Easy / Medium / Hard" value={`${easy} / ${med} / ${hard}`} meta="DSA solved by difficulty" icon={<ListFilter/>} tone="green"/><StatCard title="Placement solved" value={`${pe} / 281`} meta={`${Math.round(pe/281*100)}%`} icon={<Flame/>} tone="amber"/><StatCard title="Active days" value={`${Object.values(activity).filter(Boolean).length} / ${Object.values(placementActivity).filter(Boolean).length}`} meta="DSA / Placement" icon={<Zap/>} tone="red"/></div><div className="two-col"><section className="panel"><div className="panel-head"><div><h2>DSA completion by section</h2><p>Real-time from your progress rows.</p></div></div><ProgressBars items={dsa} progress={progress}/></section><section className="panel"><div className="panel-head"><div><h2>Placement completion by topic</h2><p>Real-time from your placement rows.</p></div></div><ProgressBars items={placement} placement progress={placementProgress}/></section></div></div>}
+function NotesPage({techData,techProgress,onOpenTech,dsa,placement,custom,progress,placementProgress,customProgress,notes,onOpen}:any){const rows=[...dsa.filter((q:any)=>notes[`dsa-${q.id}`]).map((q:any)=>({type:'dsa',id:q.id,title:q.title,meta:q.section})),...placement.filter((q:any)=>notes[`placement-${q.id}`]).map((q:any)=>({type:'placement',id:q.id,title:q.title,meta:q.topic})),...custom.filter((q:any)=>notes[`custom-${q.id}`]).map((q:any)=>({type:'custom',id:q.id,title:q.title,meta:q.topic}))];return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h1>Bookmarks / Notes</h1><p>Your saved notes across DSA, Placement and My Questions.</p></div></div><section className="panel notes-list">{rows.length===0?<div className="empty">No saved notes yet. Open any question and start writing.</div>:rows.map(r=><button key={`${r.type}-${r.id}`} className="saved-note" onClick={()=>onOpen(r.type,r.id)}><NotebookPen size={17}/><div><strong>{r.title}</strong><span>{r.meta}</span></div><ArrowRight size={16}/></button>)}</section><TechnicalSavedSection subjects={techData} progress={techProgress} onOpen={onOpenTech}/></div>}
+function ProgressPage({techData,techProgress,dsa,placement,progress,placementProgress,activity,placementActivity}:any){const easy=dsa.filter((q:any)=>q.difficulty==='Easy'&&progress[String(q.id)]?.solved).length;const med=dsa.filter((q:any)=>q.difficulty==='Medium'&&progress[String(q.id)]?.solved).length;const hard=dsa.filter((q:any)=>q.difficulty==='Hard'&&progress[String(q.id)]?.solved).length;const pe=placement.filter((q:any)=>placementProgress[String(q.id)]?.solved).length;return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">ANALYTICS</div><h1>Progress</h1><p>Official DSA and Placement metrics stay completely independent.</p></div></div><div className="stats-grid"><StatCard title="DSA solved" value={`${Object.values(progress).filter((p:any)=>p.solved).length} / 355`} meta={`${Math.round(Object.values(progress).filter((p:any)=>p.solved).length/355*100)}%`} icon={<Target/>} tone="purple"/><StatCard title="Easy / Medium / Hard" value={`${easy} / ${med} / ${hard}`} meta="DSA solved by difficulty" icon={<ListFilter/>} tone="green"/><StatCard title="Placement solved" value={`${pe} / 281`} meta={`${Math.round(pe/281*100)}%`} icon={<Flame/>} tone="amber"/><StatCard title="Active days" value={`${Object.values(activity).filter(Boolean).length} / ${Object.values(placementActivity).filter(Boolean).length}`} meta="DSA / Placement" icon={<Zap/>} tone="red"/></div><div className="two-col"><section className="panel"><div className="panel-head"><div><h2>DSA completion by section</h2><p>Real-time from your progress rows.</p></div></div><ProgressBars items={dsa} progress={progress}/></section><section className="panel"><div className="panel-head"><div><h2>Placement completion by topic</h2><p>Real-time from your placement rows.</p></div></div><ProgressBars items={placement} placement progress={placementProgress}/></section></div><TechnicalProgressSection subjects={techData} progress={techProgress}/></div>}
 function ProgressBars({items,progress}:any){const groups:any={};items.forEach((q:any)=>{const k=q.section||q.topic;if(!groups[k])groups[k]={total:0,solved:0};groups[k].total++;if(progress[String(q.id)]?.solved)groups[k].solved++;});return <div className="progress-bars">{Object.entries(groups).map(([k,v]:any)=><div className="bar-row" key={k}><div className="bar-label"><span>{k}</span><strong>{v.solved}/{v.total}</strong></div><div className="track"><div className="fill" style={{width:`${v.solved/v.total*100}%`}}/></div></div>)}</div>}
 function SettingsPage({heatStart,heatIsCustom,onHeatStart,theme,setTheme,displayName,animPref,reducedMotion,onAnimChange,onSaveName,offlineStatus,savingOffline,onSaveOffline}:any){
   const ofs=offlineStatusText(offlineStatus||{data:false,editor:false,pending:0,savedAt:null});
@@ -1028,6 +1086,15 @@ function hashCode(code:string):string{
 }
 // When a load from the server has no Method 2 data for a question (column not created yet, or an unsynced local
 // edit), keep what this device has — never lose a Method 2 solution because of a refresh.
+// Technical Round: a refresh must never undo a change this device has not synced yet (the newer updated_at wins).
+function keepLocalTech(next:TechProgress,prev:TechProgress):TechProgress{
+  const out={...next};
+  for(const [k,pv] of Object.entries(prev||{})){
+    const nx=out[k];
+    if(!nx || (pv.updated_at && (!nx.updated_at || new Date(pv.updated_at)>new Date(nx.updated_at)))) out[k]=pv;
+  }
+  return out;
+}
 function keepLocalCode2(next:Record<string,any>,prev:Record<string,any>){
   const out={...next};
   for(const [id,pr] of Object.entries(prev||{})){
