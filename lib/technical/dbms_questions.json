@@ -1,0 +1,383 @@
+{
+  "title": "DBMS – 40 IMPORTANT INTERVIEW QUESTIONS & ANSWERS",
+  "sections": [
+    {
+      "section_id": 1,
+      "section_title": "DBMS FUNDAMENTALS",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What is DBMS? Explain its advantages.",
+          "english": "DBMS stands for Database Management System. It is software used to create, store, organize, manage and retrieve data from a database.\n\n**Advantages of DBMS:**\n\n1. **Data Security:** Protects data from unauthorized access.\n2. **Data Consistency:** Maintains accurate and consistent data.\n3. **Data Sharing:** Allows multiple users to access data.\n4. **Data Redundancy Reduction:** Reduces unnecessary duplicate data.\n5. **Backup and Recovery:** Helps recover data after system failures.\n6. **Easy Data Access:** Makes searching and retrieving data easier.",
+          "hinglish": "DBMS ka full form Database Management System hai. Ye ek software hai jiska use database mein data ko create, store, organize, manage aur retrieve karne ke liye hota hai.\n\n**Advantages:**\n\n1. **Data Security:** Data ko unauthorized access se protect karta hai.\n2. **Data Consistency:** Data ko accurate aur consistent rakhta hai.\n3. **Data Sharing:** Multiple users ko data access karne deta hai.\n4. **Redundancy Reduction:** Duplicate data ko reduce karta hai.\n5. **Backup and Recovery:** Data lost hone par recover karne mein help karta hai.\n6. **Easy Access:** Data ko easily search aur retrieve kar sakte hain.\n\n**Examples:** MySQL, PostgreSQL, Oracle Database, Microsoft SQL Server."
+        },
+        {
+          "id": 2,
+          "question": "What is the difference between DBMS and RDBMS?",
+          "english": "- **DBMS:** A Database Management System used to store and manage data. It does not necessarily store data in related tables.\n- **RDBMS:** A Relational Database Management System that stores data in tables and establishes relationships between them.\n\n| DBMS | RDBMS |\n|---|---|\n| Manages databases. | Manages relational databases. |\n| May use different data models. | Uses tables (rows and columns). |\n| Relationships are not necessarily enforced. | Relationships can be maintained using keys. |\n| Relational constraints are not always available. | Supports relational constraints. |\n| Example: A file-based database system. | Examples: MySQL, Oracle, PostgreSQL. |",
+          "hinglish": "- **DBMS:** Ek software hai jo data ko store aur manage karta hai. Ismein data zaroori nahi ki related tables mein hi store ho.\n- **RDBMS:** DBMS ka relational type hai jisme data tables (rows aur columns) mein store hota hai aur tables ke beech relationships establish kiye ja sakte hain.\n\n**Main Difference:** DBMS data manage karta hai, jabki RDBMS specifically relational tables aur unke relationships ko manage karta hai."
+        },
+        {
+          "id": 3,
+          "question": "What is a Database and Database Management System?",
+          "english": "- **Database:** An organized collection of related data stored electronically.\n- **Database Management System (DBMS):** Software that allows users to create, access, update, delete and manage data in a database.\n\n**Example:** A college database stores student names, roll numbers, marks and attendance. MySQL can be used as the DBMS to manage that data.",
+          "hinglish": "- **Database:** Related data ka organized collection hota hai jo electronically store kiya jata hai.\n- **DBMS:** Ek software hai jo database ke data ko create, access, update, delete aur manage karne mein help karta hai.\n\n**Example:** College ka database jisme students ke names, roll numbers, marks aur attendance store hoti hai. MySQL us database ko manage karne ke liye use ho sakta hai."
+        },
+        {
+          "id": 4,
+          "question": "What are the different types of DBMS?",
+          "english": "The main traditional types of DBMS are:\n\n1. **Hierarchical DBMS:** Organizes data in a tree-like parent-child structure.\n2. **Network DBMS:** Organizes data using a network structure, allowing multiple relationships.\n3. **Relational DBMS:** Stores data in tables consisting of rows and columns.\n4. **Object-Oriented DBMS:** Stores data in the form of objects.\n\nModern database systems also include different NoSQL models:\n\n- Document Database – MongoDB.\n- Key-Value Database – Redis.\n- Column-Family Database – Cassandra.\n- Graph Database – Neo4j.",
+          "hinglish": "DBMS ke main traditional types hain:\n\n1. **Hierarchical DBMS:** Data ko tree structure mein organize karta hai, jisme parent-child relationship hota hai.\n2. **Network DBMS:** Data ko network structure mein organize karta hai, jisme multiple relationships possible hote hain.\n3. **Relational DBMS:** Data ko tables, rows aur columns mein store karta hai.\n4. **Object-Oriented DBMS:** Data ko objects ke form mein store karta hai.\n\nModern NoSQL databases ke bhi different types hain, jaise MongoDB, Redis, Cassandra aur Neo4j."
+        },
+        {
+          "id": 5,
+          "question": "What is a Table, Row and Column?",
+          "english": "In a relational database:\n\n1. **Table:** A collection of related data organized in rows and columns.\n2. **Row:** A single record containing information about an entity.\n3. **Column:** A field or attribute that represents a particular type of information.\n\n**Example: Student Table**\n\n| ID | Name | Age |\n|---|---|---|\n| 1 | Rahul | 21 |\n| 2 | Aman | 22 |\n| 3 | Rohit | 20 |\n\n- Table = Student\n- Row = Complete information of one student.\n- Column = ID, Name and Age.",
+          "hinglish": "Relational Database mein:\n\n1. **Table:** Related data ka collection hota hai jo rows aur columns mein organized hota hai.\n2. **Row:** Ek complete record hota hai, jaise ek student ki information.\n3. **Column:** Ek particular field hoti hai, jaise Name, Age ya ID."
+        },
+        {
+          "id": 6,
+          "question": "What is Data Redundancy and Data Inconsistency?",
+          "english": "- **Data Redundancy:** It means storing the same data multiple times unnecessarily in a database.\n- **Data Inconsistency:** It occurs when the same information has different values in different places.\n\n**Example:**\n\nSuppose a student's phone number is stored in three different tables. If it is updated in only two tables, the database will contain different phone numbers.\n\nThis creates data inconsistency.",
+          "hinglish": "- **Data Redundancy:** Jab same data database mein unnecessary multiple times store hota hai, use Data Redundancy kehte hain.\n- **Data Inconsistency:** Jab same information ki values database ki different locations par different ho jati hain, use Data Inconsistency kehte hain.\n\n**Example:** Agar student ka phone number 3 tables mein stored hai aur update sirf 2 tables mein hota hai, toh data inconsistent ho jayega."
+        }
+      ]
+    },
+    {
+      "section_id": 2,
+      "section_title": "KEYS IN DBMS",
+      "questions": [
+        {
+          "id": 7,
+          "question": "What is a Primary Key?",
+          "english": "A Primary Key is a column or combination of columns that uniquely identifies each record in a table.\n\n**Properties:**\n\n1. Must contain unique values.\n2. Cannot contain NULL values.\n3. A table can have only one Primary Key constraint.\n4. It can consist of one or multiple columns.\n\n**Example:**\n\n```sql\nCREATE TABLE Students (\n    Student_ID INT PRIMARY KEY,\n    Name VARCHAR(50),\n    Age INT\n);\n```\n\nHere, Student_ID uniquely identifies every student.",
+          "hinglish": "Primary Key ek column ya columns ka combination hota hai jo table ke har record ko uniquely identify karta hai.\n\n**Properties:**\n\n- Ismein duplicate values allowed nahi hoti.\n- Ismein NULL values allowed nahi hoti.\n- Ek table mein sirf ek Primary Key constraint hota hai.\n- Primary Key single ya multiple columns se ban sakti hai.\n\n**Example:** Student_ID har student ko uniquely identify karta hai."
+        },
+        {
+          "id": 8,
+          "question": "What is a Foreign Key?",
+          "english": "A Foreign Key is a column or group of columns in one table that references a candidate key, commonly the Primary Key, in another or the same table.\n\nIt is used to establish relationships between tables and maintain referential integrity.\n\n**Example:**\n\n```sql\nCREATE TABLE Departments (\n    Dept_ID INT PRIMARY KEY,\n    Dept_Name VARCHAR(50)\n);\n\nCREATE TABLE Employees (\n    Emp_ID INT PRIMARY KEY,\n    Emp_Name VARCHAR(50),\n    Dept_ID INT,\n    FOREIGN KEY (Dept_ID)\n    REFERENCES Departments(Dept_ID)\n);\n```\n\nHere, Dept_ID in the Employees table is a Foreign Key.",
+          "hinglish": "Foreign Key ek column ya columns ka combination hota hai jo kisi doosri ya same table ke candidate key, commonly Primary Key, ko reference karta hai.\n\nIska use tables ke beech relationship establish karne aur referential integrity maintain karne ke liye hota hai.\n\n**Example:** Employees table ka Dept_ID, Departments table ke Dept_ID ko reference karta hai."
+        },
+        {
+          "id": 9,
+          "question": "What is a Candidate Key?",
+          "english": "A Candidate Key is a minimal set of one or more columns that can uniquely identify every record in a table.\n\nA table can have multiple Candidate Keys, but one of them is selected as the Primary Key.\n\n**Example:**\n\nSuppose a Student table has:\n\n- Student_ID\n- Email\n- Name\n\nIf both Student_ID and Email are unique and minimal, both can be Candidate Keys.",
+          "hinglish": "Candidate Key ek minimal column ya columns ka combination hota hai jo table ke har record ko uniquely identify kar sakta hai.\n\nEk table mein multiple Candidate Keys ho sakti hain. Unmein se ek ko Primary Key select kiya jata hai.\n\n**Example:** Agar Student_ID aur Email dono unique hain, toh dono Candidate Keys ho sakti hain."
+        },
+        {
+          "id": 10,
+          "question": "What is a Super Key?",
+          "english": "A Super Key is any set of one or more columns that uniquely identifies every record in a table.\n\nIt may contain extra columns that are not necessary for unique identification.\n\n**Example:**\n\nSuppose Student_ID is unique.\n\nPossible Super Keys:\n\n- Student_ID\n- Student_ID + Name\n- Student_ID + Age\n\nAll these combinations uniquely identify a student, but only Student_ID is minimal.",
+          "hinglish": "Super Key ek ya multiple columns ka combination hota hai jo table ke records ko uniquely identify karta hai.\n\nIsmein extra columns bhi ho sakte hain jo unique identification ke liye necessary nahi hote.\n\n**Example:** Agar Student_ID unique hai, toh Student_ID + Name bhi Super Key ho sakti hai, lekin Student_ID akela minimal hai."
+        },
+        {
+          "id": 11,
+          "question": "What is a Composite Key?",
+          "english": "A Composite Key is a key made up of two or more columns that together uniquely identify a record in a table.\n\n**Example:**\n\n```sql\nCREATE TABLE Enrollment (\n    Student_ID INT,\n    Course_ID INT,\n    Enrollment_Date DATE,\n    PRIMARY KEY (Student_ID, Course_ID)\n);\n```\n\nHere, Student_ID and Course_ID together form a Composite Key.",
+          "hinglish": "Composite Key do ya do se zyada columns ka combination hota hai jo milkar table ke record ko uniquely identify karta hai.\n\n**Example:** Enrollment table mein Student_ID aur Course_ID ko combine karke Composite Key banayi ja sakti hai."
+        },
+        {
+          "id": 12,
+          "question": "Difference between Primary Key and Unique Key.",
+          "english": "| Primary Key | Unique Key |\n|---|---|\n| Uniquely identifies each record. | Ensures uniqueness of values in a column or column combination. |\n| Does not allow NULL values. | NULL handling depends on the database system. |\n| Only one Primary Key constraint per table. | Multiple Unique constraints can exist. |\n| Commonly used to identify records. | Commonly used to prevent duplicate values. |\n| Can be a Composite Key. | Can also be defined on multiple columns. |",
+          "hinglish": "- **Primary Key:** Table ke har record ko uniquely identify karti hai aur NULL allow nahi karti.\n- **Unique Key:** Column mein duplicate values prevent karti hai. NULL handling database ke according different ho sakti hai.\n- Ek table mein sirf ek Primary Key constraint hota hai.\n- Ek table mein multiple Unique constraints ho sakte hain."
+        }
+      ],
+      "note": "**Very Important for Interviews**"
+    },
+    {
+      "section_id": 3,
+      "section_title": "SQL & QUERIES",
+      "questions": [
+        {
+          "id": 13,
+          "question": "What is SQL? Explain its types.",
+          "english": "SQL stands for Structured Query Language. It is used to communicate with relational databases to create, retrieve, update, delete and manage data.\n\n**Main Types of SQL Commands:**\n\n1. **DDL:** Data Definition Language.\n2. **DML:** Data Manipulation Language.\n3. **DQL:** Data Query Language.\n4. **DCL:** Data Control Language.\n5. **TCL:** Transaction Control Language.",
+          "hinglish": "SQL ka full form Structured Query Language hai. Iska use relational database ke saath communicate karne aur data ko create, retrieve, update, delete aur manage karne ke liye hota hai.\n\nSQL commands ke 5 commonly taught categories hain: DDL, DML, DQL, DCL aur TCL."
+        },
+        {
+          "id": 14,
+          "question": "What is the difference between DDL, DML, DQL, DCL and TCL?",
+          "english": "| Type | Full Form | Purpose | Commands |\n|---|---|---|---|\n| DDL | Data Definition Language | Defines database structure. | CREATE, ALTER, DROP, TRUNCATE |\n| DML | Data Manipulation Language | Inserts, updates and deletes data. | INSERT, UPDATE, DELETE |\n| DQL | Data Query Language | Retrieves data. | SELECT |\n| DCL | Data Control Language | Controls database permissions. | GRANT, REVOKE |\n| TCL | Transaction Control Language | Manages transactions. | COMMIT, ROLLBACK, SAVEPOINT |",
+          "hinglish": "1. **DDL:** Database ka structure create ya modify karne ke liye.\n   - CREATE, ALTER, DROP, TRUNCATE\n\n2. **DML:** Table ke andar data insert, update aur delete karne ke liye.\n   - INSERT, UPDATE, DELETE\n\n3. **DQL:** Database se data retrieve karne ke liye.\n   - SELECT\n\n4. **DCL:** Database permissions control karne ke liye.\n   - GRANT, REVOKE\n\n5. **TCL:** Transactions ko manage karne ke liye.\n   - COMMIT, ROLLBACK, SAVEPOINT"
+        },
+        {
+          "id": 15,
+          "question": "What is the difference between DELETE, DROP and TRUNCATE?",
+          "english": "| DELETE | DROP | TRUNCATE |\n|---|---|---|\n| Deletes selected rows or all rows. | Removes the entire table or database object. | Removes all rows from a table. |\n| Can use WHERE clause. | Does not use WHERE. | Does not use WHERE. |\n| Table structure remains. | Table structure is removed. | Table structure remains. |\n| Classified as DML. | Classified as DDL. | Commonly classified as DDL. |\n| Can delete specific records. | Deletes the table itself. | Removes all records. |\n\n**Examples:**\n\n```sql\n-- Delete selected records\nDELETE FROM Students\nWHERE Student_ID = 1;\n\n-- Remove all records\nTRUNCATE TABLE Students;\n\n-- Remove the entire table\nDROP TABLE Students;\n```",
+          "hinglish": "- **DELETE:** Table ke selected rows ya saare records delete karta hai. WHERE condition bhi laga sakte hain.\n- **TRUNCATE:** Table ke saare records remove karta hai, lekin table ka structure same rehta hai.\n- **DROP:** Complete table ko structure aur data ke saath remove kar deta hai.\n\n**Easy Trick:**\n- DELETE = Selected data delete.\n- TRUNCATE = All data delete.\n- DROP = Complete table delete.\n\nNote: Rollback aur identity/auto-increment behavior database system ke according differ kar sakta hai."
+        },
+        {
+          "id": 16,
+          "question": "What is the difference between WHERE and HAVING?",
+          "english": "- **WHERE:** Filters individual rows before grouping and aggregation.\n- **HAVING:** Filters groups after GROUP BY and aggregation.\n\n**Example:**\n\n```sql\n-- WHERE example\nSELECT * FROM Employees\nWHERE Salary > 30000;\n\n-- HAVING example\nSELECT Department, AVG(Salary)\nFROM Employees\nGROUP BY Department\nHAVING AVG(Salary) > 30000;\n```\n\n| WHERE | HAVING |\n|---|---|\n| Filters individual rows. | Filters groups. |\n| Applied before grouping. | Applied after grouping. |\n| Generally used without aggregate conditions. | Commonly used with aggregate functions. |",
+          "hinglish": "- **WHERE:** GROUP BY hone se pehle individual rows ko filter karta hai.\n- **HAVING:** GROUP BY aur aggregation ke baad groups ko filter karta hai.\n\n**Example:** WHERE se hum salary 30000 se zyada wale employees find kar sakte hain. HAVING se hum un departments ko find kar sakte hain jinki average salary 30000 se zyada hai."
+        },
+        {
+          "id": 17,
+          "question": "What is the difference between GROUP BY and ORDER BY?",
+          "english": "- **GROUP BY:** Groups rows having the same values in specified columns, commonly used with aggregate functions.\n- **ORDER BY:** Sorts the result in ascending or descending order.\n\n**Example:**\n\n```sql\n-- GROUP BY\nSELECT Department, COUNT(*)\nFROM Employees\nGROUP BY Department;\n\n-- ORDER BY\nSELECT * FROM Employees\nORDER BY Salary DESC;\n```\n\n| GROUP BY | ORDER BY |\n|---|---|\n| Groups similar records. | Sorts query results. |\n| Used with aggregate functions commonly. | Used for sorting data. |\n| Does not itself guarantee output order. | Arranges output in a specified order. |",
+          "hinglish": "- **GROUP BY:** Same values wale records ko groups mein combine karta hai.\n- **ORDER BY:** Result ko ascending ya descending order mein sort karta hai.\n\n**Example:** GROUP BY se department-wise employee count nikal sakte hain. ORDER BY se employees ko salary ke according sort kar sakte hain."
+        },
+        {
+          "id": 18,
+          "question": "What are SQL Constraints? Explain their types.",
+          "english": "SQL Constraints are rules applied to table columns to maintain data accuracy, validity and integrity.\n\n**Types of Constraints:**\n\n1. **NOT NULL:** Prevents NULL values.\n2. **UNIQUE:** Ensures that values are unique.\n3. **PRIMARY KEY:** Uniquely identifies each record and does not allow NULL.\n4. **FOREIGN KEY:** Maintains relationships between tables.\n5. **CHECK:** Ensures values satisfy a specified condition.\n6. **DEFAULT:** Assigns a default value if no value is provided.\n\n**Example:**\n\n```sql\nCREATE TABLE Students (\n    Student_ID INT PRIMARY KEY,\n    Name VARCHAR(50) NOT NULL,\n    Email VARCHAR(100) UNIQUE,\n    Age INT CHECK (Age >= 18),\n    City VARCHAR(50) DEFAULT 'Hisar'\n);\n```",
+          "hinglish": "SQL Constraints kuch rules hote hain jo table ke columns par apply kiye jate hain taaki data accurate aur valid rahe.\n\n1. **NOT NULL:** Column ko empty NULL nahi rehne deta.\n2. **UNIQUE:** Duplicate values ko prevent karta hai.\n3. **PRIMARY KEY:** Har record ko uniquely identify karta hai.\n4. **FOREIGN KEY:** Tables ke beech relationship maintain karta hai.\n5. **CHECK:** Condition check karta hai, jaise Age >= 18.\n6. **DEFAULT:** Value provide nahi karne par default value assign karta hai."
+        },
+        {
+          "id": 19,
+          "question": "What is the difference between UNION and UNION ALL?",
+          "english": "Both UNION and UNION ALL are used to combine the results of multiple SELECT queries.\n\n- **UNION:** Combines results and removes duplicate rows.\n- **UNION ALL:** Combines results and keeps duplicate rows.\n\n**Example:**\n\n```sql\nSELECT City FROM Students\nUNION\nSELECT City FROM Employees;\n```\n\n```sql\nSELECT City FROM Students\nUNION ALL\nSELECT City FROM Employees;\n```\n\n| UNION | UNION ALL |\n|---|---|\n| Removes duplicate rows. | Keeps duplicate rows. |\n| Usually requires extra work for duplicate elimination. | Usually faster because duplicates are not removed. |\n| Returns distinct combined results. | Returns all combined results. |",
+          "hinglish": "- **UNION:** Multiple SELECT queries ke results combine karta hai aur duplicate rows remove kar deta hai.\n- **UNION ALL:** Results combine karta hai lekin duplicate rows ko remove nahi karta.\n\n**Main Difference:** UNION duplicates remove karta hai, jabki UNION ALL duplicates retain karta hai.\n\nNote: Combined queries mein corresponding columns ki number aur compatible data types hone chahiye."
+        },
+        {
+          "id": 20,
+          "question": "What are Aggregate Functions in SQL? Explain COUNT, SUM, AVG, MIN and MAX.",
+          "english": "Aggregate Functions perform calculations on a group of rows and return a single result for each group or for the entire result set.\n\n**Main Aggregate Functions:**\n\n1. **COUNT():** Counts rows or non-NULL values.\n2. **SUM():** Calculates the total sum.\n3. **AVG():** Calculates the average value.\n4. **MIN():** Returns the minimum value.\n5. **MAX():** Returns the maximum value.\n\n**Example:**\n\n```sql\nSELECT\n    COUNT(*) AS Total_Employees,\n    SUM(Salary) AS Total_Salary,\n    AVG(Salary) AS Average_Salary,\n    MIN(Salary) AS Minimum_Salary,\n    MAX(Salary) AS Maximum_Salary\nFROM Employees;\n```",
+          "hinglish": "Aggregate Functions multiple rows ke data par calculation perform karke ek result return karte hain.\n\n- **COUNT():** Total rows ya non-NULL values count karta hai.\n- **SUM():** Total sum calculate karta hai.\n- **AVG():** Average calculate karta hai.\n- **MIN():** Minimum value return karta hai.\n- **MAX():** Maximum value return karta hai."
+        }
+      ]
+    },
+    {
+      "section_id": 4,
+      "section_title": "JOINS IN DBMS",
+      "questions": [
+        {
+          "id": 21,
+          "question": "What is JOIN in SQL?",
+          "english": "A JOIN is used to combine records from two or more tables based on a related column or a specified join condition.\n\nIt helps retrieve related data stored in different tables.\n\n**Example:**\n\n```sql\nSELECT Students.Name, Departments.Dept_Name\nFROM Students\nINNER JOIN Departments\nON Students.Dept_ID = Departments.Dept_ID;\n```",
+          "hinglish": "JOIN SQL ka use two ya more tables ka related data combine karne ke liye hota hai.\n\nYe common column ya specified join condition ke basis par tables ke records ko combine karta hai.\n\n**Example:** Students table aur Departments table ko Dept_ID ke through join kar sakte hain."
+        },
+        {
+          "id": 22,
+          "question": "Explain INNER JOIN.",
+          "english": "INNER JOIN returns only the rows that have matching values in both tables based on the join condition.\n\n**Example:**\n\n```sql\nSELECT Students.Name, Departments.Dept_Name\nFROM Students\nINNER JOIN Departments\nON Students.Dept_ID = Departments.Dept_ID;\n```\n\nOnly students having a matching department will appear in the result.",
+          "hinglish": "INNER JOIN sirf un records ko return karta hai jinka matching data dono tables mein available hota hai.\n\n**Example:** Agar kisi student ka Dept_ID Departments table mein match karta hai, tabhi us student ka record result mein show hoga."
+        },
+        {
+          "id": 23,
+          "question": "Explain LEFT JOIN and RIGHT JOIN.",
+          "english": "**1. LEFT JOIN:**\n\nReturns all records from the left table and matching records from the right table. If no match exists, right-side columns contain NULL.\n\n**2. RIGHT JOIN:**\n\nReturns all records from the right table and matching records from the left table. If no match exists, left-side columns contain NULL.\n\n**Example:**\n\n```sql\n-- LEFT JOIN\nSELECT *\nFROM Students\nLEFT JOIN Departments\nON Students.Dept_ID = Departments.Dept_ID;\n\n-- RIGHT JOIN\nSELECT *\nFROM Students\nRIGHT JOIN Departments\nON Students.Dept_ID = Departments.Dept_ID;\n```",
+          "hinglish": "**LEFT JOIN:**\n\nLeft table ke saare records return karta hai, chahe right table mein matching record ho ya na ho. Match na hone par right-side columns mein NULL aata hai.\n\n**RIGHT JOIN:**\n\nRight table ke saare records return karta hai, chahe left table mein matching record ho ya na ho. Match na hone par left-side columns mein NULL aata hai."
+        },
+        {
+          "id": 24,
+          "question": "What is FULL OUTER JOIN?",
+          "english": "FULL OUTER JOIN returns all matching records from both tables along with unmatched records from both sides. Missing values are represented by NULL.\n\n**Example:**\n\n```sql\nSELECT *\nFROM Students\nFULL OUTER JOIN Departments\nON Students.Dept_ID = Departments.Dept_ID;\n```",
+          "hinglish": "FULL OUTER JOIN dono tables ke saare records return karta hai, chahe unka matching record available ho ya nahi.\n\n- Matching records normally return hote hain.\n- Left table ke unmatched records bhi return hote hain.\n- Right table ke unmatched records bhi return hote hain.\n- Jahan match nahi hota, wahan NULL aata hai.\n\n**Note:** MySQL mein native FULL OUTER JOIN syntax supported nahi hai. Wahan UNION ke saath LEFT JOIN aur RIGHT JOIN use karke iska result obtain kiya ja sakta hai."
+        },
+        {
+          "id": 25,
+          "question": "What is the difference between INNER JOIN and OUTER JOIN?",
+          "english": "- **INNER JOIN:** Returns only matching records from both tables.\n- **OUTER JOIN:** Returns matching records along with unmatched records from one or both tables.\n\nTypes of Outer Join:\n\n1. LEFT OUTER JOIN.\n2. RIGHT OUTER JOIN.\n3. FULL OUTER JOIN.\n\n| INNER JOIN | OUTER JOIN |\n|---|---|\n| Returns matching records only. | Returns matching and selected unmatched records. |\n| Excludes unmatched records. | Includes unmatched records with NULLs on the missing side. |\n| Useful when both tables must have matching data. | Useful when all records from one or both tables are needed. |",
+          "hinglish": "- **INNER JOIN:** Sirf matching records return karta hai.\n- **OUTER JOIN:** Matching records ke saath unmatched records bhi return karta hai.\n\nOuter Join ke 3 types hote hain:\n- LEFT OUTER JOIN.\n- RIGHT OUTER JOIN.\n- FULL OUTER JOIN."
+        }
+      ],
+      "note": "**Must Prepare for Interviews**"
+    },
+    {
+      "section_id": 5,
+      "section_title": "NORMALIZATION",
+      "questions": [
+        {
+          "id": 26,
+          "question": "What is Normalization in DBMS?",
+          "english": "Normalization is the process of organizing data in database tables to reduce data redundancy and improve data integrity.\n\nIt divides large tables into smaller related tables and establishes relationships between them.",
+          "hinglish": "Normalization ek process hai jisme database tables ko properly organize kiya jata hai taaki duplicate data reduce ho aur data integrity improve ho.\n\nIsmein large tables ko smaller related tables mein divide kiya jata hai aur unke beech relationships establish kiye jate hain."
+        },
+        {
+          "id": 27,
+          "question": "Why is Normalization required?",
+          "english": "Normalization is required for the following reasons:\n\n1. Reduces data redundancy.\n2. Prevents data inconsistency.\n3. Improves data organization.\n4. Maintains data integrity.\n5. Prevents insertion, update and deletion anomalies.\n\n**Three Anomalies:**\n\n- **Insertion Anomaly:** Difficulty inserting data without adding unnecessary information.\n- **Update Anomaly:** The same information must be updated in multiple places.\n- **Deletion Anomaly:** Deleting one record unintentionally removes other useful information.",
+          "hinglish": "Normalization ki requirement isliye hoti hai:\n\n1. Duplicate data reduce karne ke liye.\n2. Data inconsistency prevent karne ke liye.\n3. Database ko properly organize karne ke liye.\n4. Data integrity maintain karne ke liye.\n5. Insertion, Update aur Deletion anomalies ko prevent karne ke liye.\n\n**Three Anomalies:**\n\n- **Insertion Anomaly:** Unnecessary data add kiye bina new information insert karna difficult hona.\n- **Update Anomaly:** Same information ko multiple places par update karna padna.\n- **Deletion Anomaly:** Ek record delete karne par accidentally doosri useful information bhi delete ho jana."
+        },
+        {
+          "id": 28,
+          "question": "What is 1NF (First Normal Form)?",
+          "english": "A table is in First Normal Form (1NF) if:\n\n1. Each cell contains a single atomic value.\n2. There are no repeating groups or multiple values in a single cell.\n3. Each row can be uniquely identified.\n\n**Example – Not in 1NF:**\n\n| Student_ID | Name | Subjects |\n|---|---|---|\n| 1 | Rahul | Java, Python |\n| 2 | Aman | SQL, HTML |\n\nHere, the Subjects column contains multiple values in one cell.\n\n**Converted into 1NF:**\n\n| Student_ID | Name | Subject |\n|---|---|---|\n| 1 | Rahul | Java |\n| 1 | Rahul | Python |\n| 2 | Aman | SQL |\n| 2 | Aman | HTML |",
+          "hinglish": "1NF ka full form First Normal Form hai.\n\nKoi table 1NF mein tab hoti hai jab:\n\n1. Har cell mein sirf ek atomic value ho.\n2. Kisi cell mein multiple values ya repeating groups na hon.\n3. Har row ko uniquely identify kiya ja sake.\n\n**Example:** Agar ek student ke Subjects column mein Java, Python dono stored hain, toh 1NF ke liye unko separate rows mein store karna chahiye."
+        },
+        {
+          "id": 29,
+          "question": "What is 2NF and 3NF?",
+          "english": "**2NF (Second Normal Form):**\n\nA table is in 2NF if:\n\n1. It is already in 1NF.\n2. Every non-prime attribute is fully functionally dependent on every candidate key, meaning there is no partial dependency on a proper subset of a candidate key.\n\n**3NF (Third Normal Form):**\n\nA table is in 3NF if:\n\n1. It is already in 2NF.\n2. There is no transitive dependency of non-prime attributes on a candidate key. More formally, for every functional dependency X → A, either X is a super key or A is a prime attribute.",
+          "hinglish": "**2NF:**\n\nKoi table 2NF mein tab hoti hai jab:\n\n1. Table pehle se 1NF mein ho.\n2. Non-prime attributes kisi composite candidate key ke sirf ek part par depend na karte hon. Partial Dependency nahi honi chahiye.\n\n**3NF:**\n\nKoi table 3NF mein tab hoti hai jab:\n\n1. Table pehle se 2NF mein ho.\n2. Non-prime attributes mein transitive dependency nahi honi chahiye.\n\n**Easy Trick:**\n\n- 1NF = Atomic Values.\n- 2NF = No Partial Dependency.\n- 3NF = No Transitive Dependency."
+        },
+        {
+          "id": 30,
+          "question": "What is BCNF (Boyce-Codd Normal Form)?",
+          "english": "BCNF stands for Boyce-Codd Normal Form. It is a stronger version of Third Normal Form (3NF).\n\nA table is in BCNF if, for every non-trivial functional dependency X → Y, X must be a Super Key.\n\nIt helps remove certain redundancy problems that may still exist in 3NF.",
+          "hinglish": "BCNF ka full form Boyce-Codd Normal Form hai. Ye 3NF ka stronger version hai.\n\nKoi table BCNF mein tab hoti hai jab har non-trivial functional dependency mein determinant (left side X) ek Super Key hona chahiye.\n\nIska use 3NF ke baad bhi bachi hui kuch redundancy problems ko remove karne ke liye hota hai."
+        }
+      ]
+    },
+    {
+      "section_id": 6,
+      "section_title": "TRANSACTIONS & ACID PROPERTIES",
+      "questions": [
+        {
+          "id": 31,
+          "question": "What is a Transaction in DBMS?",
+          "english": "A Transaction is a logical unit of work in a database that consists of one or more operations performed as a single unit.\n\nA transaction should either complete successfully or be rolled back when an error occurs.\n\n**Example: Bank Transfer**\n\n1. Deduct ₹1,000 from Account A.\n2. Add ₹1,000 to Account B.\n\nBoth operations should succeed together. If one fails, the transaction should be rolled back.",
+          "hinglish": "Transaction database mein ek logical unit of work hota hai, jisme ek ya more operations perform hote hain.\n\nTransaction ko successfully complete hona chahiye ya error hone par rollback hona chahiye.\n\n**Example: Bank Transfer**\n\n1. Account A se ₹1,000 deduct karna.\n2. Account B mein ₹1,000 add karna.\n\nDono operations successfully complete hone chahiye. Agar ek fail ho jaye, toh transaction rollback hona chahiye."
+        },
+        {
+          "id": 32,
+          "question": "Explain ACID Properties.",
+          "english": "ACID represents four important properties that ensure reliable database transactions.\n\n1. **Atomicity:** A transaction is treated as a single unit. Either all operations succeed or none of them are applied.\n2. **Consistency:** A transaction moves the database from one valid state to another, maintaining defined constraints.\n3. **Isolation:** Concurrent transactions should not interfere with each other in a way that violates the required isolation guarantees.\n4. **Durability:** Once a transaction is committed, its changes are preserved even after a system failure, subject to the database's durability guarantees.",
+          "hinglish": "ACID database transactions ki 4 important properties hain:\n\n1. **Atomicity:** Transaction complete ya fail, dono operations ek single unit ki tarah treat hote hain. Ya toh sab operations complete honge ya koi bhi apply nahi hoga.\n2. **Consistency:** Transaction ke baad database valid state mein rehna chahiye aur defined rules follow hone chahiye.\n3. **Isolation:** Multiple transactions simultaneously run hone par ek doosre ke operations ko improperly affect nahi karne chahiye.\n4. **Durability:** Commit hone ke baad changes permanently preserved rehne chahiye, even agar system failure ho jaye.\n\n**Easy Trick:**\n- A = All or Nothing.\n- C = Consistency.\n- I = Independent Execution.\n- D = Data Remains Saved."
+        },
+        {
+          "id": 33,
+          "question": "What is COMMIT and ROLLBACK?",
+          "english": "- **COMMIT:** Permanently saves the changes made by the current transaction.\n- **ROLLBACK:** Undoes the uncommitted changes made by the current transaction.\n\n**Example:**\n\n```sql\nSTART TRANSACTION;\n\nUPDATE Accounts\nSET Balance = Balance - 1000\nWHERE Account_ID = 1;\n\nCOMMIT;\n```\n\nIf an error occurs before committing:\n\n```sql\nROLLBACK;\n```",
+          "hinglish": "- **COMMIT:** Current transaction mein kiye gaye changes ko permanently save karta hai.\n- **ROLLBACK:** Current transaction ke uncommitted changes ko undo kar deta hai.\n\n**Example:** Agar bank transfer successful ho gaya toh COMMIT karenge. Agar beech mein error aa gaya toh ROLLBACK karenge."
+        },
+        {
+          "id": 34,
+          "question": "What is Transaction Management?",
+          "english": "Transaction Management is the process of controlling and managing database transactions to ensure data accuracy, consistency and reliability.\n\nIt involves:\n\n1. Starting transactions.\n2. Executing database operations.\n3. Maintaining ACID properties.\n4. Committing successful transactions.\n5. Rolling back failed transactions.\n6. Handling concurrent transactions.",
+          "hinglish": "Transaction Management ek process hai jisme database transactions ko control aur manage kiya jata hai taaki data accurate aur consistent rahe.\n\nIsmein:\n\n1. Transaction start karna.\n2. Database operations perform karna.\n3. ACID properties maintain karna.\n4. Successful transaction ko COMMIT karna.\n5. Failed transaction ko ROLLBACK karna.\n6. Concurrent transactions handle karna."
+        },
+        {
+          "id": 35,
+          "question": "What is Concurrency Control?",
+          "english": "Concurrency Control is a mechanism used in DBMS to manage multiple transactions executing simultaneously without causing data inconsistency.\n\nIt helps maintain database correctness and isolation.\n\n**Common Techniques:**\n\n1. Lock-Based Protocols.\n2. Two-Phase Locking (2PL).\n3. Timestamp-Based Protocols.\n4. Optimistic Concurrency Control.\n5. MVCC (Multi-Version Concurrency Control).",
+          "hinglish": "Concurrency Control ek mechanism hai jo database mein multiple transactions ko simultaneously execute hote time manage karta hai, taaki data inconsistency na ho.\n\nIska main goal transactions ki correctness aur isolation maintain karna hai.\n\n**Techniques:**\n- Locking.\n- Two-Phase Locking.\n- Timestamp-Based Protocol.\n- Optimistic Concurrency Control.\n- MVCC."
+        }
+      ]
+    },
+    {
+      "section_id": 7,
+      "section_title": "IMPORTANT DATABASE CONCEPTS",
+      "questions": [
+        {
+          "id": 36,
+          "question": "What is an Index in DBMS?",
+          "english": "An Index is a database structure that improves the speed of data retrieval from a table.\n\nIt works similarly to an index in a book, helping the database find records without scanning every row.\n\n**Advantages:**\n\n1. Faster data retrieval.\n2. Improves search performance.\n3. Can improve JOIN and sorting performance.\n\n**Disadvantages:**\n\n1. Requires additional storage.\n2. Can slow down INSERT, UPDATE and DELETE operations because indexes may also need updating.\n\n**Example:**\n\n```sql\nCREATE INDEX idx_student_name\nON Students(Name);\n```\n\nThis creates an index on the Name column.",
+          "hinglish": "Index DBMS ka ek special data structure hota hai jo table se data retrieve karne ki speed improve karta hai.\n\nYe book ke index ki tarah kaam karta hai, jisse database ko har row scan nahi karni padti.\n\n**Advantages:**\n- Search fast hoti hai.\n- Data retrieval improve hota hai.\n- JOIN aur sorting performance improve ho sakti hai.\n\n**Disadvantages:**\n- Extra storage lagti hai.\n- INSERT, UPDATE aur DELETE operations slow ho sakte hain kyunki indexes bhi update karne padte hain."
+        },
+        {
+          "id": 37,
+          "question": "What is a View in SQL?",
+          "english": "A View is a virtual table based on the result of a SQL query. It generally stores the query definition rather than a separate copy of the underlying data.\n\n**Example:**\n\n```sql\nCREATE VIEW Employee_View AS\nSELECT Emp_ID, Emp_Name\nFROM Employees;\n```\n\nTo access the view:\n\n```sql\nSELECT * FROM Employee_View;\n```\n\n**Advantages:**\n\n1. Provides data security by restricting access to selected columns or rows.\n2. Simplifies complex queries.\n3. Provides customized data presentation.",
+          "hinglish": "View ek virtual table hoti hai jo SQL query ke result par based hoti hai. Normal view generally actual data ki separate copy store nahi karti, balki query definition store karti hai.\n\n**Example:** Employees table mein se sirf Emp_ID aur Emp_Name show karne ke liye View create kar sakte hain.\n\n**Advantages:**\n- Data security improve hoti hai.\n- Complex queries simple ho jati hain.\n- Required data hi display kar sakte hain."
+        },
+        {
+          "id": 38,
+          "question": "What is a Stored Procedure?",
+          "english": "A Stored Procedure is a collection of SQL statements stored in the database that can be executed whenever required.\n\nIt helps reuse database logic and perform multiple operations.\n\n**Example (MySQL):**\n\n```sql\nDELIMITER //\n\nCREATE PROCEDURE GetStudents()\nBEGIN\n    SELECT * FROM Students;\nEND //\n\nDELIMITER ;\n```\n\nTo execute:\n\n```sql\nCALL GetStudents();\n```\n\n**Advantages:**\n\n1. Code reusability.\n2. Easier maintenance.\n3. Can reduce repeated SQL code.\n4. Can help control database access.",
+          "hinglish": "Stored Procedure SQL statements ka collection hota hai jo database mein stored rehta hai aur requirement ke according execute kiya ja sakta hai.\n\nIska use reusable database logic create karne aur multiple operations perform karne ke liye hota hai.\n\n**Advantages:**\n- Code reuse kar sakte hain.\n- Maintenance easy hoti hai.\n- Repeated SQL code reduce hota hai.\n- Database access control karne mein help milti hai."
+        },
+        {
+          "id": 39,
+          "question": "What is a Trigger in DBMS?",
+          "english": "A Trigger is a database object that automatically executes when a specified event occurs on a table or database.\n\nCommon trigger events include:\n\n1. INSERT.\n2. UPDATE.\n3. DELETE.\n\n**Example (MySQL):**\n\n```sql\nCREATE TRIGGER before_employee_insert\nBEFORE INSERT ON Employees\nFOR EACH ROW\nSET NEW.Created_At = NOW();\n```\n\nThis trigger automatically sets the Created_At value before a new employee record is inserted.",
+          "hinglish": "Trigger ek database object hai jo kisi specified event ke occur hone par automatically execute hota hai.\n\nCommon events:\n\n- INSERT.\n- UPDATE.\n- DELETE.\n\n**Example:** Jab Employees table mein new record insert hota hai, toh Trigger automatically Created_At column mein current date aur time set kar sakta hai."
+        },
+        {
+          "id": 40,
+          "question": "What is the difference between SQL and NoSQL?",
+          "english": "- **SQL:** A language used to communicate with relational databases, which generally organize data into structured tables.\n- **NoSQL:** A category of databases designed to support non-relational data models such as documents, key-value pairs, wide-column stores and graphs.\n\n| SQL Databases | NoSQL Databases |\n|---|---|\n| Generally relational. | Generally non-relational. |\n| Uses structured tables. | Uses different data models. |\n| Commonly uses predefined schemas. | Often supports flexible schemas. |\n| Supports relationships using keys and JOINs. | Relationships are often handled differently, depending on the model. |\n| SQL is used for queries. | Query methods depend on the database. |\n| Examples: MySQL, PostgreSQL, Oracle. | Examples: MongoDB, Redis, Cassandra, Neo4j. |",
+          "hinglish": "- **SQL:** Relational databases ke saath communicate karne ki language hai. Ismein data generally tables, rows aur columns mein organize hota hai.\n- **NoSQL:** Non-relational databases ki category hai, jo documents, key-value pairs, column-family ya graphs jaise data models support karti hai.\n\n**Main Difference:**\n- SQL databases generally structured tables aur relational model use karte hain.\n- NoSQL databases different data models aur often flexible schema support karte hain.\n\n**Examples:**\n- SQL: MySQL, PostgreSQL, Oracle.\n- NoSQL: MongoDB, Redis, Cassandra, Neo4j."
+        }
+      ]
+    }
+  ],
+  "quick_revision_full_forms": [
+    {
+      "short_form": "DBMS",
+      "full_form": "Database Management System"
+    },
+    {
+      "short_form": "RDBMS",
+      "full_form": "Relational Database Management System"
+    },
+    {
+      "short_form": "SQL",
+      "full_form": "Structured Query Language"
+    },
+    {
+      "short_form": "DDL",
+      "full_form": "Data Definition Language"
+    },
+    {
+      "short_form": "DML",
+      "full_form": "Data Manipulation Language"
+    },
+    {
+      "short_form": "DQL",
+      "full_form": "Data Query Language"
+    },
+    {
+      "short_form": "DCL",
+      "full_form": "Data Control Language"
+    },
+    {
+      "short_form": "TCL",
+      "full_form": "Transaction Control Language"
+    },
+    {
+      "short_form": "ACID",
+      "full_form": "Atomicity, Consistency, Isolation, Durability"
+    },
+    {
+      "short_form": "1NF",
+      "full_form": "First Normal Form"
+    },
+    {
+      "short_form": "2NF",
+      "full_form": "Second Normal Form"
+    },
+    {
+      "short_form": "3NF",
+      "full_form": "Third Normal Form"
+    },
+    {
+      "short_form": "BCNF",
+      "full_form": "Boyce-Codd Normal Form"
+    },
+    {
+      "short_form": "PK",
+      "full_form": "Primary Key"
+    },
+    {
+      "short_form": "FK",
+      "full_form": "Foreign Key"
+    },
+    {
+      "short_form": "ER",
+      "full_form": "Entity Relationship"
+    },
+    {
+      "short_form": "CRUD",
+      "full_form": "Create, Read, Update, Delete"
+    },
+    {
+      "short_form": "MVCC",
+      "full_form": "Multi-Version Concurrency Control"
+    }
+  ],
+  "most_important_dbms_topics_for_fresher_interviews": [
+    "DBMS vs RDBMS.",
+    "Primary Key vs Foreign Key.",
+    "Candidate Key vs Super Key.",
+    "Primary Key vs Unique Key.",
+    "DDL, DML, DQL, DCL and TCL.",
+    "DELETE vs DROP vs TRUNCATE.",
+    "WHERE vs HAVING.",
+    "GROUP BY vs ORDER BY.",
+    "SQL Constraints.",
+    "UNION vs UNION ALL.",
+    "INNER JOIN, LEFT JOIN, RIGHT JOIN and FULL OUTER JOIN.",
+    "Normalization – 1NF, 2NF, 3NF and BCNF.",
+    "ACID Properties.",
+    "COMMIT vs ROLLBACK.",
+    "Indexing.",
+    "View vs Stored Procedure vs Trigger.",
+    "SQL vs NoSQL."
+  ],
+  "interview_tip": "DBMS mein Keys, SQL Commands, Joins, Normalization aur ACID Properties specially strong karna. In topics par interviewer definitions ke saath SQL examples aur difference-based questions bhi pooch sakta hai."
+}

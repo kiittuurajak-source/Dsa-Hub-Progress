@@ -1,0 +1,244 @@
+{
+  "title": "HR Interview - 30 Important Questions & Answers",
+  "subtitle": "For Freshers (English + Hinglish)",
+  "total_questions": 30,
+  "questions": [
+    {
+      "id": 1,
+      "category": "Introduction & Personal Questions",
+      "question": "Tell me about yourself.",
+      "english": "Good morning, sir/mam.\n\nMy name is [Your Name]. I am currently pursuing my [Degree] in Computer Science from [College Name].\n\nI have a basic understanding of programming languages like JavaScript and Python, along with HTML, CSS, React, and SQL.\n\nI am also learning Data Structures and Algorithms to improve my problem-solving skills. I have worked on academic and personal projects that helped me understand practical development.\n\nI am a quick learner, dedicated, and always interested in learning new technologies. My goal is to start my career in a company where I can improve my technical skills and contribute to real-world projects.\n\nThank you.",
+      "hinglish": "Good morning, sir/mam.\n\nMera naam [Your Name] hai. Main currently [College Name] se Computer Science mein [Degree] pursue kar raha hoon.\n\nMujhe JavaScript aur Python jaisi programming languages ki basic knowledge hai. Iske alawa HTML, CSS, React aur SQL par bhi kaam kiya hai.\n\nMain apni problem-solving skills improve karne ke liye Data Structures and Algorithms bhi learn kar raha hoon.\n\nMaine kuch academic aur personal projects par kaam kiya hai, jisse mujhe practical development samajhne ka experience mila hai.\n\nMain ek quick learner hoon aur new technologies seekhne mein interested rehta hoon. Mera goal ek achhi company se apna career start karna, technical skills improve karna aur real-world projects mein contribute karna hai."
+    },
+    {
+      "id": 2,
+      "category": "Introduction & Personal Questions",
+      "question": "Can you introduce yourself briefly?",
+      "english": "I am [Your Name], a Computer Science student with an interest in software development and technology. I have basic knowledge of programming, web development and databases. I enjoy solving problems, learning new concepts and working on practical projects. I am looking for an opportunity to start my professional career and grow as a software developer.",
+      "hinglish": "Mera naam [Your Name] hai. Main Computer Science ka student hoon aur mujhe software development aur technology mein interest hai.\n\nMujhe programming, web development aur databases ki basic knowledge hai. Mujhe problems solve karna, new concepts seekhna aur practical projects par work karna pasand hai.\n\nMain apna professional career start karne aur ek achha software developer banne ke liye opportunity find kar raha hoon."
+    },
+    {
+      "id": 3,
+      "category": "Introduction & Personal Questions",
+      "question": "Tell me about your educational background.",
+      "english": "I have completed my schooling from [School Name]. Currently, I am pursuing my [Degree Name] in Computer Science from [College Name].\n\nDuring my education, I developed an interest in programming, software development and database management. I am continuously improving my technical knowledge through practice, online learning and projects.",
+      "hinglish": "Maine apni schooling [School Name] se complete ki hai. Currently, main [College Name] se Computer Science mein [Degree Name] pursue kar raha hoon.\n\nApni studies ke during mujhe programming, software development aur database management mein interest develop hua. Main regular practice, online learning aur projects ke through apni technical knowledge improve kar raha hoon."
+    },
+    {
+      "id": 4,
+      "category": "Introduction & Personal Questions",
+      "question": "What are your strengths?",
+      "english": "My main strengths are:\n1. I am a quick learner.\n2. I have good problem-solving skills.\n3. I am dedicated and responsible towards my work.\n4. I am adaptable and open to learning new technologies.\n5. I try to remain calm and focused while solving problems.",
+      "hinglish": "Meri main strengths hain:\n1. Main new things jaldi seekh leta hoon.\n2. Meri problem-solving skills achhi hain.\n3. Main apne work ke liye dedicated aur responsible hoon.\n4. Main new technologies seekhne ke liye adaptable hoon.\n5. Main problems solve karte time calm aur focused rehne ki koshish karta hoon."
+    },
+    {
+      "id": 5,
+      "category": "Introduction & Personal Questions",
+      "question": "What are your weaknesses?",
+      "english": "One of my weaknesses is that sometimes I spend too much time trying to make my work perfect. However, I am working on improving my time management and prioritizing important tasks so that I can maintain a balance between quality and deadlines.",
+      "hinglish": "Meri ek weakness ye hai ki kabhi-kabhi main kisi task ko perfect banane ke chakkar mein us par zyada time spend kar deta hoon.\n\nLekin ab main apni time management aur task prioritization improve kar raha hoon, taaki quality ke saath deadlines bhi maintain kar sakoon."
+    },
+    {
+      "id": 6,
+      "category": "Introduction & Personal Questions",
+      "question": "How would you describe yourself in three words?",
+      "english": "I would describe myself in three words:\n1. Curious - I always like learning new things.\n2. Dedicated - I take responsibility for my work.\n3. Adaptable - I can adjust to new situations and technologies.",
+      "hinglish": "Main apne aap ko 3 words mein describe karunga:\n1. Curious: Mujhe new things seekhna pasand hai.\n2. Dedicated: Main apne kaam ke liye dedicated rehta hoon.\n3. Adaptable: Main new situations aur technologies ke according adjust kar sakta hoon."
+    },
+    {
+      "id": 7,
+      "category": "Introduction & Personal Questions",
+      "question": "What are your hobbies and interests?",
+      "english": "My hobbies include learning new technologies, exploring software development tools, solving programming problems and working on personal projects.\n\nApart from that, I also enjoy listening to music and spending time with my friends and family.",
+      "hinglish": "Mere hobbies mein new technologies seekhna, software development tools explore karna, programming problems solve karna aur personal projects par work karna include hai.\n\nIske alawa mujhe music sunna aur friends aur family ke saath time spend karna bhi pasand hai."
+    },
+    {
+      "id": 8,
+      "category": "Introduction & Personal Questions",
+      "question": "Tell me something that is not mentioned in your resume.",
+      "english": "One thing that is not fully reflected in my resume is my curiosity to understand how things work internally.\n\nWhenever I learn a new technology, I don't just focus on using it. I also try to understand its working and practical applications.\n\nI believe this habit helps me become a better learner and developer.",
+      "hinglish": "Ek cheez jo mere resume mein completely mention nahi hai, wo meri curiosity hai ki koi technology internally kaise work karti hai.\n\nJab bhi main koi new technology seekhta hoon, toh sirf use karne par focus nahi karta, balki ye bhi samajhne ki koshish karta hoon ki wo internally kaise work karti hai aur practically kahan use hoti hai.\n\nMujhe lagta hai ye habit mujhe better learner aur developer banne mein help karti hai."
+    },
+    {
+      "id": 9,
+      "category": "Career & Company Related Questions",
+      "question": "Why do you want to join our company?",
+      "english": "I want to join your company because it would provide me with an opportunity to start my professional career, work on real-world projects and learn from experienced professionals.\n\nI believe this environment will help me improve my technical skills, understand industry practices and contribute to the company's goals.",
+      "hinglish": "Main aapki company join karna chahta hoon kyunki yahan mujhe apna professional career start karne, real-world projects par work karne aur experienced professionals se seekhne ka opportunity milega.\n\nMujhe lagta hai ki ye environment meri technical skills aur industry knowledge improve karne ke liye helpful hoga, aur main bhi company ke growth mein contribute kar paunga."
+    },
+    {
+      "id": 10,
+      "category": "Career & Company Related Questions",
+      "question": "Why should we hire you?",
+      "english": "As a fresher, I may not have professional industry experience, but I have a strong willingness to learn and improve.\n\nI have a basic understanding of programming and software development concepts. I am dedicated, adaptable and comfortable taking responsibility for my work.\n\nI am ready to learn new technologies, work with a team and give my best to the assigned tasks.",
+      "hinglish": "As a fresher, mere paas professional industry experience nahi hai, lekin mere andar learn karne aur improve karne ki strong willingness hai.\n\nMujhe programming aur software development concepts ki basic understanding hai. Main dedicated, adaptable hoon aur apne work ki responsibility lena pasand karta hoon.\n\nMain new technologies seekhne, team ke saath work karne aur assigned tasks ko apna best dene ke liye ready hoon."
+    },
+    {
+      "id": 11,
+      "category": "Career & Company Related Questions",
+      "question": "Why did you choose Computer Science / IT?",
+      "english": "I chose Computer Science because I have always been interested in technology and understanding how software and applications work.\n\nI enjoy logical thinking, solving problems and creating things using code.\n\nComputer Science provides opportunities to learn continuously and build solutions that can solve real-world problems.",
+      "hinglish": "Maine Computer Science isliye choose ki kyunki mujhe technology aur software applications kaise work karti hain, ye samajhne mein interest hai.\n\nMujhe logical thinking, problems solve karna aur code ki help se kuch create karna pasand hai.\n\nComputer Science mein continuously new things seekhne aur real-world problems ke solutions build karne ke bahut opportunities hain."
+    },
+    {
+      "id": 12,
+      "category": "Career & Company Related Questions",
+      "question": "What are your short-term and long-term career goals?",
+      "english": "My short-term goal is to start my career in a good organization, improve my technical skills, gain practical experience and become a reliable team member.\n\nMy long-term goal is to become a skilled software developer, take ownership of important projects and grow into a role with greater technical and professional responsibilities.",
+      "hinglish": "Mera short-term goal ek achhi organization mein apna career start karna, technical skills improve karna, practical experience gain karna aur ek reliable team member banna hai.\n\nMera long-term goal ek skilled software developer banna, important projects ki responsibility lena aur professionally grow karna hai."
+    },
+    {
+      "id": 13,
+      "category": "Career & Company Related Questions",
+      "question": "Where do you see yourself in 5 years?",
+      "english": "In the next five years, I see myself as a skilled and confident software professional with strong technical knowledge and practical industry experience.\n\nI would like to take responsibility for important projects, contribute to the team and continuously learn new technologies.",
+      "hinglish": "Agle 5 years mein main apne aap ko ek skilled aur confident software professional ke roop mein dekhta hoon, jiske paas strong technical knowledge aur practical industry experience ho.\n\nMain important projects ki responsibility lena, team mein contribute karna aur new technologies continuously seekhna chahta hoon."
+    },
+    {
+      "id": 14,
+      "category": "Career & Company Related Questions",
+      "question": "What do you know about our company?",
+      "english": "From my research, I understand that your company works in the [Company's Industry/Domain] and provides [Products/Services].\n\nI also learned about your company's work culture and focus on delivering solutions to clients.\n\nI am interested in joining because the company's domain aligns with my career interests and provides an opportunity to learn and grow.",
+      "hinglish": "Maine aapki company ke baare mein research ki hai. Mujhe pata chala ki aapki company [Industry/Domain] mein work karti hai aur [Products/Services] provide karti hai.\n\nMaine company ke work culture aur clients ko solutions provide karne ke approach ke baare mein bhi jaana hai.\n\nMujhe lagta hai ki company ka domain mere career interest ke saath align karta hai aur yahan mujhe learn aur grow karne ka achha opportunity milega."
+    },
+    {
+      "id": 15,
+      "category": "Career & Company Related Questions",
+      "question": "Why should we select you over other candidates?",
+      "english": "I believe every candidate has different strengths. What I can offer is my dedication, willingness to learn, problem-solving approach and positive attitude towards work.\n\nI may be a fresher, but I am ready to put in consistent effort, accept feedback and improve myself according to the company's requirements.",
+      "hinglish": "Mera maanna hai ki har candidate ki apni strengths hoti hain.\n\nMain apni dedication, learning attitude, problem-solving approach aur positive attitude offer kar sakta hoon.\n\nMain fresher hoon, lekin consistent effort karne, feedback accept karne aur company ki requirements ke according khud ko improve karne ke liye ready hoon."
+    },
+    {
+      "id": 16,
+      "category": "Behavioural Questions",
+      "question": "Tell me about a challenge you faced and how you solved it.",
+      "english": "While working on a web development project, I faced a challenge while integrating the frontend with the backend.\n\nInitially, the API was not returning the expected response. Instead of changing things randomly, I checked the API route, request data and response handling step by step.\n\nAfter identifying the issue, I corrected the implementation and tested it again.\n\nThis experience taught me the importance of debugging, patience and solving problems systematically.",
+      "hinglish": "Ek web development project par work karte time mujhe frontend aur backend integration mein problem face karni padi.\n\nInitially API expected response return nahi kar rahi thi. Maine randomly changes karne ke bajaye API route, request data aur response handling ko step by step check kiya.\n\nIssue identify karne ke baad maine implementation correct ki aur dobara test kiya.\n\nIs experience se mujhe debugging, patience aur systematic problem-solving ki importance samajh aayi."
+    },
+    {
+      "id": 17,
+      "category": "Behavioural Questions",
+      "question": "Have you ever worked in a team?",
+      "english": "Yes, I have worked with others during academic activities and project-related work.\n\nI believe teamwork is important because different people bring different ideas and skills.\n\nI try to communicate clearly, listen to others, complete my responsibilities and support team members whenever required.",
+      "hinglish": "Yes, maine academic activities aur project-related work mein doosre students ke saath work kiya hai.\n\nMera maanna hai ki teamwork important hota hai kyunki different people different ideas aur skills lekar aate hain.\n\nMain clearly communicate karne, doosron ki baat sunne, apni responsibility complete karne aur zaroorat padne par team members ko support karne ki koshish karta hoon."
+    },
+    {
+      "id": 18,
+      "category": "Behavioural Questions",
+      "question": "How do you handle pressure and deadlines?",
+      "english": "I handle pressure by staying calm and organizing my tasks according to their priorities.\n\nI first understand the requirements, divide bigger tasks into smaller steps and focus on completing the most important tasks first.\n\nI also keep track of deadlines and communicate early if I face any difficulty.",
+      "hinglish": "Main pressure handle karne ke liye calm rehta hoon aur apne tasks ko priorities ke according organize karta hoon.\n\nSabse pehle requirements samajhta hoon, bade tasks ko small steps mein divide karta hoon aur important tasks ko pehle complete karne par focus karta hoon.\n\nMain deadlines ka bhi dhyan rakhta hoon aur koi problem aane par time par communicate karta hoon."
+    },
+    {
+      "id": 19,
+      "category": "Behavioural Questions",
+      "question": "How do you handle criticism?",
+      "english": "I take criticism positively because I believe feedback helps me identify my mistakes and improve my performance.\n\nInstead of taking it personally, I try to understand the feedback, work on the areas that need improvement and avoid repeating the same mistakes.",
+      "hinglish": "Main criticism ko positively leta hoon kyunki feedback se mujhe apni mistakes identify karne aur performance improve karne mein help milti hai.\n\nMain feedback ko personally lene ke bajaye samajhne ki koshish karta hoon aur jin areas mein improvement ki requirement hoti hai, un par work karta hoon."
+    },
+    {
+      "id": 20,
+      "category": "Behavioural Questions",
+      "question": "Tell me about a mistake you made and what you learned from it.",
+      "english": "During one of my learning projects, I sometimes started implementing features without fully understanding the requirements.\n\nThis resulted in unnecessary changes and rework.\n\nI learned that understanding the requirements and planning the approach before writing code saves time and reduces mistakes.\n\nSince then, I try to understand the problem properly before starting implementation.",
+      "hinglish": "Apne ek learning project ke during maine kabhi-kabhi requirements properly samjhe bina features implement karna start kar diya tha.\n\nIski wajah se unnecessary changes aur rework karna pada.\n\nMaine seekha ki coding start karne se pehle requirements aur approach samajhna bahut important hota hai.\n\nAb main implementation start karne se pehle problem ko properly understand karne ki koshish karta hoon."
+    },
+    {
+      "id": 21,
+      "category": "Behavioural Questions",
+      "question": "How do you handle conflicts with team members?",
+      "english": "I handle conflicts by listening to the other person's point of view and trying to understand the actual reason behind the disagreement.\n\nI prefer discussing the issue calmly and focusing on the project goal rather than personal opinions.\n\nIf required, I am open to taking guidance from a senior or team leader.",
+      "hinglish": "Main conflicts handle karne ke liye sabse pehle doosre person ka point of view sunta hoon aur disagreement ka actual reason samajhne ki koshish karta hoon.\n\nMain personal opinions ke bajaye project ke goal par focus karta hoon aur calmly discussion karke solution find karna prefer karta hoon.\n\nZaroorat padne par senior ya team leader ki guidance bhi leta hoon."
+    },
+    {
+      "id": 22,
+      "category": "Behavioural Questions",
+      "question": "Are you comfortable learning new technologies?",
+      "english": "Yes, absolutely. Technology changes continuously, so learning new technologies is an important part of software development.\n\nI enjoy exploring new tools, frameworks and concepts. I am comfortable learning according to project requirements and applying that knowledge practically.",
+      "hinglish": "Yes, absolutely. Technology continuously change hoti rehti hai, isliye new technologies seekhna software development ka important part hai.\n\nMujhe new tools, frameworks aur concepts explore karna pasand hai. Main project requirements ke according new technologies seekhne aur unhe practically apply karne ke liye comfortable hoon."
+    },
+    {
+      "id": 23,
+      "category": "Job & Work Related Questions",
+      "question": "Are you comfortable working from the office?",
+      "english": "Yes, I am comfortable working from the office. I believe office work provides good opportunities for collaboration, communication and learning directly from experienced team members.",
+      "hinglish": "Yes, main office se work karne mein comfortable hoon. Mujhe lagta hai office environment mein team ke saath collaboration, communication aur experienced professionals se directly seekhne ka achha opportunity milta hai."
+    },
+    {
+      "id": 24,
+      "category": "Job & Work Related Questions",
+      "question": "Are you willing to relocate?",
+      "english": "Yes, I am open to relocation if the job role and career opportunity are suitable. I believe working in a new location can also help me gain new experiences and become more independent.",
+      "hinglish": "Yes, agar job role aur career opportunity achhi hai toh main relocate karne ke liye open hoon.\n\nMujhe lagta hai new location par work karne se new experiences milenge aur main more independent ban sakunga."
+    },
+    {
+      "id": 25,
+      "category": "Job & Work Related Questions",
+      "question": "Are you comfortable working in a team?",
+      "english": "Yes, I am comfortable working in a team. I believe teamwork improves productivity, encourages knowledge sharing and helps achieve goals more effectively.\n\nI am willing to share ideas, listen to others and take responsibility for my assigned work.",
+      "hinglish": "Yes, main team mein work karne ke liye comfortable hoon.\n\nMera maanna hai teamwork se productivity improve hoti hai, knowledge share hoti hai aur goals achieve karna easy hota hai.\n\nMain apne ideas share karne, doosron ki baat sunne aur assigned work ki responsibility lene ke liye ready hoon."
+    },
+    {
+      "id": 26,
+      "category": "Job & Work Related Questions",
+      "question": "Are you comfortable with flexible working hours?",
+      "english": "Yes, I am comfortable with flexible working hours as long as the work requirements and expectations are clearly communicated.\n\nI understand that sometimes project deadlines may require additional time and I am willing to cooperate when necessary.",
+      "hinglish": "Yes, main flexible working hours ke liye comfortable hoon, agar work requirements aur expectations clearly communicate ki jati hain.\n\nMain samajhta hoon ki kabhi-kabhi project deadlines ki wajah se additional time dena pad sakta hai aur zaroorat padne par main cooperate karne ke liye ready hoon."
+    },
+    {
+      "id": 27,
+      "category": "Job & Work Related Questions",
+      "question": "When can you join our company?",
+      "english": "I can join after completing my current academic commitments and the required joining formalities.\n\nMy expected availability is [Mention Your Joining Date].",
+      "hinglish": "Main apni current academic commitments aur required joining formalities complete karne ke baad company join kar sakta hoon.\n\nMeri expected availability [Joining Date] hai."
+    },
+    {
+      "id": 28,
+      "category": "Salary & Final Questions",
+      "question": "What are your salary expectations?",
+      "english": "As a fresher, my main priority is to get a good learning opportunity and start my professional career.\n\nI am open to the salary offered according to the company's standards, job role and responsibilities. I would also appreciate a fair compensation package based on my skills and the company's policies.",
+      "hinglish": "As a fresher, meri main priority ek achhi learning opportunity gain karna aur apna professional career start karna hai.\n\nMain company ke standards, job role aur responsibilities ke according offered salary ke liye open hoon.\n\nMain apni skills aur company policies ke according fair compensation expect karta hoon."
+    },
+    {
+      "id": 29,
+      "category": "Salary & Final Questions",
+      "question": "Do you have any questions for us?",
+      "english": "Yes, thank you. I would like to ask a few questions:\n1. What technologies and tools will I be working with in this role?\n2. What will be the main responsibilities of a fresher in this position?\n3. Will there be any training or mentorship opportunities for new employees?\n4. What does the learning and growth path look like for this role?",
+      "hinglish": "Yes, thank you. Main kuch questions poochna chahta hoon:\n1. Is role mein mujhe kaunsi technologies aur tools par work karna hoga?\n2. Is position mein fresher ki main responsibilities kya hongi?\n3. Kya new employees ke liye training ya mentorship opportunities hongi?\n4. Is role mein learning aur career growth ka path kaisa rahega?"
+    },
+    {
+      "id": 30,
+      "category": "Salary & Final Questions",
+      "question": "Is there anything else you would like to tell us?",
+      "english": "Thank you for giving me this opportunity.\n\nI would just like to say that I am genuinely interested in this opportunity. As a fresher, I am eager to learn, improve my skills and contribute to the organization.\n\nI may not know everything at this stage, but I am ready to work hard, take feedback positively and give my best to the team.\n\nThank you for your time.",
+      "hinglish": "Thank you mujhe ye opportunity dene ke liye.\n\nMain bas itna kehna chahta hoon ki main is opportunity ko lekar genuinely interested hoon.\n\nAs a fresher, main new things seekhne, apni skills improve karne aur organization mein contribute karne ke liye excited hoon.\n\nHo sakta hai abhi mujhe har cheez ki knowledge na ho, lekin main hard work karne, feedback accept karne aur team ko apna best dene ke liye ready hoon.\n\nThank you for your time."
+    }
+  ],
+  "most_important_15_questions": [
+    "Tell me about yourself.",
+    "What are your strengths?",
+    "What are your weaknesses?",
+    "Why do you want to join our company?",
+    "Why should we hire you?",
+    "Why did you choose Computer Science?",
+    "What are your short-term and long-term goals?",
+    "Where do you see yourself in 5 years?",
+    "What do you know about our company?",
+    "Tell me about a challenge you faced.",
+    "Have you ever worked in a team?",
+    "How do you handle pressure?",
+    "Are you willing to relocate?",
+    "What are your salary expectations?",
+    "Do you have any questions for us?"
+  ],
+  "important_interview_tips": [
+    "Introduction ko 45-60 seconds mein complete karne ki practice karo.",
+    "Answers ko word-to-word memorize mat karo; concepts samajhkar naturally bolo.",
+    "Company ke interview se pehle uski website, services aur products research karo.",
+    "Strengths aur weaknesses ke saath real examples ready rakho.",
+    "Kisi skill ko resume mein mention kiya hai toh uske basic questions ke answers zaroor prepare karo.",
+    "Salary ke question par immediately random amount mat bolo.",
+    "Interviewer ki baat dhyan se suno aur answer confidently do."
+  ],
+  "remember": "Fresher interview mein interviewer sirf technical knowledge nahi, balki communication, learning attitude, confidence aur problem-solving approach bhi check karta hai."
+}

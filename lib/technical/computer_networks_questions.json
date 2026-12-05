@@ -1,0 +1,398 @@
+{
+  "title": "COMPUTER NETWORKS – 50 IMPORTANT INTERVIEW QUESTIONS & ANSWERS",
+  "sections": [
+    {
+      "section_id": 1,
+      "section_title": "COMPUTER NETWORK BASICS",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What is a Computer Network?",
+          "english": "A computer network is a group of two or more computers or devices connected to each other to share data, information, and resources such as files, printers, and internet connections.",
+          "hinglish": "Computer Network do ya do se zyada computers ya devices ka group hota hai, jo aapas mein connected hote hain. Iska use data, files, printers aur internet connection share karne ke liye hota hai."
+        },
+        {
+          "id": 2,
+          "question": "What are LAN, MAN and WAN?",
+          "english": "1. **LAN (Local Area Network):** Connects devices within a small geographical area, such as a home, office, or college.\n2. **MAN (Metropolitan Area Network):** Connects multiple LANs across a city or a large campus.\n3. **WAN (Wide Area Network):** Connects networks over large geographical areas, such as countries or continents. The Internet is the biggest example of a WAN.",
+          "hinglish": "1. **LAN:** Chhote area ka network hota hai, jaise home, office ya college.\n2. **MAN:** Ek city ya bade campus ke multiple networks ko connect karta hai.\n3. **WAN:** Bahut bade geographical area, jaise different cities ya countries ko connect karta hai. Internet iska example hai."
+        },
+        {
+          "id": 3,
+          "question": "What is Network Topology? Explain its types.",
+          "english": "Network Topology refers to the physical or logical arrangement of devices and connections in a network.\n\nIts main types are:\n\n1. **Bus Topology:** All devices are connected to a single main cable.\n2. **Star Topology:** All devices are connected to a central hub or switch.\n3. **Ring Topology:** Devices are connected in a circular structure.\n4. **Mesh Topology:** Devices are connected through multiple paths.\n5. **Tree Topology:** A hierarchical structure that combines multiple star networks.\n6. **Hybrid Topology:** A combination of two or more topologies.",
+          "hinglish": "Network Topology ka matlab hota hai network mein computers aur devices kis arrangement mein connected hain.\n\nIske main types hain:\n\n1. **Bus:** Sabhi devices ek main cable se connected hote hain.\n2. **Star:** Sabhi devices ek central switch ya hub se connected hote hain.\n3. **Ring:** Devices circular shape mein connected hote hain.\n4. **Mesh:** Devices ke beech multiple connections ya paths hote hain.\n5. **Tree:** Hierarchical structure hota hai, jisme multiple star networks combine hote hain.\n6. **Hybrid:** Do ya do se zyada topologies ka combination hota hai."
+        },
+        {
+          "id": 4,
+          "question": "Difference between Hub, Switch and Router.",
+          "english": "| Hub | Switch | Router |\n|---|---|---|\n| Works at the Physical Layer (Layer 1). | Works mainly at the Data Link Layer (Layer 2). | Works at the Network Layer (Layer 3). |\n| Sends data to all connected devices. | Sends data to the intended device using a MAC address. | Forwards packets between different networks using IP addresses. |\n| Does not learn MAC addresses. | Maintains a MAC address table. | Maintains a routing table. |\n| Less efficient. | More efficient than a hub. | Connects different networks. |",
+          "hinglish": "- **Hub:** Data receive karke sabhi connected devices ko bhej deta hai.\n- **Switch:** MAC Address ki help se data correct device tak bhejta hai.\n- **Router:** IP Address ki help se different networks ko connect karta hai aur data ko sahi network tak forward karta hai."
+        },
+        {
+          "id": 5,
+          "question": "What is the difference between Internet, Intranet and Extranet?",
+          "english": "1. **Internet:** A global public network accessible to everyone with an internet connection.\n2. **Intranet:** A private network used within an organization for internal communication and information sharing.\n3. **Extranet:** A private network that allows authorized external users, such as customers or business partners, to access selected organizational resources.",
+          "hinglish": "1. **Internet:** Public global network hai, jise internet connection ke through koi bhi access kar sakta hai.\n2. **Intranet:** Organization ka private network hota hai, jo employees ke internal use ke liye hota hai.\n3. **Extranet:** Private network hota hai, jisme authorized external users, jaise customers ya business partners ko limited access diya jata hai."
+        }
+      ]
+    },
+    {
+      "section_id": 2,
+      "section_title": "OSI & TCP/IP MODEL",
+      "questions": [
+        {
+          "id": 6,
+          "question": "What is the OSI Model?",
+          "english": "OSI stands for Open Systems Interconnection. It is a conceptual model developed by ISO to explain how data is transmitted between devices over a network. It consists of seven layers.",
+          "hinglish": "OSI ka full form Open Systems Interconnection hai. Ye ek reference model hai jo explain karta hai ki network mein data ek device se doosre device tak kaise travel karta hai. Ismein total 7 layers hoti hain."
+        },
+        {
+          "id": 7,
+          "question": "Explain all 7 layers of the OSI Model.",
+          "english": "1. **Physical Layer:** Transmits raw bits through cables, signals, and wireless media.\n2. **Data Link Layer:** Handles framing, MAC addressing, and error detection.\n3. **Network Layer:** Handles logical addressing and routing using IP addresses.\n4. **Transport Layer:** Provides end-to-end data delivery using TCP or UDP.\n5. **Session Layer:** Establishes, manages, and terminates communication sessions.\n6. **Presentation Layer:** Handles data translation, encryption, and compression.\n7. **Application Layer:** Provides network services to user applications such as HTTP, FTP, and SMTP.",
+          "hinglish": "1. **Physical Layer:** Data ko 0 aur 1 bits ke form mein cables ya wireless signals se transmit karti hai.\n2. **Data Link Layer:** Frames, MAC Address aur error detection handle karti hai.\n3. **Network Layer:** IP Address aur routing ka kaam karti hai.\n4. **Transport Layer:** TCP aur UDP ke through end-to-end data delivery karti hai.\n5. **Session Layer:** Devices ke beech communication session ko establish, manage aur terminate karti hai.\n6. **Presentation Layer:** Data translation, encryption aur compression ka kaam karti hai.\n7. **Application Layer:** User applications ko network services provide karti hai, jaise HTTP, FTP aur SMTP."
+        },
+        {
+          "id": 8,
+          "question": "What is the TCP/IP Model? Explain its layers.",
+          "english": "TCP/IP stands for Transmission Control Protocol/Internet Protocol. It is a networking model used for communication over the Internet.\n\nIt has four commonly described layers:\n\n1. **Application Layer:** Provides services such as HTTP, DNS, SMTP, and FTP.\n2. **Transport Layer:** Provides end-to-end communication using TCP or UDP.\n3. **Internet Layer:** Handles IP addressing and packet routing.\n4. **Network Access Layer:** Handles transmission over the physical network, including framing and hardware addressing.",
+          "hinglish": "TCP/IP ka full form Transmission Control Protocol/Internet Protocol hai. Ye model Internet par communication ke liye use hota hai.\n\nIski 4 layers hoti hain:\n\n1. **Application Layer:** HTTP, DNS, SMTP jaise protocols provide karti hai.\n2. **Transport Layer:** TCP aur UDP ke through data transfer karti hai.\n3. **Internet Layer:** IP Addressing aur routing handle karti hai.\n4. **Network Access Layer:** Data ko actual network medium, jaise cable ya Wi-Fi, ke through transmit karti hai."
+        },
+        {
+          "id": 9,
+          "question": "Difference between OSI Model and TCP/IP Model.",
+          "english": "| OSI Model | TCP/IP Model |\n|---|---|\n| Has 7 layers. | Commonly has 4 layers. |\n| Developed by ISO. | Developed through DARPA/DoD networking research. |\n| It is a reference model. | It is a practical protocol suite and model. |\n| Session and Presentation are separate layers. | These functions are generally included in the Application Layer. |\n| Transport and Network layers are separate concepts. | Uses Transport and Internet layers. |",
+          "hinglish": "OSI Model mein 7 layers hoti hain, jabki TCP/IP Model mein commonly 4 layers hoti hain. OSI ek reference model hai jo networking concepts samjhane ke liye use hota hai, jabki TCP/IP Internet communication mein practically use hone wala protocol suite hai."
+        },
+        {
+          "id": 10,
+          "question": "What is Encapsulation and Decapsulation?",
+          "english": "- **Encapsulation:** The process of adding headers (and sometimes trailers) to data as it moves down the network layers before transmission.\n- **Decapsulation:** The process of removing and processing those headers and trailers as data moves up the layers at the receiving device.",
+          "hinglish": "- **Encapsulation:** Jab sender data send karta hai, toh har network layer apni required information, jaise header ya trailer, add karti hai.\n- **Decapsulation:** Jab receiver data receive karta hai, toh har layer apni related information remove ya process karti hai aur original data application tak pahunchta hai."
+        },
+        {
+          "id": 11,
+          "question": "What is the function of each OSI layer?",
+          "english": "| Layer | Main Function |\n|---|---|\n| 7. Application | Provides network services to applications. |\n| 6. Presentation | Data translation, encryption and compression. |\n| 5. Session | Session establishment and management. |\n| 4. Transport | End-to-end delivery and reliability. |\n| 3. Network | IP addressing and routing. |\n| 2. Data Link | Framing and MAC addressing. |\n| 1. Physical | Transmission of bits. |",
+          "hinglish": "| Layer | Kaam |\n|---|---|\n| Application | Applications ko network services dena. |\n| Presentation | Data ko translate, encrypt aur compress karna. |\n| Session | Communication session manage karna. |\n| Transport | Reliable ya connectionless data delivery karna. |\n| Network | IP Address aur routing handle karna. |\n| Data Link | Frames aur MAC Address handle karna. |\n| Physical | Bits ko signals ke form mein transmit karna. |"
+        },
+        {
+          "id": 12,
+          "question": "What are Data, Segment, Packet, Frame and Bits?",
+          "english": "These are the data units used at different layers of networking:\n\n1. **Data:** Information handled by the upper layers.\n2. **Segment:** Data unit at the TCP Transport Layer. For UDP, it is called a Datagram.\n3. **Packet:** Data unit at the Network Layer.\n4. **Frame:** Data unit at the Data Link Layer.\n5. **Bits:** Data unit at the Physical Layer, represented as 0s and 1s.",
+          "hinglish": "Jab data network mein travel karta hai, toh different layers par uska naam change hota hai:\n\n1. **Data:** Original information hoti hai.\n2. **Segment:** TCP Transport Layer par data ko segment kaha jata hai. UDP mein ise datagram kehte hain.\n3. **Packet:** Network Layer par data packet kehlata hai.\n4. **Frame:** Data Link Layer par data frame kehlata hai.\n5. **Bits:** Physical Layer par data 0 aur 1 ke form mein transmit hota hai."
+        }
+      ]
+    },
+    {
+      "section_id": 3,
+      "section_title": "IP ADDRESSING & SUBNETTING",
+      "questions": [
+        {
+          "id": 13,
+          "question": "What is an IP Address?",
+          "english": "IP stands for Internet Protocol. An IP Address is a logical address assigned to a device or network interface to identify it and enable communication across IP networks.",
+          "hinglish": "IP ka full form Internet Protocol hai. IP Address ek logical address hota hai jo network mein kisi device ya uske network interface ko identify karne aur communication karne mein help karta hai.\n\nExample: `192.168.1.10`"
+        },
+        {
+          "id": 14,
+          "question": "Difference between IPv4 and IPv6.",
+          "english": "| IPv4 | IPv6 |\n|---|---|\n| 32-bit address. | 128-bit address. |\n| Written in decimal format. | Written in hexadecimal format. |\n| Example: 192.168.1.1 | Example: 2001:db8::1 |\n| Provides about 4.3 billion unique addresses. | Provides a vastly larger address space. |\n| Uses broadcast. | Does not use broadcast; it uses multicast and anycast. |",
+          "hinglish": "IPv4 ek 32-bit addressing system hai, jabki IPv6 128-bit addressing system hai. IPv4 mein addresses limited hain, jabki IPv6 mein bahut zyada addresses available hain. IPv4 decimal format mein aur IPv6 hexadecimal format mein likha jata hai."
+        },
+        {
+          "id": 15,
+          "question": "What is the difference between Public IP and Private IP?",
+          "english": "- **Public IP:** An IP address that is globally unique and used for communication over the Internet. It is generally assigned by an ISP.\n- **Private IP:** An IP address used inside a private network, such as a home or office. It is not directly routable over the public Internet.\n\nPrivate IPv4 ranges:\n- 10.0.0.0 – 10.255.255.255\n- 172.16.0.0 – 172.31.255.255\n- 192.168.0.0 – 192.168.255.255",
+          "hinglish": "- **Public IP:** Ye Internet par communication ke liye use hota hai aur globally routable hota hai.\n- **Private IP:** Ye home, office ya college ke internal network mein use hota hai. Isse directly public Internet par route nahi kiya ja sakta.\n\nExample: `192.168.1.5` ek private IP address hai."
+        },
+        {
+          "id": 16,
+          "question": "What is MAC Address? Difference between MAC and IP Address.",
+          "english": "A MAC Address stands for Media Access Control Address. It is a link-layer hardware address used to identify a network interface on a local network.\n\n| MAC Address | IP Address |\n|---|---|\n| Used at the Data Link Layer. | Used at the Network Layer. |\n| Identifies a network interface on a local link. | Identifies a device/interface logically within an IP network. |\n| Usually assigned by the manufacturer. | Assigned manually or through DHCP. |\n| Commonly 48 bits for Ethernet and Wi-Fi. | IPv4 is 32 bits; IPv6 is 128 bits. |",
+          "hinglish": "MAC Address ek hardware/link-layer address hota hai jo network interface ko local network mein identify karta hai.\n\n- MAC Address Data Link Layer par work karta hai.\n- IP Address Network Layer par work karta hai.\n- MAC Address generally manufacturer assign karta hai.\n- IP Address manually ya DHCP ke through assign ho sakta hai."
+        },
+        {
+          "id": 17,
+          "question": "What is a Subnet Mask?",
+          "english": "A Subnet Mask is used with an IPv4 address to identify which portion represents the network and which portion represents the host.\n\nExample:  \nIP Address: `192.168.1.10`  \nSubnet Mask: `255.255.255.0`\n\nHere, the first three octets represent the network portion and the last octet represents the host portion.",
+          "hinglish": "Subnet Mask ka use IPv4 Address mein network portion aur host portion ko identify karne ke liye hota hai.\n\nExample: `255.255.255.0`\n\nIs example mein first 3 octets network part ko aur last octet host part ko represent karta hai."
+        },
+        {
+          "id": 18,
+          "question": "What is Subnetting and why is it used?",
+          "english": "Subnetting is the process of dividing a large IP network into smaller logical networks called subnets.\n\nIt is used to:\n1. Improve network management.\n2. Reduce unnecessary broadcast traffic.\n3. Use IP addresses efficiently.\n4. Improve network organization and isolation.",
+          "hinglish": "Subnetting ka matlab ek bade network ko chhote-chhote logical networks mein divide karna hota hai.\n\nIska use network management improve karne, unnecessary broadcast traffic kam karne, IP addresses efficiently use karne aur network ko organize karne ke liye hota hai."
+        },
+        {
+          "id": 19,
+          "question": "What are the different classes of IP Addresses?",
+          "english": "In traditional classful IPv4 addressing, there are five classes:\n\n| Class | First Octet Range | Purpose |\n|---|---|---|\n| A | 1–126 | Large networks |\n| B | 128–191 | Medium-sized networks |\n| C | 192–223 | Small networks |\n| D | 224–239 | Multicasting |\n| E | 240–255 | Reserved/experimental |\n\nNote: `127.x.x.x` is reserved for loopback. Modern networks mainly use CIDR rather than traditional classful addressing.",
+          "hinglish": "Traditional IPv4 addressing mein 5 classes hoti hain:\n\n- **Class A:** Bade networks ke liye.\n- **Class B:** Medium-sized networks ke liye.\n- **Class C:** Small networks ke liye.\n- **Class D:** Multicasting ke liye.\n- **Class E:** Experimental ya reserved purposes ke liye.\n\nNote: Aajkal modern networking mein classful addressing ki jagah CIDR use hota hai."
+        }
+      ]
+    },
+    {
+      "section_id": 4,
+      "section_title": "TRANSPORT LAYER",
+      "questions": [
+        {
+          "id": 20,
+          "question": "What is TCP?",
+          "english": "TCP stands for Transmission Control Protocol. It is a connection-oriented and reliable transport-layer protocol. It ensures ordered data delivery and uses acknowledgements and retransmissions to handle lost data.",
+          "hinglish": "TCP ka full form Transmission Control Protocol hai. Ye connection-oriented aur reliable protocol hai. Ye ensure karta hai ki data sahi order mein aur reliably receive ho. Data lost hone par retransmission bhi karta hai."
+        },
+        {
+          "id": 21,
+          "question": "What is UDP?",
+          "english": "UDP stands for User Datagram Protocol. It is a connectionless transport-layer protocol. It sends data without establishing a connection and does not guarantee delivery or ordering.",
+          "hinglish": "UDP ka full form User Datagram Protocol hai. Ye connectionless protocol hai. Ismein data send karne se pehle connection establish nahi hota. Ye delivery ya correct order ki guarantee nahi deta, lekin lightweight hota hai.\n\nExamples: Live streaming, online gaming and voice/video calls."
+        },
+        {
+          "id": 22,
+          "question": "Difference between TCP and UDP.",
+          "english": "| TCP | UDP |\n|---|---|\n| Connection-oriented. | Connectionless. |\n| Reliable delivery. | Delivery is not guaranteed. |\n| Maintains data order. | Does not guarantee data order. |\n| Uses acknowledgements and retransmissions. | Does not provide built-in acknowledgements or retransmissions. |\n| Generally has more overhead. | Generally has less overhead. |\n| Used in web browsing, email and file transfer. | Used in real-time communication, gaming and streaming. |",
+          "hinglish": "- TCP mein pehle connection establish hota hai, UDP mein nahi.\n- TCP reliable delivery provide karta hai, UDP guarantee nahi deta.\n- TCP data ka order maintain karta hai, UDP order guarantee nahi karta.\n- TCP generally zyada overhead use karta hai, jabki UDP lightweight hota hai."
+        },
+        {
+          "id": 23,
+          "question": "What is Three-Way Handshake?",
+          "english": "A Three-Way Handshake is the process TCP uses to establish a connection between a client and a server.\n\nIt has three steps:\n\n1. **SYN:** Client sends a SYN packet to the server.\n2. **SYN-ACK:** Server responds with a SYN-ACK packet.\n3. **ACK:** Client sends an ACK packet.\n\nAfter these three steps, the TCP connection is established.",
+          "hinglish": "Three-Way Handshake TCP connection establish karne ka process hai.\n\nIsmein 3 steps hote hain:\n\n1. **SYN:** Client server ko connection request bhejta hai.\n2. **SYN-ACK:** Server request receive karke response bhejta hai.\n3. **ACK:** Client acknowledgement bhejta hai.\n\nIske baad TCP connection establish ho jata hai."
+        },
+        {
+          "id": 24,
+          "question": "What is Four-Way Handshake?",
+          "english": "A Four-Way Handshake is the common TCP connection termination process. It uses FIN and ACK messages to close the connection gracefully.\n\n1. Client sends FIN to request connection termination.\n2. Server sends ACK to acknowledge it.\n3. Server sends FIN when it is ready to close its side.\n4. Client sends ACK to acknowledge the server's FIN.\n\nThe connection is then closed after the required TCP state transitions.",
+          "hinglish": "Four-Way Handshake TCP connection ko properly close karne ka process hai.\n\nIsmein generally 4 steps hote hain:\n\n1. Client FIN message bhejkar connection close karne ki request karta hai.\n2. Server ACK bhejkar request acknowledge karta hai.\n3. Server apni side close karne ke liye FIN bhejta hai.\n4. Client ACK bhejkar usko acknowledge karta hai.\n\nIske baad connection close ho jata hai."
+        },
+        {
+          "id": 25,
+          "question": "What is Flow Control and Congestion Control?",
+          "english": "- **Flow Control:** Prevents a fast sender from overwhelming a slow receiver. TCP commonly uses a receiver-advertised window for this purpose.\n- **Congestion Control:** Prevents too much traffic from overloading the network. TCP adjusts its sending rate based on network conditions.",
+          "hinglish": "- **Flow Control:** Ensure karta hai ki sender itna fast data na bheje ki receiver handle hi na kar paye.\n- **Congestion Control:** Ensure karta hai ki network mein zyada traffic aane ki wajah se network overload na ho."
+        },
+        {
+          "id": 26,
+          "question": "What is a Port Number? Explain common port numbers.",
+          "english": "A Port Number is a logical number used by the Transport Layer to identify a particular application or service running on a device.\n\nSome common port numbers are:\n\n| Port | Protocol/Service |\n|---|---|\n| 20/21 | FTP |\n| 22 | SSH |\n| 23 | Telnet |\n| 25 | SMTP |\n| 53 | DNS |\n| 67/68 | DHCP |\n| 80 | HTTP |\n| 110 | POP3 |\n| 143 | IMAP |\n| 443 | HTTPS |\n| 3306 | MySQL |",
+          "hinglish": "Port Number ek logical number hota hai jo identify karta hai ki device par kaunsi application ya service communication kar rahi hai.\n\nExamples:\n- Port 80 – HTTP\n- Port 443 – HTTPS\n- Port 53 – DNS\n- Port 22 – SSH\n- Port 25 – SMTP\n- Port 3306 – MySQL"
+        }
+      ]
+    },
+    {
+      "section_id": 5,
+      "section_title": "APPLICATION LAYER",
+      "questions": [
+        {
+          "id": 27,
+          "question": "What is HTTP and HTTPS?",
+          "english": "- **HTTP:** Hypertext Transfer Protocol. It is used for communication between web browsers and web servers.\n- **HTTPS:** Hypertext Transfer Protocol Secure. It uses HTTP over TLS to provide encrypted and authenticated communication.",
+          "hinglish": "- **HTTP:** Browser aur web server ke beech data communication ke liye use hota hai.\n- **HTTPS:** HTTP ka secure version hai, jo TLS encryption aur authentication ke through communication ko secure banata hai."
+        },
+        {
+          "id": 28,
+          "question": "Difference between HTTP and HTTPS.",
+          "english": "| HTTP | HTTPS |\n|---|---|\n| Data is not encrypted by HTTP itself. | Data is protected using TLS encryption. |\n| Uses port 80 by default. | Uses port 443 by default. |\n| Does not provide TLS-based server authentication. | Uses TLS certificates for server authentication. |\n| Less secure for sensitive data. | Suitable for secure web communication. |",
+          "hinglish": "HTTP mein data HTTP protocol ke through encrypted nahi hota, jabki HTTPS TLS ka use karke data encrypt karta hai. HTTP ka default port 80 aur HTTPS ka default port 443 hota hai. HTTPS sensitive information ke liye zyada secure hota hai."
+        },
+        {
+          "id": 29,
+          "question": "What is DNS and how does it work?",
+          "english": "DNS stands for Domain Name System. It converts human-readable domain names into IP addresses so that computers can locate servers.\n\nWorking:\n1. User enters a domain name, such as `google.com`.\n2. The browser or operating system checks its DNS cache.\n3. If no result is found, a DNS resolver is contacted.\n4. DNS servers help find the corresponding IP address.\n5. The browser uses that IP address to connect to the server.",
+          "hinglish": "DNS ka full form Domain Name System hai. Ye domain name ko IP Address mein convert karta hai.\n\nExample: `google.com` ko uske corresponding IP Address se resolve karta hai.\n\nWorking:\n1. User browser mein website ka naam enter karta hai.\n2. Browser ya operating system DNS cache check karta hai.\n3. Result nahi milne par DNS resolver se request hoti hai.\n4. DNS system corresponding IP Address find karta hai.\n5. Browser us IP Address ki help se server se connect karta hai."
+        },
+        {
+          "id": 30,
+          "question": "What is DHCP?",
+          "english": "DHCP stands for Dynamic Host Configuration Protocol. It automatically assigns IP addresses and other network configuration information, such as subnet masks, default gateways, and DNS servers, to devices.\n\nDHCP commonly uses the DORA process:\n\n1. Discover\n2. Offer\n3. Request\n4. Acknowledge",
+          "hinglish": "DHCP ka full form Dynamic Host Configuration Protocol hai. Ye automatically devices ko IP Address, Subnet Mask, Default Gateway aur DNS Server ki information assign karta hai.\n\nIska process DORA kehlata hai:\n\n1. **Discover:** Device DHCP server ko search karta hai.\n2. **Offer:** Server IP Address offer karta hai.\n3. **Request:** Device offered IP ko request karta hai.\n4. **Acknowledge:** Server IP assignment confirm karta hai."
+        },
+        {
+          "id": 31,
+          "question": "Difference between SMTP, POP3 and IMAP.",
+          "english": "| Protocol | Purpose |\n|---|---|\n| SMTP | Used for sending emails. |\n| POP3 | Used for receiving or downloading emails, often to a local device. |\n| IMAP | Used for accessing and synchronizing emails across multiple devices. |",
+          "hinglish": "- **SMTP:** Email send karne ke liye use hota hai.\n- **POP3:** Email receive aur download karne ke liye use hota hai.\n- **IMAP:** Emails ko server ke saath synchronize karta hai, jisse multiple devices par emails access kar sakte hain."
+        },
+        {
+          "id": 32,
+          "question": "What are HTTP Status Codes (200, 404, 500)?",
+          "english": "HTTP Status Codes are numerical codes sent by a server to indicate the result of an HTTP request.\n\nCommon examples:\n\n1. **200 OK:** Request was successful.\n2. **201 Created:** A resource was successfully created.\n3. **301 Moved Permanently:** The resource has moved to a new URL permanently.\n4. **400 Bad Request:** The request contains invalid information.\n5. **401 Unauthorized:** Authentication is required or has failed.\n6. **403 Forbidden:** The server refuses access.\n7. **404 Not Found:** The requested resource was not found.\n8. **500 Internal Server Error:** An unexpected server-side error occurred.\n9. **503 Service Unavailable:** The server is temporarily unable to handle the request.",
+          "hinglish": "HTTP Status Codes server ke response codes hote hain, jo batate hain ki request successful hui ya usmein koi error aaya.\n\n- **200:** Request successful hai.\n- **201:** Resource create ho gaya.\n- **301:** Resource permanently kisi doosre URL par move ho gaya.\n- **400:** Request galat hai.\n- **401:** Authentication required hai ya fail hui hai.\n- **403:** Access allowed nahi hai.\n- **404:** Requested page ya resource nahi mila.\n- **500:** Server mein internal error hai.\n- **503:** Server temporarily available nahi hai."
+        }
+      ]
+    },
+    {
+      "section_id": 6,
+      "section_title": "NETWORK DEVICES",
+      "questions": [
+        {
+          "id": 33,
+          "question": "What is a Hub?",
+          "english": "A Hub is a basic networking device that connects multiple computers in a network. It works at the Physical Layer (Layer 1) and broadcasts incoming data to all connected ports.",
+          "hinglish": "Hub ek basic networking device hai jo multiple computers ko connect karta hai. Ye OSI Model ki Physical Layer par work karta hai aur incoming data sabhi connected devices ko bhej deta hai."
+        },
+        {
+          "id": 34,
+          "question": "What is a Switch?",
+          "english": "A Switch is a networking device that connects multiple devices within a LAN. It learns MAC addresses and forwards Ethernet frames to the appropriate port.",
+          "hinglish": "Switch ek networking device hai jo LAN mein multiple devices ko connect karta hai. Ye MAC Address learn karta hai aur data ko correct device ke port par forward karta hai."
+        },
+        {
+          "id": 35,
+          "question": "What is a Router?",
+          "english": "A Router is a networking device that connects different IP networks and forwards packets using IP addresses and routing tables.",
+          "hinglish": "Router ek networking device hai jo different networks ko connect karta hai. Ye IP Address aur routing table ki help se packets ko correct destination network tak bhejta hai."
+        },
+        {
+          "id": 36,
+          "question": "Difference between Hub, Switch and Router.",
+          "english": "| Feature | Hub | Switch | Router |\n|---|---|---|---|\n| OSI Layer | Layer 1 | Mainly Layer 2 | Layer 3 |\n| Address used | No address learning | MAC Address | IP Address |\n| Main function | Broadcasts signals/data to all ports | Connects devices in a LAN | Connects different networks |\n| Data handling | Does not filter traffic | Forwards frames using MAC table | Routes packets using routing table |",
+          "hinglish": "- Hub sabhi connected devices ko data bhejta hai.\n- Switch MAC Address ke basis par correct device ko data bhejta hai.\n- Router IP Address ke basis par different networks ke beech data forward karta hai."
+        },
+        {
+          "id": 37,
+          "question": "What is a Modem and Gateway?",
+          "english": "- **Modem:** Modulator-Demodulator. It converts signals into a form suitable for transmission over a communication medium and converts received signals back into usable data.\n- **Gateway:** A network node that connects different networks. It can also perform protocol translation when required. A default gateway is usually the router used by a device to reach other networks.",
+          "hinglish": "- **Modem:** Modulator-Demodulator ka short form hai. Ye communication medium ke according signals convert karta hai aur received signals ko usable data mein convert karta hai.\n- **Gateway:** Different networks ko connect karta hai. Home network mein default gateway usually router hota hai, jiske through hum other networks ya Internet access karte hain."
+        }
+      ]
+    },
+    {
+      "section_id": 7,
+      "section_title": "ROUTING & DATA LINK LAYER",
+      "questions": [
+        {
+          "id": 38,
+          "question": "What is Routing?",
+          "english": "Routing is the process of selecting a path and forwarding data packets from a source network to a destination network using routers and routing tables.",
+          "hinglish": "Routing ek process hai jisme router decide karta hai ki data packet ko destination tak pahunchane ke liye kaunsa best path use karna hai. Iske liye router routing table ka use karta hai."
+        },
+        {
+          "id": 39,
+          "question": "Difference between Static and Dynamic Routing.",
+          "english": "| Static Routing | Dynamic Routing |\n|---|---|\n| Routes are manually configured. | Routes are learned and updated automatically using routing protocols. |\n| Does not automatically adapt to network changes. | Can adapt to network changes. |\n| Suitable for small or stable networks. | Suitable for larger or changing networks. |\n| Requires less routing protocol overhead. | Requires additional routing protocol processing. |\n| Example: Manually configured routes. | Examples: OSPF, RIP, EIGRP and BGP. |",
+          "hinglish": "- **Static Routing:** Ismein administrator manually routes configure karta hai. Network change hone par route manually update karna pad sakta hai.\n- **Dynamic Routing:** Ismein routers routing protocols ki help se automatically routes learn aur update karte hain."
+        },
+        {
+          "id": 40,
+          "question": "What is ARP?",
+          "english": "ARP stands for Address Resolution Protocol. It is used in IPv4 networks to find the MAC Address associated with a known local IPv4 address.\n\nWorking:\n1. A device checks its ARP cache.\n2. If the MAC address is not found, it broadcasts an ARP request on the local network.\n3. The device with the matching IP address replies with its MAC address.\n4. The sender stores the mapping in its ARP cache.",
+          "hinglish": "ARP ka full form Address Resolution Protocol hai. Iska use IPv4 network mein IP Address se corresponding MAC Address find karne ke liye hota hai.\n\nWorking:\n1. Device apna ARP cache check karta hai.\n2. MAC Address nahi milne par ARP Request broadcast karta hai.\n3. Jis device ka IP match karta hai, wo apna MAC Address reply karta hai.\n4. Sender us mapping ko ARP cache mein store kar leta hai."
+        },
+        {
+          "id": 41,
+          "question": "What is Error Detection and Error Correction?",
+          "english": "- **Error Detection:** Identifies whether data has been corrupted during transmission.\n- **Error Correction:** Identifies and corrects errors, or helps the receiver recover the original data.\n\nCommon techniques include:\n1. Parity Check\n2. Checksum\n3. CRC (Cyclic Redundancy Check)\n4. Hamming Code",
+          "hinglish": "- **Error Detection:** Ye check karta hai ki transmission ke time data mein koi error aaya hai ya nahi.\n- **Error Correction:** Error ko identify karke correct karne ya original data recover karne mein help karta hai.\n\nExamples: Parity Check, Checksum, CRC aur Hamming Code."
+        },
+        {
+          "id": 42,
+          "question": "What is MAC Address and how does a Switch use it?",
+          "english": "A MAC Address is a link-layer address used to identify a network interface on a local network.\n\nA switch uses MAC addresses in the following way:\n\n1. It learns the source MAC address of incoming frames.\n2. It stores the MAC address along with the incoming port in its MAC address table.\n3. It checks the destination MAC address.\n4. If the destination is known, it forwards the frame through the correct port.\n5. If the destination is unknown, it floods the frame to other ports in the same VLAN, except the incoming port.",
+          "hinglish": "MAC Address ek link-layer address hai jo local network mein device ke network interface ko identify karta hai.\n\nSwitch MAC Address ka use is tarah karta hai:\n\n1. Incoming frame ka source MAC Address check karta hai.\n2. MAC Address aur incoming port ko MAC table mein save karta hai.\n3. Destination MAC Address check karta hai.\n4. Agar destination known hai, toh correct port par frame bhejta hai.\n5. Agar destination unknown hai, toh same VLAN ke baaki relevant ports par frame flood karta hai, incoming port ko chhodkar."
+        }
+      ]
+    },
+    {
+      "section_id": 8,
+      "section_title": "SECURITY & WIRELESS",
+      "questions": [
+        {
+          "id": 43,
+          "question": "What is a Firewall?",
+          "english": "A Firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predefined security rules. It helps protect systems from unauthorized access.",
+          "hinglish": "Firewall ek network security system hai jo incoming aur outgoing network traffic ko monitor aur control karta hai. Ye predefined security rules ke according unauthorized access ko block karne mein help karta hai."
+        },
+        {
+          "id": 44,
+          "question": "What is VPN?",
+          "english": "VPN stands for Virtual Private Network. It creates an encrypted connection, often called a tunnel, over an untrusted network such as the Internet. It helps protect data and provides secure remote access.",
+          "hinglish": "VPN ka full form Virtual Private Network hai. Ye Internet jaise public network par ek encrypted connection ya tunnel create karta hai. Isse data secure rehta hai aur remote network ko safely access kar sakte hain."
+        },
+        {
+          "id": 45,
+          "question": "What is Encryption and Decryption?",
+          "english": "- **Encryption:** The process of converting readable data (plaintext) into an unreadable form (ciphertext) using an encryption method and key.\n- **Decryption:** The process of converting ciphertext back into readable data using the required decryption method and key.",
+          "hinglish": "- **Encryption:** Original readable data ko algorithm aur key ki help se unreadable format mein convert karna.\n- **Decryption:** Encrypted data ko required key aur algorithm ki help se wapas readable format mein convert karna.\n\nExample: Online banking communication uses encryption to help protect sensitive information."
+        },
+        {
+          "id": 46,
+          "question": "What is Wi-Fi? Difference between Wi-Fi and Bluetooth.",
+          "english": "Wi-Fi is a wireless networking technology based on IEEE 802.11 standards. It is commonly used to connect devices to local networks and the Internet.\n\n| Wi-Fi | Bluetooth |\n|---|---|\n| Used for wireless networking and Internet access. | Mainly used for short-range device-to-device communication. |\n| Generally supports higher data rates over a local network. | Generally designed for lower-power, short-range communication. |\n| Commonly connects devices through a wireless access point. | Commonly connects devices directly through pairing. |\n| Used in laptops, phones and smart TVs. | Used in headphones, speakers, keyboards and smartwatches. |",
+          "hinglish": "Wi-Fi ek wireless networking technology hai jo devices ko network aur Internet se connect karti hai.\n\n- **Wi-Fi:** Internet access aur local networking ke liye use hota hai.\n- **Bluetooth:** Short-distance communication ke liye use hota hai, jaise headphones, speakers, keyboard aur smartwatch connect karna."
+        }
+      ]
+    },
+    {
+      "section_id": 9,
+      "section_title": "PRACTICAL & SCENARIO-BASED QUESTIONS",
+      "questions": [
+        {
+          "id": 47,
+          "question": "What happens when you type google.com in a browser?",
+          "english": "When we type `google.com` in a browser, the following steps generally happen:\n\n1. The browser checks its cache for previously stored information.\n2. DNS resolves the domain name into an IP address if needed.\n3. The browser establishes a connection with the server. It commonly uses TCP for HTTPS over HTTP/1.1 or HTTP/2, while HTTP/3 uses QUIC over UDP.\n4. For HTTPS, a TLS secure connection is established.\n5. The browser sends an HTTP request to the server.\n6. The server processes the request and sends an HTTP response.\n7. The browser receives HTML, CSS, JavaScript and other resources.\n8. The browser renders the webpage on the screen.",
+          "hinglish": "Jab hum browser mein `google.com` type karte hain, toh generally ye steps hote hain:\n\n1. Browser sabse pehle cache check karta hai.\n2. DNS domain name ko IP Address mein convert karta hai.\n3. Browser server ke saath connection establish karta hai.\n4. HTTPS hone par TLS secure connection establish hota hai.\n5. Browser server ko HTTP Request bhejta hai.\n6. Server request process karke response send karta hai.\n7. Browser HTML, CSS, JavaScript aur other resources receive karta hai.\n8. Finally browser webpage ko screen par display kar deta hai."
+        },
+        {
+          "id": 48,
+          "question": "What is the use of Ping, ipconfig and tracert commands?",
+          "english": "1. **Ping:** Checks whether a destination is reachable and measures round-trip time using ICMP Echo messages.\n   - Example: `ping google.com`\n\n2. **ipconfig:** Displays Windows network configuration, such as IP address, subnet mask and default gateway.\n   - Example: `ipconfig`\n\n3. **tracert:** Shows the path or hops taken by packets to reach a destination.\n   - Example: `tracert google.com`",
+          "hinglish": "1. **Ping:** Check karta hai ki destination reachable hai ya nahi aur response time kitna hai.\n   - Command: `ping google.com`\n\n2. **ipconfig:** Computer ki network information show karta hai, jaise IP Address, Subnet Mask aur Default Gateway.\n   - Command: `ipconfig`\n\n3. **tracert:** Show karta hai ki data destination tak pahunchne ke liye kin-kin network hops se pass ho raha hai.\n   - Command: `tracert google.com`"
+        },
+        {
+          "id": 49,
+          "question": "What happens when two computers have the same IP Address?",
+          "english": "When two devices on the same network use the same IP address, an IP address conflict occurs.\n\nPossible problems include:\n1. Network connectivity issues.\n2. Unstable communication.\n3. Devices may receive traffic intended for the other device.\n4. One or both devices may show an IP conflict warning.\n\n**Solution:** Assign a unique IP address to each device or use DHCP correctly to avoid duplicate assignments.",
+          "hinglish": "Agar same network mein do computers ka same IP Address ho, toh IP Address Conflict ho jata hai.\n\nIski wajah se:\n1. Internet ya network connection problem aa sakti hai.\n2. Communication unstable ho sakti hai.\n3. Data wrong device tak pahunchne ki problem ho sakti hai.\n4. System IP conflict ka warning show kar sakta hai.\n\n**Solution:** Dono devices ko unique IP Address assign karna chahiye ya DHCP properly configure karna chahiye."
+        },
+        {
+          "id": 50,
+          "question": "How will you troubleshoot if your computer is connected to Wi-Fi but the Internet is not working?",
+          "english": "I would troubleshoot the issue step by step:\n\n1. Check whether other devices connected to the same Wi-Fi have Internet access.\n2. Disconnect and reconnect to Wi-Fi.\n3. Restart the computer and router if necessary.\n4. Run `ipconfig` to check the IP address, subnet mask and default gateway.\n5. Check whether the device has received a valid IP address.\n6. Ping the default gateway to test local network connectivity.\n7. Ping a public IP address, such as `8.8.8.8`, to test external connectivity.\n8. If the public IP works but websites do not open, check DNS using `nslookup google.com`.\n9. Contact the ISP if the issue appears to be with the Internet connection.",
+          "hinglish": "Agar computer Wi-Fi se connected hai lekin Internet work nahi kar raha, toh main step by step troubleshoot karunga:\n\n1. Sabse pehle check karunga ki same Wi-Fi par other devices mein Internet chal raha hai ya nahi.\n2. Wi-Fi disconnect karke dobara connect karunga.\n3. Computer aur router restart karunga.\n4. `ipconfig` command se IP Address, Subnet Mask aur Default Gateway check karunga.\n5. Check karunga ki computer ko valid IP Address mila hai ya nahi.\n6. Default Gateway ko ping karke local network check karunga.\n7. `8.8.8.8` jaise public IP ko ping karke Internet connectivity check karunga.\n8. Agar public IP work kar raha hai lekin websites nahi khul rahi, toh DNS check karunga using `nslookup google.com`.\n9. Agar problem ISP ki taraf se hai, toh Internet Service Provider se contact karunga."
+        }
+      ]
+    }
+  ],
+  "quick_revision_full_forms": [
+    { "short_form": "CN", "full_form": "Computer Network" },
+    { "short_form": "LAN", "full_form": "Local Area Network" },
+    { "short_form": "MAN", "full_form": "Metropolitan Area Network" },
+    { "short_form": "WAN", "full_form": "Wide Area Network" },
+    { "short_form": "OSI", "full_form": "Open Systems Interconnection" },
+    { "short_form": "TCP", "full_form": "Transmission Control Protocol" },
+    { "short_form": "IP", "full_form": "Internet Protocol" },
+    { "short_form": "UDP", "full_form": "User Datagram Protocol" },
+    { "short_form": "MAC", "full_form": "Media Access Control" },
+    { "short_form": "HTTP", "full_form": "Hypertext Transfer Protocol" },
+    { "short_form": "HTTPS", "full_form": "Hypertext Transfer Protocol Secure" },
+    { "short_form": "DNS", "full_form": "Domain Name System" },
+    { "short_form": "DHCP", "full_form": "Dynamic Host Configuration Protocol" },
+    { "short_form": "SMTP", "full_form": "Simple Mail Transfer Protocol" },
+    { "short_form": "POP3", "full_form": "Post Office Protocol Version 3" },
+    { "short_form": "IMAP", "full_form": "Internet Message Access Protocol" },
+    { "short_form": "ARP", "full_form": "Address Resolution Protocol" },
+    { "short_form": "FTP", "full_form": "File Transfer Protocol" },
+    { "short_form": "VPN", "full_form": "Virtual Private Network" },
+    { "short_form": "TLS", "full_form": "Transport Layer Security" },
+    { "short_form": "ISP", "full_form": "Internet Service Provider" },
+    { "short_form": "CRC", "full_form": "Cyclic Redundancy Check" }
+  ],
+  "most_important_topics_for_interview_revision": [
+    "OSI Model – All 7 layers and their functions.",
+    "TCP vs UDP.",
+    "TCP Three-Way and Four-Way Handshake.",
+    "Hub vs Switch vs Router.",
+    "IPv4 vs IPv6.",
+    "Public IP vs Private IP.",
+    "MAC Address vs IP Address.",
+    "DNS and DHCP.",
+    "HTTP vs HTTPS.",
+    "What happens when you type google.com?",
+    "Ping, ipconfig and tracert commands.",
+    "Wi-Fi connected but Internet not working – troubleshooting."
+  ],
+  "interview_tip": "Har answer mein pehle definition batao, phir uska purpose aur ek example do. Isse answer clear aur confident lagega."
+}

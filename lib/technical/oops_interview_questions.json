@@ -1,0 +1,459 @@
+{
+  "title": "OOPS - 40 Important Interview Questions & Answers",
+  "total_questions": 40,
+  "questions": [
+    {
+      "id": 1,
+      "category": "OOPS Fundamentals",
+      "subcategory": null,
+      "question": "What is OOPS? Explain its main features.",
+      "english": "OOPS stands for Object-Oriented Programming System. It is a programming approach based on classes and objects. It helps organize code, improve reusability, maintainability and security.\n\nMain Features of OOPS:\n1. Encapsulation: Wrapping data and methods into a single unit.\n2. Inheritance: Acquiring properties and methods of another class.\n3. Polymorphism: One name or interface can have different behaviors.\n4. Abstraction: Hiding implementation details and showing only essential features.\n5. Classes and Objects: Used to organize data and behavior.",
+      "hinglish": "OOPS ka full form Object-Oriented Programming System hai. Ye ek programming approach hai jo Classes aur Objects par based hoti hai. Isse code reusable, organized, secure aur maintainable banta hai.\n\nMain Features:\n1. Encapsulation: Data aur methods ko ek single unit mein combine karna.\n2. Inheritance: Ek class ki properties aur methods doosri class mein use karna.\n3. Polymorphism: Ek hi method ya interface ke different behaviors hona.\n4. Abstraction: Internal implementation hide karke sirf important functionality show karna.\n5. Classes and Objects: Data aur functionality ko organize karna.",
+      "code": null
+    },
+    {
+      "id": 2,
+      "category": "OOPS Fundamentals",
+      "subcategory": null,
+      "question": "What is a Class and Object?",
+      "english": "Class: A class is a blueprint or template used to create objects. It defines properties (data) and methods (behavior).\nObject: An object is an instance of a class. It has its own state and can use the methods defined by the class.\n\nHere:\n- Student = Class.\n- s1 = Object.\n- name and age = Properties.\n- study() = Method.",
+      "hinglish": "Class: Class ek blueprint ya template hoti hai jiske through objects create kiye jate hain. Ismein properties aur methods define hote hain.\nObject: Object class ka instance hota hai. Iske through hum class ki properties aur methods use karte hain.\n\nExample: Student ek Class hai aur Rahul ka student record ek Object ho sakta hai.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    String name;\n    int age;\n\n    void study() {\n        System.out.println(\"Student is studying\");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s1 = new Student();\n\n        s1.name = \"Rahul\";\n        s1.age = 21;\n\n        s1.study();\n    }\n}"
+      }
+    },
+    {
+      "id": 3,
+      "category": "OOPS Fundamentals",
+      "subcategory": null,
+      "question": "What are the four pillars of OOPS?",
+      "english": "The four main pillars of OOPS are:\n1. Encapsulation: Wrapping data and methods together and controlling access to data.\n2. Inheritance: Allowing one class to acquire properties and methods from another class.\n3. Polymorphism: Allowing the same interface or method name to perform different behaviors.\n4. Abstraction: Hiding unnecessary implementation details and showing only essential functionality.",
+      "hinglish": "OOPS ke 4 main pillars hain:\n1. Encapsulation: Data aur methods ko ek unit mein bind karna aur data ka access control karna.\n2. Inheritance: Ek class ki properties aur methods doosri class mein inherit karna.\n3. Polymorphism: Same method ya interface ka different situations mein different behavior hona.\n4. Abstraction: Unnecessary implementation details hide karke required functionality show karna.",
+      "code": null
+    },
+    {
+      "id": 4,
+      "category": "OOPS Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between Class and Object?",
+      "english": "| Class | Object |\n|---|---|\n| A blueprint or template. | An instance of a class. |\n| Defines properties and methods. | Uses the properties and methods of the class. |\n| Logical definition. | Represents a particular entity. |\n| Does not represent an individual instance. | Has its own state. |\n| One class can create multiple objects. | Each object is a separate instance. |",
+      "hinglish": "| Class | Object |\n|---|---|\n| Blueprint ya template hoti hai. | Class ka instance hota hai. |\n| Properties aur methods define karti hai. | Class ki properties aur methods use karta hai. |\n| Logical definition hoti hai. | Real ya particular entity ko represent karta hai. |\n| Ek class se multiple objects ban sakte hain. | Har object ki apni state hoti hai. |\n\nExample: Car ek Class hai, jabki BMW aur Audi us class ke objects ho sakte hain.",
+      "code": null
+    },
+    {
+      "id": 5,
+      "category": "OOPS Fundamentals",
+      "subcategory": null,
+      "question": "What is a Constructor?",
+      "english": "A Constructor is a special member of a class that is automatically called when an object is created. It is used to initialize the object's data.\n\nFeatures:\n1. Has the same name as the class in Java.\n2. Does not have a return type.\n3. Executes automatically when an object is created.\n4. Can be overloaded.\n5. Is used to initialize object properties.",
+      "hinglish": "Constructor ek special member hota hai jo object create hote hi automatically call hota hai.\n\nIska main kaam object ki properties ko initialize karna hota hai.\n\nFeatures:\n1. Java mein constructor ka naam class ke same hota hai.\n2. Iska koi return type nahi hota.\n3. Object create hone par automatically call hota hai.\n4. Isko overload kar sakte hain.\n5. Object ki properties initialize karta hai.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    String name;\n\n    Student() {\n        name = \"Rahul\";\n    }\n}"
+      }
+    },
+    {
+      "id": 6,
+      "category": "OOPS Fundamentals",
+      "subcategory": null,
+      "question": "What is a Destructor?",
+      "english": "A Destructor is a special member function used to perform cleanup when an object's lifetime ends. It is commonly used in C++ to release resources such as dynamically allocated memory.\n\nIn Java, there is no traditional destructor like C++. Memory is managed by the Garbage Collector. Resources such as files should be released explicitly, commonly using try-with-resources.",
+      "hinglish": "Destructor ek special function hota hai jo object ki lifetime end hone par cleanup ke liye use hota hai.\n\nIska use resources release karne ke liye hota hai, jaise dynamically allocated memory.\n\nExample: C++ mein destructor ~ClassName() ke form mein hota hai.\n\nJava mein C++ jaisa traditional destructor nahi hota. Java memory ko Garbage Collector ke through manage karta hai.",
+      "code": {
+        "language": "cpp",
+        "snippet": "class Student {\npublic:\n    ~Student() {\n        cout << \"Object destroyed\";\n    }\n};"
+      }
+    },
+    {
+      "id": 7,
+      "category": "OOPS Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between Procedural Programming and Object-Oriented Programming?",
+      "english": "Procedural Programming: A programming approach that organizes code around functions and procedures.\nObject-Oriented Programming: A programming approach that organizes code around classes and objects.\n\n| Procedural Programming | OOP |\n|---|---|\n| Focuses on functions. | Focuses on objects and classes. |\n| Follows a function-based approach. | Follows an object-based approach. |\n| Data and functions are generally separate. | Data and methods are organized inside classes. |\n| Less emphasis on data hiding. | Supports data hiding through encapsulation. |\n| Code reusability may be achieved through functions. | Supports reusability through inheritance and composition. |\n| Example: C. | Examples: Java, C++, Python. |",
+      "hinglish": "Procedural Programming: Ismein program ko functions aur procedures ke basis par organize kiya jata hai.\nOOP: Ismein program ko classes aur objects ke basis par organize kiya jata hai.\n\nMain difference ye hai ki Procedural Programming functions par focus karti hai, jabki OOP objects aur unke data aur behavior par focus karti hai.",
+      "code": null
+    },
+    {
+      "id": 8,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Encapsulation",
+      "question": "What is Encapsulation?",
+      "english": "Encapsulation is an OOP concept in which data and methods are combined into a single unit, called a class. It also restricts direct access to internal data using access modifiers.\n\nHere, age is private and can be accessed through public getter and setter methods.",
+      "hinglish": "Encapsulation OOP ka concept hai jisme data aur methods ko ek single unit, yani Class, mein wrap kiya jata hai.\n\nIsmein access modifiers ki help se data ka direct access control kiya ja sakta hai.\n\nExample: Student class mein age ko private rakhna aur usko getter-setter methods ke through access karna Encapsulation hai.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    private int age;\n\n    public void setAge(int age) {\n        this.age = age;\n    }\n\n    public int getAge() {\n        return age;\n    }\n}"
+      }
+    },
+    {
+      "id": 9,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Encapsulation",
+      "question": "What are the advantages of Encapsulation?",
+      "english": "Main advantages of Encapsulation are:\n1. Data Security: Protects data from unauthorized direct access.\n2. Data Hiding: Hides internal implementation details.\n3. Controlled Access: Allows data access through methods.\n4. Maintainability: Makes code easier to modify.\n5. Flexibility: Internal implementation can change without affecting external code, as long as the interface remains compatible.",
+      "hinglish": "Encapsulation ke main advantages:\n1. Data Security: Data ko unauthorized direct access se protect karta hai.\n2. Data Hiding: Internal data ko hide karne mein help karta hai.\n3. Controlled Access: Getter aur Setter ke through controlled access deta hai.\n4. Maintainability: Code ko modify aur maintain karna easy hota hai.\n5. Flexibility: Internal implementation change kar sakte hain bina external code ko affect kiye, agar interface same rahe.",
+      "code": null
+    },
+    {
+      "id": 10,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Encapsulation",
+      "question": "What is Data Hiding?",
+      "english": "Data Hiding is the process of restricting direct access to the internal data of a class. It is commonly achieved using access modifiers such as private.\n\nHere, balance cannot be directly accessed from outside the class.",
+      "hinglish": "Data Hiding ka matlab class ke internal data ko direct external access se protect karna hota hai.\n\nIske liye commonly private access modifier use kiya jata hai.\n\nExample: Bank Account ka balance private rakhna taaki koi bhi directly uski value change na kar sake.",
+      "code": {
+        "language": "java",
+        "snippet": "class Account {\n    private double balance;\n}"
+      }
+    },
+    {
+      "id": 11,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Inheritance",
+      "question": "What is Inheritance?",
+      "english": "Inheritance is an OOP feature in which one class acquires the properties and methods of another class.\n\nThe existing class is called the Parent or Superclass, and the new class is called the Child or Subclass.\n\nHere, Dog inherits the eat() method from Animal.",
+      "hinglish": "Inheritance OOP ka feature hai jisme ek class doosri class ki properties aur methods ko acquire kar sakti hai.\n\n- Existing class ko Parent Class ya Superclass kehte hain.\n- New class ko Child Class ya Subclass kehte hain.\n\nExample: Dog class Animal class ki eat() method inherit kar sakti hai.",
+      "code": {
+        "language": "java",
+        "snippet": "class Animal {\n    void eat() {\n        System.out.println(\"Animal is eating\");\n    }\n}\n\nclass Dog extends Animal {\n    void bark() {\n        System.out.println(\"Dog is barking\");\n    }\n}"
+      }
+    },
+    {
+      "id": 12,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Inheritance",
+      "question": "What are the different types of Inheritance?",
+      "english": "There are five commonly described types of inheritance:\n1. Single Inheritance: One child class inherits from one parent class.\n2. Multilevel Inheritance: A class inherits from another child class, forming a chain.\n3. Multiple Inheritance: One class inherits from multiple parent classes.\n4. Hierarchical Inheritance: Multiple child classes inherit from one parent class.\n5. Hybrid Inheritance: A combination of two or more types of inheritance.",
+      "hinglish": "Inheritance ke commonly 5 types hote hain:\n1. Single Inheritance: Ek child class ek parent class se inherit karti hai.\n2. Multilevel Inheritance: Inheritance chain ke form mein hoti hai.\n3. Multiple Inheritance: Ek child class multiple parent classes se inherit karti hai.\n4. Hierarchical Inheritance: Ek parent class se multiple child classes inherit karti hain.\n5. Hybrid Inheritance: Do ya zyada inheritance types ka combination hota hai.",
+      "code": null
+    },
+    {
+      "id": 13,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Inheritance",
+      "question": "What is the difference between Single, Multiple and Multilevel Inheritance?",
+      "english": "1. Single Inheritance: One child inherits from one parent.\n\nParent\n   |\n Child\n\n2. Multiple Inheritance: One child inherits from multiple parents.\n\nParent A    Parent B\n     \\      /\n      Child\n\n3. Multilevel Inheritance: A class inherits from another derived class.\n\nParent\n   |\n Child\n   |\nGrandchild\n\n| Type | Meaning |\n|---|---|\n| Single | One parent and one child. |\n| Multiple | One child and multiple parents. |\n| Multilevel | Inheritance occurs in multiple levels. |",
+      "hinglish": "- Single: Ek child class ek parent class se inherit karti hai.\n- Multiple: Ek child class multiple parent classes se inherit karti hai.\n- Multilevel: Ek class doosri class se inherit karti hai aur teesri class us derived class se inherit kar sakti hai.",
+      "code": null
+    },
+    {
+      "id": 14,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Inheritance",
+      "question": "What is the difference between Inheritance and Composition?",
+      "english": "Inheritance: Represents an IS-A relationship in which a child class inherits behavior and properties from a parent class.\nComposition: Represents a strong HAS-A relationship in which one object owns or contains another object as part of its structure.\n\nExample:\nInheritance: Dog IS-A Animal.\nComposition: House HAS-A Room.\n\n| Inheritance | Composition |\n|---|---|\n| Represents IS-A relationship. | Represents HAS-A relationship. |\n| Uses inheritance mechanisms. | Uses object references and ownership. |\n| Creates a parent-child relationship. | Creates a containing-object relationship. |\n| Can create tight coupling. | Often provides more flexibility. |",
+      "hinglish": "Inheritance: IS-A relationship represent karta hai. Jaise Dog is an Animal.\nComposition: HAS-A relationship represent karta hai. Jaise House has Rooms.\n\nInheritance mein child class parent class ki functionality inherit karti hai, jabki Composition mein ek object doosre object ko apne andar use karta hai.",
+      "code": null
+    },
+    {
+      "id": 15,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Polymorphism",
+      "question": "What is Polymorphism?",
+      "english": "Polymorphism means 'Many Forms'. It is an OOP concept that allows the same method name or interface to exhibit different behaviors depending on the arguments or actual object.\n\nTypes:\n1. Compile-Time Polymorphism.\n2. Runtime Polymorphism.",
+      "hinglish": "Polymorphism ka meaning 'Many Forms' hota hai.\n\nIska matlab same method name ya interface different situations mein different behavior show kar sakta hai.\n\nTypes:\n1. Compile-Time Polymorphism.\n2. Runtime Polymorphism.",
+      "code": null
+    },
+    {
+      "id": 16,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Polymorphism",
+      "question": "What are Compile-Time and Runtime Polymorphism?",
+      "english": "1. Compile-Time Polymorphism: The method to be called is determined at compile time. It is commonly achieved through Method Overloading.\n2. Runtime Polymorphism: The method implementation to execute is determined at runtime based on the actual object. It is commonly achieved through Method Overriding.\n\n| Compile-Time | Runtime |\n|---|---|\n| Also called Static Polymorphism. | Also called Dynamic Polymorphism. |\n| Method Overloading. | Method Overriding. |\n| Resolution happens at compile time. | Method dispatch happens at runtime. |\n| Same method name with different parameters. | Same method signature with a different implementation in a subclass. |",
+      "hinglish": "1. Compile-Time Polymorphism: Ismein compiler decide karta hai ki kaunsa method call hoga. Ye commonly Method Overloading se achieve hota hai.\n2. Runtime Polymorphism: Ismein runtime par actual object ke according method implementation decide hoti hai. Ye commonly Method Overriding se achieve hota hai.",
+      "code": null
+    },
+    {
+      "id": 17,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Polymorphism",
+      "question": "What is Method Overloading?",
+      "english": "Method Overloading occurs when multiple methods in the same class have the same name but different parameter lists.\n\nThe difference can be in:\n- Number of parameters.\n- Types of parameters.\n- Order of parameters.\n\nHere, add() is overloaded with different parameter lists.\n\nChanging only the return type is not enough to overload a method.",
+      "hinglish": "Method Overloading tab hoti hai jab same class mein multiple methods ka naam same ho lekin unke parameters different hon.\n\nDifference ho sakta hai:\n- Parameters ki number mein.\n- Parameters ke data types mein.\n- Parameters ke order mein.\n\nExample: add(int, int) aur add(int, int, int) overloaded methods hain.\n\nSirf return type change karne se method overloading nahi hoti.",
+      "code": {
+        "language": "java",
+        "snippet": "class Calculator {\n\n    int add(int a, int b) {\n        return a + b;\n    }\n\n    int add(int a, int b, int c) {\n        return a + b + c;\n    }\n\n    double add(double a, double b) {\n        return a + b;\n    }\n}"
+      }
+    },
+    {
+      "id": 18,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Polymorphism",
+      "question": "What is Method Overriding?",
+      "english": "Method Overriding occurs when a child class provides its own implementation of an inherited method with the same method signature.\n\nIt is used to achieve runtime polymorphism.\n\nHere, Dog overrides the sound() method of Animal.",
+      "hinglish": "Method Overriding tab hoti hai jab Child Class apni Parent Class ke inherited method ki same signature ke saath apni implementation provide karti hai.\n\nIska use Runtime Polymorphism achieve karne ke liye hota hai.\n\nExample: Animal class mein sound() method hai aur Dog class usi method ko override karke 'Dog barks' print karti hai.",
+      "code": {
+        "language": "java",
+        "snippet": "class Animal {\n    void sound() {\n        System.out.println(\"Animal makes sound\");\n    }\n}\n\nclass Dog extends Animal {\n    @Override\n    void sound() {\n        System.out.println(\"Dog barks\");\n    }\n}"
+      }
+    },
+    {
+      "id": 19,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Polymorphism",
+      "question": "Difference between Method Overloading and Method Overriding.",
+      "english": "| Method Overloading | Method Overriding |\n|---|---|\n| Same method name with different parameters. | Same method signature with a new implementation in a subclass. |\n| Usually occurs in the same class. | Requires inheritance between classes. |\n| Compile-Time Polymorphism. | Runtime Polymorphism. |\n| Parameters must differ. | Parameters must match. |\n| Return type alone cannot distinguish overloads. | Return type must be compatible; covariant returns are allowed. |\n| Inheritance is not required. | Inheritance is required. |",
+      "hinglish": "- Overloading: Same method name hota hai lekin parameters different hote hain.\n- Overriding: Parent aur Child class mein same method signature hoti hai, lekin Child class apni implementation provide karti hai.\n\nMain Difference:\n- Overloading = Different Parameters.\n- Overriding = Same Signature, Different Implementation.",
+      "code": null
+    },
+    {
+      "id": 20,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Abstraction",
+      "question": "What is Abstraction?",
+      "english": "Abstraction is an OOP concept that hides unnecessary implementation details and shows only the essential functionality to the user.\n\nIt is commonly achieved through Abstract Classes and Interfaces.\n\nExample: When we drive a car, we use the steering wheel, accelerator and brakes without needing to understand the internal working of the engine.",
+      "hinglish": "Abstraction OOP ka concept hai jisme internal implementation details hide karke user ko sirf required functionality show ki jati hai.\n\nIsko commonly Abstract Classes aur Interfaces ke through achieve kiya jata hai.\n\nExample: Car drive karte time hume steering, accelerator aur brakes use karne hote hain. Hume engine ki internal working samajhne ki zaroorat nahi hoti.",
+      "code": null
+    },
+    {
+      "id": 21,
+      "category": "Four Pillars of OOPS",
+      "subcategory": "Abstraction",
+      "question": "Difference between Abstraction and Encapsulation.",
+      "english": "| Abstraction | Encapsulation |\n|---|---|\n| Hides implementation details. | Wraps data and methods together. |\n| Focuses on what an object does. | Focuses on how data and access are organized. |\n| Achieved using abstract classes and interfaces. | Achieved using classes and access modifiers. |\n| Reduces complexity. | Protects and controls data access. |",
+      "hinglish": "- Abstraction: Internal implementation hide karta hai aur sirf important functionality show karta hai.\n- Encapsulation: Data aur methods ko ek class mein combine karta hai aur data access control karta hai.\n\nEasy Trick:\n- Abstraction = Implementation Hiding.\n- Encapsulation = Data Wrapping and Access Control.",
+      "code": null
+    },
+    {
+      "id": 22,
+      "category": "Constructors & Methods",
+      "subcategory": null,
+      "question": "What are the different types of Constructors?",
+      "english": "Commonly discussed constructor types in Java and OOP are:\n1. Default Constructor: A constructor automatically provided by the Java compiler if no constructor is declared.\n2. No-Argument Constructor: A constructor explicitly defined without parameters.\n3. Parameterized Constructor: A constructor that accepts parameters.\n4. Copy Constructor: A constructor that creates an object using another object's data. Java does not provide a built-in copy constructor, but we can define one manually.",
+      "hinglish": "OOP mein commonly 4 constructor types discuss kiye jate hain:\n1. Default Constructor: Agar Java class mein koi constructor define nahi hai, toh compiler automatically default constructor provide karta hai.\n2. No-Argument Constructor: Programmer khud zero parameters wala constructor define karta hai.\n3. Parameterized Constructor: Jisme parameters pass kiye jate hain.\n4. Copy Constructor: Ek object ke data se doosra object create karne ke liye use hota hai. Java mein built-in copy constructor nahi hota, manually create karna padta hai.",
+      "code": null
+    },
+    {
+      "id": 23,
+      "category": "Constructors & Methods",
+      "subcategory": null,
+      "question": "What is a Default Constructor?",
+      "english": "A Default Constructor is a constructor automatically provided by the Java compiler when a class does not declare any constructor.\n\nIt initializes fields with their default values.\n\nOutput: 0\n\nHere, the compiler provides a default constructor.\n\nImportant: If we declare our own constructor, Java does not automatically provide the default constructor.",
+      "hinglish": "Default Constructor wo constructor hota hai jo Java compiler automatically provide karta hai jab class mein programmer koi bhi constructor declare nahi karta.\n\nYe object ki fields ko unki default values se initialize karta hai.\n\nExample: Java mein int ki default value 0 hoti hai aur reference variables ki default value null hoti hai.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    int age;\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Student s1 = new Student();\n        System.out.println(s1.age);\n    }\n}"
+      }
+    },
+    {
+      "id": 24,
+      "category": "Constructors & Methods",
+      "subcategory": null,
+      "question": "What is a Parameterized Constructor?",
+      "english": "A Parameterized Constructor is a constructor that accepts one or more parameters to initialize an object's properties with specific values.\n\nObject creation:\nStudent s1 = new Student(\"Rahul\", 21);",
+      "hinglish": "Parameterized Constructor wo constructor hota hai jo parameters accept karta hai aur un values ki help se object ki properties initialize karta hai.\n\nExample: Student object create karte time name aur age pass karna.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    String name;\n    int age;\n\n    Student(String n, int a) {\n        name = n;\n        age = a;\n    }\n}"
+      }
+    },
+    {
+      "id": 25,
+      "category": "Constructors & Methods",
+      "subcategory": null,
+      "question": "What is Constructor Overloading?",
+      "english": "Constructor Overloading means defining multiple constructors in the same class with different parameter lists.\n\nIt allows objects to be initialized in different ways.",
+      "hinglish": "Constructor Overloading ka matlab ek hi class mein multiple constructors define karna hota hai, jinke parameter lists different hote hain.\n\nIsse hum objects ko different ways mein initialize kar sakte hain.\n\nExample: Ek constructor bina parameter ke, ek name ke saath aur ek name plus age ke saath.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    String name;\n    int age;\n\n    Student() {\n        name = \"Unknown\";\n        age = 0;\n    }\n\n    Student(String n) {\n        name = n;\n    }\n\n    Student(String n, int a) {\n        name = n;\n        age = a;\n    }\n}"
+      }
+    },
+    {
+      "id": 26,
+      "category": "Constructors & Methods",
+      "subcategory": null,
+      "question": "What is the difference between Constructor and Method?",
+      "english": "| Constructor | Method |\n|---|---|\n| Initializes an object. | Performs a specific operation. |\n| Has the same name as the class in Java. | Can have any valid method name. |\n| Has no return type. | Has a return type or void. |\n| Called automatically during object creation. | Called explicitly or through other code. |\n| Can be overloaded. | Can be overloaded and overridden, subject to method rules. |\n| Is not inherited like normal methods. | Inherited methods can be used by subclasses, subject to access rules. |",
+      "hinglish": "- Constructor: Object create hone par automatically call hota hai aur object initialize karta hai.\n- Method: Specific task perform karne ke liye hota hai aur generally explicitly call kiya jata hai.\n\nMain Difference:\n- Constructor = Object Initialization.\n- Method = Specific Functionality.",
+      "code": null
+    },
+    {
+      "id": 27,
+      "category": "Constructors & Methods",
+      "subcategory": null,
+      "question": "Can a Constructor be Overloaded?",
+      "english": "Yes, a constructor can be overloaded in Java.\n\nA class can have multiple constructors with different parameter lists to initialize objects in different ways.",
+      "hinglish": "Yes, Java mein Constructor Overloading possible hai.\n\nEk class mein multiple constructors bana sakte hain, bas unke parameter lists different hone chahiye.\n\nIsse objects ko different ways mein initialize kar sakte hain.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    Student() {\n        System.out.println(\"Default\");\n    }\n\n    Student(String name) {\n        System.out.println(name);\n    }\n\n    Student(String name, int age) {\n        System.out.println(name + \" \" + age);\n    }\n}"
+      }
+    },
+    {
+      "id": 28,
+      "category": "Access Modifiers & Keywords",
+      "subcategory": null,
+      "question": "What are Access Modifiers?",
+      "english": "Access Modifiers are keywords used to control the visibility and accessibility of classes, variables, constructors and methods.\n\nIn Java, there are four access levels:\n1. Public.\n2. Private.\n3. Protected.\n4. Default (Package-Private).",
+      "hinglish": "Access Modifiers Java ke keywords hote hain jo decide karte hain ki class, variables, constructors aur methods ko kahan se access kiya ja sakta hai.\n\nJava mein 4 access levels hote hain:\n1. Public.\n2. Private.\n3. Protected.\n4. Default (Package-Private).",
+      "code": null
+    },
+    {
+      "id": 29,
+      "category": "Access Modifiers & Keywords",
+      "subcategory": null,
+      "question": "Explain Public, Private and Protected.",
+      "english": "1. Public: Can be accessed from anywhere, subject to the class and module visibility rules.\n2. Private: Can be accessed only inside the declaring class.\n3. Protected: Can be accessed within the same package and by subclasses in other packages, subject to Java's protected access rules.\n\nAccess Modifier Table:\n| Modifier | Same Class | Same Package | Subclass Outside Package | Other Packages |\n|---|---|---|---|---|\n| Public | Yes | Yes | Yes | Yes |\n| Protected | Yes | Yes | Yes, subject to rules | No direct general access |\n| Default | Yes | Yes | No | No |\n| Private | Yes | No | No | No |",
+      "hinglish": "1. Public: Isko class ke bahar aur different packages se bhi access kar sakte hain, subject to visibility rules.\n2. Private: Isko sirf same class ke andar access kar sakte hain.\n3. Protected: Same package ke andar aur doosre package ki subclass se access kar sakte hain, Java ke protected access rules ke according.\n\nDefault: Agar koi access modifier nahi lagate, toh member sirf same package mein accessible hota hai.",
+      "code": null
+    },
+    {
+      "id": 30,
+      "category": "Access Modifiers & Keywords",
+      "subcategory": null,
+      "question": "What is the `this` keyword?",
+      "english": "The `this` keyword refers to the current object of a class. It is commonly used to differentiate instance variables from local parameters and to call other constructors in the same class.\n\nHere, `this.name` refers to the current object's instance variable, while `name` refers to the constructor parameter.",
+      "hinglish": "`this` keyword current object ko refer karta hai.\n\nIska use:\n1. Instance variable aur local parameter mein difference batane ke liye.\n2. Same class ke doosre constructor ko call karne ke liye.\n3. Current object ko refer karne ke liye.\n\nExample: `this.name = name;` mein left side wala name current object ka variable hai aur right side wala name constructor parameter hai.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    String name;\n\n    Student(String name) {\n        this.name = name;\n    }\n}"
+      }
+    },
+    {
+      "id": 31,
+      "category": "Access Modifiers & Keywords",
+      "subcategory": null,
+      "question": "What is the `super` keyword?",
+      "english": "The `super` keyword refers to the immediate parent class object or its members.\n\nIt is used to:\n1. Access parent class variables.\n2. Call parent class methods.\n3. Call the parent class constructor using `super()`.\n\nOutput: Animal",
+      "hinglish": "`super` keyword immediate Parent Class ke members ko refer karta hai.\n\nIska use:\n1. Parent class ke variables access karne ke liye.\n2. Parent class ke methods call karne ke liye.\n3. Parent class ke constructor ko call karne ke liye.\n\nExample: `super.name` parent class ka name variable access karega.",
+      "code": {
+        "language": "java",
+        "snippet": "class Animal {\n    String name = \"Animal\";\n}\n\nclass Dog extends Animal {\n    String name = \"Dog\";\n\n    void display() {\n        System.out.println(super.name);\n    }\n}"
+      }
+    },
+    {
+      "id": 32,
+      "category": "Access Modifiers & Keywords",
+      "subcategory": null,
+      "question": "What is the `static` keyword?",
+      "english": "The `static` keyword is used to declare members that belong to the class rather than individual objects.\n\nStatic variables are shared among all objects of the class. Static methods can be called using the class name without creating an object.\n\nCalling: Student.display();",
+      "hinglish": "`static` keyword ka use class-level variables aur methods create karne ke liye hota hai.\n\nStatic members kisi particular object ke nahi, balki class ke hote hain.\n\nExample:\n- Static Variable: Sabhi objects ke beech common hota hai.\n- Static Method: Object create kiye bina class name se call kar sakte hain.",
+      "code": {
+        "language": "java",
+        "snippet": "class Student {\n    static String college = \"ABC College\";\n\n    static void display() {\n        System.out.println(college);\n    }\n}"
+      }
+    },
+    {
+      "id": 33,
+      "category": "Access Modifiers & Keywords",
+      "subcategory": null,
+      "question": "What is the `final` keyword?",
+      "english": "The `final` keyword in Java is used to restrict modification, overriding or inheritance depending on where it is applied.\n\nUses:\n1. Final Variable: Its value cannot be reassigned after initialization.\n2. Final Method: Cannot be overridden by subclasses.\n3. Final Class: Cannot be extended or inherited.",
+      "hinglish": "`final` keyword ka use restrictions lagane ke liye hota hai.\n\nUses:\n1. Final Variable: Ek baar value assign hone ke baad reassign nahi kar sakte.\n2. Final Method: Child class us method ko override nahi kar sakti.\n3. Final Class: Us class ko inherit nahi kar sakte.",
+      "code": {
+        "language": "java",
+        "snippet": "final int age = 21;\n\n// age = 25; // Error"
+      }
+    },
+    {
+      "id": 34,
+      "category": "Access Modifiers & Keywords",
+      "subcategory": null,
+      "question": "What is the difference between Static and Non-Static Members?",
+      "english": "| Static Members | Non-Static Members |\n|---|---|\n| Belong to the class. | Belong to individual objects. |\n| Shared among objects. | Each object has its own instance state. |\n| Can be accessed using the class name. | Usually accessed through an object. |\n| Static methods cannot directly access instance members without an object. | Instance methods can access both static and instance members. |\n| Declared using the static keyword. | Declared without the static keyword. |",
+      "hinglish": "- Static Members: Class ke hote hain aur sabhi objects ke beech shared hote hain.\n- Non-Static Members: Individual objects ke hote hain. Har object ki apni instance values hoti hain.\n\nExample:\nStatic: Student.college\nNon-Static: s1.name",
+      "code": null
+    },
+    {
+      "id": 35,
+      "category": "Important OOPS Concepts",
+      "subcategory": null,
+      "question": "What is an Abstract Class?",
+      "english": "An Abstract Class is a class declared using the `abstract` keyword that cannot be instantiated directly.\n\nIt can contain:\n1. Abstract methods (methods without implementation).\n2. Concrete methods (methods with implementation).\n3. Constructors.\n4. Instance variables and static members.\n\nA child class must implement inherited abstract methods unless it is also abstract.",
+      "hinglish": "Abstract Class wo class hoti hai jisko `abstract` keyword se declare karte hain aur iska direct object create nahi kar sakte.\n\nIsmein:\n1. Abstract Methods ho sakte hain.\n2. Normal methods ho sakte hain.\n3. Constructors ho sakte hain.\n4. Variables aur static members ho sakte hain.\n\nChild class ko inherited abstract methods implement karne padte hain, jab tak child class khud abstract na ho.",
+      "code": {
+        "language": "java",
+        "snippet": "abstract class Animal {\n    abstract void sound();\n\n    void eat() {\n        System.out.println(\"Animal is eating\");\n    }\n}\n\nclass Dog extends Animal {\n    void sound() {\n        System.out.println(\"Dog barks\");\n    }\n}"
+      }
+    },
+    {
+      "id": 36,
+      "category": "Important OOPS Concepts",
+      "subcategory": null,
+      "question": "What is an Interface?",
+      "english": "An Interface in Java is a reference type that defines a contract that implementing classes must follow.\n\nIt can contain:\n1. Abstract methods.\n2. Default methods.\n3. Static methods.\n4. Private helper methods.\n5. Public static final constants.\n\nAn interface cannot be instantiated directly.",
+      "hinglish": "Interface Java mein ek reference type hota hai jo define karta hai ki implementing class ko kaunse methods provide karne hain.\n\nIsmein:\n1. Abstract methods.\n2. Default methods.\n3. Static methods.\n4. Private helper methods.\n5. Public static final constants.\n\nInterface ka direct object create nahi kar sakte.\n\nExample: Animal interface define karta hai ki sound() method hona chahiye. Dog class uski implementation provide karti hai.",
+      "code": {
+        "language": "java",
+        "snippet": "interface Animal {\n    void sound();\n}\n\nclass Dog implements Animal {\n    public void sound() {\n        System.out.println(\"Dog barks\");\n    }\n}"
+      }
+    },
+    {
+      "id": 37,
+      "category": "Important OOPS Concepts",
+      "subcategory": null,
+      "question": "Difference between Abstract Class and Interface.",
+      "english": "| Abstract Class | Interface |\n|---|---|\n| Declared using `abstract` keyword. | Declared using `interface` keyword. |\n| Can have constructors. | Cannot have constructors. |\n| Can contain instance variables. | Fields are implicitly public, static and final. |\n| Can have abstract and concrete methods. | Can have abstract, default, static and private methods. |\n| A class can extend only one class. | A class can implement multiple interfaces. |\n| Used when related classes share common state and behavior. | Used to define a common contract across different classes. |",
+      "hinglish": "- Abstract Class: Ismein constructors, instance variables aur abstract aur normal methods dono ho sakte hain.\n- Interface: Ismein contract define hota hai jise implementing classes follow karti hain.\n\nMain Difference:\n- Abstract Class = Common State + Behavior.\n- Interface = Common Contract.\n\nJava mein ek class sirf ek class extend kar sakti hai, lekin multiple interfaces implement kar sakti hai.",
+      "code": null
+    },
+    {
+      "id": 38,
+      "category": "Important OOPS Concepts",
+      "subcategory": null,
+      "question": "What is Multiple Inheritance? Does Java support it?",
+      "english": "Multiple Inheritance is a type of inheritance in which one child class inherits from two or more parent classes.\n\nJava does not support multiple inheritance through classes because it can create ambiguity, such as the Diamond Problem.\n\nHowever, Java supports implementing multiple interfaces.\n\nHere, class C implements two interfaces.",
+      "hinglish": "Multiple Inheritance ek inheritance type hai jisme ek child class multiple parent classes se inherit karti hai.\n\nJava classes ke through Multiple Inheritance support nahi karta, kyunki isse ambiguity ho sakti hai. Is problem ko commonly Diamond Problem kehte hain.\n\nLekin Java multiple interfaces implement karne ki permission deta hai.\n\nExample: Ek class A aur B dono interfaces implement kar sakti hai.",
+      "code": {
+        "language": "java",
+        "snippet": "interface A {\n    void showA();\n}\n\ninterface B {\n    void showB();\n}\n\nclass C implements A, B {\n    public void showA() {\n        System.out.println(\"A\");\n    }\n\n    public void showB() {\n        System.out.println(\"B\");\n    }\n}"
+      }
+    },
+    {
+      "id": 39,
+      "category": "Important OOPS Concepts",
+      "subcategory": null,
+      "question": "What is the difference between Association, Aggregation and Composition?",
+      "english": "These are three types of relationships between objects.\n\n1. Association: A general relationship between two independent objects. Example: A Teacher teaches Students.\n2. Aggregation: A weak HAS-A relationship where one object contains or references another object, but the contained object can exist independently. Example: A Department has Professors. Professors can exist even if the department is removed.\n3. Composition: A strong HAS-A relationship where a contained object is conceptually owned by the containing object and its lifecycle is tied to that ownership. Example: A House has Rooms. In a simple composition model, the rooms are parts of the house.\n\n| Association | Aggregation | Composition |\n|---|---|---|\n| General relationship. | Weak HAS-A relationship. | Strong HAS-A relationship. |\n| Objects are independent. | Child can exist independently. | Child's lifecycle is tied to the owner's lifecycle conceptually. |\n| No ownership requirement. | Weak ownership. | Strong ownership. |\n| Example: Teacher and Student. | Department and Professor. | House and Room. |",
+      "hinglish": "Ye objects ke beech 3 types ke relationships hain.\n\n1. Association: Do independent objects ke beech general relationship hota hai. Example: Teacher aur Student.\n2. Aggregation: Weak HAS-A relationship hota hai. Ek object doosre object ko contain ya reference karta hai, lekin child object independently exist kar sakta hai. Example: Department aur Professor. Department delete hone par Professor independently exist kar sakta hai.\n3. Composition: Strong HAS-A relationship hota hai. Ismein child object conceptually parent object ke ownership mein hota hai aur uski lifecycle parent se connected hoti hai. Example: House aur Room.\n\nEasy Trick:\n- Association = Related.\n- Aggregation = Weak HAS-A.\n- Composition = Strong HAS-A.",
+      "code": null
+    },
+    {
+      "id": 40,
+      "category": "Important OOPS Concepts",
+      "subcategory": null,
+      "question": "What is the difference between Shallow Copy and Deep Copy?",
+      "english": "1. Shallow Copy: A Shallow Copy creates a new outer object but copies references to nested objects instead of creating independent copies of those objects. As a result, both objects may share the same nested mutable data.\n2. Deep Copy: A Deep Copy creates a new object and also copies its nested objects recursively, so the copied structure is independent of the original.\n\n| Shallow Copy | Deep Copy |\n|---|---|\n| Copies the outer object. | Copies the outer object and nested objects. |\n| Nested references are shared. | Nested objects are independently copied. |\n| Changes to shared nested objects can affect both copies. | Changes to copied nested objects do not affect the original. |\n| Generally requires less copying. | Generally requires more copying. |\n\nExample: Suppose an object contains Name = Rahul and Address = Hisar. In Shallow Copy, the new object may share the same Address object. In Deep Copy, a separate Address object is also created.",
+      "hinglish": "1. Shallow Copy: Shallow Copy mein outer object ki copy create hoti hai, lekin uske andar ke nested objects ki actual copies create nahi hoti. Unke references share hote hain. Isliye nested object mein change karne par dono objects affect ho sakte hain.\n2. Deep Copy: Deep Copy mein outer object ke saath-saath uske nested objects ki bhi separate copies create hoti hain. Isliye original aur copied object independently work karte hain.\n\nMain Difference:\n- Shallow Copy = References Share Hote Hain.\n- Deep Copy = Nested Objects Ki Separate Copies Banti Hain.",
+      "code": null
+    }
+  ],
+  "quick_revision_keywords": [
+    { "keyword": "class", "meaning": "Defines a class." },
+    { "keyword": "new", "meaning": "Creates an object in Java." },
+    { "keyword": "this", "meaning": "Refers to the current object." },
+    { "keyword": "super", "meaning": "Refers to the immediate parent class." },
+    { "keyword": "static", "meaning": "Belongs to the class." },
+    { "keyword": "final", "meaning": "Restricts reassignment, overriding or inheritance." },
+    { "keyword": "extends", "meaning": "Used for class inheritance." },
+    { "keyword": "implements", "meaning": "Used to implement interfaces." },
+    { "keyword": "abstract", "meaning": "Used to declare abstract classes and methods." },
+    { "keyword": "private", "meaning": "Restricts access to the declaring class." },
+    { "keyword": "public", "meaning": "Allows access wherever the type is visible." },
+    { "keyword": "protected", "meaning": "Allows package access and qualifying subclass access." }
+  ],
+  "most_important_topics_for_freshers": [
+    "OOPS and its four pillars",
+    "Class vs Object",
+    "Constructor vs Destructor",
+    "Procedural Programming vs OOP",
+    "Encapsulation and Data Hiding",
+    "Types of Inheritance",
+    "Inheritance vs Composition",
+    "Polymorphism",
+    "Method Overloading vs Method Overriding",
+    "Abstraction vs Encapsulation",
+    "Default vs Parameterized Constructor",
+    "Constructor Overloading",
+    "Public, Private and Protected",
+    "this vs super",
+    "static vs final",
+    "Abstract Class vs Interface",
+    "Multiple Inheritance in Java",
+    "Association vs Aggregation vs Composition",
+    "Shallow Copy vs Deep Copy"
+  ],
+  "interview_tip": "OOPS mein sabse zyada focus 4 Pillars, Method Overloading vs Overriding, Abstract Class vs Interface, Inheritance aur Constructor par rakhna. Har concept ka ek real-life example aur ek chhota code example zaroor prepare karna."
+}

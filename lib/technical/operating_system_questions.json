@@ -1,0 +1,375 @@
+{
+  "title": "OPERATING SYSTEM (OS) – 40 IMPORTANT INTERVIEW QUESTIONS & ANSWERS",
+  "sections": [
+    {
+      "section_id": 1,
+      "section_title": "OS FUNDAMENTALS",
+      "questions": [
+        {
+          "id": 1,
+          "question": "What is an Operating System? Explain its main functions.",
+          "english": "An Operating System (OS) is system software that acts as an interface between the user and computer hardware. It manages hardware and software resources and provides an environment to run applications.\n\n**Main Functions:**\n\n1. **Process Management:** Manages running programs and processes.\n2. **Memory Management:** Allocates and deallocates memory to programs.\n3. **File Management:** Creates, stores, organizes and manages files.\n4. **Device Management:** Controls hardware devices such as keyboards, printers and disks.\n5. **Security:** Protects the system from unauthorized access.\n6. **CPU Scheduling:** Decides which process gets CPU time.\n7. **User Interface:** Provides GUI or CLI to interact with the computer.",
+          "hinglish": "Operating System ek system software hai jo user aur computer hardware ke beech interface ka kaam karta hai. Ye computer ke hardware aur software resources ko manage karta hai aur applications run karne ke liye environment provide karta hai.\n\n**Main Functions:**\n\n1. **Process Management:** Running programs aur processes ko manage karta hai.\n2. **Memory Management:** Programs ko memory allocate aur deallocate karta hai.\n3. **File Management:** Files ko create, store aur organize karta hai.\n4. **Device Management:** Keyboard, mouse, printer aur other devices ko control karta hai.\n5. **Security:** System ko unauthorized access se protect karta hai.\n6. **CPU Scheduling:** Decide karta hai ki CPU kisko aur kitne time ke liye milega.\n7. **User Interface:** GUI ya CLI provide karta hai jisse user computer operate kar sake.\n\n**Examples:** Windows, Linux, macOS, Android and iOS."
+        },
+        {
+          "id": 2,
+          "question": "What are the different types of Operating Systems?",
+          "english": "The main types of Operating Systems are:\n\n1. **Batch Operating System:** Executes jobs in batches without direct user interaction during execution.\n2. **Time-Sharing Operating System:** Allows multiple users or processes to share CPU time.\n3. **Multiprogramming Operating System:** Keeps multiple programs in memory and switches between them to improve CPU utilization.\n4. **Multiprocessing Operating System:** Uses two or more processors or CPU cores to execute tasks.\n5. **Real-Time Operating System (RTOS):** Provides responses within specified timing constraints.\n6. **Distributed Operating System:** Manages multiple connected computers and makes them work together.\n7. **Network Operating System:** Provides network services such as file and printer sharing.\n8. **Mobile Operating System:** Designed for smartphones and tablets.",
+          "hinglish": "Operating System ke main types hain:\n\n1. **Batch OS:** Similar jobs ko batches mein execute karta hai. Execution ke time direct user interaction nahi hota.\n2. **Time-Sharing OS:** Multiple users ya processes ko CPU time share karne deta hai.\n3. **Multiprogramming OS:** Multiple programs ko memory mein rakhta hai aur CPU ko efficiently use karne ke liye switch karta hai.\n4. **Multiprocessing OS:** Multiple processors ya CPU cores ka use karke tasks execute karta hai.\n5. **Real-Time OS:** Fixed timing requirements ke andar response provide karta hai.\n6. **Distributed OS:** Multiple connected computers ko milkar work karne mein help karta hai.\n7. **Network OS:** Network ke through file aur printer sharing jaisi services provide karta hai.\n8. **Mobile OS:** Smartphones aur tablets ke liye design kiya jata hai.\n\n**Examples:** Windows, Linux, Android, iOS."
+        },
+        {
+          "id": 3,
+          "question": "What is Kernel? Explain its functions.",
+          "english": "The Kernel is the core part of an Operating System. It acts as a bridge between software and hardware and manages the system's main resources.\n\n**Functions of Kernel:**\n\n1. Process Management.\n2. Memory Management.\n3. Device Management.\n4. CPU Scheduling.\n5. Handling System Calls.\n6. Managing interrupts.\n7. Managing communication between processes.",
+          "hinglish": "Kernel Operating System ka core ya main part hota hai. Ye software aur hardware ke beech bridge ki tarah kaam karta hai aur system ke important resources ko manage karta hai.\n\n**Kernel ke functions:**\n\n1. Processes ko manage karna.\n2. Memory allocate karna.\n3. Hardware devices ko manage karna.\n4. CPU Scheduling karna.\n5. System Calls handle karna.\n6. Interrupts handle karna.\n7. Processes ke beech communication manage karna.\n\n**Example:** Linux Kernel, Windows NT Kernel."
+        },
+        {
+          "id": 4,
+          "question": "What is the difference between GUI and CLI?",
+          "english": "- **GUI (Graphical User Interface):** Allows users to interact with a computer through graphical elements such as icons, windows, buttons and menus.\n- **CLI (Command Line Interface):** Allows users to interact with a computer by typing text commands.\n\n| GUI | CLI |\n|---|---|\n| Uses graphics and icons. | Uses text commands. |\n| Easy for beginners. | Requires command knowledge. |\n| Generally uses more system resources. | Generally uses fewer resources. |\n| Interaction through mouse and keyboard. | Mainly interaction through keyboard. |\n| Example: Windows Desktop. | Example: Command Prompt, Bash. |",
+          "hinglish": "- **GUI:** Ismein hum icons, windows, buttons aur menus ki help se computer operate karte hain.\n- **CLI:** Ismein hum commands type karke computer operate karte hain.\n\n**Example:**\n- GUI: Windows Desktop.\n- CLI: CMD, PowerShell aur Linux Terminal."
+        },
+        {
+          "id": 5,
+          "question": "What is the difference between User Mode and Kernel Mode?",
+          "english": "User Mode and Kernel Mode are two execution modes of a CPU that provide protection and control over system resources.\n\n- **User Mode:** Applications run with restricted privileges. They cannot directly access protected hardware or kernel memory.\n- **Kernel Mode:** The operating system kernel runs with privileged access and can manage hardware and system resources.\n\n| User Mode | Kernel Mode |\n|---|---|\n| Limited privileges. | High privileges. |\n| Runs user applications. | Runs core OS operations. |\n| Cannot directly access protected hardware resources. | Can access protected hardware resources. |\n| Failure is generally limited to the application. | A serious failure can crash the entire system. |",
+          "hinglish": "- **User Mode:** Is mode mein normal applications run karti hain. Inke paas limited permissions hoti hain aur ye directly protected hardware ya kernel memory access nahi kar sakti.\n- **Kernel Mode:** Is mode mein OS ka kernel run karta hai. Iske paas system resources aur hardware ko manage karne ke special permissions hoti hain."
+        },
+        {
+          "id": 6,
+          "question": "What is System Call? Give examples.",
+          "english": "A System Call is a mechanism through which a user program requests a service from the Operating System Kernel.\n\n**Common System Call Examples:**\n\n1. `open()` – Opens a file.\n2. `read()` – Reads data from a file.\n3. `write()` – Writes data to a file.\n4. `close()` – Closes a file.\n5. `fork()` – Creates a new process in Unix-like systems.\n6. `exec()` – Replaces the current process image with a new program.\n7. `exit()` – Terminates a process.",
+          "hinglish": "System Call ek mechanism hai jiske through normal application Operating System Kernel se koi service request karti hai.\n\n**Examples:**\n\n- `open()` – File open karna.\n- `read()` – File se data read karna.\n- `write()` – File mein data write karna.\n- `close()` – File close karna.\n- `fork()` – New process create karna.\n- `exec()` – Current process mein new program execute karna.\n- `exit()` – Process terminate karna.\n\n**Example:** Jab koi application file read karti hai, toh wo OS se file access karne ke liye system call request kar sakti hai."
+        },
+        {
+          "id": 7,
+          "question": "What is the difference between 32-bit and 64-bit Operating Systems?",
+          "english": "The main difference is the amount of data the processor can handle and the memory address space it can support.\n\n| 32-bit OS | 64-bit OS |\n|---|---|\n| Uses 32-bit architecture. | Uses 64-bit architecture. |\n| Theoretical address space is 4 GB. | Supports a much larger address space. |\n| Can generally run 32-bit applications. | Can run compatible 64-bit and usually 32-bit applications. |\n| Limited memory support. | Supports much more memory, depending on the OS and hardware. |\n| Suitable for older systems. | Suitable for modern systems. |",
+          "hinglish": "32-bit aur 64-bit Operating System ka main difference memory addressing aur data processing capability ka hota hai.\n\n- **32-bit OS:** Theoretical address space 4 GB hota hai.\n- **64-bit OS:** Bahut zyada memory address space support karta hai.\n- **32-bit OS:** Generally 32-bit applications run karta hai.\n- **64-bit OS:** Compatible 64-bit aur generally 32-bit applications bhi run kar sakta hai."
+        }
+      ]
+    },
+    {
+      "section_id": 2,
+      "section_title": "PROCESS & THREAD MANAGEMENT",
+      "questions": [
+        {
+          "id": 8,
+          "question": "What is a Process?",
+          "english": "A Process is a program that is currently in execution. It includes program code, data, memory, CPU state and other resources required for execution.\n\n**Example:** When we open Google Chrome, the Operating System creates one or more processes to run it.",
+          "hinglish": "Process ek program hota hai jo currently execute ho raha hota hai. Ismein program code, data, memory aur execution ke liye required resources hote hain.\n\n**Example:** Jab hum Google Chrome open karte hain, toh Operating System usko run karne ke liye ek ya multiple processes create karta hai."
+        },
+        {
+          "id": 9,
+          "question": "What are the different states of a Process? Explain Process Life Cycle.",
+          "english": "A process generally passes through five main states:\n\n1. **New:** The process is being created.\n2. **Ready:** The process is waiting for CPU allocation.\n3. **Running:** The process is currently executing on the CPU.\n4. **Waiting/Blocked:** The process is waiting for an event, such as I/O completion.\n5. **Terminated:** The process has finished execution.\n\n**Process Life Cycle:**\n\nNew → Ready → Running → Waiting → Ready → Running → Terminated.\n\nA process can also move directly from Running to Ready when it is preempted.",
+          "hinglish": "Process apni execution ke time different states se pass hota hai.\n\n1. **New:** Jab process create ho raha hota hai.\n2. **Ready:** Process CPU milne ka wait kar raha hota hai.\n3. **Running:** Process currently CPU par execute ho raha hota hai.\n4. **Waiting/Blocked:** Process kisi event ya I/O operation complete hone ka wait kar raha hota hai.\n5. **Terminated:** Process ki execution complete ho chuki hoti hai.\n\n**Life Cycle:**  \nNew → Ready → Running → Waiting → Ready → Running → Terminated."
+        },
+        {
+          "id": 10,
+          "question": "What is a Thread?",
+          "english": "A Thread is the smallest unit of CPU execution within a process. Multiple threads within the same process share memory and resources but have their own stack and execution state.\n\n**Example:** In a web browser, different threads may handle user interface work, network operations and background tasks.",
+          "hinglish": "Thread ek process ke andar execution ki smallest unit hoti hai. Ek process ke multiple threads same memory aur resources share kar sakte hain, lekin har thread ka apna stack aur execution state hota hai.\n\n**Example:** Browser mein ek thread user interface handle kar sakta hai, jabki doosra background mein network operations perform kar sakta hai."
+        },
+        {
+          "id": 11,
+          "question": "What is the difference between Process and Thread?",
+          "english": "| Process | Thread |\n|---|---|\n| A program in execution. | A unit of execution within a process. |\n| Has its own address space. | Shares address space with other threads of the same process. |\n| Creation is generally more expensive. | Creation is generally less expensive. |\n| Communication requires IPC mechanisms. | Threads can communicate through shared memory. |\n| Context switching is generally more expensive. | Thread switching within the same process is generally cheaper. |\n| Failure is often isolated from other processes. | A thread failure can affect the entire process. |",
+          "hinglish": "- **Process:** Running program hota hai aur iska apna separate address space hota hai.\n- **Thread:** Process ke andar execution unit hoti hai aur same process ke threads memory share karte hain.\n- Process create karna generally zyada costly hota hai.\n- Thread create karna generally comparatively lightweight hota hai.\n- Processes IPC ke through communicate karte hain, jabki threads shared memory use kar sakte hain."
+        },
+        {
+          "id": 12,
+          "question": "What is Multitasking, Multiprocessing and Multithreading?",
+          "english": "1. **Multitasking:** Running multiple tasks by sharing CPU time.\n2. **Multiprocessing:** Using multiple processors or CPU cores to execute processes.\n3. **Multithreading:** Running multiple threads within a single process.",
+          "hinglish": "1. **Multitasking:** Multiple programs ya tasks ko CPU time share karke run karna.\n2. **Multiprocessing:** Multiple processors ya CPU cores ka use karke processes execute karna.\n3. **Multithreading:** Ek hi process ke andar multiple threads run karna.\n\n**Example:**\n- Multitasking: Music sunte hue browser use karna.\n- Multiprocessing: Multiple CPU cores par different processes execute hona.\n- Multithreading: Ek browser ke different threads ka parallel ya concurrent work karna."
+        },
+        {
+          "id": 13,
+          "question": "What is Context Switching?",
+          "english": "Context Switching is the process of saving the state of a currently running process or thread and restoring the state of another process or thread so that the CPU can switch execution.\n\nIt allows the CPU to handle multiple processes efficiently.",
+          "hinglish": "Context Switching ek process hai jisme CPU currently running process ya thread ki state save karta hai aur doosre process ya thread ki state restore karke usko execute karna start karta hai.\n\nIsse CPU multiple processes ko handle kar pata hai.\n\n**Example:** CPU Process A ko pause karke Process B ko execute karna start karta hai."
+        },
+        {
+          "id": 14,
+          "question": "What is Inter-Process Communication (IPC)?",
+          "english": "IPC stands for Inter-Process Communication. It is a mechanism that allows different processes to exchange data and coordinate their activities.\n\n**Common IPC Methods:**\n\n1. Pipes.\n2. Message Queues.\n3. Shared Memory.\n4. Semaphores.\n5. Sockets.\n6. Signals.",
+          "hinglish": "IPC ka full form Inter-Process Communication hai. Ye ek mechanism hai jo different processes ko ek doosre ke saath data exchange aur communication karne ki facility deta hai.\n\n**Methods:**\n- Pipes – Processes ke beech data transfer karna.\n- Message Queues – Messages ke through communication.\n- Shared Memory – Common memory area share karna.\n- Semaphores – Processes ko synchronize karna.\n- Sockets – Different systems ke beech communication.\n- Signals – Processes ko events ya notifications bhejna."
+        },
+        {
+          "id": 15,
+          "question": "What is the difference between Program and Process?",
+          "english": "| Program | Process |\n|---|---|\n| A set of instructions stored in a file. | A program currently in execution. |\n| Passive entity. | Active entity. |\n| Stored on secondary storage. | Uses main memory and other resources during execution. |\n| Does not have an execution state. | Has an execution state. |\n| One program can create multiple processes. | Each process represents a particular execution instance. |",
+          "hinglish": "- **Program:** Instructions ka collection hota hai jo storage mein saved hota hai.\n- **Process:** Jab wahi program execute hota hai, toh wo process ban jata hai.\n- Program passive hota hai, jabki process active hota hai.\n- Ek program ke multiple processes ho sakte hain.\n\n**Example:** Chrome.exe ek program hai. Jab hum Chrome open karte hain, toh uski execution ke liye processes create hote hain."
+        }
+      ]
+    },
+    {
+      "section_id": 3,
+      "section_title": "CPU SCHEDULING",
+      "questions": [
+        {
+          "id": 16,
+          "question": "What is CPU Scheduling?",
+          "english": "CPU Scheduling is the process used by the Operating System to select a process from the ready queue and allocate the CPU to it.\n\nIts main goal is to improve CPU utilization, throughput and response time while reducing waiting time and turnaround time.",
+          "hinglish": "CPU Scheduling ek process hai jisme Operating System ready queue mein available processes mein se decide karta hai ki CPU kisko allocate karna hai.\n\nIska main goal CPU ka efficient use karna, waiting time kam karna aur system performance improve karna hota hai."
+        },
+        {
+          "id": 17,
+          "question": "What is the difference between Preemptive and Non-Preemptive Scheduling?",
+          "english": "- **Preemptive Scheduling:** The OS can take the CPU away from a running process before it finishes its CPU burst.\n- **Non-Preemptive Scheduling:** A process keeps the CPU until it finishes its CPU burst or enters a waiting state.\n\n| Preemptive | Non-Preemptive |\n|---|---|\n| CPU can be taken away from a running process. | CPU is not forcibly taken away. |\n| Better responsiveness for interactive tasks. | May have longer response times. |\n| More context switching can occur. | Usually fewer context switches. |\n| Example: Round Robin, SRTF. | Example: FCFS, non-preemptive SJF. |",
+          "hinglish": "- **Preemptive Scheduling:** OS running process se CPU wapas le sakta hai aur kisi doosre process ko de sakta hai.\n- **Non-Preemptive Scheduling:** Process apna CPU burst complete hone tak ya waiting state mein jaane tak CPU use karta hai.\n\n**Examples:**\n- Preemptive: Round Robin, SRTF.\n- Non-Preemptive: FCFS, Non-Preemptive SJF."
+        },
+        {
+          "id": 18,
+          "question": "What is FCFS (First Come First Serve) Scheduling?",
+          "english": "FCFS is a non-preemptive CPU scheduling algorithm in which the process that arrives first gets the CPU first.\n\nIt follows the FIFO (First In, First Out) principle.\n\n**Example:**\n\nIf processes arrive in the order P1, P2 and P3, the CPU executes them in the same order.\n\n**Advantages:**\n- Simple and easy to implement.\n- No starvation due to scheduling order.\n\n**Disadvantages:**\n- Can cause the Convoy Effect.\n- May result in high average waiting time.",
+          "hinglish": "FCFS ka full form First Come First Serve hai. Ye non-preemptive scheduling algorithm hai jisme jo process sabse pehle arrive karta hai, usko sabse pehle CPU milta hai.\n\nYe FIFO principle follow karta hai.\n\n**Example:** Agar P1, P2 aur P3 isi order mein aate hain, toh execution bhi isi order mein hoga.\n\n**Advantages:**\n- Simple algorithm hai.\n- Scheduling order ki wajah se starvation nahi hoti.\n\n**Disadvantages:**\n- Average waiting time zyada ho sakta hai.\n- Convoy Effect ho sakta hai."
+        },
+        {
+          "id": 19,
+          "question": "What is SJF (Shortest Job First) Scheduling?",
+          "english": "SJF is a CPU scheduling algorithm in which the process with the shortest next CPU burst is selected first.\n\nIt can be:\n\n1. **Non-Preemptive SJF:** Once a process gets the CPU, it runs until its CPU burst finishes.\n2. **Preemptive SJF (SRTF):** A running process can be preempted if a new process arrives with a shorter remaining CPU time.\n\n**Advantages:**\n- Gives minimum average waiting time when CPU burst lengths are known and all relevant jobs are available.\n\n**Disadvantages:**\n- CPU burst time is difficult to predict accurately.\n- Longer processes may suffer starvation.",
+          "hinglish": "SJF ka full form Shortest Job First hai. Ismein jis process ka next CPU burst sabse chhota hota hai, usko pehle CPU allocate kiya jata hai.\n\nIske 2 types hote hain:\n\n1. **Non-Preemptive SJF:** Ek baar CPU milne ke baad process apna CPU burst complete karta hai.\n2. **Preemptive SJF (SRTF):** Agar koi new process shorter remaining time ke saath aata hai, toh running process ko preempt kiya ja sakta hai.\n\n**Advantages:**\n- Suitable conditions mein average waiting time minimum karta hai.\n\n**Disadvantages:**\n- Burst time accurately predict karna difficult hota hai.\n- Long processes ko starvation ho sakti hai."
+        },
+        {
+          "id": 20,
+          "question": "What is Round Robin Scheduling?",
+          "english": "Round Robin is a preemptive CPU scheduling algorithm in which each process gets a fixed amount of CPU time called a Time Quantum.\n\nWhen the time quantum expires, the running process is moved to the end of the ready queue if it is not finished.\n\n**Example:** If the time quantum is 2 milliseconds, each process gets up to 2 milliseconds per turn.\n\n**Advantages:**\n- Fair CPU allocation.\n- Good for time-sharing systems.\n- Provides good responsiveness with a suitable time quantum.\n\n**Disadvantages:**\n- Very small time quantum causes excessive context switching.\n- Very large time quantum makes it behave like FCFS.",
+          "hinglish": "Round Robin ek preemptive CPU scheduling algorithm hai jisme har process ko fixed time diya jata hai, jise Time Quantum kehte hain.\n\nAgar process ka time quantum complete ho jata hai aur process finish nahi hua, toh usko ready queue ke end mein bhej diya jata hai.\n\n**Example:** Agar time quantum 2 milliseconds hai, toh har process ko ek turn mein maximum 2 milliseconds ka CPU time milega.\n\n**Advantages:**\n- Har process ko fair chance milta hai.\n- Time-sharing systems ke liye useful hai.\n\n**Disadvantages:**\n- Time quantum bahut chhota hone par context switching zyada hoti hai.\n- Time quantum bahut bada hone par FCFS jaisa behave karta hai."
+        },
+        {
+          "id": 21,
+          "question": "What is Priority Scheduling?",
+          "english": "Priority Scheduling is a CPU scheduling algorithm in which the CPU is allocated to the process with the highest priority according to the scheduling rule.\n\nIt can be preemptive or non-preemptive.\n\nIf two processes have the same priority, FCFS may be used.\n\n**Problem:** Starvation can occur when low-priority processes keep waiting.\n\n**Solution:** Aging gradually increases the priority of waiting processes.",
+          "hinglish": "Priority Scheduling ek algorithm hai jisme CPU us process ko milta hai jiski priority sabse high hoti hai.\n\nYe preemptive ya non-preemptive dono ho sakta hai.\n\nAgar same priority ke multiple processes hain, toh FCFS use kiya ja sakta hai.\n\n**Problem:** Low-priority processes ko bahut der tak CPU nahi milta, jisse starvation ho sakti hai.\n\n**Solution:** Aging technique mein waiting process ki priority gradually increase ki jati hai."
+        },
+        {
+          "id": 22,
+          "question": "What are Waiting Time, Turnaround Time and Response Time?",
+          "english": "These are important CPU scheduling performance metrics.\n\n1. **Waiting Time:** Total time a process spends waiting in the ready queue.\n2. **Turnaround Time:** Total time from process arrival to process completion.\n3. **Response Time:** Time from process arrival until it gets the CPU for the first time.\n\n**Formulas:**\n\n- Turnaround Time = Completion Time − Arrival Time\n- Waiting Time = Turnaround Time − CPU Burst Time (for a single CPU burst without additional I/O waiting)\n- Response Time = First CPU Start Time − Arrival Time",
+          "hinglish": "1. **Waiting Time:** Process ready queue mein jitna total time CPU ka wait karta hai.\n2. **Turnaround Time:** Process ke arrival se lekar complete hone tak ka total time.\n3. **Response Time:** Process ke arrival se lekar pehli baar CPU milne tak ka time.\n\n**Formulas:**\n\n- Turnaround Time = Completion Time − Arrival Time\n- Waiting Time = Turnaround Time − CPU Burst Time (single CPU burst wale basic scheduling questions mein).\n- Response Time = First CPU Start Time − Arrival Time."
+        }
+      ],
+      "note": "**Very Important for Interviews**"
+    },
+    {
+      "section_id": 4,
+      "section_title": "DEADLOCK & SYNCHRONIZATION",
+      "questions": [
+        {
+          "id": 23,
+          "question": "What is Deadlock in Operating System?",
+          "english": "Deadlock is a situation in which two or more processes are permanently blocked because each process is waiting for a resource held by another process.\n\n**Example:**\n\n- Process P1 holds Resource R1 and waits for R2.\n- Process P2 holds Resource R2 and waits for R1.\n\nBoth processes keep waiting for each other, resulting in deadlock.",
+          "hinglish": "Deadlock ek situation hai jisme do ya do se zyada processes ek doosre ke resources ka wait karte rehte hain aur koi bhi process aage execute nahi kar pata.\n\n**Example:**\n\n- P1 ke paas R1 hai aur wo R2 ka wait kar raha hai.\n- P2 ke paas R2 hai aur wo R1 ka wait kar raha hai.\n\nDono ek doosre ka wait karte rahenge, jisse deadlock ho jayega."
+        },
+        {
+          "id": 24,
+          "question": "What are the four necessary conditions of Deadlock?",
+          "english": "There are four necessary conditions for deadlock, known as Coffman's Conditions:\n\n1. **Mutual Exclusion:** At least one resource can be used by only one process at a time.\n2. **Hold and Wait:** A process holds one resource while waiting for another resource.\n3. **No Preemption:** Resources cannot be forcibly taken away from a process.\n4. **Circular Wait:** A circular chain of processes exists, where each process waits for a resource held by the next process.\n\nAll four conditions must hold simultaneously for a deadlock to occur.",
+          "hinglish": "Deadlock hone ke liye 4 necessary conditions hoti hain, jinhe Coffman's Conditions kehte hain:\n\n1. **Mutual Exclusion:** Ek resource ko ek time par sirf ek process use kar sakta hai.\n2. **Hold and Wait:** Process ek resource hold karke doosre resource ka wait karta hai.\n3. **No Preemption:** Resource ko process se forcefully wapas nahi liya ja sakta.\n4. **Circular Wait:** Processes circular chain mein ek doosre ke resources ka wait karte hain.\n\nDeadlock ke liye ye chaaron conditions ek saath present honi chahiye."
+        },
+        {
+          "id": 25,
+          "question": "What are Deadlock Prevention, Avoidance and Detection?",
+          "english": "These are three approaches to deal with deadlocks.\n\n1. **Deadlock Prevention:** Ensures that at least one of the four necessary deadlock conditions can never hold.\n2. **Deadlock Avoidance:** Checks resource allocation requests and grants them only if the system remains in a safe state. Banker's Algorithm is a common example.\n3. **Deadlock Detection:** Allows deadlocks to occur and periodically checks whether the system has entered a deadlocked state.",
+          "hinglish": "Deadlock handle karne ke 3 main approaches hain:\n\n1. **Prevention:** Chaar necessary conditions mein se kisi ek condition ko break kar deta hai, taaki deadlock ho hi na sake.\n2. **Avoidance:** Resource allocate karne se pehle check karta hai ki system safe state mein rahega ya nahi. Banker's Algorithm iska example hai.\n3. **Detection:** Deadlock hone deta hai, lekin baad mein check karta hai ki system deadlock mein hai ya nahi."
+        },
+        {
+          "id": 26,
+          "question": "What is Starvation?",
+          "english": "Starvation is a situation in which a process waits for an indefinite or very long time because CPU time or required resources keep being allocated to other processes.\n\n**Example:** In Priority Scheduling, a low-priority process may keep waiting while high-priority processes continue to execute.\n\n**Solution:** Aging can help prevent starvation by gradually increasing the priority of waiting processes.",
+          "hinglish": "Starvation ek situation hai jisme kisi process ko CPU ya required resources bahut lambe time tak nahi milte, kyunki doosre processes ko continuously preference milti rehti hai.\n\n**Example:** Priority Scheduling mein low-priority process ko CPU nahi milta kyunki high-priority processes continuously execute hote rehte hain.\n\n**Solution:** Aging technique use ki jati hai jisme waiting process ki priority gradually increase hoti hai."
+        },
+        {
+          "id": 27,
+          "question": "What is Semaphore?",
+          "english": "A Semaphore is a synchronization mechanism used to control access to shared resources by multiple processes or threads.\n\nIt is generally operated using two atomic operations:\n\n1. **Wait (P):** Decreases the semaphore count and may block a process or thread if the resource is unavailable.\n2. **Signal (V):** Increases the semaphore count and may wake a waiting process or thread.\n\n**Types of Semaphore:**\n\n1. **Binary Semaphore:** Has two logical states, 0 and 1.\n2. **Counting Semaphore:** Can hold a count greater than or equal to zero and controls access to multiple instances of a resource.",
+          "hinglish": "Semaphore ek synchronization mechanism hai jo multiple processes ya threads ko shared resources access karne ke liye control karta hai.\n\nIsmein do main operations hote hain:\n\n1. **Wait (P):** Semaphore count decrease karta hai. Resource available na hone par process ya thread block ho sakta hai.\n2. **Signal (V):** Semaphore count increase karta hai aur waiting process ko wake up kar sakta hai.\n\n**Types:**\n\n- **Binary Semaphore:** Iski value logically 0 ya 1 hoti hai.\n- **Counting Semaphore:** Iski value multiple resources ki availability represent kar sakti hai."
+        },
+        {
+          "id": 28,
+          "question": "What is the difference between Mutex and Semaphore?",
+          "english": "- **Mutex:** A mutual-exclusion locking mechanism that allows only one thread at a time to enter a protected critical section. It normally has ownership, meaning the thread that locks it should unlock it.\n- **Semaphore:** A synchronization mechanism used to control access to one or multiple resources. It uses wait and signal operations and generally does not have mutex-style ownership.\n\n| Mutex | Semaphore |\n|---|---|\n| Used mainly for mutual exclusion. | Used for synchronization and resource counting. |\n| Usually has two states: locked and unlocked. | Can be binary or counting. |\n| Has ownership. | Generally has no ownership. |\n| Only the owning thread should unlock it. | A different thread may signal it. |\n| Protects a critical section. | Can control access to multiple resource instances. |",
+          "hinglish": "- **Mutex:** Ek locking mechanism hai jo ensure karta hai ki ek time par sirf ek thread critical section access kare. Ismein ownership hoti hai.\n- **Semaphore:** Multiple processes ya threads ko resources access karne aur synchronize karne mein help karta hai. Ismein mutex jaisi ownership generally nahi hoti.\n\n**Main Difference:** Mutex mainly ek shared resource ko protect karta hai, jabki Semaphore synchronization aur multiple resources ko manage karne ke liye bhi use hota hai."
+        }
+      ]
+    },
+    {
+      "section_id": 5,
+      "section_title": "MEMORY MANAGEMENT",
+      "questions": [
+        {
+          "id": 29,
+          "question": "What is Memory Management in Operating System?",
+          "english": "Memory Management is the function of an Operating System that manages main memory (RAM). It allocates memory to processes, tracks memory usage and deallocates memory when it is no longer required.\n\n**Main Functions:**\n\n1. Memory allocation.\n2. Memory deallocation.\n3. Memory protection.\n4. Memory sharing.\n5. Virtual memory management.",
+          "hinglish": "Memory Management Operating System ka ek important function hai jo RAM ko manage karta hai.\n\nYe processes ko memory allocate karta hai, memory usage track karta hai aur jab memory ki requirement nahi hoti toh usko deallocate karta hai.\n\n**Main Functions:**\n\n- Memory allocate karna.\n- Memory free karna.\n- Memory protection provide karna.\n- Memory sharing manage karna.\n- Virtual Memory manage karna."
+        },
+        {
+          "id": 30,
+          "question": "What is Paging?",
+          "english": "Paging is a memory management technique that divides a process's virtual memory into fixed-size blocks called Pages and physical memory into fixed-size blocks called Frames.\n\nPages can be loaded into any available physical frames. A Page Table maps virtual pages to physical frames.\n\n**Advantages:**\n- Eliminates external fragmentation in basic paging.\n- Allows non-contiguous memory allocation.\n- Supports virtual memory.",
+          "hinglish": "Paging ek memory management technique hai jisme process ki virtual memory ko fixed-size blocks mein divide kiya jata hai, jinhe Pages kehte hain.\n\nPhysical memory (RAM) ko bhi same-size blocks mein divide kiya jata hai, jinhe Frames kehte hain.\n\nPage Table ki help se virtual pages ko physical frames ke saath map kiya jata hai.\n\n**Advantages:**\n- External fragmentation eliminate hoti hai.\n- Memory non-contiguous form mein allocate ho sakti hai.\n- Virtual Memory support hoti hai."
+        },
+        {
+          "id": 31,
+          "question": "What is Segmentation?",
+          "english": "Segmentation is a memory management technique that divides a program into variable-sized logical segments, such as code, data and stack.\n\nEach segment has a base address and a limit stored in a segment table.\n\n**Advantages:**\n- Represents the logical structure of a program.\n- Allows protection and sharing at the segment level.\n\n**Disadvantages:**\n- Can cause external fragmentation.\n- Memory allocation can be more complex.",
+          "hinglish": "Segmentation ek memory management technique hai jisme program ko different variable-sized logical parts mein divide kiya jata hai.\n\nJaise:\n- Code Segment.\n- Data Segment.\n- Stack Segment.\n\nHar segment ka apna base address aur limit hoti hai, jo segment table mein store hoti hai.\n\n**Advantages:**\n- Program ka logical structure maintain hota hai.\n- Different segments ki protection aur sharing easy hoti hai.\n\n**Disadvantages:**\n- External Fragmentation ho sakti hai.\n- Memory management comparatively complex hota hai."
+        },
+        {
+          "id": 32,
+          "question": "What is the difference between Paging and Segmentation?",
+          "english": "| Paging | Segmentation |\n|---|---|\n| Divides memory into fixed-size blocks. | Divides a program into variable-size logical segments. |\n| Blocks are called Pages and Frames. | Blocks are called Segments. |\n| Based on physical memory management. | Based on logical program structure. |\n| Uses a Page Table. | Uses a Segment Table. |\n| Can cause internal fragmentation. | Can cause external fragmentation. |\n| Does not directly represent logical program units. | Represents logical program units such as code and data. |",
+          "hinglish": "| Paging | Segmentation |\n|---|---|\n| Memory fixed-size blocks mein divide hoti hai. | Program variable-size logical parts mein divide hota hai. |\n| Inhe Pages aur Frames kehte hain. | Inhe Segments kehte hain. |\n| Page Table use hoti hai. | Segment Table use hoti hai. |\n| Internal Fragmentation ho sakti hai. | External Fragmentation ho sakti hai. |\n| Logical program structure represent nahi karti. | Program ka logical structure represent karti hai. |"
+        },
+        {
+          "id": 33,
+          "question": "What is Virtual Memory?",
+          "english": "Virtual Memory is a memory management technique that allows a process to use a virtual address space larger than the available physical RAM.\n\nThe OS and hardware map virtual addresses to physical memory. Pages that are not currently in RAM may be kept in secondary storage and loaded when needed.\n\n**Advantages:**\n1. Allows programs larger than available physical RAM to run.\n2. Improves memory utilization.\n3. Provides process isolation.\n4. Supports efficient multitasking.",
+          "hinglish": "Virtual Memory ek memory management technique hai jo process ko ek virtual address space provide karti hai, jo available physical RAM se bhi bada ho sakta hai.\n\nOS aur hardware virtual addresses ko physical memory se map karte hain. Jo pages currently RAM mein nahi hote, wo secondary storage par reh sakte hain aur requirement par RAM mein load kiye jate hain.\n\n**Advantages:**\n- Available RAM se bade programs run ho sakte hain.\n- Memory ka efficient use hota hai.\n- Processes ko isolation milti hai.\n- Multitasking improve hoti hai."
+        },
+        {
+          "id": 34,
+          "question": "What is Page Fault?",
+          "english": "A Page Fault occurs when a process accesses a virtual memory page that is not currently present in physical RAM or when the access violates memory permissions.\n\nWhen a valid page is absent, the OS handles the fault and may load the required page from secondary storage into RAM.\n\n**Steps:**\n\n1. CPU accesses a virtual address.\n2. The required page is not present in RAM.\n3. A page fault occurs.\n4. The OS checks whether the memory access is valid.\n5. If valid, the OS loads the page into RAM and updates the page table.\n6. The instruction is restarted.",
+          "hinglish": "Page Fault tab hota hai jab process kisi aise virtual memory page ko access karta hai jo currently RAM mein available nahi hai, ya jab memory access permissions violate hoti hain.\n\nAgar page valid hai lekin RAM mein nahi hai, toh OS usko secondary storage se RAM mein load karta hai.\n\n**Steps:**\n\n1. CPU virtual address access karta hai.\n2. Required page RAM mein nahi milta.\n3. Page Fault generate hota hai.\n4. OS check karta hai ki memory access valid hai ya nahi.\n5. Valid hone par page RAM mein load hota hai aur Page Table update hoti hai.\n6. Instruction dobara execute hoti hai."
+        },
+        {
+          "id": 35,
+          "question": "What is Fragmentation? Explain Internal and External Fragmentation.",
+          "english": "Fragmentation is a memory management problem in which memory space is wasted or becomes difficult to use efficiently.\n\nThere are two main types:\n\n**1. Internal Fragmentation:**\n\nIt occurs when allocated memory is larger than the memory actually required, leaving unused space inside the allocated block.\n\nExample: A process requires 6 KB, but the allocated block is 8 KB. The remaining 2 KB is wasted.\n\n**2. External Fragmentation:**\n\nIt occurs when free memory is divided into small non-contiguous blocks, so a large continuous memory allocation cannot be made even though the total free memory may be sufficient.",
+          "hinglish": "Fragmentation memory management ki problem hai jisme memory space waste hoti hai ya properly use nahi ho pati.\n\nIske 2 main types hain:\n\n**1. Internal Fragmentation:**\n\nJab process ko required memory se zyada memory allocate ho jati hai aur allocated block ke andar kuch space unused reh jati hai.\n\nExample: Process ko 6 KB memory chahiye, lekin 8 KB allocate hoti hai. Toh 2 KB unused rahegi.\n\n**2. External Fragmentation:**\n\nJab free memory chhote-chhote non-contiguous blocks mein divide ho jati hai. Total free memory sufficient hone ke bawajood ek bada continuous block available nahi hota."
+        }
+      ]
+    },
+    {
+      "section_id": 6,
+      "section_title": "STORAGE & FILE MANAGEMENT",
+      "questions": [
+        {
+          "id": 36,
+          "question": "What is a File System?",
+          "english": "A File System is a method used by an Operating System to organize, store, name, retrieve and manage files and directories on storage devices.\n\n**Common File Systems:**\n\n1. NTFS – Commonly used in Windows.\n2. FAT32 – Used in USB drives and other storage devices.\n3. exFAT – Commonly used for removable storage.\n4. ext4 – Commonly used in Linux.\n5. APFS – Used in Apple devices.",
+          "hinglish": "File System ek method hai jiska use Operating System storage devices mein files aur folders ko organize, store, name aur manage karne ke liye karta hai.\n\n**Examples:**\n- NTFS – Windows mein commonly use hota hai.\n- FAT32 – USB drives mein use hota hai.\n- exFAT – Removable storage ke liye use hota hai.\n- ext4 – Linux mein use hota hai.\n- APFS – Apple devices mein use hota hai."
+        },
+        {
+          "id": 37,
+          "question": "What is the difference between RAM and ROM?",
+          "english": "- **RAM (Random Access Memory):** Temporary, volatile memory used to store data and instructions currently needed by running programs.\n- **ROM (Read Only Memory):** Non-volatile memory used to store firmware and other persistent instructions.\n\n| RAM | ROM |\n|---|---|\n| Volatile memory. | Non-volatile memory. |\n| Data is lost when power is switched off. | Data is retained without power. |\n| Used for currently running programs. | Commonly used for firmware storage. |\n| Generally faster for normal read/write operations. | Read/write capabilities depend on the ROM technology. |\n| Example: DDR4, DDR5 RAM. | Example: Firmware stored in flash memory. |",
+          "hinglish": "- **RAM:** Temporary memory hoti hai jisme currently running programs ka data store hota hai. Power off hone par data lost ho jata hai.\n- **ROM:** Non-volatile memory hoti hai jo power off hone ke baad bhi data retain karti hai. Ismein commonly firmware store hota hai.\n\n**Main Difference:** RAM volatile hoti hai, jabki ROM non-volatile hoti hai."
+        },
+        {
+          "id": 38,
+          "question": "What is Cache Memory?",
+          "english": "Cache Memory is a small and very fast memory that stores frequently or recently accessed data and instructions so that the CPU can access them more quickly.\n\nIt reduces average memory access time.\n\n**Types of CPU Cache:**\n\n1. **L1 Cache:** Smallest and generally fastest cache, usually private to a CPU core.\n2. **L2 Cache:** Larger than L1 and generally slower.\n3. **L3 Cache:** Often larger and may be shared among multiple CPU cores.",
+          "hinglish": "Cache Memory ek small aur high-speed memory hoti hai jo frequently ya recently used data aur instructions store karti hai, taaki CPU unhe jaldi access kar sake.\n\nIsse average memory access time kam hota hai.\n\n**Types:**\n\n- **L1 Cache:** Sabse fast aur generally smallest cache hoti hai.\n- **L2 Cache:** L1 se badi aur generally thodi slow hoti hai.\n- **L3 Cache:** Usually L1 aur L2 se badi hoti hai aur multiple CPU cores ke beech shared ho sakti hai."
+        },
+        {
+          "id": 39,
+          "question": "What is the difference between Primary and Secondary Memory?",
+          "english": "| Primary Memory | Secondary Memory |\n|---|---|\n| Directly accessible by the CPU through the memory system. | Accessed through storage controllers and I/O operations. |\n| Generally faster. | Generally slower. |\n| Smaller capacity. | Larger capacity. |\n| Includes RAM and cache. | Includes HDD, SSD, USB drives and memory cards. |\n| RAM is volatile; some primary memory like ROM is non-volatile. | Generally non-volatile. |",
+          "hinglish": "- **Primary Memory:** Ye main memory hoti hai jo CPU ke saath directly memory system ke through work karti hai. Ismein RAM aur Cache Memory include hoti hain.\n- **Secondary Memory:** Ye long-term data storage ke liye use hoti hai. Jaise HDD, SSD, Pen Drive aur Memory Card.\n\n**Main Difference:** Primary Memory generally faster aur smaller hoti hai, jabki Secondary Memory generally slower aur larger capacity wali hoti hai."
+        },
+        {
+          "id": 40,
+          "question": "What is Thrashing in Operating System?",
+          "english": "Thrashing is a situation in which the Operating System spends most of its time handling page faults and moving pages between RAM and secondary storage instead of executing actual processes.\n\nIt usually happens when the processes working set exceeds the available physical memory.\n\n**Causes:**\n1. Insufficient RAM.\n2. Too many active processes.\n3. Excessive page faults.\n4. Poor memory allocation.\n\n**Solutions:**\n1. Increase physical RAM.\n2. Reduce the number of active processes.\n3. Improve memory allocation.\n4. Use working-set or page-fault frequency techniques to control memory pressure.",
+          "hinglish": "Thrashing ek situation hai jisme Operating System actual processes execute karne ke bajaye mostly pages ko RAM aur secondary storage ke beech move karne mein time spend karta hai.\n\nYe generally tab hota hai jab active processes ki memory requirement available RAM se zyada ho jati hai.\n\n**Causes:**\n- RAM kam hona.\n- Bahut saare active processes hona.\n- Page Faults zyada aana.\n- Memory allocation properly na hona.\n\n**Solutions:**\n- RAM increase karna.\n- Active processes ki number kam karna.\n- Memory allocation improve karna.\n- Working-set ya Page-Fault Frequency techniques use karna."
+        }
+      ]
+    }
+  ],
+  "quick_revision_full_forms": [
+    {
+      "short_form": "OS",
+      "full_form": "Operating System"
+    },
+    {
+      "short_form": "GUI",
+      "full_form": "Graphical User Interface"
+    },
+    {
+      "short_form": "CLI",
+      "full_form": "Command Line Interface"
+    },
+    {
+      "short_form": "CPU",
+      "full_form": "Central Processing Unit"
+    },
+    {
+      "short_form": "RAM",
+      "full_form": "Random Access Memory"
+    },
+    {
+      "short_form": "ROM",
+      "full_form": "Read Only Memory"
+    },
+    {
+      "short_form": "IPC",
+      "full_form": "Inter-Process Communication"
+    },
+    {
+      "short_form": "FCFS",
+      "full_form": "First Come First Serve"
+    },
+    {
+      "short_form": "SJF",
+      "full_form": "Shortest Job First"
+    },
+    {
+      "short_form": "SRTF",
+      "full_form": "Shortest Remaining Time First"
+    },
+    {
+      "short_form": "RR",
+      "full_form": "Round Robin"
+    },
+    {
+      "short_form": "RTOS",
+      "full_form": "Real-Time Operating System"
+    },
+    {
+      "short_form": "PCB",
+      "full_form": "Process Control Block"
+    },
+    {
+      "short_form": "FIFO",
+      "full_form": "First In First Out"
+    },
+    {
+      "short_form": "LRU",
+      "full_form": "Least Recently Used"
+    },
+    {
+      "short_form": "I/O",
+      "full_form": "Input/Output"
+    },
+    {
+      "short_form": "HDD",
+      "full_form": "Hard Disk Drive"
+    },
+    {
+      "short_form": "SSD",
+      "full_form": "Solid State Drive"
+    }
+  ],
+  "most_important_os_topics_for_fresher_interviews": [
+    "Operating System and its functions.",
+    "Kernel and its functions.",
+    "Process vs Thread.",
+    "Process Life Cycle and Process States.",
+    "Multitasking vs Multiprocessing vs Multithreading.",
+    "Context Switching.",
+    "CPU Scheduling algorithms – FCFS, SJF, Round Robin and Priority.",
+    "Waiting Time, Turnaround Time and Response Time.",
+    "Deadlock and its four necessary conditions.",
+    "Mutex vs Semaphore.",
+    "Paging vs Segmentation.",
+    "Virtual Memory and Page Fault.",
+    "Internal vs External Fragmentation.",
+    "RAM vs ROM.",
+    "Cache Memory.",
+    "Thrashing."
+  ],
+  "interview_tip": "CPU Scheduling, Deadlock, Process vs Thread aur Paging vs Segmentation ko especially achhe se prepare karna. In topics mein interviewer differences ke saath examples aur small numerical questions bhi pooch sakta hai."
+}
