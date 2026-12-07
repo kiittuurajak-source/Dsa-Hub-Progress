@@ -7,6 +7,11 @@ import oopsRaw from './technical/oops_interview_questions.json';
 import osRaw from './technical/operating_system_questions.json';
 import dbmsRaw from './technical/dbms_questions.json';
 import hrRaw from './technical/hr_interview_questions.json';
+import jsRaw from './technical/javascript_interview_questions.json';
+import nodeRaw from './technical/nodejs_express_interview_questions.json';
+import htmlRaw from './technical/html_interview_questions.json';
+import cssRaw from './technical/css_interview_questions.json';
+import reactRaw from './technical/react_interview_questions.json';
 
 export * from './technicalTypes';
 import type { TechSubjectKey, TechCode, TechQuestion, TechCategory, TechExtras, TechSubject } from './technicalTypes';
@@ -20,14 +25,14 @@ function toCode(v: any): TechCode | null {
 }
 function toQuestion(subject: TechSubjectKey, category: string, q: any): TechQuestion {
   return {
-    subject, id: Number(q.id), category,
+    subject, id: Number(q.id), category, categoryKey: `b:${category}`,
     subcategory: q.subcategory === undefined || q.subcategory === null || q.subcategory === '' ? null : String(q.subcategory),
     question: String(q.question), english: String(q.english), hinglish: String(q.hinglish), code: toCode(q.code),
   };
 }
 // Files shaped as { sections:[{section_title, questions[]}] } (Computer Networks, OS, DBMS)
 function fromSections(subject: TechSubjectKey, raw: any): TechCategory[] {
-  return (raw.sections as any[]).map((s) => ({ name: String(s.section_title), questions: (s.questions as any[]).map((q) => toQuestion(subject, String(s.section_title), q)) }));
+  return (raw.sections as any[]).map((s) => ({ key: `b:${String(s.section_title)}`, name: String(s.section_title), questions: (s.questions as any[]).map((q) => toQuestion(subject, String(s.section_title), q)) }));
 }
 // Files shaped as { questions:[{category, ...}] } (OOPS, HR): categories are the unique values, in order of appearance.
 function fromFlat(subject: TechSubjectKey, raw: any): TechCategory[] {
@@ -35,7 +40,7 @@ function fromFlat(subject: TechSubjectKey, raw: any): TechCategory[] {
   for (const q of raw.questions as any[]) {
     const name = String(q.category);
     let c = cats.find((x) => x.name === name);
-    if (!c) { c = { name, questions: [] }; cats.push(c); }
+    if (!c) { c = { key: `b:${name}`, name, questions: [] }; cats.push(c); }
     c.questions.push(toQuestion(subject, name, q));
   }
   return cats;
@@ -47,6 +52,10 @@ function build(key: TechSubjectKey, name: string, raw: any, categories: TechCate
 }
 
 const cn: any = cnRaw, oops: any = oopsRaw, os: any = osRaw, dbms: any = dbmsRaw, hr: any = hrRaw;
+const js: any = jsRaw, node: any = nodeRaw, html: any = htmlRaw, css: any = cssRaw, react: any = reactRaw;
+// quick-revision tables of the form [{<a>, <b>}] -> rows
+const pairs = (title: string, headA: string, headB: string, list: any[], ka: string, kb: string) => ({ title, headA, headB, rows: (list as any[]).map((r) => [String(r[ka]), String(r[kb])] as [string, string]) });
+const practice = (title: string, list: any): TechExtras['practice'] => (Array.isArray(list) && list.length ? { title, items: list.map((i: any) => ({ title: String(i.title), description: i.description ? String(i.description) : undefined, code: i.code ? String(i.code) : undefined })) } : undefined);
 const fullForms = (raw: any) => ({ title: 'Quick revision — full forms', headA: 'Short form', headB: 'Full form', rows: (raw.quick_revision_full_forms as any[]).map((r) => [String(r.short_form), String(r.full_form)] as [string, string]) });
 
 export const TECH_SUBJECTS: TechSubject[] = [
@@ -76,6 +85,34 @@ export const TECH_SUBJECTS: TechSubject[] = [
       { title: 'Important interview tips', items: strList(hr.important_interview_tips) },
     ],
     notes: [{ title: 'Remember', text: String(hr.remember || '') }],
+  }),
+  build('javascript', 'JavaScript', js, fromFlat('javascript', js), {
+    fullForms: pairs('Quick revision — methods & keywords', 'Method / keyword', 'Purpose', js.quick_revision_methods_and_keywords, 'name', 'purpose'),
+    lists: [{ title: 'Most important topics for freshers', items: strList(js.most_important_topics_for_freshers) }],
+    notes: [{ title: 'Interview tip', text: String(js.interview_tip || '') }],
+    practice: practice('Practice output questions', js.practice_output_questions),
+  }),
+  build('nodejs_express', 'Node.js & Express', node, fromFlat('nodejs_express', node), {
+    fullForms: pairs('Quick revision — full forms', 'Short form', 'Full form', node.quick_revision_full_forms, 'short_form', 'full_form'),
+    lists: [{ title: 'Most important topics for freshers', items: strList(node.most_important_topics_for_freshers) }],
+    notes: [{ title: 'Interview tip', text: String(node.interview_tip || '') }],
+    practice: practice('Practical backend interview questions', node.practical_backend_interview_questions),
+  }),
+  build('html', 'HTML', html, fromFlat('html', html), {
+    fullForms: pairs('Quick revision — important HTML tags', 'Tag', 'Purpose', html.quick_revision_important_html_tags, 'tag', 'purpose'),
+    lists: [{ title: 'Most important topics for freshers', items: strList(html.most_important_topics_for_freshers) }],
+    notes: [{ title: 'Interview tip', text: String(html.interview_tip || '') }],
+  }),
+  build('css', 'CSS', css, fromFlat('css', css), {
+    fullForms: pairs('Quick revision — important CSS properties', 'Property', 'Purpose', css.quick_revision_important_css_properties, 'property', 'purpose'),
+    lists: [{ title: 'Most important topics for freshers', items: strList(css.most_important_topics_for_freshers) }],
+    notes: [{ title: 'Interview tip', text: String(css.interview_tip || '') }],
+  }),
+  build('react', 'React', react, fromFlat('react', react), {
+    fullForms: pairs('Quick revision — hooks', 'Hook', 'Purpose', react.quick_revision_hooks, 'hook', 'purpose'),
+    lists: [{ title: 'Most important topics for freshers', items: strList(react.most_important_topics_for_freshers) }],
+    notes: [{ title: 'Interview tip', text: String(react.interview_tip || '') }],
+    practice: practice('Practical React interview questions', react.practical_react_interview_questions),
   }),
 ];
 
