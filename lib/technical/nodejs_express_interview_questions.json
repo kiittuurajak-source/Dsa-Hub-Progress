@@ -1,0 +1,510 @@
+{
+  "title": "Node.js & Express.js - 40 Important Interview Questions & Answers",
+  "total_questions": 40,
+  "questions": [
+    {
+      "id": 1,
+      "category": "Node.js Fundamentals",
+      "subcategory": null,
+      "question": "What is Node.js? Why is it used?",
+      "english": "Node.js is an open-source, cross-platform JavaScript runtime environment that allows developers to execute JavaScript outside the browser.\n\nIt is mainly used for building backend applications, REST APIs, real-time applications and server-side services.\n\nWhy is Node.js used?\n1. To build backend applications.\n2. To develop REST APIs.\n3. To handle multiple client requests efficiently.\n4. To build real-time applications like chat applications.\n5. To connect applications with databases.\n6. To use JavaScript on both frontend and backend.",
+      "hinglish": "Node.js ek open-source aur cross-platform JavaScript Runtime Environment hai, jiska use browser ke bahar JavaScript code execute karne ke liye hota hai.\n\nIska use mainly backend development aur server-side applications banane ke liye hota hai.\n\nUses:\n1. Backend applications banana.\n2. REST APIs create karna.\n3. Multiple client requests handle karna.\n4. Real-time applications banana, jaise chat applications.\n5. Database ke saath connect karna.\n6. Frontend aur backend dono mein JavaScript use karna.",
+      "code": null
+    },
+    {
+      "id": 2,
+      "category": "Node.js Fundamentals",
+      "subcategory": null,
+      "question": "Is Node.js a programming language or a runtime environment?",
+      "english": "Node.js is not a programming language. It is a JavaScript runtime environment.\n\nJavaScript is the programming language, while Node.js provides the environment and APIs required to execute JavaScript outside the browser.",
+      "hinglish": "Node.js koi programming language nahi hai. Ye ek JavaScript Runtime Environment hai.\n\nJavaScript programming language hai, jabki Node.js us environment aur APIs ko provide karta hai jinki help se JavaScript browser ke bahar execute hoti hai.\n\nEasy Trick:\n- JavaScript = Programming Language.\n- Node.js = Runtime Environment.",
+      "code": null
+    },
+    {
+      "id": 3,
+      "category": "Node.js Fundamentals",
+      "subcategory": null,
+      "question": "What are the main features of Node.js?",
+      "english": "Main features of Node.js are:\n1. Asynchronous and Non-Blocking I/O: Handles I/O operations without blocking the main JavaScript execution thread while they are pending.\n2. Event-Driven Architecture: Uses events and callbacks to handle asynchronous operations.\n3. Single Main JavaScript Thread: Executes JavaScript on a main event-loop thread by default.\n4. Fast Execution: Uses Google's V8 JavaScript engine.\n5. Cross-Platform: Runs on Windows, Linux and macOS.\n6. NPM Ecosystem: Provides access to a large number of reusable packages.\n7. Scalable Applications: Suitable for I/O-intensive applications.",
+      "hinglish": "Node.js ke main features hain:\n1. Asynchronous and Non-Blocking I/O: I/O operations pending hone par main JavaScript execution thread ko block nahi karta.\n2. Event-Driven Architecture: Events aur callbacks ki help se asynchronous operations handle karta hai.\n3. Single Main JavaScript Thread: Normally ek main thread par JavaScript execute karta hai.\n4. Fast Execution: V8 JavaScript Engine use karta hai.\n5. Cross-Platform: Windows, Linux aur macOS par run hota hai.\n6. NPM Ecosystem: Bahut saare reusable packages provide karta hai.\n7. Scalability: I/O-intensive applications ke liye useful hai.",
+      "code": null
+    },
+    {
+      "id": 4,
+      "category": "Node.js Fundamentals",
+      "subcategory": null,
+      "question": "What is V8 Engine?",
+      "english": "V8 is an open-source JavaScript engine developed by Google. It is used in Google Chrome and Node.js to execute JavaScript code.\n\nIt compiles and executes JavaScript using techniques such as Just-In-Time (JIT) compilation.",
+      "hinglish": "V8 ek open-source JavaScript Engine hai jo Google ne develop kiya hai.\n\nIska use Chrome aur Node.js mein JavaScript code execute karne ke liye hota hai.\n\nYe JIT (Just-In-Time) compilation jaisi techniques use karke JavaScript execution ko fast banata hai.\n\nImportant: V8 JavaScript execute karta hai, jabki Node.js additional APIs jaise `fs`, `http` aur `path` provide karta hai.",
+      "code": null
+    },
+    {
+      "id": 5,
+      "category": "Node.js Fundamentals",
+      "subcategory": null,
+      "question": "Is Node.js Single-Threaded? Explain.",
+      "english": "Node.js executes JavaScript on a single main thread by default, using an Event Loop to handle asynchronous operations.\n\nHowever, Node.js is not completely single-threaded. It can use:\n1. libuv Thread Pool: Handles certain operations such as file system operations, DNS lookups and cryptographic tasks.\n2. Worker Threads: Allows JavaScript code to run in separate threads.\n3. Operating System Facilities: Handles certain asynchronous network operations.",
+      "hinglish": "Node.js by default JavaScript ko ek main thread par execute karta hai aur Event Loop ki help se asynchronous operations handle karta hai.\n\nLekin Node.js completely single-threaded nahi hai.\n\nYe:\n1. libuv Thread Pool: Kuch file system, DNS aur cryptographic operations handle karta hai.\n2. Worker Threads: Separate threads mein JavaScript execute karne deta hai.\n3. OS Facilities: Network operations jaise tasks handle karne mein help karti hain.\n\nInterview Point: Node.js ka main JavaScript execution thread single-threaded hota hai, lekin runtime background threads aur OS facilities bhi use kar sakta hai.",
+      "code": null
+    },
+    {
+      "id": 6,
+      "category": "Node.js Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between Node.js and Express.js?",
+      "english": "- Node.js: A JavaScript runtime environment used to execute JavaScript outside the browser.\n- Express.js: A lightweight web framework built on top of Node.js, used to develop web servers and APIs more easily.\n\n| Node.js | Express.js |\n|---|---|\n| Runtime environment. | Web framework. |\n| Executes JavaScript outside the browser. | Simplifies server-side development. |\n| Provides core modules like fs, path and http. | Provides routing and middleware functionality. |\n| Can create servers using the HTTP module. | Makes server and API development easier. |\n| Does not require Express. | Requires Node.js to run. |",
+      "hinglish": "- Node.js: JavaScript ko browser ke bahar execute karne ka runtime environment hai.\n- Express.js: Node.js ke upar built ek web framework hai jo server aur APIs banana easy karta hai.\n\nMain Difference: Node.js runtime provide karta hai, jabki Express.js backend development ko simple banata hai.",
+      "code": null
+    },
+    {
+      "id": 7,
+      "category": "Node.js Architecture & Modules",
+      "subcategory": null,
+      "question": "What is Event Loop in Node.js?",
+      "english": "The Event Loop is a mechanism in Node.js that coordinates the execution of JavaScript code and asynchronous callbacks.\n\nIt allows Node.js to handle I/O operations efficiently without blocking the main JavaScript thread while those operations are pending.\n\nMain Components:\n1. Call Stack.\n2. Event Loop.\n3. Callback Queues.\n4. libuv.\n5. Thread Pool.\n\nWorking:\n1. JavaScript code executes on the Call Stack.\n2. Asynchronous operations are delegated to the runtime or operating system.\n3. When operations complete, their callbacks become eligible for execution.\n4. The Event Loop schedules callbacks when the JavaScript execution stack allows them to run.",
+      "hinglish": "Event Loop Node.js ka mechanism hai jo JavaScript execution aur asynchronous callbacks ko coordinate karta hai.\n\nIski help se Node.js I/O operations ko efficiently handle kar sakta hai bina pending operations ke liye main JavaScript thread ko block kiye.\n\nWorking:\n1. JavaScript Call Stack par execute hoti hai.\n2. Asynchronous operations runtime ya OS ko delegate hoti hain.\n3. Operation complete hone par callback execution ke liye ready hota hai.\n4. Event Loop callback ko execute karne ke liye schedule karta hai.",
+      "code": null
+    },
+    {
+      "id": 8,
+      "category": "Node.js Architecture & Modules",
+      "subcategory": null,
+      "question": "What is the difference between Blocking and Non-Blocking I/O?",
+      "english": "Blocking I/O: In Blocking I/O, the execution of the current thread waits until the I/O operation completes.\n\nNon-Blocking I/O: In Non-Blocking I/O, the current thread can continue executing other work while the I/O operation is pending.\n\n| Blocking I/O | Non-Blocking I/O |\n|---|---|\n| Waits for the operation to complete. | Allows other work to continue. |\n| Can block the main thread. | Avoids blocking the main thread while I/O is pending. |\n| Uses synchronous operations. | Commonly uses callbacks, Promises or async/await. |",
+      "hinglish": "Blocking I/O: Jab I/O operation complete nahi hota, toh current thread uska wait karta hai aur aage execute nahi kar pata.\n\nNon-Blocking I/O: Jab I/O operation pending hota hai, toh JavaScript doosre tasks execute kar sakti hai.\n\nExample:\n- readFileSync() = Blocking.\n- readFile() = Non-Blocking API.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const fs = require(\"fs\");\n\n// Blocking\nconst data = fs.readFileSync(\"data.txt\", \"utf8\");\nconsole.log(data);\n\n// Non-Blocking\nfs.readFile(\"data.txt\", \"utf8\", (err, data) => {\n    if (err) return console.log(err);\n\n    console.log(data);\n});\n\nconsole.log(\"Other task\");"
+      }
+    },
+    {
+      "id": 9,
+      "category": "Node.js Architecture & Modules",
+      "subcategory": null,
+      "question": "What is Event-Driven Architecture?",
+      "english": "Event-Driven Architecture is a software design pattern in which the execution of code depends on events such as user actions, messages or completed operations.\n\nNode.js uses events and event listeners to handle asynchronous operations.\n\nOutput: Message received",
+      "hinglish": "Event-Driven Architecture ek design pattern hai jisme code kisi event ke occur hone par execute hota hai.\n\nNode.js mein events aur event listeners ki help se asynchronous operations handle kiye jate hain.\n\nExample:\n- User click event.\n- Message received event.\n- File operation completed event.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const EventEmitter = require(\"events\");\n\nconst emitter = new EventEmitter();\n\nemitter.on(\"message\", () => {\n    console.log(\"Message received\");\n});\n\nemitter.emit(\"message\");"
+      }
+    },
+    {
+      "id": 10,
+      "category": "Node.js Architecture & Modules",
+      "subcategory": null,
+      "question": "What are Modules in Node.js? Explain their types.",
+      "english": "Modules in Node.js are reusable units of code that help organize an application into separate files and functionalities.\n\nThere are three commonly discussed types:\n1. Core Modules: Built-in modules provided by Node.js. (fs, path, http, os)\n2. Local Modules: Modules created by developers within their own projects.\n3. Third-Party Modules: Packages installed from npm. (express, mongoose, cors, bcrypt)\n\nOutput of the example: 30",
+      "hinglish": "Modules Node.js mein reusable code units hote hain, jinka use application ko different files aur functionalities mein divide karne ke liye hota hai.\n\nIske 3 common types hain:\n1. Core Modules: Node.js ke built-in modules, jaise fs, path, http.\n2. Local Modules: Developer ke khud ke project mein banaye gaye modules.\n3. Third-Party Modules: npm se install kiye jane wale packages, jaise Express, Mongoose aur bcrypt.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// math.js\nfunction add(a, b) {\n    return a + b;\n}\n\nmodule.exports = add;\n\n// app.js\nconst add = require(\"./math\");\n\nconsole.log(add(10, 20));"
+      }
+    },
+    {
+      "id": 11,
+      "category": "Node.js Architecture & Modules",
+      "subcategory": null,
+      "question": "What is the difference between CommonJS and ES Modules?",
+      "english": "CommonJS and ES Modules are two module systems used in JavaScript.\n\n| CommonJS | ES Modules |\n|---|---|\n| Uses require() to import. | Uses import to import. |\n| Uses module.exports or exports to export. | Uses export and export default. |\n| Traditionally used in Node.js. | Standard JavaScript module system. |\n| Loads modules using require() at runtime. | Uses static import/export declarations. |\n| Supports synchronous require(). | Static imports are resolved as part of module loading. |",
+      "hinglish": "CommonJS aur ES Modules JavaScript mein modules import aur export karne ke do systems hain.\n\n- CommonJS: `require()` aur `module.exports` use karta hai.\n- ES Modules: `import`, `export` aur `export default` use karta hai.\n\nCommonJS traditionally Node.js mein commonly use hota tha, jabki ES Modules modern JavaScript ka standard module system hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// CommonJS\nconst express = require(\"express\");\n\nmodule.exports = express;\n\n// ES Modules\nimport express from \"express\";\n\nexport default express;"
+      }
+    },
+    {
+      "id": 12,
+      "category": "Node.js Architecture & Modules",
+      "subcategory": null,
+      "question": "What is the difference between require() and import?",
+      "english": "Both are used to load functionality from other modules, but they belong to different module systems.\n\n- require(): CommonJS function used to load modules.\n- import: ES Module syntax used to import modules.\n\n| require() | import |\n|---|---|\n| CommonJS. | ES Modules. |\n| Uses runtime function calls. | Static import declarations are processed during module linking. |\n| Can be used conditionally in CommonJS. | Static imports cannot be used conditionally inside blocks. |\n| CommonJS export uses module.exports. | Uses export and export default. |",
+      "hinglish": "- `require()` CommonJS module system ka part hai.\n- `import` ES Modules ka part hai.\n\nExample:\n- const fs = require(\"fs\")\n- import fs from \"node:fs\"\n\nImportant: Modern Node.js projects mein ES Modules use karne ke liye commonly `package.json` mein \"type\": \"module\" set karte hain, ya `.mjs` extension use karte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// CommonJS\nconst fs = require(\"fs\");\n\n// ES Modules\nimport fs from \"node:fs\";"
+      }
+    },
+    {
+      "id": 13,
+      "category": "NPM & Core Modules",
+      "subcategory": null,
+      "question": "What is npm?",
+      "english": "NPM stands for Node Package Manager. It is the default package manager distributed with Node.js.\n\nIt is used to install, manage, update and share JavaScript packages.",
+      "hinglish": "NPM ka full form Node Package Manager hai. Ye Node.js ke saath commonly install hota hai.\n\nIska use JavaScript packages ko install, update, manage aur share karne ke liye hota hai.\n\nExamples:\n- Express install karna.\n- Mongoose install karna.\n- Nodemon install karna.\n- Project dependencies manage karna.",
+      "code": {
+        "language": "bash",
+        "snippet": "npm init -y\nnpm install express\nnpm install mongoose\nnpm install -D nodemon\nnpm uninstall express\nnpm update"
+      }
+    },
+    {
+      "id": 14,
+      "category": "NPM & Core Modules",
+      "subcategory": null,
+      "question": "What is package.json and package-lock.json?",
+      "english": "package.json: It contains project information, scripts, dependencies, development dependencies and other configuration.\n\npackage-lock.json: It records the exact dependency tree and resolved package versions to help ensure consistent installations.\n\n| package.json | package-lock.json |\n|---|---|\n| Stores project metadata. | Stores resolved dependency details. |\n| Contains dependency version ranges. | Records exact resolved versions and dependency tree. |\n| Can be edited manually. | Normally generated and updated by npm. |\n| Defines scripts. | Helps reproduce installations. |",
+      "hinglish": "package.json: Project ki information, scripts, dependencies aur configuration store karta hai.\n\npackage-lock.json: Dependencies ke exact resolved versions aur dependency tree record karta hai taaki different systems par installation consistent rahe.\n\nMain Difference:\n- package.json = Project Configuration.\n- package-lock.json = Exact Dependency Lock.",
+      "code": {
+        "language": "json",
+        "snippet": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"start\": \"node index.js\",\n    \"dev\": \"nodemon index.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.21.0\"\n  }\n}"
+      }
+    },
+    {
+      "id": 15,
+      "category": "NPM & Core Modules",
+      "subcategory": null,
+      "question": "What is the difference between dependencies and devDependencies?",
+      "english": "- Dependencies: Packages required by the application during normal execution.\n- DevDependencies: Packages used during development, testing, linting and building.\n\nnpm install express installs Express as a dependency.\nnpm install -D nodemon installs Nodemon as a development dependency.\n\n| dependencies | devDependencies |\n|---|---|\n| Required for application runtime. | Required mainly during development. |\n| Installed for normal production deployment. | Can generally be omitted in production installations. |\n| Example: express, mongoose. | Example: nodemon, eslint, jest. |",
+      "hinglish": "- Dependencies: Jo packages application run karne ke liye required hote hain.\n- DevDependencies: Jo packages development, testing aur coding ke time use hote hain.\n\nExamples:\n- Dependencies = Express, Mongoose.\n- DevDependencies = Nodemon, ESLint, Jest.",
+      "code": {
+        "language": "bash",
+        "snippet": "# Installs Express as a dependency\nnpm install express\n\n# Installs Nodemon as a development dependency\nnpm install -D nodemon"
+      }
+    },
+    {
+      "id": 16,
+      "category": "NPM & Core Modules",
+      "subcategory": null,
+      "question": "What are the fs, path and http modules?",
+      "english": "These are built-in Node.js core modules.\n\n1. fs (File System): Used to work with files and directories. Common methods: readFile(), writeFile(), unlink(), mkdir()\n2. path: Used to work with file and directory paths. Common methods: join(), resolve(), basename(), extname()\n3. http: Used to create HTTP servers and handle HTTP requests and responses.",
+      "hinglish": "Ye Node.js ke built-in Core Modules hain.\n\n1. fs: Files aur folders ke saath work karne ke liye.\n- File read karna.\n- File write karna.\n- File delete karna.\n\n2. path: File aur directory ke paths manage karne ke liye.\n- Path join karna.\n- File name find karna.\n- Extension find karna.\n\n3. http: HTTP server create karne aur requests/responses handle karne ke liye.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const fs = require(\"fs\");\nconst path = require(\"path\");\nconst http = require(\"http\");\n\n// File path\nconst filePath = path.join(__dirname, \"data.txt\");\n\n// Read file\nfs.readFile(filePath, \"utf8\", (err, data) => {\n    if (err) return console.log(err);\n\n    console.log(data);\n});\n\n// Create HTTP server\nconst server = http.createServer((req, res) => {\n    res.end(\"Hello from Node.js\");\n});\n\nserver.listen(3000);"
+      }
+    },
+    {
+      "id": 17,
+      "category": "NPM & Core Modules",
+      "subcategory": null,
+      "question": "What is the process object in Node.js?",
+      "english": "The `process` object is a global object in Node.js that provides information about and control over the current Node.js process.\n\nCommon Properties and Methods:\n1. process.argv - Command-line arguments.\n2. process.env - Environment variables.\n3. process.cwd() - Current working directory.\n4. process.exit() - Terminates the process.\n5. process.pid - Current process ID.\n6. process.version - Node.js version.",
+      "hinglish": "`process` Node.js ka global object hai jo current Node.js process ki information provide karta hai aur usko control karne mein help karta hai.\n\nImportant Properties:\n- process.argv = Command-line arguments.\n- process.env = Environment variables.\n- process.cwd() = Current working directory.\n- process.exit() = Process terminate karna.\n- process.pid = Process ID.\n- process.version = Node.js version.",
+      "code": {
+        "language": "javascript",
+        "snippet": "console.log(process.version);\n\nconsole.log(process.cwd());\n\nconsole.log(process.env.PORT);"
+      }
+    },
+    {
+      "id": 18,
+      "category": "Asynchronous Programming",
+      "subcategory": null,
+      "question": "What is a Callback Function?",
+      "english": "A Callback Function is a function passed as an argument to another function and executed by that function at a suitable time.\n\nIt is commonly used in asynchronous operations in Node.js.\n\nOutput:\nHello Rahul\nWelcome!",
+      "hinglish": "Callback Function wo function hota hai jo kisi doosre function mein argument ke form mein pass hota hai aur baad mein execute kiya jata hai.\n\nNode.js mein callbacks ka use asynchronous operations handle karne ke liye bhi hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function greet(name, callback) {\n    console.log(\"Hello \" + name);\n\n    callback();\n}\n\nfunction welcome() {\n    console.log(\"Welcome!\");\n}\n\ngreet(\"Rahul\", welcome);"
+      }
+    },
+    {
+      "id": 19,
+      "category": "Asynchronous Programming",
+      "subcategory": null,
+      "question": "What is Callback Hell?",
+      "english": "Callback Hell is a situation in which multiple nested callbacks make code difficult to read, understand, debug and maintain.\n\nIt is also known as the Pyramid of Doom.\n\nProblems:\n1. Code readability decreases.\n2. Debugging becomes difficult.\n3. Maintenance becomes complicated.\n4. Error handling becomes difficult.\n\nSolutions:\n- Promises.\n- Async/Await.\n- Modular functions.",
+      "hinglish": "Callback Hell tab hota hai jab multiple callbacks ek doosre ke andar nested hote jate hain aur code difficult ho jata hai.\n\nProblems:\n- Code readable nahi rehta.\n- Debugging difficult ho jati hai.\n- Maintenance difficult hoti hai.\n- Error handling complex ho jati hai.\n\nSolution: Promises aur Async/Await use karna.",
+      "code": {
+        "language": "javascript",
+        "snippet": "first(function() {\n    second(function() {\n        third(function() {\n            fourth(function() {\n                console.log(\"Completed\");\n            });\n        });\n    });\n});"
+      }
+    },
+    {
+      "id": 20,
+      "category": "Asynchronous Programming",
+      "subcategory": null,
+      "question": "What is a Promise? Explain its states.",
+      "english": "A Promise is a JavaScript object that represents the eventual completion or failure of an asynchronous operation.\n\nThree States of Promise:\n1. Pending: Operation is not completed yet.\n2. Fulfilled: Operation completed successfully.\n3. Rejected: Operation failed.",
+      "hinglish": "Promise JavaScript ka object hai jo asynchronous operation ke future result ko represent karta hai.\n\nIski 3 states hoti hain:\n1. Pending: Operation abhi complete nahi hua.\n2. Fulfilled: Operation successfully complete ho gaya.\n3. Rejected: Operation fail ho gaya.\n\nPromise handle karne ke liye `.then()` aur `.catch()` use karte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const promise = new Promise((resolve, reject) => {\n    let success = true;\n\n    if (success) {\n        resolve(\"Task Successful\");\n    } else {\n        reject(\"Task Failed\");\n    }\n});\n\npromise\n    .then(result => console.log(result))\n    .catch(error => console.log(error));"
+      }
+    },
+    {
+      "id": 21,
+      "category": "Asynchronous Programming",
+      "subcategory": null,
+      "question": "What is Async/Await?",
+      "english": "Async/Await is a modern way of handling asynchronous operations using Promises.\n\n- `async` makes a function return a Promise.\n- `await` pauses the execution of the surrounding async function until the Promise settles.\n\nIt makes asynchronous code easier to read and maintain.",
+      "hinglish": "Async/Await Promises handle karne ka modern aur readable way hai.\n\n- async: Function ko asynchronous banata hai aur Promise return karta hai.\n- await: Promise settle hone tak surrounding async function ki execution pause karta hai.\n\nIsse asynchronous code ko read aur maintain karna easy ho jata hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "async function getData() {\n    try {\n        const response = await fetch(\n            \"https://jsonplaceholder.typicode.com/users\"\n        );\n\n        const data = await response.json();\n\n        console.log(data);\n    } catch (error) {\n        console.log(error);\n    }\n}\n\ngetData();"
+      }
+    },
+    {
+      "id": 22,
+      "category": "Asynchronous Programming",
+      "subcategory": null,
+      "question": "Difference between Synchronous and Asynchronous Programming.",
+      "english": "| Synchronous | Asynchronous |\n|---|---|\n| Executes operations sequentially. | Allows operations to complete later. |\n| Current operation can block further execution. | Pending operations do not necessarily block the main thread. |\n| Simple execution flow. | Uses callbacks, Promises and Async/Await. |\n| Suitable for simple sequential tasks. | Useful for I/O-intensive tasks. |\n| Example: readFileSync(). | Example: readFile() and fetch(). |",
+      "hinglish": "Synchronous Programming: Code sequentially execute hota hai. Current operation complete hone ke baad next operation execute hota hai.\n\nAsynchronous Programming: Pending operation ke complete hone ka wait karte hue bhi doosre tasks execute ho sakte hain.\n\nExample:\n- Synchronous = fs.readFileSync().\n- Asynchronous = fs.readFile().",
+      "code": null
+    },
+    {
+      "id": 23,
+      "category": "Express.js Fundamentals",
+      "subcategory": null,
+      "question": "What is Express.js? Why do we use it?",
+      "english": "Express.js is a lightweight and flexible web framework built on top of Node.js. It is used to develop web applications and REST APIs.\n\nWhy Express.js?\n1. Simplifies server creation.\n2. Provides routing functionality.\n3. Supports middleware.\n4. Handles HTTP requests and responses.\n5. Makes API development easier.\n6. Supports integration with databases and other packages.",
+      "hinglish": "Express.js ek lightweight aur flexible Web Framework hai jo Node.js ke upar built hai.\n\nIska use web applications aur REST APIs develop karne ke liye hota hai.\n\nUses:\n- Server create karna.\n- Routing handle karna.\n- Middleware use karna.\n- HTTP Requests aur Responses handle karna.\n- Database connect karna.\n- Backend APIs create karna.",
+      "code": null
+    },
+    {
+      "id": 24,
+      "category": "Express.js Fundamentals",
+      "subcategory": null,
+      "question": "How do you create a server using Express.js?",
+      "english": "We can create an Express server by installing Express, importing it, creating an application and listening on a specified port.\n\nSteps:\n1. Install Express.\n2. Import Express.\n3. Create the application using express().\n4. Define routes.\n5. Start the server using app.listen().",
+      "hinglish": "Express server create karne ke liye:\n1. Express install karte hain.\n2. Express import karte hain.\n3. `express()` se application create karte hain.\n4. Routes define karte hain.\n5. `app.listen()` se server start karte hain.\n\nExample: Server port 3000 par run karega aur `/` route par message return karega.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const express = require(\"express\");\n\nconst app = express();\n\nconst PORT = 3000;\n\napp.get(\"/\", (req, res) => {\n    res.send(\"Hello from Express Server\");\n});\n\napp.listen(PORT, () => {\n    console.log(`Server running on port ${PORT}`);\n});"
+      }
+    },
+    {
+      "id": 25,
+      "category": "Express.js Fundamentals",
+      "subcategory": null,
+      "question": "What is Routing in Express.js?",
+      "english": "Routing is the process of defining how a server responds to client requests for specific URLs and HTTP methods.\n\nExpress supports methods such as:\n- app.get()\n- app.post()\n- app.put()\n- app.patch()\n- app.delete()",
+      "hinglish": "Routing ek process hai jisme decide kiya jata hai ki particular URL aur HTTP Method ki request aane par server kya response dega.\n\nExamples:\n- GET /users = Users fetch karna.\n- POST /users = New user create karna.\n- PUT /users/1 = User replace/update karna.\n- DELETE /users/1 = User delete karna.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const express = require(\"express\");\n\nconst app = express();\n\napp.get(\"/users\", (req, res) => {\n    res.send(\"Get Users\");\n});\n\napp.post(\"/users\", (req, res) => {\n    res.send(\"Create User\");\n});\n\napp.listen(3000);"
+      }
+    },
+    {
+      "id": 26,
+      "category": "Express.js Fundamentals",
+      "subcategory": null,
+      "question": "What is Middleware in Express.js?",
+      "english": "Middleware is a function that has access to the request object, response object and the next middleware function in the application's request-response cycle.\n\nIt can execute code, modify the request or response, end the response or pass control to the next middleware using next().",
+      "hinglish": "Middleware Express.js ka function hota hai jiske paas request object, response object aur next middleware ka access hota hai.\n\nIska use:\n- Request check karna.\n- Authentication verify karna.\n- Logging karna.\n- Request data modify karna.\n- Error handling karna.\n\n`next()` ka use control ko next middleware tak pass karne ke liye hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const express = require(\"express\");\n\nconst app = express();\n\napp.use((req, res, next) => {\n    console.log(\"Middleware executed\");\n\n    next();\n});\n\napp.get(\"/\", (req, res) => {\n    res.send(\"Home Page\");\n});\n\napp.listen(3000);"
+      }
+    },
+    {
+      "id": 27,
+      "category": "Express.js Fundamentals",
+      "subcategory": null,
+      "question": "What are the different types of Middleware?",
+      "english": "Express.js mainly supports these types of middleware:\n1. Application-Level Middleware: Attached to the Express application using app.use() or app.METHOD().\n2. Router-Level Middleware: Attached to an Express Router instance.\n3. Built-In Middleware: Provided by Express, such as express.json(), express.urlencoded() and express.static().\n4. Third-Party Middleware: Installed through npm, such as cors and helmet.\n5. Error-Handling Middleware: Used to handle errors and has four parameters: (err, req, res, next).",
+      "hinglish": "Express.js mein middleware ke main types hain:\n1. Application-Level Middleware: Puri application ya selected routes par apply hota hai.\n2. Router-Level Middleware: Specific router ke andar apply hota hai.\n3. Built-In Middleware: Express ke built-in middleware, jaise `express.json()` aur `express.static()`.\n4. Third-Party Middleware: npm se install karte hain, jaise cors aur helmet.\n5. Error-Handling Middleware: Errors handle karne ke liye use hota hai aur ismein 4 parameters hote hain: (err, req, res, next).",
+      "code": null
+    },
+    {
+      "id": 28,
+      "category": "Express.js Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between app.use() and app.get()?",
+      "english": "app.use(): Used to register middleware. It can run for matching request paths across different HTTP methods.\n\napp.get(): Used to define a route handler for GET requests.\n\n| app.use() | app.get() |\n|---|---|\n| Registers middleware. | Defines a GET route. |\n| Can work with multiple HTTP methods. | Handles GET requests. |\n| Commonly used for middleware. | Used to fetch resources. |\n| Can mount routers and middleware. | Handles a specific route. |",
+      "hinglish": "- app.use(): Middleware register karne ke liye use hota hai. Ye matching path par multiple HTTP methods ke requests ke liye run ho sakta hai.\n- app.get(): Sirf GET request ke liye route define karta hai.\n\nExample:\n- app.use(express.json()) = JSON body parsing middleware.\n- app.get(\"/users\", ...) = Users fetch karne ka route.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const express = require(\"express\");\n\nconst app = express();\n\n// Middleware\napp.use(express.json());\n\n// GET Route\napp.get(\"/users\", (req, res) => {\n    res.json({ message: \"Get Users\" });\n});"
+      }
+    },
+    {
+      "id": 29,
+      "category": "Request, Response & API",
+      "subcategory": null,
+      "question": "What is the difference between req.params, req.query and req.body?",
+      "english": "These are properties of the Express request object used to access different types of client-provided data.\n\n1. req.params: Accesses route parameters defined in the URL path.\n2. req.query: Accesses query string parameters from the URL.\n3. req.body: Accesses data sent in the request body. It requires appropriate body-parsing middleware for formats such as JSON.\n\nRequest Examples:\n- Params: /users/10\n- Query: /users?city=Hisar\n- Body: { \"name\": \"Rahul\" }\n\n| req.params | req.query | req.body |\n|---|---|---|\n| Route parameters. | URL query parameters. | Request payload. |\n| /users/10 | /users?city=Hisar | JSON data in request. |\n| req.params.id | req.query.city | req.body.name |",
+      "hinglish": "1. req.params: URL ke route parameters access karta hai. Example: /users/10\n2. req.query: URL mein ? ke baad aane wale query parameters access karta hai. Example: /users?city=Hisar\n3. req.body: Request body mein send kiya gaya data access karta hai. JSON data read karne ke liye `express.json()` middleware use karte hain.\n\nEasy Trick:\n- params = URL Path.\n- query = URL Question Mark.\n- body = Request Data.",
+      "code": {
+        "language": "javascript",
+        "snippet": "app.use(express.json());\n\napp.get(\"/users/:id\", (req, res) => {\n    console.log(req.params.id);\n    console.log(req.query.city);\n\n    res.send(\"User fetched\");\n});\n\napp.post(\"/users\", (req, res) => {\n    console.log(req.body.name);\n\n    res.send(\"User created\");\n});"
+      }
+    },
+    {
+      "id": 30,
+      "category": "Request, Response & API",
+      "subcategory": null,
+      "question": "What is REST API?",
+      "english": "REST stands for Representational State Transfer. It is an architectural style used to design web APIs.\n\nA REST API allows clients and servers to communicate using HTTP methods and resources identified through URLs.\n\nMain Principles:\n1. Client-Server Architecture.\n2. Stateless Communication.\n3. Resource-Based URLs.\n4. Standard HTTP Methods.\n5. Appropriate HTTP Status Codes.\n6. Consistent Resource Representation.",
+      "hinglish": "REST ka full form Representational State Transfer hai.\n\nREST API ek architectural style hai jiska use client aur server ke beech communication design karne ke liye hota hai.\n\nIsmein URLs resources ko represent karte hain aur HTTP methods ke through operations perform hote hain.\n\nExample: `/users` route par GET request users fetch karti hai aur POST request new user create karti hai.",
+      "code": {
+        "language": "text",
+        "snippet": "GET    /users       → Get all users\nGET    /users/1     → Get one user\nPOST   /users       → Create a user\nPUT    /users/1     → Replace a user\nPATCH  /users/1     → Partially update a user\nDELETE /users/1     → Delete a user"
+      }
+    },
+    {
+      "id": 31,
+      "category": "Request, Response & API",
+      "subcategory": null,
+      "question": "Explain GET, POST, PUT, PATCH and DELETE methods.",
+      "english": "These are common HTTP methods used in REST APIs.\n\n1. GET: Retrieves data from the server.\n2. POST: Submits data to create a new resource or trigger an operation.\n3. PUT: Creates or completely replaces a resource at a specified URL, depending on the API design.\n4. PATCH: Partially updates an existing resource.\n5. DELETE: Deletes a specified resource.\n\n| Method | Purpose | Example |\n|---|---|---|\n| GET | Fetch data. | /users |\n| POST | Create data. | /users |\n| PUT | Full update/replacement. | /users/1 |\n| PATCH | Partial update. | /users/1 |\n| DELETE | Delete data. | /users/1 |",
+      "hinglish": "1. GET: Server se data retrieve karne ke liye.\n2. POST: New resource create karne ya operation perform karne ke liye.\n3. PUT: Existing resource ko completely replace/update karne ke liye.\n4. PATCH: Resource ka sirf selected part update karne ke liye.\n5. DELETE: Resource delete karne ke liye.\n\nEasy Trick:\n- GET = Read.\n- POST = Create.\n- PUT = Full Update.\n- PATCH = Partial Update.\n- DELETE = Remove.",
+      "code": null
+    },
+    {
+      "id": 32,
+      "category": "Request, Response & API",
+      "subcategory": null,
+      "question": "What is the difference between res.send() and res.json()?",
+      "english": "Both methods are used to send responses from Express.js.\n\nres.send(): Sends a response with different supported types of data, such as strings, buffers, objects or arrays.\n\nres.json(): Sends a JSON response and sets the appropriate JSON content type.\n\n| res.send() | res.json() |\n|---|---|\n| Sends different response types. | Specifically sends JSON responses. |\n| Can send strings, buffers, objects and arrays. | Serializes supported values into JSON. |\n| Content type depends on the response. | Sets JSON content type. |",
+      "hinglish": "- res.send(): Different types ka response send kar sakta hai, jaise String, Buffer, Object aur Array.\n- res.json(): Specifically JSON response send karne ke liye use hota hai.\n\nExample: API se user ka name, age aur other information return karne ke liye `res.json()` use kar sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "app.get(\"/text\", (req, res) => {\n    res.send(\"Hello World\");\n});\n\napp.get(\"/user\", (req, res) => {\n    res.json({\n        name: \"Rahul\",\n        age: 21\n    });\n});"
+      }
+    },
+    {
+      "id": 33,
+      "category": "Request, Response & API",
+      "subcategory": null,
+      "question": "What are HTTP Status Codes? Explain 200, 201, 400, 401, 403, 404 and 500.",
+      "english": "HTTP Status Codes are three-digit numerical codes returned by a server to indicate the result of a client request.\n\nImportant Status Codes:\n1. 200 OK: Request completed successfully.\n2. 201 Created: A resource was successfully created.\n3. 400 Bad Request: The request contains invalid information.\n4. 401 Unauthorized: Valid authentication is missing or failed.\n5. 403 Forbidden: The server understood the request but refuses access.\n6. 404 Not Found: The requested resource was not found.\n7. 500 Internal Server Error: An unexpected error occurred on the server.",
+      "hinglish": "HTTP Status Codes server ke response codes hote hain jo batate hain ki client ki request successful hui ya usmein error aaya.\n\n- 200: Request successful.\n- 201: Resource successfully create ho gaya.\n- 400: Request mein invalid information hai.\n- 401: Authentication missing ya failed hai.\n- 403: Access allowed nahi hai.\n- 404: Resource nahi mila.\n- 500: Server ke andar unexpected error aaya.",
+      "code": {
+        "language": "javascript",
+        "snippet": "res.status(200).json({ message: \"Success\" });\n\nres.status(201).json({ message: \"User Created\" });\n\nres.status(400).json({ message: \"Invalid Request\" });"
+      }
+    },
+    {
+      "id": 34,
+      "category": "Authentication & Security",
+      "subcategory": null,
+      "question": "What is Authentication and Authorization?",
+      "english": "Authentication: Authentication is the process of verifying the identity of a user. Example: Login using email and password.\n\nAuthorization: Authorization is the process of determining what an authenticated user is allowed to access or perform. Example: An admin can delete users, but a normal user cannot.\n\n| Authentication | Authorization |\n|---|---|\n| Verifies user identity. | Checks user permissions. |\n| Happens before access is granted. | Determines allowed actions. |\n| Example: Login. | Example: Admin access. |",
+      "hinglish": "Authentication: User ki identity verify karne ka process hai. Example: Email aur password se login karna.\n\nAuthorization: Verify hone ke baad user ko kaunse resources aur actions access karne ki permission hai, ye decide karta hai. Example: Admin users delete kar sakta hai, lekin normal user nahi.\n\nEasy Trick:\n- Authentication = Who are you?\n- Authorization = What can you access?",
+      "code": null
+    },
+    {
+      "id": 35,
+      "category": "Authentication & Security",
+      "subcategory": null,
+      "question": "What is JWT (JSON Web Token)?",
+      "english": "JWT stands for JSON Web Token. It is a compact token format commonly used to securely transmit signed information between parties.\n\nIt is frequently used for authentication and authorization in web applications.\n\nJWT has three parts:\n1. Header.\n2. Payload.\n3. Signature.\n\nFormat: Header.Payload.Signature\n\nWorking:\n1. User submits login credentials.\n2. Server verifies the credentials.\n3. Server creates and signs a JWT.\n4. Client stores the token appropriately.\n5. Client sends the token with future requests.\n6. Server verifies the token before granting access.",
+      "hinglish": "JWT ka full form JSON Web Token hai. Ye ek compact token format hai jiska use web applications mein commonly authentication aur authorization ke liye hota hai.\n\nIske 3 parts hote hain:\n1. Header.\n2. Payload.\n3. Signature.\n\nWorking:\n1. User login credentials enter karta hai.\n2. Server credentials verify karta hai.\n3. Server JWT generate aur sign karta hai.\n4. Client token store karta hai.\n5. Future requests ke saath token send karta hai.\n6. Server token verify karke access provide karta hai.\n\nImportant: JWT ka payload normally Base64URL encoded hota hai, encrypted nahi. Sensitive information JWT payload mein store nahi karni chahiye.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const jwt = require(\"jsonwebtoken\");\n\nconst token = jwt.sign(\n    { userId: 101 },\n    process.env.JWT_SECRET,\n    { expiresIn: \"1h\" }\n);\n\nconsole.log(token);"
+      }
+    },
+    {
+      "id": 36,
+      "category": "Authentication & Security",
+      "subcategory": null,
+      "question": "What is CORS?",
+      "english": "CORS stands for Cross-Origin Resource Sharing.\n\nIt is a browser security mechanism that uses HTTP headers to control whether a web application from one origin can access resources from another origin.\n\nIt allows servers to specify which origins, methods and headers are permitted.",
+      "hinglish": "CORS ka full form Cross-Origin Resource Sharing hai.\n\nYe browser security mechanism hai jo decide karta hai ki ek origin se running frontend doosre origin ke backend resources access kar sakta hai ya nahi.\n\nServer CORS headers ke through allowed origins, methods aur headers specify karta hai.\n\nExample: React frontend localhost:5173 se Express backend localhost:3000 ko request bhej raha hai, toh backend par correct CORS configuration ki requirement ho sakti hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const express = require(\"express\");\nconst cors = require(\"cors\");\n\nconst app = express();\n\napp.use(cors({\n    origin: \"http://localhost:5173\"\n}));"
+      }
+    },
+    {
+      "id": 37,
+      "category": "Authentication & Security",
+      "subcategory": null,
+      "question": "What is Password Hashing? Why do we use bcrypt?",
+      "english": "Password Hashing is the process of converting a password into a fixed-format hash using a one-way cryptographic hashing algorithm.\n\nbcrypt is a password-hashing algorithm designed to securely hash passwords using a configurable work factor and salt.\n\nWhy use bcrypt?\n1. Protects stored passwords.\n2. Uses a unique salt.\n3. Makes brute-force attacks more expensive.\n4. Supports configurable computational cost.\n5. Passwords can be verified without storing the original password.",
+      "hinglish": "Password Hashing ek process hai jisme original password ko one-way hashing algorithm ke through hash value mein convert kiya jata hai.\n\nbcrypt ek password-hashing algorithm hai jo salt aur configurable work factor use karta hai.\n\nbcrypt kyun use karte hain?\n1. Stored passwords ko protect karne ke liye.\n2. Har password ke liye unique salt use karne ke liye.\n3. Brute-force attacks ko expensive banane ke liye.\n4. Password securely verify karne ke liye.\n5. Original password store karne ki requirement avoid karne ke liye.\n\nImportant: Password ko plain text mein database mein kabhi store nahi karna chahiye.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const bcrypt = require(\"bcrypt\");\n\nasync function register() {\n    const password = \"myPassword123\";\n\n    const hashedPassword = await bcrypt.hash(password, 10);\n\n    console.log(hashedPassword);\n}\n\nregister();\n\n// Password Verification\nconst isMatch = await bcrypt.compare(\n    \"myPassword123\",\n    hashedPassword\n);\n\nconsole.log(isMatch);"
+      }
+    },
+    {
+      "id": 38,
+      "category": "Error Handling & Backend Concepts",
+      "subcategory": null,
+      "question": "What is Error Handling Middleware in Express.js?",
+      "english": "Error Handling Middleware is a special middleware used to handle application errors in Express.js.\n\nIt has four parameters: (err, req, res, next)\n\nIt is generally registered after routes and other middleware.",
+      "hinglish": "Error Handling Middleware Express.js ka special middleware hota hai jiska use application mein aane wale errors handle karne ke liye hota hai.\n\nIsmein 4 parameters hote hain: (err, req, res, next)\n\nIsko generally routes aur normal middleware ke baad register karte hain.\n\nUses:\n- Error response send karna.\n- Proper status code return karna.\n- Error messages manage karna.\n- Application errors ko centrally handle karna.\n\nImportant: Express 5 mein rejected Promises aur async route handlers ke errors automatically error middleware tak forward ho sakte hain. Express 4 mein commonly `try-catch` aur `next(error)` ya async error-handling wrapper use karna padta hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "const express = require(\"express\");\n\nconst app = express();\n\napp.get(\"/user\", (req, res, next) => {\n    const error = new Error(\"User not found\");\n\n    error.status = 404;\n\n    next(error);\n});\n\n// Error Handling Middleware\napp.use((err, req, res, next) => {\n    const status = err.status || 500;\n\n    res.status(status).json({\n        message: err.message || \"Internal Server Error\"\n    });\n});\n\napp.listen(3000);"
+      }
+    },
+    {
+      "id": 39,
+      "category": "Error Handling & Backend Concepts",
+      "subcategory": null,
+      "question": "What is the difference between nodemon and node?",
+      "english": "- Node: Executes JavaScript files using the Node.js runtime.\n- Nodemon: A development utility that automatically restarts a Node.js application when file changes are detected.\n\n| Node | Nodemon |\n|---|---|\n| JavaScript runtime. | Development utility. |\n| Runs the application. | Runs and monitors the application. |\n| Does not automatically restart on file changes. | Automatically restarts after detected changes. |\n| Used in development and production. | Mainly used during development. |",
+      "hinglish": "- Node: JavaScript application execute karta hai.\n- Nodemon: Development ke time files mein changes detect karke application automatically restart karta hai.\n\nExample:\n- `node server.js` = Server manually restart karna padega after code changes.\n- `nodemon server.js` = Code change hone par automatically restart hoga.",
+      "code": {
+        "language": "bash",
+        "snippet": "# Using Node\nnode server.js\n\n# Using Nodemon\nnodemon server.js"
+      }
+    },
+    {
+      "id": 40,
+      "category": "Error Handling & Backend Concepts",
+      "subcategory": null,
+      "question": "How do you connect Node.js and Express.js with a Database?",
+      "english": "Node.js and Express.js can connect to databases using database drivers or libraries such as:\n1. MongoDB: Using MongoDB Driver or Mongoose.\n2. MySQL: Using mysql2.\n3. PostgreSQL: Using pg.\n4. Supabase: Using its JavaScript client or PostgreSQL connections.\n\nGeneral Steps:\n1. Install the required database package.\n2. Configure database connection details using environment variables.\n3. Create the database connection.\n4. Create API routes.\n5. Execute database queries from routes or service functions.\n6. Return the database results using Express responses.\n7. Handle database errors properly.\n\nThe example uses MongoDB and Mongoose.",
+      "hinglish": "Node.js aur Express.js ko database ke saath connect karne ke liye database drivers ya libraries use karte hain.\n\nExamples:\n- MongoDB = Mongoose / MongoDB Driver.\n- MySQL = mysql2.\n- PostgreSQL = pg.\n- Supabase = Supabase JavaScript Client.\n\nSteps:\n1. Required database package install karna.\n2. Database credentials environment variables mein store karna.\n3. Database connection establish karna.\n4. Express API routes create karna.\n5. Routes ke through database queries execute karna.\n6. Result ko response mein return karna.\n7. Database errors handle karna.\n\nExample: Jab frontend se GET request aati hai, Express route database se users fetch karke `res.json()` ke through frontend ko return kar sakta hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Install packages:\n// npm install express mongoose dotenv\n\n// ---- config/db.js (Database Connection) ----\nconst mongoose = require(\"mongoose\");\n\nasync function connectDB() {\n    try {\n        await mongoose.connect(process.env.MONGO_URI);\n\n        console.log(\"Database Connected\");\n    } catch (error) {\n        console.log(\"Database Error:\", error.message);\n\n        process.exit(1);\n    }\n}\n\nmodule.exports = connectDB;\n\n// ---- server.js (Express Server) ----\nconst express = require(\"express\");\nconst connectDB = require(\"./config/db\");\n\nconst app = express();\n\napp.use(express.json());\n\nconnectDB();\n\napp.get(\"/\", (req, res) => {\n    res.send(\"Server is running\");\n});\n\napp.listen(3000, () => {\n    console.log(\"Server running on port 3000\");\n});"
+      }
+    }
+  ],
+  "quick_revision_full_forms": [
+    { "short_form": "API", "full_form": "Application Programming Interface" },
+    { "short_form": "REST", "full_form": "Representational State Transfer" },
+    { "short_form": "HTTP", "full_form": "Hypertext Transfer Protocol" },
+    { "short_form": "URL", "full_form": "Uniform Resource Locator" },
+    { "short_form": "npm", "full_form": "Node Package Manager" },
+    { "short_form": "I/O", "full_form": "Input/Output" },
+    { "short_form": "JWT", "full_form": "JSON Web Token" },
+    { "short_form": "CORS", "full_form": "Cross-Origin Resource Sharing" },
+    { "short_form": "JSON", "full_form": "JavaScript Object Notation" },
+    { "short_form": "V8", "full_form": "V8 JavaScript Engine" },
+    { "short_form": "CRUD", "full_form": "Create, Read, Update, Delete" },
+    { "short_form": "NPM", "full_form": "Node Package Manager" },
+    { "short_form": "DNS", "full_form": "Domain Name System" },
+    { "short_form": "MVC", "full_form": "Model View Controller" },
+    { "short_form": "DBMS", "full_form": "Database Management System" }
+  ],
+  "most_important_topics_for_freshers": [
+    "Node.js and its Features",
+    "Node.js vs Express.js",
+    "V8 Engine",
+    "Single-Threaded Architecture",
+    "Event Loop",
+    "Blocking vs Non-Blocking I/O",
+    "Event-Driven Architecture",
+    "CommonJS vs ES Modules",
+    "require() vs import",
+    "npm and package.json",
+    "Dependencies vs devDependencies",
+    "fs, path and http Modules",
+    "Callback, Promise and Async/Await",
+    "Express Server Creation",
+    "Routing in Express",
+    "Middleware and its Types",
+    "app.use() vs app.get()",
+    "req.params vs req.query vs req.body",
+    "REST API and HTTP Methods",
+    "res.send() vs res.json()",
+    "HTTP Status Codes",
+    "Authentication vs Authorization",
+    "JWT Authentication",
+    "CORS",
+    "bcrypt and Password Hashing",
+    "Error Handling Middleware",
+    "node vs nodemon",
+    "Database Connectivity"
+  ],
+  "practical_backend_interview_questions": [
+    { "id": 1, "title": "Create an Express Server", "description": "Create a server on port 3000 and display a welcome message." },
+    { "id": 2, "title": "Create CRUD APIs", "description": "Create APIs to add, fetch, update and delete users." },
+    { "id": 3, "title": "Understand Request Parameters", "description": "Create an API using req.params, req.query and req.body." },
+    { "id": 4, "title": "Create Custom Middleware", "description": "Create middleware that logs the request method and URL." },
+    { "id": 5, "title": "Create Authentication APIs", "description": "Implement user registration and login functionality." },
+    { "id": 6, "title": "Implement JWT Authentication", "description": "Generate JWT after successful login and verify it using middleware." },
+    { "id": 7, "title": "Implement Password Hashing", "description": "Use bcrypt to hash passwords during registration and compare them during login." },
+    { "id": 8, "title": "Connect a Database", "description": "Connect Express.js with MongoDB or PostgreSQL and perform CRUD operations." },
+    { "id": 9, "title": "Handle Errors", "description": "Create centralized error-handling middleware." },
+    { "id": 10, "title": "Build a REST API Project", "description": "Create a Student Management API with: Add Student, Get All Students, Get Student By ID, Update Student, Delete Student." }
+  ],
+  "interview_tip": "Node.js mein Event Loop, Non-Blocking I/O, Modules aur Async/Await strong karna. Express.js mein Middleware, Routing, Request/Response, REST APIs aur JWT Authentication par specially focus karna."
+}

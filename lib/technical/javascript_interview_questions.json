@@ -1,0 +1,739 @@
+{
+  "title": "JavaScript - 58 Important Interview Questions & Answers",
+  "total_questions": 58,
+  "questions": [
+    {
+      "id": 1,
+      "category": "JavaScript Fundamentals",
+      "subcategory": null,
+      "question": "What is JavaScript?",
+      "english": "JavaScript is a high-level, dynamically typed, interpreted/JIT-compiled programming language primarily used to make web pages interactive and dynamic.\n\nIt can run in browsers as well as on servers using environments like Node.js.",
+      "hinglish": "JavaScript ek high-level aur dynamically typed programming language hai, jiska use websites ko interactive aur dynamic banane ke liye hota hai.\n\nIska use frontend ke saath backend development mein bhi hota hai. Browser mein JavaScript directly run hoti hai aur Node.js ki help se server-side development bhi kar sakte hain.\n\nExamples:\n- Form validation.\n- Button click handling.\n- API calls.\n- Dynamic webpage updates.\n- Backend development using Node.js.",
+      "code": null
+    },
+    {
+      "id": 2,
+      "category": "JavaScript Fundamentals",
+      "subcategory": null,
+      "question": "What are the features of JavaScript?",
+      "english": "Main features of JavaScript are:\n1. Lightweight: It is designed to work efficiently in browsers.\n2. Dynamically Typed: Variable types do not need to be declared explicitly.\n3. Interpreted/JIT-Compiled: Modern JavaScript engines use interpretation and compilation techniques.\n4. Object-Based: Supports objects and prototype-based inheritance.\n5. Event-Driven: Supports event handling.\n6. Asynchronous: Supports callbacks, Promises and Async/Await.\n7. Cross-Platform: Runs on different browsers and operating systems.\n8. First-Class Functions: Functions can be stored in variables and passed as arguments.",
+      "hinglish": "JavaScript ke main features hain:\n1. Lightweight: Browser mein efficiently run karne ke liye designed hai.\n2. Dynamically Typed: Variable ka data type explicitly declare karna zaroori nahi hota.\n3. Interpreted/JIT-Compiled: Modern JavaScript engines interpretation aur compilation dono techniques use karti hain.\n4. Object-Based: Objects aur prototype-based inheritance support karti hai.\n5. Event-Driven: Click, submit aur keyboard jaise events handle karti hai.\n6. Asynchronous: Callbacks, Promises aur Async/Await support karti hai.\n7. Cross-Platform: Different browsers aur operating systems par run hoti hai.\n8. First-Class Functions: Functions ko variables mein store aur arguments ke form mein pass kar sakte hain.",
+      "code": null
+    },
+    {
+      "id": 3,
+      "category": "JavaScript Fundamentals",
+      "subcategory": null,
+      "question": "Is JavaScript a compiled or interpreted language?",
+      "english": "JavaScript is traditionally described as an interpreted language, but modern JavaScript engines use both interpretation and compilation techniques, including Just-In-Time (JIT) compilation.\n\nFor example, the V8 engine used by Chrome and Node.js can compile frequently executed code into machine code to improve performance.",
+      "hinglish": "Traditionally JavaScript ko interpreted language kaha jata hai, lekin modern JavaScript engines interpretation ke saath JIT (Just-In-Time) compilation bhi use karti hain.\n\nExample: Chrome aur Node.js mein V8 engine use hota hai, jo frequently execute hone wale code ko machine code mein compile kar sakta hai taaki performance improve ho.\n\nInterview Point: JavaScript ko sirf interpreted language kehna modern engines ke context mein incomplete answer hai.",
+      "code": null
+    },
+    {
+      "id": 4,
+      "category": "JavaScript Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between JavaScript and Java?",
+      "english": "Java and JavaScript are two different programming languages.\n\n| Java | JavaScript |\n|---|---|\n| General-purpose programming language. | General-purpose scripting/programming language. |\n| Statically typed. | Dynamically typed. |\n| Class-based object-oriented language. | Prototype-based, with class syntax also available. |\n| Commonly compiled to JVM bytecode. | Modern engines use interpretation and JIT compilation. |\n| Runs on the JVM. | Runs in browsers and environments like Node.js. |\n| Requires explicit type declarations. | Types are determined dynamically. |\n| Example: Spring Boot applications. | Example: React and Node.js applications. |",
+      "hinglish": "Java aur JavaScript dono different programming languages hain.\n\n- Java: Statically typed language hai aur mostly JVM par run hoti hai.\n- JavaScript: Dynamically typed language hai aur browser aur Node.js environment mein run hoti hai.\n- Java mein variables ka type explicitly declare karte hain.\n- JavaScript mein variable ka type automatically determine hota hai.\n- Java class-based OOP language hai, jabki JavaScript prototype-based hai aur class syntax bhi support karti hai.\n\nNote: Dono ke naam similar hain, lekin dono alag languages hain.",
+      "code": null
+    },
+    {
+      "id": 5,
+      "category": "JavaScript Fundamentals",
+      "subcategory": null,
+      "question": "What are the different data types in JavaScript?",
+      "english": "JavaScript has seven primitive data types and one non-primitive category: Object.\n\nPrimitive Data Types:\n1. String\n2. Number\n3. BigInt\n4. Boolean\n5. Undefined\n6. Null\n7. Symbol\n\nNon-Primitive Data Type:\n- Object\n\nArrays, functions and dates are also objects in JavaScript.",
+      "hinglish": "JavaScript mein total 7 Primitive Data Types aur ek Non-Primitive category Object hoti hai.\n\nPrimitive:\n- String - Text data.\n- Number - Numbers.\n- BigInt - Bahut bade integers.\n- Boolean - true ya false.\n- Undefined - Value assign nahi hui.\n- Null - Intentionally empty value.\n- Symbol - Unique identifiers.\n\nNon-Primitive:\n- Object - Key-value pairs store karta hai.\n- Array - Multiple values store karta hai.\n- Function - Reusable code block hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let name = \"Rahul\";          // String\nlet age = 21;                // Number\nlet big = 1234567890123n;    // BigInt\nlet isStudent = true;        // Boolean\nlet x;                       // Undefined\nlet y = null;                // Null\nlet id = Symbol(\"id\");       // Symbol\n\nlet student = { name: \"Rahul\" }; // Object\nlet arr = [10, 20, 30];          // Object (Array)"
+      }
+    },
+    {
+      "id": 6,
+      "category": "JavaScript Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between Primitive and Non-Primitive data types?",
+      "english": "Primitive Data Types: Store individual values and are immutable. When assigned to another variable, the value is copied.\nNon-Primitive Data Types: Objects that can contain collections of data. Variables generally hold references to these objects.\n\n| Primitive | Non-Primitive |\n|---|---|\n| Stores a single value. | Can store multiple properties or values. |\n| Immutable values. | Objects are mutable. |\n| Assignment copies the value. | Assignment copies the reference. |\n| Compared by value. | Objects are compared by reference identity. |\n| Examples: Number, String, Boolean. | Examples: Object, Array, Function. |",
+      "hinglish": "Primitive Data Types: Inmein actual value store hoti hai. Ek variable ko doosre variable mein assign karne par value ki copy milti hai.\n\nNon-Primitive Data Types: Inmein objects ka reference store hota hai. Ek object ko doosre variable mein assign karne par dono same object ko refer kar sakte hain.\n\nMain Difference:\n- Primitive = Value Copy.\n- Non-Primitive = Reference Copy.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Primitive\nlet a = 10;\nlet b = a;\n\nb = 20;\n\nconsole.log(a); // 10\n\n// Non-Primitive\nlet obj1 = { name: \"Rahul\" };\nlet obj2 = obj1;\n\nobj2.name = \"Aman\";\n\nconsole.log(obj1.name); // Aman"
+      }
+    },
+    {
+      "id": 7,
+      "category": "Variables & Data Types",
+      "subcategory": null,
+      "question": "What is the difference between var, let and const?",
+      "english": "`var`, `let` and `const` are used to declare variables in JavaScript.\n\n| Feature | var | let | const |\n|---|---|---|---|\n| Scope | Function Scope | Block Scope | Block Scope |\n| Re-declaration | Allowed in same scope | Not allowed in same scope | Not allowed in same scope |\n| Re-assignment | Allowed | Allowed | Not allowed |\n| Hoisting | Hoisted and initialized with undefined | Hoisted but uninitialized | Hoisted but uninitialized |\n| TDZ | No | Yes | Yes |",
+      "hinglish": "JavaScript mein variables declare karne ke liye `var`, `let` aur `const` use hote hain.\n\n- var: Function-scoped hota hai. Same scope mein redeclare aur reassign kar sakte hain.\n- let: Block-scoped hota hai. Reassign kar sakte hain, lekin same scope mein redeclare nahi kar sakte.\n- const: Block-scoped hota hai. Redeclare aur reassign nahi kar sakte.\n\nImportant: `const` object ya array ke andar ki properties change ho sakti hain, lekin variable ko kisi naye object se reassign nahi kar sakte.",
+      "code": {
+        "language": "javascript",
+        "snippet": "var a = 10;\nvar a = 20; // Allowed\n\nlet b = 10;\nb = 20; // Allowed\n\nconst c = 10;\n// c = 20; // Error"
+      }
+    },
+    {
+      "id": 8,
+      "category": "Variables & Data Types",
+      "subcategory": null,
+      "question": "What is Hoisting in JavaScript?",
+      "english": "Hoisting is JavaScript's behavior in which declarations are processed before code execution within their scope.\n\n- `var` declarations are initialized with `undefined`.\n- `let` and `const` declarations are hoisted but remain uninitialized until their declaration is evaluated.\n- Function declarations can generally be called before their definition.\n\nJavaScript processes the example approximately like:\nvar a;\nconsole.log(a);\na = 10;",
+      "hinglish": "Hoisting JavaScript ka behavior hai jisme variable aur function declarations ko execution se pehle unke scope mein process kiya jata hai.\n\n- `var` ki value initially `undefined` hoti hai.\n- `let` aur `const` hoist hote hain, lekin declaration execute hone tak uninitialized rehte hain.\n- Function declarations ko generally declaration se pehle call kar sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "console.log(a); // undefined\n\nvar a = 10;"
+      }
+    },
+    {
+      "id": 9,
+      "category": "Variables & Data Types",
+      "subcategory": null,
+      "question": "What is Temporal Dead Zone (TDZ)?",
+      "english": "Temporal Dead Zone is the period between entering a scope and the point where a `let` or `const` variable declaration is evaluated.\n\nAccessing the variable during this period results in a ReferenceError.",
+      "hinglish": "Temporal Dead Zone wo time period hota hai jab block scope start ho chuka hota hai, lekin `let` ya `const` variable ki declaration abhi execute nahi hui hoti.\n\nIs period mein variable ko access karne par ReferenceError aata hai.\n\nImportant: TDZ `let` aur `const` ke saath hoti hai, `var` ke saath nahi.",
+      "code": {
+        "language": "javascript",
+        "snippet": "console.log(a); // ReferenceError\n\nlet a = 10;"
+      }
+    },
+    {
+      "id": 10,
+      "category": "Variables & Data Types",
+      "subcategory": null,
+      "question": "What is the difference between undefined and null?",
+      "english": "- Undefined: A variable has been declared but has not been assigned a value.\n- Null: Represents an intentional absence of a value.",
+      "hinglish": "- Undefined: Jab variable declare kiya gaya ho lekin value assign nahi ki gayi ho.\n- Null: Jab programmer intentionally kisi variable ko empty value assign karta hai.\n\nMain Difference: Undefined means value assign nahi hui, jabki Null means intentionally no value.\n\nInterview Point: `typeof null` ka result \"object\" aata hai. Ye JavaScript ka historical behavior hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let a;\nlet b = null;\n\nconsole.log(a); // undefined\nconsole.log(b); // null\n\nconsole.log(typeof a); // undefined\nconsole.log(typeof b); // object"
+      }
+    },
+    {
+      "id": 11,
+      "category": "Variables & Data Types",
+      "subcategory": null,
+      "question": "What is the difference between == and ===?",
+      "english": "- `==` is the loose equality operator. It performs type coercion when necessary before comparison.\n- `===` is the strict equality operator. It compares values without converting different types.",
+      "hinglish": "- == (Loose Equality): Comparison karte time zaroorat padne par data types convert karta hai.\n- === (Strict Equality): Type conversion kiye bina value aur data type dono compare karta hai.\n\nExample: `10 == \"10\"` true hai, lekin `10 === \"10\"` false hai.\n\nInterview Tip: Generally `===` use karna better practice hai kyunki unexpected type conversion avoid hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "console.log(10 == \"10\");  // true\n\nconsole.log(10 === \"10\"); // false"
+      }
+    },
+    {
+      "id": 12,
+      "category": "Variables & Data Types",
+      "subcategory": null,
+      "question": "What is Type Coercion in JavaScript?",
+      "english": "Type Coercion is the process of converting one data type into another automatically or explicitly.\n\nThere are two types:\n1. Implicit Coercion: JavaScript automatically converts data types.\n2. Explicit Coercion: The programmer manually converts data types using functions like `Number()`, `String()` and `Boolean()`.",
+      "hinglish": "Type Coercion ka matlab ek data type ko doosre data type mein convert karna hota hai.\n\nIske 2 types hain:\n1. Implicit: JavaScript automatically type conversion karti hai.\n2. Explicit: Programmer manually conversion karta hai.\n\nExample: `\"5\" + 2` ka result \"52\" hota hai, jabki `\"5\" - 2` ka result 3 hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Implicit\nconsole.log(\"5\" + 2); // \"52\"\nconsole.log(\"5\" - 2); // 3\n\n// Explicit\nconsole.log(Number(\"25\")); // 25\nconsole.log(String(100)); // \"100\""
+      }
+    },
+    {
+      "id": 13,
+      "category": "Operators & Functions",
+      "subcategory": null,
+      "question": "What are the different types of operators in JavaScript?",
+      "english": "Operators are symbols used to perform operations on values and variables.\n\nMain types:\n1. Arithmetic Operators: +, -, *, /, %, **\n2. Assignment Operators: =, +=, -=, *=\n3. Comparison Operators: ==, ===, !=, !==, >, <\n4. Logical Operators: &&, ||, !\n5. Increment/Decrement: ++, --\n6. Bitwise Operators: &, |, ^, ~\n7. Ternary Operator: condition ? value1 : value2\n8. Type Operators: typeof, instanceof\n9. Nullish Coalescing Operator: ??\n10. Optional Chaining: ?.",
+      "hinglish": "Operators symbols hote hain jo values aur variables par operations perform karte hain.\n\n- Arithmetic - Mathematical calculations.\n- Assignment - Variables ko values assign karna.\n- Comparison - Values compare karna.\n- Logical - Conditions combine karna.\n- Increment/Decrement - Value increase ya decrease karna.\n- Bitwise - Binary bits par operations.\n- Ternary - Short if-else condition.\n- typeof - Data type check karna.\n- instanceof - Object ka prototype relationship check karna.\n- ?? - Null ya undefined ke liye fallback value.\n- ?. - Safe property access.",
+      "code": null
+    },
+    {
+      "id": 14,
+      "category": "Operators & Functions",
+      "subcategory": null,
+      "question": "What is the difference between &&, || and !?",
+      "english": "These are logical operators in JavaScript.\n\n1. && (AND): Returns the first falsy operand or the last operand if all operands are truthy.\n2. || (OR): Returns the first truthy operand or the last operand if all operands are falsy.\n3. ! (NOT): Converts a value to Boolean and reverses its truthiness.",
+      "hinglish": "- && (AND): Dono conditions truthy honi chahiye. Ye first falsy value ya last operand return karta hai.\n- || (OR): Koi ek condition truthy honi chahiye. Ye first truthy value return karta hai.\n- ! (NOT): Value ki truthiness reverse kar deta hai.\n\nExample:\n- true && false = false.\n- true || false = true.\n- !true = false.",
+      "code": {
+        "language": "javascript",
+        "snippet": "console.log(true && false); // false\n\nconsole.log(true || false); // true\n\nconsole.log(!true); // false\n\nconsole.log(10 && 20); // 20\nconsole.log(0 || 50);  // 50"
+      }
+    },
+    {
+      "id": 15,
+      "category": "Operators & Functions",
+      "subcategory": null,
+      "question": "What is a Function in JavaScript?",
+      "english": "A Function is a reusable block of code designed to perform a specific task. It can accept parameters and return a value.\n\nAdvantages:\n1. Code reusability.\n2. Reduces code duplication.\n3. Improves readability.\n4. Makes code easier to maintain.",
+      "hinglish": "Function reusable code ka block hota hai jo ek particular task perform karta hai.\n\nYe parameters accept kar sakta hai aur result return kar sakta hai.\n\nAdvantages:\n- Code reuse kar sakte hain.\n- Duplicate code reduce hota hai.\n- Code readable banta hai.\n- Maintenance easy hoti hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function add(a, b) {\n    return a + b;\n}\n\nconsole.log(add(10, 20)); // 30"
+      }
+    },
+    {
+      "id": 16,
+      "category": "Operators & Functions",
+      "subcategory": null,
+      "question": "What is the difference between Function Declaration and Function Expression?",
+      "english": "Function Declaration: A function defined using the `function` keyword with a function name.\nFunction Expression: A function stored inside a variable.\n\n| Function Declaration | Function Expression |\n|---|---|\n| Has a function name. | Can be anonymous or named. |\n| Fully hoisted and can be called before declaration. | The function expression is not available before assignment. |\n| Defined as a standalone function declaration. | Assigned to a variable or other expression. |",
+      "hinglish": "- Function Declaration: Jab hum `function` keyword ke saath directly function define karte hain.\n- Function Expression: Jab hum function ko kisi variable mein store karte hain.\n\nMain Difference: Function Declaration ko declaration se pehle call kar sakte hain, lekin Function Expression ko variable assignment se pehle call nahi kar sakte.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Function Declaration\nfunction greet() {\n    console.log(\"Hello\");\n}\n\n// Function Expression\nconst sayHello = function() {\n    console.log(\"Hello\");\n};"
+      }
+    },
+    {
+      "id": 17,
+      "category": "Operators & Functions",
+      "subcategory": null,
+      "question": "What is an Arrow Function? How is it different from a normal function?",
+      "english": "An Arrow Function is a shorter way to write functions in JavaScript. It was introduced in ES6.\n\nDifferences:\n| Normal Function | Arrow Function |\n|---|---|\n| Uses the `function` keyword. | Uses `=>` syntax. |\n| Has its own `this` depending on how it is called. | Does not have its own `this`; it uses lexical `this`. |\n| Can be used as a constructor with `new`. | Cannot be used as a constructor. |\n| Has an `arguments` object. | Does not have its own `arguments` object. |\n| Can be a generator when declared with `function*`. | Cannot be a generator function. |",
+      "hinglish": "Arrow Function JavaScript mein function likhne ka short syntax hai. Ye ES6 mein introduce hua tha.\n\nMain Differences:\n- Normal function mein `function` keyword use hota hai, Arrow Function mein `=>`.\n- Normal function ka apna `this` hota hai, jabki Arrow Function surrounding scope ka `this` use karta hai.\n- Normal function ko constructor bana sakte hain, Arrow Function ko nahi.\n- Arrow Function ka apna `arguments` object nahi hota.\n\nImportant: Arrow Function ko har situation mein normal function ka replacement nahi banana chahiye, especially jab dynamic `this` ki requirement ho.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Normal Function\nfunction add(a, b) {\n    return a + b;\n}\n\n// Arrow Function\nconst addArrow = (a, b) => a + b;"
+      }
+    },
+    {
+      "id": 18,
+      "category": "Scope & Closures",
+      "subcategory": null,
+      "question": "What is Scope in JavaScript?",
+      "english": "Scope defines the area of a program where a variable or function can be accessed.\n\nJavaScript mainly has:\n1. Global Scope.\n2. Function Scope.\n3. Block Scope.\n4. Module Scope.",
+      "hinglish": "Scope define karta hai ki JavaScript program ke kis area mein variable ya function ko access kar sakte hain.\n\nMain types:\n- Global Scope.\n- Function Scope.\n- Block Scope.\n- Module Scope.\n\nExample: Function ke andar declared local variable ko generally function ke bahar directly access nahi kar sakte.",
+      "code": null
+    },
+    {
+      "id": 19,
+      "category": "Scope & Closures",
+      "subcategory": null,
+      "question": "What is the difference between Global, Function and Block Scope?",
+      "english": "1. Global Scope: Variables declared in the global scope can be accessed throughout the accessible global code.\n2. Function Scope: Variables declared inside a function are accessible within that function.\n3. Block Scope: Variables declared with `let` and `const` inside a block are accessible only within that block.",
+      "hinglish": "- Global Scope: Variable ko accessible global code mein kahin se bhi access kar sakte hain.\n- Function Scope: Variable sirf us function ke andar accessible hota hai.\n- Block Scope: `let` aur `const` se declared variable sirf us block {} ke andar accessible hota hai.\n\nImportant: `var` block-scoped nahi hota; ye function-scoped hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let globalVar = \"Global\";\n\nfunction test() {\n    var functionVar = \"Function\";\n\n    if (true) {\n        let blockVar = \"Block\";\n\n        console.log(blockVar); // Block\n    }\n\n    console.log(functionVar); // Function\n}"
+      }
+    },
+    {
+      "id": 20,
+      "category": "Scope & Closures",
+      "subcategory": null,
+      "question": "What is Lexical Scope?",
+      "english": "Lexical Scope means that the accessibility of variables is determined by the physical location of functions and blocks in the source code.\n\nAn inner function can access variables from its outer function and surrounding scopes.",
+      "hinglish": "Lexical Scope ka matlab hai ki variable ki accessibility code mein function ya block ki location ke according decide hoti hai.\n\nInner function apne outer function ke variables ko access kar sakta hai.\n\nExample: Inner function `name` variable ko access kar raha hai, kyunki wo outer function mein declared hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function outer() {\n    let name = \"Rahul\";\n\n    function inner() {\n        console.log(name);\n    }\n\n    inner();\n}\n\nouter(); // Rahul"
+      }
+    },
+    {
+      "id": 21,
+      "category": "Scope & Closures",
+      "subcategory": null,
+      "question": "What is a Closure in JavaScript?",
+      "english": "A Closure is created when an inner function remembers and retains access to variables from its outer lexical scope, even after the outer function has finished executing.\n\nHere, inner function remembers the count variable even after outer() has finished executing.\n\nUses of Closures:\n1. Data privacy.\n2. Creating counters.\n3. Maintaining state.\n4. Function factories.\n5. Event handlers and callbacks.",
+      "hinglish": "Closure tab create hota hai jab inner function apne outer function ke variables ko remember karta hai, even agar outer function ki execution complete ho chuki ho.\n\nExample: Upar inner function `count` variable ko remember kar raha hai. Isliye har call par count increase hota hai.\n\nUses:\n- Data Privacy.\n- Counter create karna.\n- State maintain karna.\n- Function Factory.\n- Callbacks aur event handlers.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function outer() {\n    let count = 0;\n\n    return function inner() {\n        count++;\n        console.log(count);\n    };\n}\n\nconst counter = outer();\n\ncounter(); // 1\ncounter(); // 2\ncounter(); // 3"
+      }
+    },
+    {
+      "id": 22,
+      "category": "Scope & Closures",
+      "subcategory": null,
+      "question": "What is the difference between Local and Global Variables?",
+      "english": "- Global Variable: Declared outside functions and accessible throughout the relevant global scope.\n- Local Variable: Declared inside a function or block and accessible only within its scope.\n\n| Global Variable | Local Variable |\n|---|---|\n| Declared outside a function or local block. | Declared inside a function or block. |\n| Accessible throughout its relevant scope. | Accessible only within its scope. |\n| May remain available for a long time. | Lifetime depends on its scope and references. |\n| Can increase accidental naming conflicts. | Helps keep variables isolated. |",
+      "hinglish": "- Global Variable: Function ke bahar declare hota hai aur relevant global scope mein accessible hota hai.\n- Local Variable: Function ya block ke andar declare hota hai aur sirf usi scope mein access hota hai.\n\nMain Difference: Global variable ka access wider hota hai, jabki Local variable ka access limited hota hai.",
+      "code": null
+    },
+    {
+      "id": 23,
+      "category": "Arrays & Objects",
+      "subcategory": null,
+      "question": "What is an Array in JavaScript?",
+      "english": "An Array is a special type of object used to store an ordered collection of values.\n\nArray elements are accessed using zero-based indexes. JavaScript arrays can contain values of different data types.",
+      "hinglish": "Array JavaScript ka special object hota hai jiska use multiple values ko ordered collection mein store karne ke liye hota hai.\n\nArray ka index 0 se start hota hai.\n\nExample: `fruits[0]` se first element access kar sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let fruits = [\"Apple\", \"Banana\", \"Mango\"];\n\nconsole.log(fruits[0]); // Apple\n\nconsole.log(fruits.length); // 3"
+      }
+    },
+    {
+      "id": 24,
+      "category": "Arrays & Objects",
+      "subcategory": null,
+      "question": "What is the difference between map(), filter() and reduce()?",
+      "english": "These are JavaScript array methods used to process array elements.\n\n1. map(): Creates a new array by transforming each element.\n2. filter(): Creates a new array containing only elements that satisfy a condition.\n3. reduce(): Processes array elements and combines them into a single accumulated result.\n\n| Method | Purpose | Return |\n|---|---|---|\n| map() | Transform elements. | New array. |\n| filter() | Filter elements. | New array. |\n| reduce() | Accumulate values. | Accumulated result. |",
+      "hinglish": "- map(): Har element par operation perform karke new array return karta hai.\n- filter(): Condition satisfy karne wale elements ki new array return karta hai.\n- reduce(): Multiple elements ko process karke ek accumulated result return karta hai.\n\nEasy Trick:\n- Map = Modify.\n- Filter = Select.\n- Reduce = Accumulate.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let numbers = [1, 2, 3, 4, 5];\n\n// map()\nlet doubled = numbers.map(num => num * 2);\n\n// filter()\nlet even = numbers.filter(num => num % 2 === 0);\n\n// reduce()\nlet sum = numbers.reduce((total, num) => total + num, 0);\n\nconsole.log(doubled); // [2, 4, 6, 8, 10]\nconsole.log(even);    // [2, 4]\nconsole.log(sum);     // 15"
+      }
+    },
+    {
+      "id": 25,
+      "category": "Arrays & Objects",
+      "subcategory": null,
+      "question": "What is the difference between forEach() and map()?",
+      "english": "- forEach(): Executes a function for each array element. It returns undefined.\n- map(): Executes a function for each element and returns a new array containing the results.\n\n| forEach() | map() |\n|---|---|\n| Used for iteration and side effects. | Used for transforming elements. |\n| Returns undefined. | Returns a new array. |\n| Does not create a result array automatically. | Creates a new result array. |",
+      "hinglish": "- forEach(): Array ke har element par function execute karta hai, lekin undefined return karta hai.\n- map(): Har element par operation perform karke new array return karta hai.\n\nMain Difference: forEach iteration ke liye use hota hai, jabki map transformation ke liye.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let numbers = [1, 2, 3];\n\nlet result1 = numbers.forEach(num => {\n    console.log(num);\n});\n\nlet result2 = numbers.map(num => num * 2);\n\nconsole.log(result1); // undefined\nconsole.log(result2); // [2, 4, 6]"
+      }
+    },
+    {
+      "id": 26,
+      "category": "Arrays & Objects",
+      "subcategory": null,
+      "question": "What is the difference between find() and filter()?",
+      "english": "- find(): Returns the first element that satisfies the given condition. If no element matches, it returns undefined.\n- filter(): Returns a new array containing all elements that satisfy the condition.\n\n| find() | filter() |\n|---|---|\n| Returns the first matching element. | Returns all matching elements. |\n| Returns a single element or undefined. | Returns an array. |\n| Stops after the first match. | Checks elements to find all matches. |",
+      "hinglish": "- find(): Condition satisfy karne wala first element return karta hai.\n- filter(): Condition satisfy karne wale saare elements ki new array return karta hai.\n\nMain Difference: find = First Match, filter = All Matches.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let numbers = [10, 20, 30, 40];\n\nlet result1 = numbers.find(num => num > 20);\n\nlet result2 = numbers.filter(num => num > 20);\n\nconsole.log(result1); // 30\nconsole.log(result2); // [30, 40]"
+      }
+    },
+    {
+      "id": 27,
+      "category": "Arrays & Objects",
+      "subcategory": null,
+      "question": "What is an Object in JavaScript?",
+      "english": "An Object is a non-primitive data type that stores data in key-value pairs. It can contain properties and methods.",
+      "hinglish": "Object JavaScript ka non-primitive data type hai jo data ko key-value pairs mein store karta hai.\n\nIsmein:\n- Properties hoti hain jo data store karti hain.\n- Methods hote hain jo functionality perform karte hain.\n\nExample: Student object mein name, age properties hain aur greet() method hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let student = {\n    name: \"Rahul\",\n    age: 21,\n\n    greet: function() {\n        console.log(\"Hello\");\n    }\n};\n\nconsole.log(student.name); // Rahul\n\nstudent.greet(); // Hello"
+      }
+    },
+    {
+      "id": 28,
+      "category": "Arrays & Objects",
+      "subcategory": null,
+      "question": "What is the difference between Dot Notation and Bracket Notation?",
+      "english": "Both are used to access object properties in JavaScript.\n\nDot Notation: Uses a property name directly after a dot.\nBracket Notation: Uses the property name inside square brackets. It can also use variables or dynamic property names.\n\n| Dot Notation | Bracket Notation |\n|---|---|\n| Uses a dot. | Uses square brackets. |\n| Property name is written directly. | Property name can be dynamic. |\n| Cannot directly use variable values as property names. | Can use variables and expressions. |\n| Simple and readable. | More flexible. |",
+      "hinglish": "- Dot Notation: Object ki property ko dot . ke through access karte hain.\n- Bracket Notation: Property ko square brackets [] ke through access karte hain.\n\nMain Difference: Bracket Notation dynamic property names aur variable keys ke liye useful hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let student = {\n    name: \"Rahul\",\n    age: 21\n};\n\n// Dot Notation\nconsole.log(student.name);\n\n// Bracket Notation\nconsole.log(student[\"age\"]);\n\n// Dynamic Property\nlet key = \"name\";\n\nconsole.log(student[key]);"
+      }
+    },
+    {
+      "id": 29,
+      "category": "Important JavaScript Concepts",
+      "subcategory": null,
+      "question": "What is the this keyword in JavaScript?",
+      "english": "The `this` keyword refers to the value determined by how a function is called.\n\n- In a regular object method, `this` usually refers to the object before the dot.\n- In a regular function, its value depends on the calling context and strict mode.\n- In an arrow function, `this` is inherited lexically from the surrounding scope.",
+      "hinglish": "`this` keyword ki value generally is baat par depend karti hai ki function ko kaise call kiya gaya hai.\n\n- Object method mein `this` usually current object ko refer karta hai.\n- Normal function mein `this` calling context ke according decide hota hai.\n- Arrow Function mein apna `this` nahi hota. Ye surrounding scope ka `this` use karta hai.\n\nImportant: `this` ka behavior normal function aur Arrow Function mein different hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let student = {\n    name: \"Rahul\",\n\n    greet() {\n        console.log(this.name);\n    }\n};\n\nstudent.greet(); // Rahul"
+      }
+    },
+    {
+      "id": 30,
+      "category": "Important JavaScript Concepts",
+      "subcategory": null,
+      "question": "What is the difference between call(), apply() and bind()?",
+      "english": "These methods are used to control the `this` value of a function.\n\n1. call(): Calls the function immediately with a specified `this` value and arguments passed individually.\n2. apply(): Calls the function immediately with a specified `this` value and arguments passed as an array or array-like object.\n3. bind(): Returns a new function with a specified `this` value and optionally pre-filled arguments.\n\n| call() | apply() | bind() |\n|---|---|---|\n| Invokes immediately. | Invokes immediately. | Returns a new function. |\n| Arguments individually. | Arguments as an array or array-like object. | Arguments can be pre-filled individually. |\n| Sets this. | Sets this. | Sets this for the returned function. |",
+      "hinglish": "- call(): Function ko immediately call karta hai aur arguments individually pass karte hain.\n- apply(): Function ko immediately call karta hai aur arguments array ke form mein pass karte hain.\n- bind(): Ek new function return karta hai jiska `this` set hota hai. Is function ko baad mein call kar sakte hain.\n\nEasy Trick:\n- call = Individual Arguments.\n- apply = Array Arguments.\n- bind = New Function.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function greet(city, country) {\n    console.log(this.name, city, country);\n}\n\nlet person = {\n    name: \"Rahul\"\n};\n\n// call()\ngreet.call(person, \"Hisar\", \"India\");\n\n// apply()\ngreet.apply(person, [\"Hisar\", \"India\"]);\n\n// bind()\nlet newFunc = greet.bind(person, \"Hisar\");\n\nnewFunc(\"India\");"
+      }
+    },
+    {
+      "id": 31,
+      "category": "Important JavaScript Concepts",
+      "subcategory": null,
+      "question": "What is Destructuring in JavaScript?",
+      "english": "Destructuring is an ES6 feature that allows us to extract values from arrays or properties from objects and assign them to variables easily.",
+      "hinglish": "Destructuring ES6 ka feature hai jisse array ya object ki values ko easily variables mein extract kar sakte hain.\n\n- Array Destructuring mein values index ke according assign hoti hain.\n- Object Destructuring mein properties ke names ke according values assign hoti hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Array Destructuring\nlet numbers = [10, 20, 30];\n\nlet [a, b, c] = numbers;\n\nconsole.log(a); // 10\nconsole.log(b); // 20\n\n// Object Destructuring\nlet student = {\n    name: \"Rahul\",\n    age: 21\n};\n\nlet { name, age } = student;\n\nconsole.log(name); // Rahul\nconsole.log(age);  // 21"
+      }
+    },
+    {
+      "id": 32,
+      "category": "Important JavaScript Concepts",
+      "subcategory": null,
+      "question": "What is the Spread Operator?",
+      "english": "The Spread Operator (`...`) expands the elements of an iterable or properties of an object into individual elements or properties.\n\nIt is commonly used for copying, merging and passing values.",
+      "hinglish": "Spread Operator (`...`) array ke elements ya object ki properties ko expand karta hai.\n\nIska use:\n- Array copy karne mein.\n- Arrays merge karne mein.\n- Objects combine karne mein.\n- Function arguments pass karne mein.\n\nExample: `[...arr1]` se array ki shallow copy create hoti hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let arr1 = [10, 20, 30];\n\nlet arr2 = [...arr1];\n\nconsole.log(arr2); // [10, 20, 30]\n\n// Merge arrays\nlet arr3 = [...arr1, 40, 50];\n\nconsole.log(arr3); // [10, 20, 30, 40, 50]"
+      }
+    },
+    {
+      "id": 33,
+      "category": "Important JavaScript Concepts",
+      "subcategory": null,
+      "question": "What is the Rest Parameter?",
+      "english": "The Rest Parameter (`...`) allows a function to accept any number of arguments and collects them into an array.\n\nIt must be the last parameter in a function's parameter list.\n\nHere, all arguments are collected into the numbers array.",
+      "hinglish": "Rest Parameter (`...`) ka use function mein multiple arguments receive karne ke liye hota hai.\n\nYe saare arguments ko ek array mein collect kar leta hai.\n\nExample: `sum(10, 20, 30)` call karne par numbers array [10, 20, 30] ban jayega.\n\nImportant: Rest Parameter function ki parameter list mein last mein hona chahiye.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function sum(...numbers) {\n    return numbers.reduce((total, num) => total + num, 0);\n}\n\nconsole.log(sum(10, 20, 30)); // 60"
+      }
+    },
+    {
+      "id": 34,
+      "category": "Important JavaScript Concepts",
+      "subcategory": null,
+      "question": "What is the difference between Shallow Copy and Deep Copy?",
+      "english": "Shallow Copy: Creates a new outer object, but nested objects are still shared through their references. In the example, the nested address object is shared.\n\nDeep Copy: Creates an independent copy of the object, including its nested objects.\n\n| Shallow Copy | Deep Copy |\n|---|---|\n| Copies outer object. | Copies outer and nested objects. |\n| Nested references are shared. | Nested objects are independently copied. |\n| Changes to shared nested objects affect both. | Changes to copied nested objects do not affect the original. |\n| Generally cheaper. | May require more processing. |",
+      "hinglish": "- Shallow Copy: Outer object ki new copy banti hai, lekin nested objects ke references same rehte hain.\n- Deep Copy: Outer object aur nested objects ki bhi separate copies create hoti hain.\n\nImportant: `structuredClone()` modern JavaScript environments mein deep copying ke liye useful hai. Ye functions aur kuch special values ko clone nahi kar sakta.\n\nEasy Trick:\n- Shallow Copy = Nested Reference Shared.\n- Deep Copy = Nested Data Independently Copied.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let original = {\n    name: \"Rahul\",\n    address: {\n        city: \"Hisar\"\n    }\n};\n\n// Shallow Copy\nlet shallow = { ...original };\n\nshallow.address.city = \"Delhi\";\n\nconsole.log(original.address.city); // Delhi\n\n// Deep Copy\nlet original2 = {\n    name: \"Rahul\",\n    address: {\n        city: \"Hisar\"\n    }\n};\n\nlet deep = structuredClone(original2);\n\ndeep.address.city = \"Delhi\";\n\nconsole.log(original2.address.city); // Hisar"
+      }
+    },
+    {
+      "id": 35,
+      "category": "DOM & Events",
+      "subcategory": null,
+      "question": "What is DOM in JavaScript?",
+      "english": "DOM stands for Document Object Model. It is a programming interface that represents an HTML document as a tree of objects.\n\nJavaScript uses the DOM to access, modify, add or delete HTML elements and their content.",
+      "hinglish": "DOM ka full form Document Object Model hai.\n\nYe HTML document ko tree structure mein represent karta hai. JavaScript DOM ki help se HTML elements ko access, modify, add aur delete kar sakti hai.\n\nExample: JavaScript se heading ka text change karna DOM manipulation hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "document.getElementById(\"title\").innerText = \"Hello World\";"
+      }
+    },
+    {
+      "id": 36,
+      "category": "DOM & Events",
+      "subcategory": null,
+      "question": "What is the difference between getElementById() and querySelector()?",
+      "english": "- getElementById(): Selects an element based on its ID.\n- querySelector(): Selects the first element that matches a CSS selector.\n\n| getElementById() | querySelector() |\n|---|---|\n| Selects using an ID. | Selects using CSS selectors. |\n| Takes an ID without `#`. | Supports `#`, `.`, tags and complex selectors. |\n| Returns the matching element or null. | Returns the first matching element or null. |",
+      "hinglish": "- getElementById(): ID ke through element select karta hai.\n- querySelector(): CSS selector ke through first matching element select karta hai.\n\nExample:\n- getElementById(\"title\")\n- querySelector(\".heading\")\n- querySelector(\"#title\")",
+      "code": {
+        "language": "javascript",
+        "snippet": "// By ID\nlet element1 = document.getElementById(\"title\");\n\n// By CSS selector\nlet element2 = document.querySelector(\".heading\");\n\nlet element3 = document.querySelector(\"#title\");"
+      }
+    },
+    {
+      "id": 37,
+      "category": "DOM & Events",
+      "subcategory": null,
+      "question": "What is Event Bubbling and Event Capturing?",
+      "english": "These are two phases of event propagation in the DOM.\n\n1. Event Capturing: The event travels from the outermost ancestor toward the target element.\n2. Event Bubbling: The event travels from the target element toward its ancestors.\n\nBy default, event listeners registered using addEventListener() use the bubbling phase unless configured otherwise.\n\nIn the example, `true` enables the capturing phase.",
+      "hinglish": "Event Propagation ke 2 important phases hote hain:\n\n1. Event Capturing: Event outer parent se target element ki taraf travel karta hai.\n2. Event Bubbling: Event target element se uske parent aur ancestors ki taraf travel karta hai.\n\nImportant: Default event listener bubbling phase mein work karta hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "element.addEventListener(\"click\", function() {\n    console.log(\"Clicked\");\n}, true);"
+      }
+    },
+    {
+      "id": 38,
+      "category": "DOM & Events",
+      "subcategory": null,
+      "question": "What is Event Delegation?",
+      "english": "Event Delegation is a technique in which we attach a single event listener to a parent element to handle events from its child elements.\n\nIt works through event bubbling.\n\nInstead of adding an event listener to every button, we attach one listener to the parent.\n\nAdvantages:\n1. Reduces the number of event listeners.\n2. Improves code organization.\n3. Works with dynamically added child elements.",
+      "hinglish": "Event Delegation ek technique hai jisme har child element par alag event listener lagane ke bajaye parent element par ek listener lagate hain.\n\nYe Event Bubbling ki help se work karta hai.\n\nAdvantages:\n- Event listeners kam lagte hain.\n- Code organized rehta hai.\n- Dynamically add kiye gaye child elements ke events bhi handle kar sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "document.getElementById(\"parent\").addEventListener(\"click\", function(event) {\n    if (event.target.matches(\"button\")) {\n        console.log(\"Button clicked\");\n    }\n});"
+      }
+    },
+    {
+      "id": 39,
+      "category": "DOM & Events",
+      "subcategory": null,
+      "question": "What is the difference between preventDefault() and stopPropagation()?",
+      "english": "preventDefault(): Prevents the browser's default action associated with an event.\nstopPropagation(): Stops the event from propagating to further ancestors or descendants in the event flow.\n\nIn the example, the link's default navigation is prevented.\n\n| preventDefault() | stopPropagation() |\n|---|---|\n| Prevents the default browser action. | Stops event propagation. |\n| Does not stop bubbling by itself. | Does not prevent the default browser action. |\n| Example: Prevent form submission. | Example: Stop a click from reaching a parent listener. |",
+      "hinglish": "- preventDefault(): Browser ke default behavior ko prevent karta hai.\n- stopPropagation(): Event ko further parent ya child elements tak propagate hone se rokta hai.\n\nExample:\n- preventDefault = Form submit hone se rokna.\n- stopPropagation = Click event ko parent tak jaane se rokna.\n\nMain Difference: Dono ka purpose different hai. `preventDefault()` browser action rokta hai, jabki `stopPropagation()` event flow rokta hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "document.querySelector(\"a\").addEventListener(\"click\", function(event) {\n    event.preventDefault();\n});"
+      }
+    },
+    {
+      "id": 40,
+      "category": "Asynchronous JavaScript",
+      "subcategory": null,
+      "question": "What is Synchronous and Asynchronous JavaScript?",
+      "english": "Synchronous JavaScript: Executes code sequentially. Each operation generally completes before the next statement starts.\n\nAsynchronous JavaScript: Allows operations such as timers, network requests and file operations to be handled without blocking the main JavaScript execution while they are pending.\n\nOutput:\nStart\nEnd\nAsync Task",
+      "hinglish": "Synchronous JavaScript: Code line by line execute hota hai. Ek operation complete hone ke baad next operation execute hota hai.\n\nAsynchronous JavaScript: Time-consuming operations jaise API calls aur timers ko handle karne mein help karti hai bina main JavaScript execution ko pending operation ke liye block kiye.\n\nExample: `setTimeout()` ka callback baad mein execute hota hai, isliye \"End\" pehle print hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "console.log(\"Start\");\n\nsetTimeout(() => {\n    console.log(\"Async Task\");\n}, 1000);\n\nconsole.log(\"End\");"
+      }
+    },
+    {
+      "id": 41,
+      "category": "Asynchronous JavaScript",
+      "subcategory": null,
+      "question": "What is a Callback Function?",
+      "english": "A Callback Function is a function passed as an argument to another function and executed by that function at a suitable time.\n\nOutput:\nHello Rahul\nWelcome!",
+      "hinglish": "Callback Function wo function hota hai jo kisi doosre function ko argument ke form mein pass kiya jata hai aur baad mein execute hota hai.\n\nExample: `message` function ko `greet` function ke andar callback ke form mein pass kiya gaya hai.\n\nCallbacks synchronous aur asynchronous dono ho sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function greet(name, callback) {\n    console.log(\"Hello \" + name);\n\n    callback();\n}\n\nfunction message() {\n    console.log(\"Welcome!\");\n}\n\ngreet(\"Rahul\", message);"
+      }
+    },
+    {
+      "id": 42,
+      "category": "Asynchronous JavaScript",
+      "subcategory": null,
+      "question": "What is Callback Hell?",
+      "english": "Callback Hell is a situation in which multiple nested callbacks make code difficult to read, understand and maintain.\n\nIt is also called the Pyramid of Doom.\n\nProblems:\n1. Difficult to read.\n2. Difficult to debug.\n3. Difficult to maintain.\n4. Complex error handling.\n\nSolutions:\n- Promises.\n- Async/Await.\n- Breaking code into smaller functions.",
+      "hinglish": "Callback Hell tab hota hai jab multiple callbacks ek doosre ke andar nested hote jate hain, jisse code difficult ho jata hai.\n\nIsko Pyramid of Doom bhi kehte hain.\n\nProblems:\n- Code samajhna difficult hota hai.\n- Debugging difficult hoti hai.\n- Maintenance difficult hoti hai.\n\nSolution: Promises aur Async/Await use karke code ko cleaner bana sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "firstFunction(function() {\n    secondFunction(function() {\n        thirdFunction(function() {\n            fourthFunction(function() {\n                console.log(\"Completed\");\n            });\n        });\n    });\n});"
+      }
+    },
+    {
+      "id": 43,
+      "category": "Asynchronous JavaScript",
+      "subcategory": null,
+      "question": "What is a Promise in JavaScript?",
+      "english": "A Promise is an object that represents the eventual completion or failure of an asynchronous operation.\n\nIt allows us to handle asynchronous operations using `.then()`, `.catch()` and `.finally()`.",
+      "hinglish": "Promise JavaScript ka ek object hai jo kisi asynchronous operation ke future result ko represent karta hai.\n\nAgar operation successful hota hai toh `resolve()` call hota hai, aur agar fail hota hai toh `reject()` call hota hai.\n\nIsko handle karne ke liye:\n- .then()\n- .catch()\n- .finally()\n\nuse karte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let promise = new Promise((resolve, reject) => {\n    let success = true;\n\n    if (success) {\n        resolve(\"Task completed\");\n    } else {\n        reject(\"Task failed\");\n    }\n});\n\npromise\n    .then(result => console.log(result))\n    .catch(error => console.log(error));"
+      }
+    },
+    {
+      "id": 44,
+      "category": "Asynchronous JavaScript",
+      "subcategory": null,
+      "question": "What are the different states of a Promise?",
+      "english": "A Promise has three main states:\n1. Pending: The operation has not completed yet.\n2. Fulfilled: The operation completed successfully.\n3. Rejected: The operation failed.\n\nA Promise is called settled when it is either fulfilled or rejected.\n\nOnce a Promise is settled, its state cannot change again.",
+      "hinglish": "Promise ki 3 main states hoti hain:\n1. Pending: Operation abhi complete nahi hua hai.\n2. Fulfilled: Operation successfully complete ho gaya.\n3. Rejected: Operation fail ho gaya.\n\nFulfilled aur Rejected states ko collectively Settled states kehte hain.\n\nImportant: Ek baar Promise settle ho gaya, toh uski state dobara change nahi hoti.",
+      "code": null
+    },
+    {
+      "id": 45,
+      "category": "Asynchronous JavaScript",
+      "subcategory": null,
+      "question": "What is Async/Await?",
+      "english": "Async/Await is a modern way to handle asynchronous operations in JavaScript using Promise-based code.\n\n- `async` declares an asynchronous function that always returns a Promise.\n- `await` pauses the execution of the surrounding async function until the Promise settles, then either returns its fulfilled value or throws its rejection reason.",
+      "hinglish": "Async/Await JavaScript mein asynchronous operations handle karne ka cleaner way hai.\n\n- async: Function ko asynchronous banata hai aur wo hamesha Promise return karta hai.\n- await: Promise settle hone tak surrounding async function ki execution ko pause karta hai.\n\nExample: API call ke response ka wait karna aur uske baad JSON data read karna.\n\nImportant: Await poori JavaScript thread ko block nahi karta; sirf us async function ki execution ko pause karta hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "async function getData() {\n    try {\n        let response = await fetch(\"https://jsonplaceholder.typicode.com/users\");\n\n        let data = await response.json();\n\n        console.log(data);\n    } catch (error) {\n        console.log(error);\n    }\n}\n\ngetData();"
+      }
+    },
+    {
+      "id": 46,
+      "category": "Asynchronous JavaScript",
+      "subcategory": null,
+      "question": "What is the difference between Promise and Async/Await?",
+      "english": "Both Promise and Async/Await are used to handle asynchronous operations in JavaScript.\n\n| Promise | Async/Await |\n|---|---|\n| Uses `.then()`, `.catch()` and `.finally()`. | Uses `async` and `await`. |\n| Uses method chaining. | Allows code to look more sequential. |\n| Can become difficult to read with long chains. | Often makes asynchronous code easier to read. |\n| Errors can be handled using `.catch()`. | Errors can be handled using try-catch. |\n| Core asynchronous abstraction. | Syntax built on top of Promises. |",
+      "hinglish": "- Promise: .then(), .catch() aur .finally() ke through asynchronous operations handle karta hai.\n- Async/Await: Promises ko handle karne ka cleaner syntax hai jisme code synchronous jaisa dikhta hai.\n\nMain Difference: Async/Await internally Promises par based hai. Ye asynchronous code ko readable aur maintainable banata hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Promise Example\nfetch(\"/api/users\")\n    .then(response => response.json())\n    .then(data => console.log(data))\n    .catch(error => console.log(error));\n\n// Async/Await Example\nasync function getUsers() {\n    try {\n        let response = await fetch(\"/api/users\");\n        let data = await response.json();\n\n        console.log(data);\n    } catch (error) {\n        console.log(error);\n    }\n}"
+      }
+    },
+    {
+      "id": 47,
+      "category": "Event Loop & Advanced Concepts",
+      "subcategory": null,
+      "question": "What is the Event Loop in JavaScript?",
+      "english": "The Event Loop is a mechanism that coordinates the execution of JavaScript code, queued callbacks and asynchronous operations.\n\nIt checks whether the Call Stack is empty and then schedules ready tasks for execution.\n\nMain Components:\n1. Call Stack.\n2. Web APIs or Runtime APIs.\n3. Microtask Queue.\n4. Task Queue (Macrotask/Callback Queue).\n5. Event Loop.\n\nWorking:\n1. Synchronous code executes on the Call Stack.\n2. Asynchronous operations are handled by the runtime environment.\n3. Completed asynchronous callbacks are placed in appropriate queues.\n4. When the Call Stack is empty, microtasks are processed before the next task.\n5. The next task is then executed.",
+      "hinglish": "Event Loop JavaScript ka mechanism hai jo Call Stack, asynchronous operations aur callback queues ko coordinate karta hai.\n\nIska main kaam hota hai check karna ki Call Stack empty hai ya nahi aur ready callbacks ko execution ke liye schedule karna.\n\nMain Components:\n- Call Stack.\n- Web APIs / Runtime APIs.\n- Microtask Queue.\n- Task Queue.\n- Event Loop.\n\nImportant: Event Loop ki help se JavaScript asynchronous operations ko efficiently handle kar pati hai.",
+      "code": null
+    },
+    {
+      "id": 48,
+      "category": "Event Loop & Advanced Concepts",
+      "subcategory": null,
+      "question": "What is the difference between Microtask Queue and Callback Queue?",
+      "english": "The Microtask Queue and Task Queue store callbacks waiting for execution.\n\nMicrotask Queue: Stores high-priority microtasks such as:\n- Promise .then() callbacks.\n- Promise .catch() callbacks.\n- queueMicrotask() callbacks.\n- MutationObserver callbacks in browsers.\n\nTask Queue (Macrotask Queue): Stores tasks such as:\n- setTimeout() callbacks.\n- setInterval() callbacks.\n- DOM event callbacks.\n- Other runtime-scheduled tasks.\n\nOutput:\nStart\nEnd\nPromise\nTimeout",
+      "hinglish": "Microtask Queue: Ismein Promise callbacks aur `queueMicrotask()` jaise high-priority callbacks store hote hain.\n\nTask Queue: Ismein `setTimeout()`, `setInterval()` aur DOM events jaise callbacks store hote hain.\n\nMain Difference: Current synchronous code complete hone ke baad microtasks ko next task se pehle process kiya jata hai.\n\nEasy Trick: Promise callback generally setTimeout callback se pehle execute hota hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "console.log(\"Start\");\n\nsetTimeout(() => {\n    console.log(\"Timeout\");\n}, 0);\n\nPromise.resolve().then(() => {\n    console.log(\"Promise\");\n});\n\nconsole.log(\"End\");"
+      }
+    },
+    {
+      "id": 49,
+      "category": "Event Loop & Advanced Concepts",
+      "subcategory": null,
+      "question": "What is the difference between setTimeout() and setInterval()?",
+      "english": "- setTimeout(): Executes a callback once after the specified delay.\n- setInterval(): Repeatedly schedules a callback after approximately the specified delay between timer scheduling cycles.\n\n| setTimeout() | setInterval() |\n|---|---|\n| Executes once. | Repeats until cleared or otherwise stopped. |\n| Uses `clearTimeout()` to cancel. | Uses `clearInterval()` to cancel. |\n| Useful for delayed execution. | Useful for repeated scheduling. |",
+      "hinglish": "- setTimeout(): Given delay ke baad callback ko ek baar execute karta hai.\n- setInterval(): Approximately fixed delay ke baad callback ko repeatedly schedule karta hai.\n\nExample:\n- setTimeout = 2 seconds baad ek baar message print.\n- setInterval = Har 2 seconds ke interval par message print.\n\nImportant: Exact execution time guaranteed nahi hota, especially jab Call Stack busy ho.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// setTimeout\nsetTimeout(() => {\n    console.log(\"Hello\");\n}, 2000);\n\n// setInterval\nlet timer = setInterval(() => {\n    console.log(\"Hello Again\");\n}, 2000);\n\n// Stop interval\nclearInterval(timer);"
+      }
+    },
+    {
+      "id": 50,
+      "category": "Event Loop & Advanced Concepts",
+      "subcategory": null,
+      "question": "Is JavaScript Single-Threaded? Explain.",
+      "english": "JavaScript execution in a typical browser context is single-threaded on its main execution thread, meaning one piece of JavaScript runs at a time on that thread.\n\nHowever, asynchronous operations can be handled by browser APIs or runtime facilities. Web Workers and Node.js worker threads can also execute JavaScript in separate threads.",
+      "hinglish": "JavaScript ka typical main execution thread single-threaded hota hai, iska matlab ek time par ek hi JavaScript task us thread par execute hota hai.\n\nLekin asynchronous operations ko browser APIs aur runtime environment handle kar sakte hain.\n\nWeb Workers aur Node.js Worker Threads ke through JavaScript ko separate threads mein bhi execute kar sakte hain.\n\nInterview Point: JavaScript commonly single-threaded execution model use karti hai, lekin iska runtime environment multithreading capabilities provide kar sakta hai.",
+      "code": null
+    },
+    {
+      "id": 51,
+      "category": "Event Loop & Advanced Concepts",
+      "subcategory": null,
+      "question": "What is the difference between localStorage, sessionStorage and Cookies?",
+      "english": "These are browser storage mechanisms used to store data on the client side.\n\n| localStorage | sessionStorage | Cookies |\n|---|---|---|\n| Stores data persistently. | Stores data for a particular tab session. | Stores data according to expiry settings. |\n| Remains after browser restart until cleared. | Usually removed when the tab session ends. | Can have an expiry date or be session-based. |\n| Not automatically sent with HTTP requests. | Not automatically sent with HTTP requests. | Matching cookies are automatically sent with applicable HTTP requests. |\n| Stores string key-value pairs. | Stores string key-value pairs. | Stores small name-value data with attributes. |\n| Accessible through JavaScript in normal cases. | Accessible through JavaScript in normal cases. | Can be protected using HttpOnly. |",
+      "hinglish": "localStorage: Data permanently store karta hai jab tak manually clear na karein.\n\nsessionStorage: Current tab session ke liye data store karta hai. Tab session end hone par generally data remove ho jata hai.\n\nCookies: Small data store karti hain. Ye expiry aur security settings ke according work karti hain aur matching HTTP requests ke saath automatically server ko send ho sakti hain.\n\nMain Difference:\n- localStorage = Long-Term Browser Storage.\n- sessionStorage = Tab Session Storage.\n- Cookies = Browser Storage + Server Communication.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// localStorage\nlocalStorage.setItem(\"name\", \"Rahul\");\n\nconsole.log(localStorage.getItem(\"name\"));\n\n// sessionStorage\nsessionStorage.setItem(\"user\", \"Aman\");\n\n// Remove data\nlocalStorage.removeItem(\"name\");"
+      }
+    },
+    {
+      "id": 52,
+      "category": "ES6 Features",
+      "subcategory": null,
+      "question": "What is ES6?",
+      "english": "ES6 stands for ECMAScript 2015. It is a major version of the JavaScript language standard that introduced many important features to make JavaScript programming easier and more powerful.\n\nImportant ES6 Features:\n1. let and const.\n2. Arrow Functions.\n3. Template Literals.\n4. Destructuring.\n5. Spread Operator.\n6. Rest Parameters.\n7. Classes.\n8. Promises.\n9. Modules.\n10. Default Parameters.",
+      "hinglish": "ES6 ka full form ECMAScript 2015 hai. Ye JavaScript ka ek major version hai jisme bahut saare important features introduce kiye gaye the.\n\nImportant Features:\n- let aur const.\n- Arrow Functions.\n- Template Literals.\n- Destructuring.\n- Spread Operator.\n- Rest Parameters.\n- Classes.\n- Promises.\n- Modules.\n- Default Parameters.",
+      "code": null
+    },
+    {
+      "id": 53,
+      "category": "ES6 Features",
+      "subcategory": null,
+      "question": "What are Template Literals?",
+      "english": "Template Literals are a feature of JavaScript that allows us to create strings using backticks (`).\n\nThey support:\n1. String interpolation using ${}.\n2. Multi-line strings.\n3. Embedding expressions inside strings.\n\nOutput: My name is Rahul and I am 21 years old.",
+      "hinglish": "Template Literals JavaScript ka ES6 feature hai jisme strings create karne ke liye backticks use karte hain.\n\nIska use:\n- Variables ko string mein insert karne ke liye.\n- Multi-line strings create karne ke liye.\n- Expressions execute karne ke liye.\n\nImportant: ${} ke andar variable ya expression likh sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let name = \"Rahul\";\nlet age = 21;\n\nlet message = `My name is ${name} and I am ${age} years old.`;\n\nconsole.log(message);"
+      }
+    },
+    {
+      "id": 54,
+      "category": "ES6 Features",
+      "subcategory": null,
+      "question": "What are Default Parameters?",
+      "english": "Default Parameters allow us to assign default values to function parameters when no argument or undefined is passed.",
+      "hinglish": "Default Parameters ka use function ke parameters ko default value dene ke liye hota hai.\n\nAgar function call karte time argument pass nahi hota ya undefined pass hota hai, toh default value use hoti hai.\n\nExample: `greet()` call karne par default name \"Guest\" hoga.",
+      "code": {
+        "language": "javascript",
+        "snippet": "function greet(name = \"Guest\") {\n    console.log(\"Hello \" + name);\n}\n\ngreet(\"Rahul\"); // Hello Rahul\n\ngreet(); // Hello Guest"
+      }
+    },
+    {
+      "id": 55,
+      "category": "ES6 Features",
+      "subcategory": null,
+      "question": "What are JavaScript Modules? Explain Import and Export.",
+      "english": "JavaScript Modules allow us to divide code into separate files and reuse functionality across different files.\n\nThere are two main concepts:\n1. Export: Makes variables, functions or classes available to other modules.\n2. Import: Brings exported functionality into another module.",
+      "hinglish": "JavaScript Modules ka use code ko different files mein divide karne aur functionality reuse karne ke liye hota hai.\n\nIske 2 main concepts hain:\n1. Export: Kisi variable, function ya class ko doosri file ke liye available banana.\n2. Import: Doosri file se exported functionality ko use karna.\n\nNamed Export: Curly braces {} ke saath import karte hain.\n\nDefault Export: Import karte time curly braces ki requirement nahi hoti.\n\nExample: Math.js mein add() function export karke main.js mein import kar sakte hain.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// Named Export (math.js)\nexport function add(a, b) {\n    return a + b;\n}\n\n// Named Import (main.js)\nimport { add } from \"./math.js\";\n\nconsole.log(add(10, 20));\n\n// Default Export (message.js)\nexport default function greet() {\n    console.log(\"Hello\");\n}\n\n// Default Import\nimport greet from \"./message.js\";\n\ngreet();"
+      }
+    },
+    {
+      "id": 56,
+      "category": "Error Handling & JSON",
+      "subcategory": null,
+      "question": "What is Error Handling in JavaScript?",
+      "english": "Error Handling is the process of detecting, managing and responding to errors that occur during program execution.\n\nIt helps prevent unexpected program failure and allows developers to provide meaningful error messages.\n\nCommon techniques:\n1. try-catch.\n2. finally.\n3. throw.\n4. Promise catch().\n5. Async/Await with try-catch.",
+      "hinglish": "Error Handling ek process hai jisme program execution ke time aane wale errors ko detect aur manage kiya jata hai.\n\nIsse program unexpected errors ki wajah se properly handle na hone wali situations se bach sakta hai.\n\nMethods:\n- try-catch.\n- finally.\n- throw.\n- Promise catch().\n- Async/Await with try-catch.",
+      "code": {
+        "language": "javascript",
+        "snippet": "try {\n    let result = 10 / 0;\n    console.log(result);\n} catch (error) {\n    console.log(\"An error occurred\");\n}"
+      }
+    },
+    {
+      "id": 57,
+      "category": "Error Handling & JSON",
+      "subcategory": null,
+      "question": "What is the use of try, catch and finally?",
+      "english": "These are JavaScript keywords used for handling exceptions.\n\n1. try: Contains code that may throw an error.\n2. catch: Executes when an error is thrown in the associated try block.\n3. finally: Executes after try/catch processing, whether an error occurred or not, except in situations such as abrupt program termination.\n\nOutput:\nInfinity\nSomething went wrong\nExecution completed",
+      "hinglish": "1. try: Iske andar wo code likhte hain jisme error aane ki possibility hoti hai.\n2. catch: Agar try block mein error aata hai toh catch block execute hota hai.\n3. finally: Error aaye ya na aaye, finally block generally execute hota hai.\n\nEasy Trick:\n- try = Risky Code.\n- catch = Handle Error.\n- finally = Cleanup Code.",
+      "code": {
+        "language": "javascript",
+        "snippet": "try {\n    let result = 10 / 0;\n\n    console.log(result);\n\n    throw new Error(\"Something went wrong\");\n} catch (error) {\n    console.log(error.message);\n} finally {\n    console.log(\"Execution completed\");\n}"
+      }
+    },
+    {
+      "id": 58,
+      "category": "Error Handling & JSON",
+      "subcategory": null,
+      "question": "What is JSON? Difference between JSON and JavaScript Object.",
+      "english": "JSON stands for JavaScript Object Notation. It is a lightweight text-based data format used to exchange data between systems, especially between frontend and backend applications.\n\nExample of JSON:\n{\n    \"name\": \"Rahul\",\n    \"age\": 21,\n    \"city\": \"Hisar\"\n}\n\nDifference between JSON and JavaScript Object:\n| JSON | JavaScript Object |\n|---|---|\n| Text-based data format. | JavaScript data structure. |\n| Property names must use double quotes. | Property names can use unquoted identifiers in many cases. |\n| String values must use double quotes. | Strings can use single or double quotes. |\n| Does not support functions. | Can contain methods. |\n| Does not support undefined values. | Can contain undefined values. |\n| Used for data exchange. | Used for application logic and data handling. |\n\nJavaScript JSON Methods:\n1. JSON.stringify() - Converts a JavaScript value into a JSON string.\n2. JSON.parse() - Converts valid JSON text into a JavaScript value.",
+      "hinglish": "JSON ka full form JavaScript Object Notation hai. Ye ek lightweight text-based data format hai jiska use frontend aur backend ke beech data exchange karne ke liye hota hai.\n\nJSON vs JavaScript Object:\n- JSON ek text-based data format hai.\n- JavaScript Object ek actual JavaScript data structure hai.\n- JSON mein property names double quotes mein hote hain.\n- JavaScript Object mein methods bhi ho sakte hain.\n- JSON functions aur undefined values support nahi karta.\n\nImportant Methods:\n- JSON.stringify() - JavaScript Object ko JSON string mein convert karta hai.\n- JSON.parse() - JSON string ko JavaScript value mein convert karta hai.",
+      "code": {
+        "language": "javascript",
+        "snippet": "let student = {\n    name: \"Rahul\",\n    age: 21\n};\n\n// JavaScript Object to JSON String\nlet jsonData = JSON.stringify(student);\n\nconsole.log(jsonData);\n\n// JSON String to JavaScript Object\nlet objectData = JSON.parse(jsonData);\n\nconsole.log(objectData.name);"
+      }
+    }
+  ],
+  "quick_revision_methods_and_keywords": [
+    { "name": "var", "purpose": "Declares a function-scoped variable." },
+    { "name": "let", "purpose": "Declares a block-scoped variable." },
+    { "name": "const", "purpose": "Declares a block-scoped variable that cannot be reassigned." },
+    { "name": "typeof", "purpose": "Checks the type of a value." },
+    { "name": "parseInt()", "purpose": "Parses an integer from a string." },
+    { "name": "Number()", "purpose": "Converts a value into a number where possible." },
+    { "name": "String()", "purpose": "Converts a value into a string." },
+    { "name": "Array.isArray()", "purpose": "Checks whether a value is an array." },
+    { "name": "map()", "purpose": "Transforms array elements." },
+    { "name": "filter()", "purpose": "Filters array elements." },
+    { "name": "reduce()", "purpose": "Accumulates array values." },
+    { "name": "forEach()", "purpose": "Executes a function for each element." },
+    { "name": "find()", "purpose": "Returns the first matching element." },
+    { "name": "push()", "purpose": "Adds elements at the end of an array." },
+    { "name": "pop()", "purpose": "Removes the last element." },
+    { "name": "shift()", "purpose": "Removes the first element." },
+    { "name": "unshift()", "purpose": "Adds elements at the beginning." },
+    { "name": "slice()", "purpose": "Returns a selected portion without modifying the original array." },
+    { "name": "splice()", "purpose": "Adds, removes or replaces array elements." },
+    { "name": "includes()", "purpose": "Checks whether a value exists." },
+    { "name": "Object.keys()", "purpose": "Returns an array of object property names." },
+    { "name": "Object.values()", "purpose": "Returns an array of object values." },
+    { "name": "Object.entries()", "purpose": "Returns key-value pairs." },
+    { "name": "call()", "purpose": "Calls a function with a specified this value." },
+    { "name": "apply()", "purpose": "Calls a function with arguments in an array-like form." },
+    { "name": "bind()", "purpose": "Creates a new function with a specified this value." },
+    { "name": "setTimeout()", "purpose": "Schedules a callback once after a delay." },
+    { "name": "setInterval()", "purpose": "Repeatedly schedules a callback." },
+    { "name": "clearTimeout()", "purpose": "Cancels a timeout." },
+    { "name": "clearInterval()", "purpose": "Cancels an interval." },
+    { "name": "JSON.stringify()", "purpose": "Converts a value to a JSON string." },
+    { "name": "JSON.parse()", "purpose": "Parses JSON text." }
+  ],
+  "most_important_topics_for_freshers": [
+    "JavaScript Fundamentals and Data Types",
+    "var vs let vs const",
+    "Hoisting and Temporal Dead Zone",
+    "== vs ===",
+    "Type Coercion",
+    "Function Declaration vs Function Expression",
+    "Arrow Function vs Normal Function",
+    "Scope and Lexical Scope",
+    "Closures",
+    "map(), filter() and reduce()",
+    "forEach() vs map()",
+    "find() vs filter()",
+    "this keyword",
+    "call(), apply() and bind()",
+    "Spread vs Rest Operator",
+    "Shallow Copy vs Deep Copy",
+    "DOM and Event Bubbling",
+    "Event Capturing and Event Delegation",
+    "Promise and its States",
+    "Async/Await",
+    "Callback Hell",
+    "Event Loop",
+    "Microtask Queue vs Callback Queue",
+    "localStorage vs sessionStorage vs Cookies",
+    "JavaScript Modules and JSON"
+  ],
+  "practice_output_questions": [
+    { "id": 1, "title": "Hoisting", "code": "console.log(a);\nvar a = 10;" },
+    { "id": 2, "title": "let and TDZ", "code": "console.log(a);\nlet a = 20;" },
+    { "id": 3, "title": "Type Coercion", "code": "console.log(\"5\" + 2);\nconsole.log(\"5\" - 2);\nconsole.log(true + 1);" },
+    { "id": 4, "title": "Array Methods", "code": "let arr = [1, 2, 3, 4, 5];\n\nconsole.log(arr.map(x => x * 2));\nconsole.log(arr.filter(x => x > 2));\nconsole.log(arr.reduce((sum, x) => sum + x, 0));" },
+    { "id": 5, "title": "Closure", "code": "function outer() {\n    let count = 0;\n\n    return function() {\n        count++;\n        console.log(count);\n    };\n}\n\nlet result = outer();\n\nresult();\nresult();\nresult();" },
+    { "id": 6, "title": "Event Loop", "code": "console.log(\"A\");\n\nsetTimeout(() => {\n    console.log(\"B\");\n}, 0);\n\nPromise.resolve().then(() => {\n    console.log(\"C\");\n});\n\nconsole.log(\"D\");" }
+  ],
+  "interview_tip": "Sirf definitions yaad mat karna. JavaScript mein interviewer frequently output-based questions poochta hai. Hoisting, Closures, this, Array Methods, Promises aur Event Loop ke code outputs solve karna zaroori hai."
+}

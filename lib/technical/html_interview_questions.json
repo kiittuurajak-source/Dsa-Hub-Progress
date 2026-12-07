@@ -1,0 +1,414 @@
+{
+  "title": "HTML - 30 Important Interview Questions & Answers",
+  "total_questions": 30,
+  "questions": [
+    {
+      "id": 1,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What is HTML?",
+      "english": "HTML stands for HyperText Markup Language. It is the standard markup language used to create and structure web pages.\n\nIt defines the structure of a webpage using elements such as headings, paragraphs, images, links, tables and forms.",
+      "hinglish": "HTML ka full form HyperText Markup Language hai. Ye ek standard markup language hai jiska use web pages ka structure create karne ke liye hota hai.\n\nIsmein headings, paragraphs, images, links, tables aur forms jaise elements use hote hain.",
+      "code": {
+        "language": "html",
+        "snippet": "<!DOCTYPE html>\n<html>\n<head>\n    <title>My Website</title>\n</head>\n<body>\n    <h1>Hello World</h1>\n    <p>Welcome to my website.</p>\n</body>\n</html>"
+      }
+    },
+    {
+      "id": 2,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What are the features of HTML5?",
+      "english": "HTML5 introduced several important features to improve web development.\n\nMain features include:\n1. Semantic Elements: Provides elements like header, footer, nav, section and article.\n2. Audio and Video: Supports native audio and video playback.\n3. Canvas: Allows drawing graphics using JavaScript.\n4. SVG Support: Supports scalable vector graphics.\n5. New Form Input Types: Supports email, date, number, range and other input types.\n6. Web Storage: Supports localStorage and sessionStorage.\n7. Geolocation API: Allows websites to request the user's geographical location with permission.\n8. Improved Form Validation: Provides built-in form validation features.",
+      "hinglish": "HTML5 mein web development ko better banane ke liye kai new features introduce kiye gaye.\n\nMain features:\n1. Semantic Elements: header, footer, nav, section aur article jaise meaningful tags.\n2. Audio and Video: Website mein audio aur video directly play kar sakte hain.\n3. Canvas: JavaScript ki help se graphics draw kar sakte hain.\n4. SVG: Scalable Vector Graphics support karta hai.\n5. New Input Types: Email, date, number aur range jaise input types.\n6. Web Storage: localStorage aur sessionStorage support.\n7. Geolocation: User ki permission se location access kar sakte hain.\n8. Form Validation: Built-in form validation features provide karta hai.",
+      "code": null
+    },
+    {
+      "id": 3,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What is the basic structure of an HTML document?",
+      "english": "The basic structure of an HTML document contains the following elements:\n1. <!DOCTYPE html> - Declares the HTML document type.\n2. <html> - Root element of the document.\n3. <head> - Contains metadata, title and external resource links.\n4. <title> - Defines the webpage title shown in the browser tab.\n5. <body> - Contains the visible webpage content.",
+      "hinglish": "HTML document ka basic structure kuch important tags se milkar banta hai:\n1. <!DOCTYPE html> - Browser ko batata hai ki document HTML5 standard follow karta hai.\n2. <html> - Complete HTML document ka root element.\n3. <head> - Metadata, title aur CSS/other resources ki information rakhta hai.\n4. <title> - Browser tab mein webpage ka title show karta hai.\n5. <body> - Webpage ka visible content contain karta hai.",
+      "code": {
+        "language": "html",
+        "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n    <title>My Website</title>\n</head>\n\n<body>\n\n    <h1>Welcome</h1>\n    <p>This is my webpage.</p>\n\n</body>\n</html>"
+      }
+    },
+    {
+      "id": 4,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between HTML and HTML5?",
+      "english": "HTML5 is a major evolution of HTML that introduced new semantic elements, multimedia support, graphics capabilities and improved form features.\n\n| HTML (Older Versions) | HTML5 |\n|---|---|\n| Earlier versions of HTML. | Major modern HTML specification milestone. |\n| Limited native multimedia support. | Provides audio and video elements. |\n| Fewer semantic elements. | Supports header, footer, nav and article. |\n| Older doctype declarations were longer. | Uses simple <!DOCTYPE html>. |\n| Limited native form features. | Provides new input types and validation features. |\n| Often relied on plugins for multimedia. | Supports native browser multimedia features. |",
+      "hinglish": "HTML5, HTML ka major updated version tha jisme web development ke liye naye features introduce hue.\n\n- HTML ke older versions mein semantic tags limited the.\n- HTML5 mein header, footer, nav aur article jaise semantic tags aaye.\n- HTML5 mein audio aur video ke liye native support mila.\n- New input types aur form validation improve hui.\n- HTML5 ka doctype simple hai.\n\nImportant: Aaj HTML ek continuously updated Living Standard hai; HTML5 ko commonly historical major version ke roop mein refer kiya jata hai.",
+      "code": null
+    },
+    {
+      "id": 5,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What are HTML Tags and Elements?",
+      "english": "HTML Tag: A tag is the markup written inside angle brackets that defines an element or its boundary.\n\nHTML Element: An element includes the opening tag, content and closing tag. Some elements are void elements and do not have closing tags.\n\nHere (<p>Hello World</p>):\n- <p> = Opening Tag.\n- Hello World = Content.\n- </p> = Closing Tag.\n- Complete structure = Paragraph Element.\n\nVoid Element Example: The img element does not have a closing tag.",
+      "hinglish": "HTML Tag: Angle brackets <> ke andar likhe markup ko Tag kehte hain.\n\nHTML Element: Opening Tag, content aur closing Tag ko combine karke Element banta hai. Kuch elements void hote hain aur unka closing tag nahi hota.\n\nExample: <p>Hello</p>\n- <p> = Opening Tag.\n- Hello = Content.\n- </p> = Closing Tag.\n- Complete = Paragraph Element.",
+      "code": {
+        "language": "html",
+        "snippet": "<!-- Paragraph Element -->\n<p>Hello World</p>\n\n<!-- Void Element -->\n<img src=\"photo.jpg\" alt=\"A photo\">"
+      }
+    },
+    {
+      "id": 6,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between Block-level and Inline Elements?",
+      "english": "Block-level Elements: Block-level elements generally start on a new line and occupy the available width of their containing block by default. Examples: div, p, h1, section and header.\n\nInline Elements: Inline elements generally remain within the same line and occupy only the space required by their content. Examples: span, a, strong and em.\n\n| Block Elements | Inline Elements |\n|---|---|\n| Generally start on a new line. | Generally stay in the same line. |\n| Usually occupy available width. | Occupy required content width. |\n| Can contain inline content and, depending on the element, other block content. | Generally contain phrasing content. |\n| Example: div, p, section. | Example: span, a, strong. |",
+      "hinglish": "Block-level Elements: Ye generally new line se start hote hain aur available width occupy karte hain. Examples: div, p, h1, section.\n\nInline Elements: Ye same line mein rehte hain aur sirf required content jitni space lete hain. Examples: span, a, strong, em.\n\nImportant: CSS ke `display` property se default block/inline behavior change kiya ja sakta hai.",
+      "code": null
+    },
+    {
+      "id": 7,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What are Semantic Elements in HTML?",
+      "english": "Semantic Elements are HTML elements that clearly describe the meaning and purpose of their content to browsers and developers.\n\nExamples:\n1. <header> - Represents introductory content or a header.\n2. <footer> - Represents footer information.\n3. <nav> - Represents navigation links.\n4. <main> - Represents the main content of the page.\n5. <article> - Represents independent content.\n6. <section> - Represents a thematic section.\n7. <aside> - Represents related or supplementary content.\n\nAdvantages:\n- Improves code readability.\n- Helps accessibility.\n- Helps search engines understand webpage structure.\n- Makes website structure easier to maintain.",
+      "hinglish": "Semantic Elements wo HTML tags hote hain jo clearly batate hain ki unke andar ka content kis purpose ke liye hai.\n\nExamples:\n- header = Page ya section ka introductory part.\n- footer = Footer information.\n- nav = Navigation links.\n- main = Main content.\n- article = Independent content.\n- section = Thematic section.\n- aside = Related additional information.\n\nAdvantages: Code readable, accessible aur maintainable banta hai.",
+      "code": null
+    },
+    {
+      "id": 8,
+      "category": "HTML Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between div and span?",
+      "english": "Both div and span are non-semantic HTML elements used to group content.\n\n- div: A generic block-level container by default.\n- span: A generic inline container by default.\n\n| div | span |\n|---|---|\n| Block-level by default. | Inline by default. |\n| Starts on a new line. | Stays in the same line. |\n| Groups larger sections of content. | Groups small inline portions of content. |\n| Example: Layout container. | Example: Highlighting a word. |",
+      "hinglish": "- div: Ek generic block-level container hai jo generally bade sections ya elements ko group karne ke liye use hota hai.\n- span: Ek generic inline container hai jo text ke chhote parts ko group ya style karne ke liye use hota hai.\n\nMain Difference: div = Block Container, span = Inline Container.",
+      "code": {
+        "language": "html",
+        "snippet": "<div>\n    <h2>Welcome</h2>\n    <p>This is a paragraph.</p>\n</div>\n\n<p>Hello <span style=\"color: red;\">Rahul</span></p>"
+      }
+    },
+    {
+      "id": 9,
+      "category": "HTML Forms & Attributes",
+      "subcategory": null,
+      "question": "What are HTML Attributes?",
+      "english": "HTML Attributes provide additional information about HTML elements. They are generally written inside the opening tag as name-value pairs.\n\nHere:\n- href = Attribute name.\n- https://example.com = Attribute value.\n- target = Specifies where the link should open.\n\nCommon Attributes:\n- id\n- class\n- src\n- href\n- alt\n- title\n- name\n- value\n- style",
+      "hinglish": "HTML Attributes elements ko additional information provide karte hain.\n\nYe generally opening tag ke andar name-value pair ke form mein likhe jate hain.\n\nExample: Image tag mein `src` image ka path aur `alt` image ka alternative text specify karta hai.",
+      "code": {
+        "language": "html",
+        "snippet": "<a href=\"https://example.com\" target=\"_blank\">\n    Visit Website\n</a>"
+      }
+    },
+    {
+      "id": 10,
+      "category": "HTML Forms & Attributes",
+      "subcategory": null,
+      "question": "What is the difference between id and class?",
+      "english": "Both id and class are HTML attributes used to identify and style elements.\n\n- id: Identifies a particular element and should be unique within an HTML document.\n- class: Groups multiple elements that share common styling or behavior.\n\n| id | class |\n|---|---|\n| Should be unique in a document. | Can be used on multiple elements. |\n| Selected using #. | Selected using . |\n| Identifies a specific element. | Groups similar elements. |\n| An element has one id value. | An element can have multiple classes. |",
+      "hinglish": "- id: Kisi particular element ko uniquely identify karne ke liye use hota hai.\n- class: Multiple elements ko same styling ya behavior dene ke liye use hoti hai.\n\nExample:\n- CSS mein id ko # se select karte hain.\n- Class ko . se select karte hain.",
+      "code": {
+        "language": "html",
+        "snippet": "<h1 id=\"heading\">Welcome</h1>\n\n<p class=\"text\">First paragraph</p>\n\n<p class=\"text\">Second paragraph</p>\n\n<style>\n    #heading {\n        color: blue;\n    }\n\n    .text {\n        color: red;\n    }\n</style>"
+      }
+    },
+    {
+      "id": 11,
+      "category": "HTML Forms & Attributes",
+      "subcategory": null,
+      "question": "What is an HTML Form?",
+      "english": "An HTML Form is used to collect user input and submit the data to a server for processing.\n\nIt uses elements such as input, textarea, select, button and label.",
+      "hinglish": "HTML Form ka use user se information collect karne aur us data ko server par submit karne ke liye hota hai.\n\nIsmein input, textarea, select, button aur label jaise elements use hote hain.\n\nExamples:\n- Registration Form.\n- Login Form.\n- Contact Form.\n- Feedback Form.",
+      "code": {
+        "language": "html",
+        "snippet": "<form action=\"/register\" method=\"POST\">\n\n    <label for=\"name\">Name:</label>\n\n    <input\n        type=\"text\"\n        id=\"name\"\n        name=\"username\"\n        required\n    >\n\n    <button type=\"submit\">Submit</button>\n\n</form>"
+      }
+    },
+    {
+      "id": 12,
+      "category": "HTML Forms & Attributes",
+      "subcategory": null,
+      "question": "What are the different types of input elements in HTML?",
+      "english": "HTML provides different input types to collect different kinds of user information.\n\nCommon input types:\n1. text - Text input.\n2. password - Password input.\n3. email - Email input.\n4. number - Numeric input.\n5. tel - Telephone number.\n6. date - Date selection.\n7. radio - Select one option from a group.\n8. checkbox - Select multiple options.\n9. file - Upload a file.\n10. submit - Submit a form.\n11. reset - Reset form fields.\n12. button - Clickable button.\n13. range - Slider input.\n14. color - Color picker.\n15. url - URL input.\n16. time - Time selection.\n17. hidden - Hidden form value.",
+      "hinglish": "HTML mein different types ke input elements hote hain jo different types ka user data collect karne ke liye use hote hain.\n\n- text = Normal text.\n- password = Password.\n- email = Email.\n- number = Numeric value.\n- date = Date select karna.\n- radio = Ek option select karna.\n- checkbox = Multiple options select karna.\n- file = File upload.\n- submit = Form submit.\n- reset = Form reset.\n- range = Slider.\n- color = Color select karna.",
+      "code": {
+        "language": "html",
+        "snippet": "<form>\n    <input type=\"text\" placeholder=\"Enter Name\">\n\n    <input type=\"email\" placeholder=\"Enter Email\">\n\n    <input type=\"password\" placeholder=\"Enter Password\">\n\n    <input type=\"date\">\n\n    <input type=\"checkbox\">\n\n    <input type=\"submit\" value=\"Register\">\n</form>"
+      }
+    },
+    {
+      "id": 13,
+      "category": "HTML Forms & Attributes",
+      "subcategory": null,
+      "question": "What is the difference between GET and POST methods in HTML Forms?",
+      "english": "GET and POST are HTTP methods used to submit form data.\n\nGET:\n- Sends form data as URL query parameters.\n- Suitable for retrieving data.\n- Can be bookmarked and cached in appropriate situations.\n- Not suitable for sensitive information in URLs.\n\nPOST:\n- Sends form data in the request body.\n- Commonly used for submitting or creating data.\n- Data does not normally appear in the URL.\n- Can be used for operations that change server state.\n\n| GET | POST |\n|---|---|\n| Data goes in URL query string. | Data goes in request body. |\n| Commonly used to retrieve data. | Commonly used to submit data. |\n| Generally safe and idempotent. | Not necessarily safe or idempotent. |\n| Can be bookmarked. | Form submission is not normally bookmarked with its body. |",
+      "hinglish": "GET: Form ka data URL ke query parameters mein send hota hai. Iska use commonly data retrieve karne ke liye hota hai.\n\nPOST: Form ka data request body mein send hota hai. Iska use commonly registration aur data submission ke liye hota hai.\n\nImportant: POST automatically secure nahi hota. Sensitive data ke liye HTTPS use karna zaroori hai.",
+      "code": {
+        "language": "html",
+        "snippet": "<!-- GET -->\n<form action=\"/search\" method=\"GET\">\n    <input type=\"text\" name=\"query\">\n    <button type=\"submit\">Search</button>\n</form>\n\n<!-- POST -->\n<form action=\"/register\" method=\"POST\">\n    <input type=\"text\" name=\"username\">\n    <button type=\"submit\">Register</button>\n</form>"
+      }
+    },
+    {
+      "id": 14,
+      "category": "HTML Forms & Attributes",
+      "subcategory": null,
+      "question": "What is the difference between required, readonly and disabled?",
+      "english": "These are HTML attributes used to control form fields.\n\n1. required: Makes a field mandatory before form submission.\n2. readonly: Prevents users from editing the field, but its value is generally included during form submission.\n3. disabled: Prevents interaction with the field, and its value is not submitted with the form.\n\n| required | readonly | disabled |\n|---|---|---|\n| Field must be filled. | Cannot edit the value. | Cannot interact with the field. |\n| Validation applies. | Does not make a field required. | Excluded from form submission. |\n| Field remains editable. | Value is submitted. | Value is not submitted. |",
+      "hinglish": "- required: Field ko fill karna compulsory banata hai.\n- readonly: User value ko edit nahi kar sakta, lekin value form ke saath submit hoti hai.\n- disabled: User field ko interact ya edit nahi kar sakta aur iska data form submit hone par send nahi hota.",
+      "code": {
+        "language": "html",
+        "snippet": "<input type=\"text\" required>\n\n<input type=\"text\" value=\"Rahul\" readonly>\n\n<input type=\"text\" value=\"Aman\" disabled>"
+      }
+    },
+    {
+      "id": 15,
+      "category": "HTML Forms & Attributes",
+      "subcategory": null,
+      "question": "What is the use of placeholder, value and name attributes?",
+      "english": "These attributes are commonly used with HTML form elements.\n\n1. placeholder: Displays a short hint inside an input field.\n2. value: Specifies the current or initial value of an input.\n3. name: Defines the field name used when submitting form data.\n\nHere:\n- placeholder = Enter your name.\n- value = Rahul.\n- name = username.",
+      "hinglish": "1. placeholder: Input field ke andar hint show karta hai.\n2. value: Input ki initial ya current value define karta hai.\n3. name: Form submit hone par data ke saath field ka naam send karta hai.\n\nEasy Trick:\n- placeholder = Hint.\n- value = Actual Value.\n- name = Form Data Key.",
+      "code": {
+        "language": "html",
+        "snippet": "<input\n    type=\"text\"\n    name=\"username\"\n    value=\"Rahul\"\n    placeholder=\"Enter your name\"\n>"
+      }
+    },
+    {
+      "id": 16,
+      "category": "HTML5 Important Features",
+      "subcategory": null,
+      "question": "What are Semantic Tags in HTML5?",
+      "english": "Semantic Tags are HTML elements that describe the meaning and role of the content they contain.\n\nCommon semantic tags include:\n- <header>\n- <footer>\n- <nav>\n- <main>\n- <section>\n- <article>\n- <aside>\n- <figure>\n- <figcaption>",
+      "hinglish": "Semantic Tags aise HTML elements hote hain jo clearly batate hain ki unke andar ka content kis purpose ke liye hai.\n\nExamples:\n- header = Header section.\n- footer = Footer section.\n- nav = Navigation links.\n- main = Main content.\n- section = Content section.\n- article = Independent content.\n- aside = Additional related content.\n\nYe webpage ki structure, accessibility aur readability improve karte hain.",
+      "code": null
+    },
+    {
+      "id": 17,
+      "category": "HTML5 Important Features",
+      "subcategory": null,
+      "question": "What is the difference between header, footer, nav, section and article?",
+      "english": "These are semantic HTML elements used to structure webpages.\n\n| Tag | Purpose |\n|---|---|\n| header | Represents introductory content or a header for a page or section. |\n| footer | Represents footer information for a page or section. |\n| nav | Represents a section containing navigation links. |\n| section | Represents a thematic grouping of related content. |\n| article | Represents independent, self-contained content. |",
+      "hinglish": "- header: Page ya section ka introductory/header part represent karta hai.\n- footer: Page ya section ki footer information represent karta hai.\n- nav: Navigation links ka section hota hai.\n- section: Related content ka thematic group hota hai.\n- article: Independent aur self-contained content ko represent karta hai.",
+      "code": {
+        "language": "html",
+        "snippet": "<header>\n    <h1>My Website</h1>\n</header>\n\n<nav>\n    <a href=\"/\">Home</a>\n    <a href=\"/about\">About</a>\n</nav>\n\n<main>\n    <section>\n        <h2>About Us</h2>\n        <p>About our website.</p>\n    </section>\n\n    <article>\n        <h2>Latest Blog</h2>\n        <p>Blog content here.</p>\n    </article>\n</main>\n\n<footer>\n    <p>Copyright 2026</p>\n</footer>"
+      }
+    },
+    {
+      "id": 18,
+      "category": "HTML5 Important Features",
+      "subcategory": null,
+      "question": "What is the use of audio and video tags?",
+      "english": "The <audio> and <video> elements are used to embed media directly into an HTML webpage without requiring external plugins.\n\nCommon Attributes:\n- controls - Displays playback controls.\n- autoplay - Attempts automatic playback.\n- loop - Repeats the media.\n- muted - Starts without sound.\n- poster - Displays a preview image for video.",
+      "hinglish": "<audio> aur <video> tags ka use website mein audio aur video directly embed karne ke liye hota hai.\n\nIske liye normally kisi external plugin ki requirement nahi hoti.\n\nExample:\n- audio = Music ya audio play karna.\n- video = Video play karna.\n- controls = Play, pause aur volume controls show karna.\n- loop = Media ko repeat karna.\n- muted = Sound mute karna.",
+      "code": {
+        "language": "html",
+        "snippet": "<!-- Audio -->\n<audio controls>\n    <source src=\"music.mp3\" type=\"audio/mpeg\">\n    Your browser does not support audio.\n</audio>\n\n<!-- Video -->\n<video width=\"500\" controls>\n    <source src=\"video.mp4\" type=\"video/mp4\">\n    Your browser does not support video.\n</video>"
+      }
+    },
+    {
+      "id": 19,
+      "category": "HTML5 Important Features",
+      "subcategory": null,
+      "question": "What is the use of the canvas tag?",
+      "english": "The <canvas> element is used to draw graphics, animations and visual content using JavaScript.\n\nIt provides a drawable area on the webpage.\n\nCommon uses include:\n1. Games.\n2. Charts.\n3. Animations.\n4. Image processing.\n5. Graphical applications.",
+      "hinglish": "Canvas tag ka use webpage par graphics, drawings aur animations create karne ke liye hota hai.\n\nIsmein JavaScript ki help se shapes aur graphical content draw kar sakte hain.\n\nUses:\n- Games.\n- Charts.\n- Animations.\n- Image processing.\n- Drawing applications.",
+      "code": {
+        "language": "html",
+        "snippet": "<canvas id=\"myCanvas\" width=\"300\" height=\"150\"></canvas>\n\n<script>\n    const canvas = document.getElementById(\"myCanvas\");\n\n    const ctx = canvas.getContext(\"2d\");\n\n    ctx.fillStyle = \"blue\";\n\n    ctx.fillRect(20, 20, 150, 80);\n</script>"
+      }
+    },
+    {
+      "id": 20,
+      "category": "HTML5 Important Features",
+      "subcategory": null,
+      "question": "What is the difference between localStorage and sessionStorage?",
+      "english": "Both localStorage and sessionStorage are browser storage mechanisms used to store key-value data as strings.\n\n| localStorage | sessionStorage |\n|---|---|\n| Stores data persistently. | Stores data for a tab's page session. |\n| Data remains after browser restart until cleared. | Data normally disappears when the tab session ends. |\n| Shared by same-origin pages in the same storage context. | Separated by origin and top-level browsing context. |\n| Used for persistent preferences. | Used for temporary session-specific data. |\n| No automatic expiry time. | Normally tied to the tab session. |",
+      "hinglish": "Dono browser storage mechanisms hain jo data ko key-value pairs ke form mein strings ke roop mein store karte hain.\n\nlocalStorage:\n- Data persistent rehta hai.\n- Browser close aur reopen karne ke baad bhi data rehta hai.\n- Jab tak manually clear na karein, data available rehta hai.\n\nsessionStorage:\n- Data current tab ke page session ke liye hota hai.\n- Tab session end hone par generally data remove ho jata hai.\n\nMain Difference:\n- localStorage = Persistent Storage.\n- sessionStorage = Tab Session Storage.",
+      "code": {
+        "language": "javascript",
+        "snippet": "// localStorage\nlocalStorage.setItem(\"name\", \"Rahul\");\n\nconsole.log(localStorage.getItem(\"name\"));\n\n// sessionStorage\nsessionStorage.setItem(\"user\", \"Aman\");\n\nconsole.log(sessionStorage.getItem(\"user\"));"
+      }
+    },
+    {
+      "id": 21,
+      "category": "HTML5 Important Features",
+      "subcategory": null,
+      "question": "What is the use of data-* attributes?",
+      "english": "The data-* attributes are custom HTML attributes used to store additional information on HTML elements.\n\nJavaScript can access these attributes using the dataset property.",
+      "hinglish": "`data-*` attributes ka use HTML elements ke andar custom information store karne ke liye hota hai.\n\nJavaScript mein in values ko `dataset` property ki help se access kar sakte hain.\n\nExample:\n- data-user-id.\n- data-role.\n- data-product-id.\n\nNote: `data-user-id` JavaScript mein `dataset.userId` ban jata hai.",
+      "code": {
+        "language": "html",
+        "snippet": "<button\n    id=\"btn\"\n    data-user-id=\"101\"\n    data-role=\"admin\"\n>\n    Click Me\n</button>\n\n<script>\n    const btn = document.getElementById(\"btn\");\n\n    console.log(btn.dataset.userId); // 101\n    console.log(btn.dataset.role);   // admin\n</script>"
+      }
+    },
+    {
+      "id": 22,
+      "category": "HTML5 Important Features",
+      "subcategory": null,
+      "question": "What is the difference between iframe and embed?",
+      "english": "Both are used to embed external content into an HTML document.\n\niframe: The <iframe> element embeds another HTML page or browsing context inside the current page.\n\nembed: The <embed> element embeds an external resource, such as a PDF or other supported content.\n\n| iframe | embed |\n|---|---|\n| Embeds another browsing context. | Embeds an external resource. |\n| Commonly used for web pages and maps. | Commonly used for PDFs and supported external content. |\n| Has opening and closing tags. | Is a void element. |\n| Supports a separate nested document. | Does not create a nested browsing context in the same way. |",
+      "hinglish": "- iframe: Current webpage ke andar doosra HTML page ya browsing context embed karta hai.\n- embed: External resource jaise PDF ya supported content embed karne ke liye use hota hai.\n\nExample:\n- iframe = Website, Google Maps.\n- embed = PDF document.",
+      "code": {
+        "language": "html",
+        "snippet": "<!-- iframe -->\n<iframe\n    src=\"https://example.com\"\n    width=\"500\"\n    height=\"300\">\n</iframe>\n\n<!-- embed -->\n<embed\n    src=\"document.pdf\"\n    type=\"application/pdf\"\n    width=\"500\"\n    height=\"300\">"
+      }
+    },
+    {
+      "id": 23,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is the difference between alt and title attributes?",
+      "english": "- alt: Provides alternative text for an image. It is important for accessibility and is displayed when an image cannot be loaded.\n- title: Provides supplementary advisory information, which browsers may display as a tooltip.\n\n| alt | title |\n|---|---|\n| Alternative text for images. | Additional information. |\n| Important for screen readers. | Not a replacement for accessible text. |\n| Displayed when image cannot load. | May appear as a tooltip. |\n| Commonly used with img. | Can be used on many HTML elements. |",
+      "hinglish": "- alt: Image ka alternative text provide karta hai. Image load nahi hoti toh ye text show ho sakta hai aur screen readers ke liye useful hota hai.\n- title: Additional information provide karta hai jo browser tooltip ke form mein show kar sakta hai.\n\nMain Difference: alt image ke liye alternative text hai, jabki title additional information deta hai.",
+      "code": {
+        "language": "html",
+        "snippet": "<img\n    src=\"profile.jpg\"\n    alt=\"Student profile photo\"\n    title=\"Profile Picture\"\n>"
+      }
+    },
+    {
+      "id": 24,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is the difference between strong and b tags?",
+      "english": "Both tags can visually display text in bold, but their meanings are different.\n\n- strong: Represents content with strong importance, seriousness or urgency.\n- b: Draws attention to text without adding extra importance or emphasis.\n\n| strong | b |\n|---|---|\n| Adds semantic importance. | Draws visual attention. |\n| Usually displayed in bold. | Usually displayed in bold. |\n| Meaning is important. | No additional importance is implied. |",
+      "hinglish": "- strong: Text ko important ya serious meaning dene ke liye use hota hai.\n- b: Text ko visually bold dikhane ke liye use hota hai, bina extra importance add kiye.\n\nMain Difference: strong = Semantic Importance, b = Visual Bold.",
+      "code": {
+        "language": "html",
+        "snippet": "<strong>Warning: Do not enter!</strong>\n\n<b>Product Name</b>"
+      }
+    },
+    {
+      "id": 25,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is the difference between em and i tags?",
+      "english": "- em: Represents stressed emphasis in text.\n- i: Represents text in an alternate voice or mood, or a technical term or other distinct content, which is conventionally displayed in italic.\n\n| em | i |\n|---|---|\n| Adds semantic emphasis. | Represents alternate voice or distinct text. |\n| Usually displayed in italic. | Usually displayed in italic. |\n| Can affect how screen readers convey emphasis. | Does not indicate the same emphasis. |",
+      "hinglish": "- em: Kisi word ya sentence par special stress ya emphasis dene ke liye use hota hai.\n- i: Alternate voice, technical term ya different type ke text ko represent karne ke liye use hota hai.\n\nMain Difference: em = Semantic Emphasis, i = Alternate Text or Voice.",
+      "code": {
+        "language": "html",
+        "snippet": "<p>I <em>really</em> like coding.</p>\n\n<p>The term <i>HTML</i> is commonly used in web development.</p>"
+      }
+    },
+    {
+      "id": 26,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is the difference between label and placeholder?",
+      "english": "- label: Provides a permanent descriptive name for a form control.\n- placeholder: Provides a temporary hint inside an input field.\n\n| label | placeholder |\n|---|---|\n| Describes the input field. | Shows a temporary hint. |\n| Remains visible. | Disappears when the user enters a value. |\n| Improves accessibility. | Is not a substitute for a label. |\n| Can be associated using for and id. | Written inside the input element. |",
+      "hinglish": "- label: Input field ka permanent naam ya description provide karta hai.\n- placeholder: Input field ke andar temporary hint show karta hai.\n\nMain Difference:\n- Label = Field ka Naam.\n- Placeholder = Field mein Kya Enter Karna Hai Uska Hint.\n\nImportant: Accessibility ke liye proper label use karna chahiye. Sirf placeholder par depend nahi karna chahiye.",
+      "code": {
+        "language": "html",
+        "snippet": "<label for=\"email\">Email Address:</label>\n\n<input\n    type=\"email\"\n    id=\"email\"\n    placeholder=\"Enter your email\"\n>"
+      }
+    },
+    {
+      "id": 27,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is the use of the meta tag?",
+      "english": "The <meta> tag is used to provide metadata about an HTML document.\n\nMetadata is information about the webpage that is not directly displayed as normal page content.\n\nCommon Uses:\n1. Character encoding.\n2. Responsive viewport settings.\n3. Page description.\n4. Author information.\n5. Search engine metadata.",
+      "hinglish": "<meta> tag ka use HTML document ke baare mein metadata provide karne ke liye hota hai.\n\nMetadata wo information hoti hai jo webpage ke normal visible content mein directly show nahi hoti.\n\nUses:\n- Character encoding define karna.\n- Responsive design support karna.\n- Page description provide karna.\n- Author information dena.\n- Search engines ko webpage ke baare mein information dena.",
+      "code": {
+        "language": "html",
+        "snippet": "<head>\n    <meta charset=\"UTF-8\">\n\n    <meta\n        name=\"viewport\"\n        content=\"width=device-width, initial-scale=1.0\"\n    >\n\n    <meta\n        name=\"description\"\n        content=\"Learn HTML and Web Development\"\n    >\n</head>"
+      }
+    },
+    {
+      "id": 28,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is the difference between async and defer in script tags?",
+      "english": "Both async and defer are attributes used with external JavaScript scripts to control script loading and execution without blocking HTML parsing during download.\n\nAsync:\n- Downloads the script while HTML parsing continues.\n- Executes as soon as the script is ready.\n- Execution order is not guaranteed.\n- Can interrupt HTML parsing during execution.\n\nDefer:\n- Downloads the script while HTML parsing continues.\n- Executes after HTML parsing is complete.\n- Deferred scripts execute in document order.\n- Executes before the DOMContentLoaded event.\n\n| async | defer |\n|---|---|\n| Downloads in parallel. | Downloads in parallel. |\n| Executes as soon as ready. | Executes after HTML parsing. |\n| Order is not guaranteed. | Maintains document order. |\n| Useful for independent scripts. | Useful for scripts that depend on parsed HTML. |",
+      "hinglish": "Dono attributes external JavaScript files ko load aur execute karne ke liye use hote hain.\n\nasync:\n- HTML parsing ke saath script download hoti hai.\n- Download complete hote hi execute hoti hai.\n- Execution order guaranteed nahi hota.\n- Execution ke time HTML parsing pause ho sakti hai.\n\ndefer:\n- HTML parsing ke saath script download hoti hai.\n- HTML parsing complete hone ke baad execute hoti hai.\n- Scripts document order mein execute hoti hain.\n- DOMContentLoaded event se pehle execute hoti hain.\n\nEasy Trick:\n- async = Download ke baad immediately execute.\n- defer = HTML parsing ke baad execute.",
+      "code": {
+        "language": "html",
+        "snippet": "<script src=\"script.js\" async></script>\n\n<script src=\"script.js\" defer></script>"
+      }
+    },
+    {
+      "id": 29,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is HTML Entity? Give examples.",
+      "english": "HTML Entities are special codes used to display reserved characters and special symbols in HTML.\n\nThey are useful when a character has special meaning in HTML or cannot be easily typed.\n\nCommon Examples:\n| Entity | Character |\n|---|---|\n| &lt; | < |\n| &gt; | > |\n| &amp; | & |\n| &nbsp; | Non-breaking space |\n| &quot; | \" |\n| &copy; | © |\n| &reg; | ® |\n| &euro; | € |\n\nOutput of the example:\n5 < 10\nCopyright © 2026",
+      "hinglish": "HTML Entities special codes hote hain jinka use reserved characters aur special symbols ko webpage par display karne ke liye hota hai.\n\nExamples:\n- &lt; = <\n- &gt; = >\n- &amp; = &\n- &nbsp; = Non-breaking Space.\n- &copy; = ©\n\nExample: Agar webpage par < symbol display karna hai, toh &lt; use kar sakte hain.",
+      "code": {
+        "language": "html",
+        "snippet": "<p>5 &lt; 10</p>\n\n<p>Copyright &copy; 2026</p>"
+      }
+    },
+    {
+      "id": 30,
+      "category": "Important HTML Concepts",
+      "subcategory": null,
+      "question": "What is the difference between HTML and XML?",
+      "english": "HTML and XML are both markup languages, but they serve different purposes.\n\n- HTML: Used to structure and present content on web pages.\n- XML: Used to store, structure and transport data using custom tags.\n\n| HTML | XML |\n|---|---|\n| Used to structure web content. | Used to store and exchange data. |\n| Has predefined elements. | Allows custom element names. |\n| Browsers use defined parsing rules. | Follows strict well-formedness rules. |\n| Some end tags can be omitted. | Every non-empty element must have a closing tag. |\n| Tag names are generally treated case-insensitively in HTML syntax. | Tag names are case-sensitive. |\n| Some attributes can be written without values. | Attribute values must be quoted. |",
+      "hinglish": "HTML aur XML dono Markup Languages hain, lekin dono ka purpose different hai.\n\nHTML:\n- Webpages ka structure aur content define karta hai.\n- Predefined tags use karta hai.\n- Browser HTML rules ke according document parse karta hai.\n\nXML:\n- Data ko store aur exchange karne ke liye use hota hai.\n- Custom tags create kar sakte hain.\n- Strict syntax follow karta hai.\n- Tags properly close karne zaroori hote hain.\n- Tag names case-sensitive hote hain.\n\nMain Difference:\n- HTML = Webpage Structure.\n- XML = Data Storage and Exchange.",
+      "code": {
+        "language": "xml",
+        "snippet": "<!-- HTML -->\n<h1>Rahul</h1>\n\n<!-- XML -->\n<student>\n    <name>Rahul</name>\n    <age>21</age>\n</student>"
+      }
+    }
+  ],
+  "quick_revision_important_html_tags": [
+    { "tag": "<html>", "purpose": "Root element of HTML document." },
+    { "tag": "<head>", "purpose": "Contains document metadata." },
+    { "tag": "<title>", "purpose": "Defines webpage title." },
+    { "tag": "<body>", "purpose": "Contains visible webpage content." },
+    { "tag": "<h1> to <h6>", "purpose": "Defines headings." },
+    { "tag": "<p>", "purpose": "Defines paragraph." },
+    { "tag": "<a>", "purpose": "Creates hyperlinks." },
+    { "tag": "<img>", "purpose": "Displays images." },
+    { "tag": "<div>", "purpose": "Generic block container." },
+    { "tag": "<span>", "purpose": "Generic inline container." },
+    { "tag": "<ul>", "purpose": "Unordered list." },
+    { "tag": "<ol>", "purpose": "Ordered list." },
+    { "tag": "<li>", "purpose": "List item." },
+    { "tag": "<table>", "purpose": "Creates a table." },
+    { "tag": "<tr>", "purpose": "Table row." },
+    { "tag": "<th>", "purpose": "Table header cell." },
+    { "tag": "<td>", "purpose": "Table data cell." },
+    { "tag": "<form>", "purpose": "Creates a form." },
+    { "tag": "<input>", "purpose": "Creates an input field." },
+    { "tag": "<button>", "purpose": "Creates a button." },
+    { "tag": "<label>", "purpose": "Defines a form label." },
+    { "tag": "<textarea>", "purpose": "Creates a multiline input." },
+    { "tag": "<select>", "purpose": "Creates a dropdown." },
+    { "tag": "<option>", "purpose": "Defines a dropdown option." },
+    { "tag": "<header>", "purpose": "Header section." },
+    { "tag": "<footer>", "purpose": "Footer section." },
+    { "tag": "<nav>", "purpose": "Navigation section." },
+    { "tag": "<main>", "purpose": "Main page content." },
+    { "tag": "<section>", "purpose": "Thematic content section." },
+    { "tag": "<article>", "purpose": "Independent content." },
+    { "tag": "<aside>", "purpose": "Supplementary content." },
+    { "tag": "<audio>", "purpose": "Embeds audio." },
+    { "tag": "<video>", "purpose": "Embeds video." },
+    { "tag": "<canvas>", "purpose": "Provides a graphics drawing area." },
+    { "tag": "<iframe>", "purpose": "Embeds another browsing context." },
+    { "tag": "<script>", "purpose": "Adds or loads JavaScript." },
+    { "tag": "<link>", "purpose": "Links external resources." },
+    { "tag": "<meta>", "purpose": "Defines metadata." }
+  ],
+  "most_important_topics_for_freshers": [
+    "HTML and HTML5",
+    "Basic HTML Document Structure",
+    "Tags vs Elements",
+    "Block vs Inline Elements",
+    "Semantic Elements",
+    "div vs span",
+    "id vs class",
+    "HTML Forms and Input Types",
+    "GET vs POST",
+    "required vs readonly vs disabled",
+    "Audio and Video Tags",
+    "localStorage vs sessionStorage",
+    "iframe vs embed",
+    "alt vs title",
+    "strong vs b",
+    "em vs i",
+    "label vs placeholder",
+    "Meta Tag",
+    "async vs defer",
+    "HTML vs XML"
+  ],
+  "interview_tip": "HTML mein Forms, Semantic Tags, HTML5 Features, Attributes aur async vs defer specially prepare karna. In topics par interviewer differences aur practical examples dono pooch sakta hai."
+}

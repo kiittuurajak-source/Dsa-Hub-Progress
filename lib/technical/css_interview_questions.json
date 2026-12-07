@@ -1,0 +1,417 @@
+{
+  "title": "CSS - 30 Important Interview Questions & Answers",
+  "total_questions": 30,
+  "id_range": "31-60 (source document numbering)",
+  "questions": [
+    {
+      "id": 31,
+      "category": "CSS Fundamentals",
+      "subcategory": null,
+      "question": "What is CSS?",
+      "english": "CSS stands for Cascading Style Sheets. It is a stylesheet language used to control the appearance and layout of HTML elements on a webpage.\n\nIt is used to manage colors, fonts, spacing, alignment, layouts, animations and responsive designs.",
+      "hinglish": "CSS ka full form Cascading Style Sheets hai. Ye ek stylesheet language hai jiska use HTML elements ko style aur design karne ke liye hota hai.\n\nIski help se hum webpage ke colors, fonts, spacing, alignment, layouts, animations aur responsive design control kar sakte hain.",
+      "code": {
+        "language": "css",
+        "snippet": "h1 {\n    color: blue;\n    font-size: 30px;\n    text-align: center;\n}"
+      }
+    },
+    {
+      "id": 32,
+      "category": "CSS Fundamentals",
+      "subcategory": null,
+      "question": "What are the different ways to apply CSS?",
+      "english": "There are three main ways to apply CSS to HTML:\n1. Inline CSS.\n2. Internal CSS.\n3. External CSS.",
+      "hinglish": "HTML mein CSS apply karne ke 3 main methods hote hain:\n1. Inline CSS.\n2. Internal CSS.\n3. External CSS.\n\nIn teeno ka use HTML elements ko style dene ke liye hota hai.",
+      "code": null
+    },
+    {
+      "id": 33,
+      "category": "CSS Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between Inline, Internal and External CSS?",
+      "english": "1. Inline CSS: CSS is written directly inside an HTML element using the style attribute.\n2. Internal CSS: CSS is written inside the <style> tag in the HTML document's head.\n3. External CSS: CSS is written in a separate .css file and linked to HTML using the <link> tag.\n\n| Inline CSS | Internal CSS | External CSS |\n|---|---|---|\n| Written inside HTML elements. | Written inside style tag. | Written in separate CSS file. |\n| Applies to a particular element. | Applies to the current document. | Can be reused across multiple pages. |\n| Difficult to maintain for large projects. | Suitable for page-specific styling. | Best for maintainability in larger projects. |\n| Uses style attribute. | Uses style tag. | Uses link tag. |",
+      "hinglish": "- Inline CSS: Direct HTML tag ke andar `style` attribute use karke CSS likhte hain.\n- Internal CSS: HTML file ke head section mein <style> tag ke andar CSS likhte hain.\n- External CSS: Separate .css file create karke HTML ke saath link karte hain.\n\nInterview Tip: Large projects mein External CSS generally better hoti hai, kyunki code reusable aur maintainable rehta hai.",
+      "code": {
+        "language": "html",
+        "snippet": "<!-- 1. Inline CSS -->\n<h1 style=\"color: red;\">Hello</h1>\n\n<!-- 2. Internal CSS -->\n<head>\n    <style>\n        h1 {\n            color: blue;\n        }\n    </style>\n</head>\n\n<!-- 3. External CSS -->\n<link rel=\"stylesheet\" href=\"style.css\">\n\n<!-- style.css -->\n<!--\nh1 {\n    color: green;\n}\n-->"
+      }
+    },
+    {
+      "id": 34,
+      "category": "CSS Fundamentals",
+      "subcategory": null,
+      "question": "What is the CSS Box Model?",
+      "english": "The CSS Box Model describes how every HTML element is represented as a rectangular box.\n\nIt consists of four main parts:\n1. Content: Actual text, image or other content.\n2. Padding: Space between content and border.\n3. Border: Surrounds the content and padding.\n4. Margin: Space outside the border.\n\nWith the default `content-box` sizing:\nTotal width = Content + Padding + Border = 200 + 40 + 10 = 250px.\n\nMargins are outside this width, so the total horizontal space including margins is 270px.",
+      "hinglish": "CSS Box Model explain karta hai ki browser mein har HTML element ko ek rectangular box ki tarah kaise represent kiya jata hai.\n\nIske 4 main parts hote hain:\n1. Content: Actual text, image ya content.\n2. Padding: Content aur Border ke beech ki space.\n3. Border: Content aur Padding ke around boundary.\n4. Margin: Border ke bahar ki space.\n\nEasy Trick: Content → Padding → Border → Margin.\n\nImportant: `box-sizing: border-box` use karne par specified width mein padding aur border bhi included hote hain.",
+      "code": {
+        "language": "css",
+        "snippet": ".box {\n    width: 200px;\n    padding: 20px;\n    border: 5px solid black;\n    margin: 10px;\n}"
+      }
+    },
+    {
+      "id": 35,
+      "category": "CSS Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between Margin and Padding?",
+      "english": "- Margin: Creates space outside an element's border.\n- Padding: Creates space between the element's content and its border.\n\n| Margin | Padding |\n|---|---|\n| Space outside the border. | Space inside the border. |\n| Creates distance between elements. | Creates space around content. |\n| Background does not extend into the margin. | Background extends through padding. |\n| Can have negative values. | Cannot have negative values. |\n| Vertical margins can collapse in certain block formatting contexts. | Padding does not collapse. |",
+      "hinglish": "- Margin: Element ke border ke bahar space create karta hai.\n- Padding: Content aur border ke beech space create karta hai.\n\nMain Difference:\n- Margin = Outside Space.\n- Padding = Inside Space.",
+      "code": {
+        "language": "css",
+        "snippet": ".box {\n    margin: 20px;\n    padding: 15px;\n}"
+      }
+    },
+    {
+      "id": 36,
+      "category": "CSS Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between id and class selectors?",
+      "english": "Both ID and Class selectors are used to select HTML elements in CSS.\n\n- ID Selector: Selects an element using its unique ID.\n- Class Selector: Selects one or more elements having the same class.\n\n| ID Selector | Class Selector |\n|---|---|\n| Uses # symbol. | Uses . symbol. |\n| ID should be unique in a document. | Same class can be used on multiple elements. |\n| Higher specificity. | Lower specificity than ID. |\n| Selects a specific element. | Selects a group of elements. |",
+      "hinglish": "- ID Selector: # symbol ke through particular element select karta hai. ID document mein unique honi chahiye.\n- Class Selector: . symbol ke through same class wale multiple elements select karta hai.\n\nExample:\n- #heading = ID selector.\n- .text = Class selector.",
+      "code": {
+        "language": "html",
+        "snippet": "<h1 id=\"heading\">Welcome</h1>\n\n<p class=\"text\">Hello</p>\n\n<p class=\"text\">Welcome</p>\n\n<style>\n    #heading {\n        color: blue;\n    }\n\n    .text {\n        color: red;\n    }\n</style>"
+      }
+    },
+    {
+      "id": 37,
+      "category": "CSS Fundamentals",
+      "subcategory": null,
+      "question": "What is CSS Specificity?",
+      "english": "CSS Specificity is a mechanism used by the browser to determine which CSS declaration should be applied when multiple rules target the same element and property.\n\nThe common specificity levels are:\n1. Inline styles.\n2. ID selectors.\n3. Class, attribute and pseudo-class selectors.\n4. Type and pseudo-element selectors.\n\nSpecificity Format: (Inline, ID, Class, Element)\n\nOutput of the example: Red. Because the ID selector has higher specificity than the class and element selectors.",
+      "hinglish": "CSS Specificity ek mechanism hai jisse browser decide karta hai ki agar same element par multiple CSS rules apply ho rahe hain, toh kaunsi property apply hogi.\n\nPriority generally:\n1. Inline Style.\n2. ID Selector.\n3. Class, Attribute aur Pseudo-class.\n4. Element aur Pseudo-element.\n\nExample: Agar same paragraph par ID aur Class dono different colors set kar rahe hain, toh normally ID selector ki value apply hogi.\n\nImportant: CSS Cascade mein origin, importance aur cascade layers bhi matter karte hain. Specificity un factors ke baad compare hoti hai; `!important` aur cascade rules ko ignore nahi karna chahiye.",
+      "code": {
+        "language": "html",
+        "snippet": "<p id=\"heading\" class=\"text\">Hello</p>\n\n<style>\n    p {\n        color: blue;\n    }\n\n    .text {\n        color: green;\n    }\n\n    #heading {\n        color: red;\n    }\n</style>"
+      }
+    },
+    {
+      "id": 38,
+      "category": "CSS Selectors & Properties",
+      "subcategory": null,
+      "question": "What are CSS Selectors? Explain their types.",
+      "english": "CSS Selectors are patterns used to select HTML elements so that styles can be applied to them.\n\nMain Types of CSS Selectors:\n1. Universal Selector: Selects all elements.\n2. Element Selector: Selects elements by tag name.\n3. Class Selector: Selects elements by class.\n4. ID Selector: Selects an element by ID.\n5. Group Selector: Selects multiple elements together.\n6. Attribute Selector: Selects elements based on attributes.\n7. Descendant Selector: Selects elements inside another element.\n8. Child Selector: Selects direct children.\n9. Pseudo-class Selector: Selects elements in a particular state.\n10. Pseudo-element Selector: Styles a specific part of an element.",
+      "hinglish": "CSS Selectors ka use HTML elements ko select karne ke liye hota hai, taaki un par styling apply kar sakein.\n\nMain types:\n- Universal * = Sabhi elements.\n- Element p = Particular HTML tag.\n- Class .box = Class ke basis par.\n- ID #header = ID ke basis par.\n- Group h1, p = Multiple elements ek saath.\n- Attribute [type=\"text\"] = Attribute ke basis par.\n- Descendant div p = Parent ke andar kisi bhi level par child.\n- Child div > p = Direct child.\n- Pseudo-class :hover = Element ki state.\n- Pseudo-element ::before = Element ka specific part.",
+      "code": {
+        "language": "css",
+        "snippet": "/* 1. Universal Selector */\n* {\n    margin: 0;\n}\n\n/* 2. Element Selector */\np {\n    color: blue;\n}\n\n/* 3. Class Selector */\n.box {\n    background: yellow;\n}\n\n/* 4. ID Selector */\n#header {\n    height: 100px;\n}\n\n/* 5. Group Selector */\nh1, p {\n    color: red;\n}\n\n/* 6. Attribute Selector */\ninput[type=\"text\"] {\n    border: 1px solid black;\n}\n\n/* 7. Descendant Selector */\ndiv p {\n    color: green;\n}\n\n/* 8. Child Selector */\ndiv > p {\n    color: blue;\n}\n\n/* 9. Pseudo-class Selector */\nbutton:hover {\n    background: orange;\n}\n\n/* 10. Pseudo-element Selector */\np::first-letter {\n    font-size: 30px;\n}"
+      }
+    },
+    {
+      "id": 39,
+      "category": "CSS Selectors & Properties",
+      "subcategory": null,
+      "question": "What is the difference between Class Selector and ID Selector?",
+      "english": "Both selectors are used to target HTML elements, but they differ in uniqueness and specificity.\n\n| Class Selector | ID Selector |\n|---|---|\n| Starts with a dot (.). | Starts with a hash (#). |\n| Can be reused on multiple elements. | Should be unique within a document. |\n| Has lower specificity. | Has higher specificity. |\n| An element can have multiple classes. | An element should have one unique ID value. |\n| Example: .card | Example: #navbar |",
+      "hinglish": "Class aur ID dono elements ko select karne ke liye use hote hain.\n\n- Class multiple elements par use ho sakti hai.\n- ID particular element ke liye unique honi chahiye.\n- Class ko . se select karte hain.\n- ID ko # se select karte hain.\n- ID ki specificity Class se higher hoti hai.",
+      "code": {
+        "language": "css",
+        "snippet": ".card {\n    padding: 20px;\n}\n\n#navbar {\n    background-color: black;\n}"
+      }
+    },
+    {
+      "id": 40,
+      "category": "CSS Selectors & Properties",
+      "subcategory": null,
+      "question": "What are Pseudo-classes and Pseudo-elements?",
+      "english": "Pseudo-classes: Pseudo-classes are used to select an element based on its state, position or condition.\nExamples: :hover, :focus, :active, :first-child, :last-child, :nth-child()\n\nPseudo-elements: Pseudo-elements are used to style a specific part of an element or create generated content.\nExamples: ::before, ::after, ::first-letter, ::first-line, ::placeholder\n\n| Pseudo-class | Pseudo-element |\n|---|---|\n| Selects an element in a particular state. | Targets a specific part of an element. |\n| Uses single colon in common syntax. | Uses double colon in modern syntax. |\n| Example: :hover | Example: ::before |",
+      "hinglish": "Pseudo-class: Element ki state ya condition ke according styling apply karta hai.\nExample: :hover, :focus, :active.\n\nPseudo-element: Element ke kisi specific part ko style karne ya generated content add karne ke liye use hota hai.\nExample: ::before, ::after, ::first-letter.\n\nEasy Trick:\n- Pseudo-class = Element ki State.\n- Pseudo-element = Element ka Specific Part.",
+      "code": {
+        "language": "css",
+        "snippet": "button:hover {\n    background-color: blue;\n}\n\np::first-letter {\n    font-size: 30px;\n}\n\nh1::before {\n    content: \"★ \";\n}"
+      }
+    },
+    {
+      "id": 41,
+      "category": "CSS Selectors & Properties",
+      "subcategory": null,
+      "question": "What is the difference between display: none and visibility: hidden?",
+      "english": "Both properties hide an element, but they behave differently.\n\n- display: none: Completely removes the element from the layout.\n- visibility: hidden: Hides the element visually but preserves its layout space.\n\n| display: none | visibility: hidden |\n|---|---|\n| Element is removed from layout. | Element keeps its layout space. |\n| No space is occupied. | Space remains occupied. |\n| Not displayed. | Not visible. |\n| Element is generally not focusable or exposed to accessibility APIs. | Hidden content is generally not exposed to accessibility APIs and cannot receive normal focus. |",
+      "hinglish": "- display: none: Element completely layout se remove ho jata hai aur uski space bhi nahi rehti.\n- visibility: hidden: Element invisible ho jata hai, lekin uski layout space occupied rehti hai.\n\nMain Difference:\n- display: none = Element + Space Dono Remove.\n- visibility: hidden = Element Hide, Space Reserved.",
+      "code": {
+        "language": "css",
+        "snippet": ".box1 {\n    display: none;\n}\n\n.box2 {\n    visibility: hidden;\n}"
+      }
+    },
+    {
+      "id": 42,
+      "category": "CSS Selectors & Properties",
+      "subcategory": null,
+      "question": "What is the difference between opacity: 0 and display: none?",
+      "english": "- opacity: 0: Makes an element completely transparent but keeps it in the layout.\n- display: none: Removes an element from the layout entirely.\n\n| opacity: 0 | display: none |\n|---|---|\n| Element is transparent. | Element is removed from layout. |\n| Space remains occupied. | Space is not occupied. |\n| Can still receive pointer events by default. | Cannot receive pointer events. |\n| Can remain keyboard-focusable in some cases. | Not normally focusable. |\n| Useful for fade animations. | Useful for completely hiding elements. |",
+      "hinglish": "- opacity: 0: Element completely transparent ho jata hai, lekin page mein uski space rehti hai.\n- display: none: Element layout se completely remove ho jata hai.\n\nImportant: `opacity: 0` hone par element invisible hone ke bawajood clicks receive kar sakta hai. Isliye interaction disable karna ho toh additional CSS ya accessibility handling ki zaroorat ho sakti hai.",
+      "code": {
+        "language": "css",
+        "snippet": ".box1 {\n    opacity: 0;\n}\n\n.box2 {\n    display: none;\n}"
+      }
+    },
+    {
+      "id": 43,
+      "category": "CSS Selectors & Properties",
+      "subcategory": null,
+      "question": "What is the difference between px, %, em, rem and vh/vw?",
+      "english": "These are CSS units used to define sizes, spacing and dimensions.\n\n1. px: CSS pixel, a fixed reference unit.\n2. %: Relative to a reference size determined by the property and containing context.\n3. em: Relative to the computed font size of the element for most font-related uses.\n4. rem: Relative to the root element's font size.\n5. vh: 1% of the viewport height.\n6. vw: 1% of the viewport width.\n\n| Unit | Meaning | Example |\n|---|---|---|\n| px | CSS pixel | 20px |\n| % | Relative percentage | 50% |\n| em | Relative to font size | 2em |\n| rem | Relative to root font size | 2rem |\n| vh | Viewport height | 100vh |\n| vw | Viewport width | 100vw |",
+      "hinglish": "- px: Fixed CSS reference unit hoti hai.\n- %: Kisi reference size ke according percentage calculate hoti hai.\n- em: Generally element ke computed font-size ke according calculate hota hai.\n- rem: Root HTML element ke font-size ke according calculate hota hai.\n- vh: Viewport ki height ka 1% hota hai.\n- vw: Viewport ki width ka 1% hota hai.\n\nExample: `100vh` ka matlab viewport ki 100% height.",
+      "code": {
+        "language": "css",
+        "snippet": ".box {\n    width: 200px;\n    width: 50%;\n    font-size: 2em;\n    padding: 2rem;\n    height: 50vh;\n    width: 80vw;\n}"
+      }
+    },
+    {
+      "id": 44,
+      "category": "CSS Layout & Positioning",
+      "subcategory": null,
+      "question": "What are the different values of the CSS Position property?",
+      "english": "The CSS `position` property specifies how an element is positioned in a document.\n\nIts common values are:\n1. static: Default positioning.\n2. relative: Positioned relative to its normal position.\n3. absolute: Positioned relative to its containing block.\n4. fixed: Positioned relative to the viewport in the usual case.\n5. sticky: Switches between normal flow and a stuck position based on scrolling.",
+      "hinglish": "CSS `position` property decide karti hai ki webpage par element kis position par display hoga.\n\nIske 5 common values hain:\n- static.\n- relative.\n- absolute.\n- fixed.\n- sticky.",
+      "code": null
+    },
+    {
+      "id": 45,
+      "category": "CSS Layout & Positioning",
+      "subcategory": null,
+      "question": "Difference between relative, absolute, fixed and sticky.",
+      "english": "1. Relative: The element remains in normal document flow and can be shifted relative to its original position.\n2. Absolute: The element is removed from normal document flow and positioned relative to its nearest qualifying positioned ancestor or containing block.\n3. Fixed: The element is removed from normal document flow and usually positioned relative to the viewport. It generally stays in the same place while scrolling.\n4. Sticky: The element behaves like a relatively positioned element until a specified scrolling threshold is reached, after which it sticks within its containing scroll area.\n\n| Property | Behavior |\n|---|---|\n| relative | Shifts from its original position. |\n| absolute | Positioned relative to containing block. |\n| fixed | Usually fixed relative to viewport. |\n| sticky | Sticks when scrolling reaches the specified offset. |",
+      "hinglish": "1. Relative: Element apni original position se shift hota hai, lekin normal document flow mein space maintain karta hai.\n2. Absolute: Element normal document flow se remove ho jata hai aur nearest qualifying positioned ancestor ke according position hota hai.\n3. Fixed: Element normally viewport ke according position hota hai aur scrolling par same place par rehta hai.\n4. Sticky: Starting mein normal position par rehta hai, lekin scroll karne par specified point par stick ho jata hai.\n\nEasy Trick:\n- Relative = Original Position se Shift.\n- Absolute = Parent/Containing Block ke According.\n- Fixed = Viewport ke According.\n- Sticky = Scroll par Stick.",
+      "code": {
+        "language": "css",
+        "snippet": ".box1 {\n    position: relative;\n    top: 10px;\n}\n\n.box2 {\n    position: absolute;\n    top: 20px;\n    left: 30px;\n}\n\n.box3 {\n    position: fixed;\n    top: 0;\n    right: 0;\n}\n\n.box4 {\n    position: sticky;\n    top: 0;\n}"
+      }
+    },
+    {
+      "id": 46,
+      "category": "CSS Layout & Positioning",
+      "subcategory": null,
+      "question": "What is the Z-index property?",
+      "english": "The `z-index` property controls the stacking order of overlapping elements along the z-axis.\n\nAn element with a higher stacking level generally appears in front of elements with a lower stacking level within the same stacking context.\n\nHere, box2 generally appears above box1 if both belong to the same stacking context.\n\nImportant Points:\n1. Higher z-index generally means higher stacking priority within the same stacking context.\n2. Stacking contexts can affect how z-index works.\n3. Positioned elements commonly use z-index.\n4. Flex and Grid items can also use z-index without positioning.",
+      "hinglish": "`z-index` property overlapping elements ka stacking order decide karti hai.\n\nAgar same stacking context mein do elements overlap kar rahe hain, toh higher stacking level wala element generally front mein display hota hai.\n\nExample:\n- box1 ka z-index = 1.\n- box2 ka z-index = 10.\n\nNormally box2 front mein show hoga.\n\nImportant: Parent stacking context ki wajah se kabhi-kabhi higher z-index bhi doosre element ke upar nahi aa pata.",
+      "code": {
+        "language": "css",
+        "snippet": ".box1 {\n    position: absolute;\n    z-index: 1;\n}\n\n.box2 {\n    position: absolute;\n    z-index: 10;\n}"
+      }
+    },
+    {
+      "id": 47,
+      "category": "CSS Layout & Positioning",
+      "subcategory": null,
+      "question": "What is the difference between Block, Inline and Inline-block?",
+      "english": "These are common values of the CSS display property.\n\n1. Block:\n- Starts on a new line.\n- Occupies available width by default.\n- Width and height can be set.\n\n2. Inline:\n- Stays in the same line.\n- Occupies only required content space.\n- Width and height do not normally control its layout.\n\n3. Inline-block:\n- Stays in the same line.\n- Allows width and height to be set.\n- Behaves like an inline-level box.\n\n| Block | Inline | Inline-block |\n|---|---|---|\n| Starts on a new line. | Stays in the same line. | Stays in the same line. |\n| Usually takes available width. | Takes required width. | Takes specified or required width. |\n| Supports width and height. | Width and height generally do not affect layout. | Supports width and height. |",
+      "hinglish": "- Block: New line se start hota hai aur generally available width leta hai.\n- Inline: Same line mein rehta hai aur required content jitni space leta hai.\n- Inline-block: Same line mein rehta hai, lekin width aur height set kar sakte hain.\n\nEasy Trick:\n- Block = New Line.\n- Inline = Same Line.\n- Inline-block = Same Line + Width/Height.",
+      "code": {
+        "language": "css",
+        "snippet": ".block {\n    display: block;\n}\n\n.inline {\n    display: inline;\n}\n\n.inline-block {\n    display: inline-block;\n    width: 150px;\n    height: 50px;\n}"
+      }
+    },
+    {
+      "id": 48,
+      "category": "CSS Layout & Positioning",
+      "subcategory": null,
+      "question": "What is Flexbox in CSS?",
+      "english": "Flexbox (Flexible Box Layout) is a one-dimensional CSS layout system used to arrange elements in a row or column.\n\nIt helps align, distribute and space elements efficiently.\n\nImportant Properties:\n\nContainer Properties:\n- display: flex\n- flex-direction\n- justify-content\n- align-items\n- flex-wrap\n- gap\n\nItem Properties:\n- flex-grow\n- flex-shrink\n- flex-basis\n- align-self\n- order",
+      "hinglish": "Flexbox ek one-dimensional CSS layout system hai jiska use elements ko row ya column mein arrange aur align karne ke liye hota hai.\n\nIsmein hum easily:\n- Center alignment.\n- Space distribution.\n- Row aur Column layout.\n- Responsive alignment.\n- Items ke beech gap manage kar sakte hain.\n\nImportant: Flexbox mainly one-dimensional layout ke liye use hota hai.",
+      "code": {
+        "language": "css",
+        "snippet": ".container {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    gap: 20px;\n}"
+      }
+    },
+    {
+      "id": 49,
+      "category": "CSS Layout & Positioning",
+      "subcategory": null,
+      "question": "What is CSS Grid?",
+      "english": "CSS Grid is a two-dimensional layout system used to arrange elements into rows and columns.\n\nIt allows developers to create complex webpage layouts with precise control over rows, columns and spacing.\n\nImportant Properties:\n- display: grid\n- grid-template-columns\n- grid-template-rows\n- gap\n- grid-column\n- grid-row",
+      "hinglish": "CSS Grid ek two-dimensional layout system hai jiska use elements ko rows aur columns mein arrange karne ke liye hota hai.\n\nIsmein hum:\n- Multiple columns create kar sakte hain.\n- Multiple rows create kar sakte hain.\n- Grid items ki position control kar sakte hain.\n- Gaps manage kar sakte hain.",
+      "code": {
+        "language": "css",
+        "snippet": ".container {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 20px;\n}"
+      }
+    },
+    {
+      "id": 50,
+      "category": "CSS Layout & Positioning",
+      "subcategory": null,
+      "question": "Difference between Flexbox and Grid.",
+      "english": "Both Flexbox and Grid are CSS layout systems, but they are designed for different layout requirements.\n\n| Flexbox | CSS Grid |\n|---|---|\n| One-dimensional layout system. | Two-dimensional layout system. |\n| Works mainly with rows or columns. | Works with rows and columns together. |\n| Best for smaller component layouts. | Best for complex page layouts. |\n| Content-driven layout in many cases. | Provides more explicit control over grid structure. |\n| Uses flex-direction and justify-content. | Uses grid-template-columns and grid-template-rows. |",
+      "hinglish": "- Flexbox: One-dimensional layout system hai. Mainly ek time par row ya column handle karta hai.\n- Grid: Two-dimensional layout system hai. Rows aur columns dono ko ek saath handle karta hai.\n\nExamples:\n- Flexbox = Navbar, buttons, card alignment.\n- Grid = Dashboard, image gallery, complete webpage layout.\n\nEasy Trick:\n- Flexbox = One Direction.\n- Grid = Rows + Columns.",
+      "code": null
+    },
+    {
+      "id": 51,
+      "category": "Responsive Design & Animation",
+      "subcategory": null,
+      "question": "What is Responsive Web Design?",
+      "english": "Responsive Web Design is an approach to web development in which a website automatically adjusts its layout and appearance according to different screen sizes and devices.\n\nIt ensures that a website works properly on desktops, laptops, tablets and mobile phones.\n\nMain Techniques:\n1. Flexible layouts.\n2. CSS Media Queries.\n3. Relative units.\n4. Flexible images.\n5. Flexbox and Grid.",
+      "hinglish": "Responsive Web Design ek approach hai jisme website ka layout aur design different screen sizes ke according adjust hota hai.\n\nIsse website desktop, laptop, tablet aur mobile par properly display hoti hai.\n\nMain Techniques:\n- Flexible layouts.\n- Media Queries.\n- Relative units.\n- Flexible images.\n- Flexbox aur Grid.",
+      "code": {
+        "language": "css",
+        "snippet": ".container {\n    width: 90%;\n    max-width: 1200px;\n    margin: auto;\n}"
+      }
+    },
+    {
+      "id": 52,
+      "category": "Responsive Design & Animation",
+      "subcategory": null,
+      "question": "What are Media Queries in CSS?",
+      "english": "Media Queries are used to apply CSS styles based on device or viewport conditions such as screen width, height, orientation and resolution.\n\nThey are commonly used to build responsive websites.\n\nIn the example, the layout changes to one column when the viewport width is 768px or less.",
+      "hinglish": "Media Queries ka use different screen sizes aur device conditions ke according CSS apply karne ke liye hota hai.\n\nIski help se mobile, tablet aur desktop ke liye different layouts create kar sakte hain.\n\nExample: Agar screen width 768px ya usse kam hai, toh 3-column layout ko 1-column layout mein change kar sakte hain.",
+      "code": {
+        "language": "css",
+        "snippet": ".container {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n}\n\n@media (max-width: 768px) {\n    .container {\n        grid-template-columns: 1fr;\n    }\n}"
+      }
+    },
+    {
+      "id": 53,
+      "category": "Responsive Design & Animation",
+      "subcategory": null,
+      "question": "What is the difference between Fixed and Fluid Layout?",
+      "english": "Fixed Layout: Uses specific fixed dimensions, often in pixels, that do not automatically scale proportionally with the viewport.\n\nFluid Layout: Uses flexible dimensions such as percentages so the layout adjusts according to the available space.\n\n| Fixed Layout | Fluid Layout |\n|---|---|\n| Uses fixed dimensions. | Uses relative dimensions. |\n| Does not scale proportionally with viewport. | Adjusts according to available space. |\n| Can cause overflow on small screens. | Generally adapts better to screen sizes. |\n| Less flexible. | More flexible. |",
+      "hinglish": "Fixed Layout: Ismein width aur dimensions fixed hoti hain, jaise 1000px. Screen size change hone par layout automatically proportionally adjust nahi hota.\n\nFluid Layout: Ismein percentages jaise relative units use hote hain, jisse layout available screen space ke according adjust hota hai.\n\nMain Difference:\n- Fixed = Fixed Width.\n- Fluid = Flexible Width.",
+      "code": {
+        "language": "css",
+        "snippet": "/* Fixed Layout */\n.container {\n    width: 1000px;\n}\n\n/* Fluid Layout */\n.container {\n    width: 90%;\n}"
+      }
+    },
+    {
+      "id": 54,
+      "category": "Responsive Design & Animation",
+      "subcategory": null,
+      "question": "What is CSS Transition?",
+      "english": "CSS Transition is a feature that allows a CSS property to change smoothly from one value to another over a specified duration.\n\nIt is commonly used for hover effects and interactive UI elements.\n\nImportant Properties:\n- transition-property.\n- transition-duration.\n- transition-timing-function.\n- transition-delay.",
+      "hinglish": "CSS Transition ka use kisi CSS property ki value ko smoothly change karne ke liye hota hai.\n\nExample: Jab button par mouse hover karte hain, toh uska background color instantly change hone ke bajaye smoothly change hota hai.\n\nProperties:\n- transition-property.\n- transition-duration.\n- transition-timing-function.\n- transition-delay.",
+      "code": {
+        "language": "css",
+        "snippet": "button {\n    background-color: blue;\n    transition: background-color 0.5s ease;\n}\n\nbutton:hover {\n    background-color: red;\n}"
+      }
+    },
+    {
+      "id": 55,
+      "category": "Responsive Design & Animation",
+      "subcategory": null,
+      "question": "What is CSS Animation?",
+      "english": "CSS Animation allows elements to change styles through multiple keyframes over a specified duration.\n\nUnlike transitions, animations can run automatically and support multiple stages, repetition and direction control.",
+      "hinglish": "CSS Animation ka use elements ko multiple stages mein animate karne ke liye hota hai.\n\nIsmein `@keyframes` define karte hain aur decide karte hain ki animation different stages par kaise behave karegi.\n\nFeatures:\n- Automatic animation.\n- Multiple keyframes.\n- Repeat animation.\n- Animation direction control.\n- Animation duration control.",
+      "code": {
+        "language": "css",
+        "snippet": ".box {\n    width: 100px;\n    height: 100px;\n    background: blue;\n\n    animation: move 2s infinite;\n}\n\n@keyframes move {\n    0% {\n        transform: translateX(0);\n    }\n\n    50% {\n        transform: translateX(100px);\n    }\n\n    100% {\n        transform: translateX(0);\n    }\n}"
+      }
+    },
+    {
+      "id": 56,
+      "category": "Responsive Design & Animation",
+      "subcategory": null,
+      "question": "Difference between Transition and Animation.",
+      "english": "| Transition | Animation |\n|---|---|\n| Smoothly changes a property between states. | Changes properties using multiple keyframes. |\n| Commonly triggered by a property change. | Can start automatically. |\n| Generally defined using from-to state changes. | Uses @keyframes. |\n| Does not repeat automatically by default. | Supports infinite or repeated iterations. |\n| Suitable for hover effects. | Suitable for loaders and complex motion effects. |",
+      "hinglish": "- Transition: CSS property ko ek state se doosri state mein smoothly change karta hai. Commonly hover jaise interactions par use hota hai.\n- Animation: Multiple keyframes ke through element ko different stages mein animate karta hai.\n\nMain Difference:\n- Transition = State Change.\n- Animation = Multiple Keyframes.",
+      "code": null
+    },
+    {
+      "id": 57,
+      "category": "Advanced CSS Basics",
+      "subcategory": null,
+      "question": "What is the difference between visibility, display and opacity?",
+      "english": "These three CSS properties are used to control the visibility of elements.\n\n1. display: none: Completely removes the element from the layout.\n2. visibility: hidden: Hides the element visually but keeps its layout space reserved.\n3. opacity: 0: Makes the element fully transparent but keeps its layout space and, by default, its interaction behavior.\n\n| Property | Visible? | Space Occupied? | Can Receive Clicks? |\n|---|---|---|---|\n| display: none | No | No | No |\n| visibility: hidden | No | Yes | No |\n| opacity: 0 | No | Yes | Yes, by default |",
+      "hinglish": "1. display: none: Element completely hide ho jata hai aur uski space bhi remove ho jati hai.\n2. visibility: hidden: Element hide ho jata hai lekin layout space rehti hai.\n3. opacity: 0: Element transparent ho jata hai lekin space rehti hai aur by default click bhi receive kar sakta hai.\n\nEasy Trick:\n- display = Remove.\n- visibility = Hide but Space Remains.\n- opacity = Transparent but Space Remains.",
+      "code": {
+        "language": "css",
+        "snippet": ".box1 {\n    display: none;\n}\n\n.box2 {\n    visibility: hidden;\n}\n\n.box3 {\n    opacity: 0;\n}"
+      }
+    },
+    {
+      "id": 58,
+      "category": "Advanced CSS Basics",
+      "subcategory": null,
+      "question": "What are CSS Variables (Custom Properties)?",
+      "english": "CSS Variables, also called Custom Properties, are reusable values defined using names that start with two hyphens (--).\n\nThey are commonly declared inside `:root` and accessed using the `var()` function.\n\nAdvantages:\n1. Code reusability.\n2. Easy theme management.\n3. Better maintainability.\n4. Easy global styling changes.",
+      "hinglish": "CSS Variables ko Custom Properties bhi kehte hain.\n\nInka use reusable values store karne ke liye hota hai. Inke naam ki starting `--` se hoti hai aur use karne ke liye `var()` function use karte hain.\n\nExample: Ek primary color variable define karke multiple elements mein use kar sakte hain.\n\nAdvantages:\n- Code reusability.\n- Theme change karna easy.\n- Maintenance easy.\n- Global styling update karna easy.",
+      "code": {
+        "language": "css",
+        "snippet": ":root {\n    --primary-color: blue;\n    --font-size: 20px;\n}\n\nh1 {\n    color: var(--primary-color);\n    font-size: var(--font-size);\n}"
+      }
+    },
+    {
+      "id": 59,
+      "category": "Advanced CSS Basics",
+      "subcategory": null,
+      "question": "What is the difference between min-width, max-width and width?",
+      "english": "These CSS properties control the width of an element.\n\n1. width: Specifies the preferred width of an element.\n2. min-width: Sets the minimum allowed width.\n3. max-width: Sets the maximum allowed width.\n\nIn the example, the container tries to use 80% width, but its width is constrained to a minimum of 300px and maximum of 1200px.\n\n| width | min-width | max-width |\n|---|---|---|\n| Specifies preferred width. | Sets minimum width. | Sets maximum width. |\n| Can be fixed or relative. | Prevents width from becoming too small. | Prevents width from becoming too large. |\n| Example: 80%. | Example: 300px. | Example: 1200px. |",
+      "hinglish": "- width: Element ki preferred width define karta hai.\n- min-width: Element ki minimum width set karta hai.\n- max-width: Element ki maximum width set karta hai.\n\nExample: Agar width 80% hai, min-width 300px hai aur max-width 1200px hai, toh element available space ke according resize hoga, lekin defined limits ke andar.",
+      "code": {
+        "language": "css",
+        "snippet": ".container {\n    width: 80%;\n    min-width: 300px;\n    max-width: 1200px;\n}"
+      }
+    },
+    {
+      "id": 60,
+      "category": "Advanced CSS Basics",
+      "subcategory": null,
+      "question": "What is the difference between inline-flex and flex?",
+      "english": "Both `flex` and `inline-flex` create a Flexbox formatting context for their child elements.\n\nThe main difference is their outer display behavior.\n\n- display: flex: Creates a block-level flex container.\n- display: inline-flex: Creates an inline-level flex container.\n\n| flex | inline-flex |\n|---|---|\n| Block-level flex container. | Inline-level flex container. |\n| Generally starts on a new line. | Can sit alongside inline-level content. |\n| Usually occupies available width by default. | Generally sizes according to its contents and constraints. |\n| Used for larger layout containers. | Used for compact inline groups of flex items. |",
+      "hinglish": "- display: flex: Block-level Flexbox container create karta hai.\n- display: inline-flex: Inline-level Flexbox container create karta hai.\n\nDono ke andar ke child elements Flexbox rules follow karte hain.\n\nMain Difference:\n- flex = Block-level Flex Container.\n- inline-flex = Inline-level Flex Container.\n\nExample:\n- flex = Full navigation bar layout.\n- inline-flex = Small inline icon aur text group.",
+      "code": {
+        "language": "css",
+        "snippet": ".container1 {\n    display: flex;\n}\n\n.container2 {\n    display: inline-flex;\n}"
+      }
+    }
+  ],
+  "quick_revision_important_css_properties": [
+    { "property": "color", "purpose": "Text color change karna." },
+    { "property": "background", "purpose": "Background set karna." },
+    { "property": "margin", "purpose": "Element ke outside space." },
+    { "property": "padding", "purpose": "Content ke around inside space." },
+    { "property": "border", "purpose": "Element ki boundary set karna." },
+    { "property": "width", "purpose": "Preferred width set karna." },
+    { "property": "height", "purpose": "Height set karna." },
+    { "property": "display", "purpose": "Element ka display behavior control karna." },
+    { "property": "position", "purpose": "Element positioning define karna." },
+    { "property": "top / right / bottom / left", "purpose": "Position offsets define karna." },
+    { "property": "z-index", "purpose": "Stacking order control karna." },
+    { "property": "flex", "purpose": "Flex container ya item behavior define karna." },
+    { "property": "justify-content", "purpose": "Main axis alignment." },
+    { "property": "align-items", "purpose": "Cross axis alignment." },
+    { "property": "flex-direction", "purpose": "Flex direction set karna." },
+    { "property": "grid-template-columns", "purpose": "Grid columns define karna." },
+    { "property": "gap", "purpose": "Items ke beech space." },
+    { "property": "overflow", "purpose": "Extra content handle karna." },
+    { "property": "opacity", "purpose": "Transparency control karna." },
+    { "property": "visibility", "purpose": "Visibility control karna." },
+    { "property": "transition", "purpose": "Smooth property changes." },
+    { "property": "animation", "purpose": "Keyframe animations." },
+    { "property": "transform", "purpose": "Element ko move, rotate ya scale karna." },
+    { "property": "box-shadow", "purpose": "Shadow add karna." },
+    { "property": "border-radius", "purpose": "Corners rounded karna." },
+    { "property": "min-width", "purpose": "Minimum width." },
+    { "property": "max-width", "purpose": "Maximum width." },
+    { "property": "font-size", "purpose": "Text size." },
+    { "property": "font-weight", "purpose": "Text thickness." },
+    { "property": "line-height", "purpose": "Lines ke beech vertical spacing." }
+  ],
+  "most_important_topics_for_freshers": [
+    "CSS and its Types",
+    "Inline vs Internal vs External CSS",
+    "CSS Box Model",
+    "Margin vs Padding",
+    "ID vs Class Selectors",
+    "CSS Specificity",
+    "Types of CSS Selectors",
+    "Pseudo-classes vs Pseudo-elements",
+    "display: none vs visibility: hidden",
+    "CSS Units - px, %, em, rem, vh, vw",
+    "CSS Position Properties",
+    "Relative vs Absolute vs Fixed vs Sticky",
+    "Z-index",
+    "Block vs Inline vs Inline-block",
+    "Flexbox",
+    "CSS Grid",
+    "Flexbox vs Grid",
+    "Responsive Web Design",
+    "Media Queries",
+    "Fixed vs Fluid Layout",
+    "CSS Transition",
+    "CSS Animation",
+    "Transition vs Animation",
+    "Visibility vs Display vs Opacity",
+    "CSS Variables",
+    "width vs min-width vs max-width",
+    "flex vs inline-flex"
+  ],
+  "interview_tip": "CSS mein Box Model, Specificity, Positioning, Flexbox, Grid aur Responsive Design specially prepare karna. In topics par interviewer theoretical questions ke saath practical layout tasks bhi de sakta hai."
+}

@@ -1,0 +1,481 @@
+{
+  "title": "React.js - 40 Important Interview Questions & Answers",
+  "total_questions": 40,
+  "questions": [
+    {
+      "id": 1,
+      "category": "React Fundamentals",
+      "subcategory": null,
+      "question": "What is React.js?",
+      "english": "React.js is an open-source JavaScript library used for building user interfaces, especially single-page applications (SPAs).\n\nIt allows developers to create reusable UI components and efficiently update the user interface when data changes.\n\nReact was originally developed by Facebook (now Meta).",
+      "hinglish": "React.js ek open-source JavaScript library hai jiska use user interfaces (UI) create karne ke liye hota hai, especially Single Page Applications banane ke liye.\n\nIsmein hum reusable components create kar sakte hain aur data change hone par UI ko efficiently update kar sakte hain.\n\nReact originally Facebook (Meta) ne develop kiya tha.",
+      "code": null
+    },
+    {
+      "id": 2,
+      "category": "React Fundamentals",
+      "subcategory": null,
+      "question": "What are the main features of React?",
+      "english": "The main features of React are:\n1. Component-Based Architecture: UI is divided into reusable components.\n2. Virtual DOM: React uses a lightweight representation of the UI to calculate and manage updates.\n3. JSX: Allows developers to write HTML-like syntax inside JavaScript.\n4. One-Way Data Flow: Data generally flows from parent components to child components through props.\n5. Hooks: Allow functional components to use React features such as state and effects.\n6. Reusability: Components can be reused in multiple places.\n7. Declarative UI: Developers describe what the UI should look like, and React manages updates.",
+      "hinglish": "React ke main features hain:\n1. Component-Based Architecture: UI ko small reusable components mein divide kar sakte hain.\n2. Virtual DOM: UI representation ke through changes calculate aur manage karta hai.\n3. JSX: JavaScript ke andar HTML-like syntax likh sakte hain.\n4. One-Way Data Flow: Data generally parent se child component mein Props ke through jata hai.\n5. Hooks: Functional components mein State aur Effects jaise features use kar sakte hain.\n6. Reusability: Same component ko multiple places par use kar sakte hain.\n7. Declarative UI: Hum define karte hain ki UI kaisa dikhna chahiye, React updates manage karta hai.",
+      "code": null
+    },
+    {
+      "id": 3,
+      "category": "React Fundamentals",
+      "subcategory": null,
+      "question": "What is the difference between React and JavaScript?",
+      "english": "JavaScript is a programming language, whereas React is a JavaScript library used to build user interfaces.\n\n| JavaScript | React |\n|---|---|\n| Programming language. | JavaScript library. |\n| Used for general programming. | Mainly used for building user interfaces. |\n| Can directly manipulate the DOM. | Uses React's rendering system to manage UI updates. |\n| Does not require React. | Built using JavaScript. |\n| Supports many programming approaches. | Provides component-based UI development. |",
+      "hinglish": "- JavaScript: Ek programming language hai jiska use web development aur general programming ke liye hota hai.\n- React: Ek JavaScript library hai jiska use UI aur reusable components create karne ke liye hota hai.\n\nMain Difference: JavaScript language hai, jabki React usi JavaScript par based ek UI library hai.",
+      "code": null
+    },
+    {
+      "id": 4,
+      "category": "React Fundamentals",
+      "subcategory": null,
+      "question": "What is JSX in React?",
+      "english": "JSX stands for JavaScript XML. It is a syntax extension for JavaScript that allows us to write HTML-like code inside JavaScript.\n\nJSX makes React components easier to write and understand.",
+      "hinglish": "JSX ka full form JavaScript XML hai. Ye JavaScript ka syntax extension hai jisme hum JavaScript ke andar HTML-like code likh sakte hain.\n\nIsse React components likhna aur samajhna easy ho jata hai.\n\nExample: JSX mein {} ka use karke JavaScript variables aur expressions ko UI ke andar use kar sakte hain.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function App() {\n    const name = \"Rahul\";\n\n    return (\n        <div>\n            <h1>Hello {name}</h1>\n        </div>\n    );\n}\n\nexport default App;"
+      }
+    },
+    {
+      "id": 5,
+      "category": "React Fundamentals",
+      "subcategory": null,
+      "question": "What is the Virtual DOM? How is it different from the Real DOM?",
+      "english": "The Virtual DOM is a lightweight in-memory representation of the UI that React uses to calculate updates before committing necessary changes to the real DOM.\n\nWhen state or props change, React renders the component again, compares the new result with the previous one through its reconciliation process, and commits the required DOM updates.\n\n| Virtual DOM | Real DOM |\n|---|---|\n| In-memory representation of the UI. | Actual browser document structure. |\n| Managed by React. | Managed by the browser. |\n| Helps calculate UI changes. | Displays the actual webpage. |\n| Reconciliation determines required updates. | DOM changes are committed to update the page. |",
+      "hinglish": "Virtual DOM UI ka lightweight in-memory representation hota hai, jise React UI changes calculate karne ke liye use karta hai.\n\nJab State ya Props change hote hain:\n1. React component ko dobara render karta hai.\n2. New UI representation ko previous representation se compare karta hai.\n3. Required changes identify karta hai.\n4. Real DOM mein necessary updates commit karta hai.\n\nMain Difference:\n- Virtual DOM = UI ka in-memory representation.\n- Real DOM = Browser ka actual HTML document.",
+      "code": null
+    },
+    {
+      "id": 6,
+      "category": "Components & Props",
+      "subcategory": null,
+      "question": "What are Components in React?",
+      "english": "Components are independent and reusable building blocks of a React application.\n\nEach component represents a specific part of the user interface, such as a Navbar, Header, Footer or Login Form.",
+      "hinglish": "Components React application ke independent aur reusable building blocks hote hain.\n\nHar component UI ka ek specific part represent karta hai.\n\nExamples:\n- Navbar Component.\n- Header Component.\n- Footer Component.\n- Login Component.\n- Dashboard Component.\n\nIn components ko multiple pages ya places par reuse kar sakte hain.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function Header() {\n    return <h1>Welcome to My Website</h1>;\n}\n\nfunction App() {\n    return (\n        <div>\n            <Header />\n        </div>\n    );\n}"
+      }
+    },
+    {
+      "id": 7,
+      "category": "Components & Props",
+      "subcategory": null,
+      "question": "What are the different types of Components?",
+      "english": "React components are commonly classified into two traditional types:\n1. Functional Components: JavaScript functions that return JSX.\n2. Class Components: ES6 classes that extend React.Component and implement a render() method.\n\nModern React development mainly uses Functional Components with Hooks.",
+      "hinglish": "React mein traditionally 2 types ke components hote hain:\n1. Functional Components: Normal JavaScript functions hote hain jo JSX return karte hain.\n2. Class Components: JavaScript classes hoti hain jo React.Component ko extend karti hain.\n\nModern React development mein mostly Functional Components with Hooks use hote hain.",
+      "code": {
+        "language": "jsx",
+        "snippet": "// Functional Component\nfunction Welcome() {\n    return <h1>Hello</h1>;\n}\n\n// Class Component\nclass Welcome extends React.Component {\n    render() {\n        return <h1>Hello</h1>;\n    }\n}"
+      }
+    },
+    {
+      "id": 8,
+      "category": "Components & Props",
+      "subcategory": null,
+      "question": "What is the difference between Functional and Class Components?",
+      "english": "| Functional Components | Class Components |\n|---|---|\n| Defined using JavaScript functions. | Defined using ES6 classes. |\n| Use Hooks for state and effects. | Use lifecycle methods and this.state. |\n| Do not use the this keyword for component instances. | Use this to access component instance members. |\n| Generally require less code. | Generally require more code. |\n| Use Hooks such as useState and useEffect. | Use methods like componentDidMount and componentDidUpdate. |\n| Preferred in modern React development. | Still supported, mainly found in older codebases. |",
+      "hinglish": "- Functional Component: JavaScript function hota hai aur State aur Effects ke liye Hooks use karta hai.\n- Class Component: JavaScript class hoti hai aur State ke liye this.state, updates ke liye this.setState() aur lifecycle methods use karti hai.\n\nMain Difference: Functional Components modern React mein preferred hain kyunki Hooks ke through state aur lifecycle-related behavior easily manage kar sakte hain.",
+      "code": null
+    },
+    {
+      "id": 9,
+      "category": "Components & Props",
+      "subcategory": null,
+      "question": "What are Props in React?",
+      "english": "Props stands for Properties. Props are used to pass data from a parent component to a child component.\n\nProps are read-only and should not be modified by the receiving component.\n\nOutput: Hello Rahul",
+      "hinglish": "Props ka full form Properties hai.\n\nProps ka use Parent Component se Child Component mein data pass karne ke liye hota hai.\n\nProps read-only hote hain. Child component ko directly Props modify nahi karne chahiye.\n\nExample: Parent component se Student component mein name pass karna.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function Student(props) {\n    return <h2>Hello {props.name}</h2>;\n}\n\nfunction App() {\n    return <Student name=\"Rahul\" />;\n}"
+      }
+    },
+    {
+      "id": 10,
+      "category": "Components & Props",
+      "subcategory": null,
+      "question": "What is the difference between Props and State?",
+      "english": "Props: Data passed from a parent component to a child component.\nState: Data managed inside a component that can change over time.\n\n| Props | State |\n|---|---|\n| Passed from parent to child. | Managed by the component. |\n| Read-only for the receiving component. | Updated using state setters or reducers. |\n| Used for communication between components. | Used to manage dynamic component data. |\n| Changes can cause re-rendering. | State updates can cause re-rendering. |\n| Controlled by the parent. | Managed by the component that owns it. |",
+      "hinglish": "- Props: Parent component se child component mein data pass karne ke liye use hote hain.\n- State: Component ke internal data ko manage karne ke liye use hoti hai.\n\nMain Difference:\n- Props = Data Received.\n- State = Data Managed.",
+      "code": null
+    },
+    {
+      "id": 11,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What is State in React?",
+      "english": "State is an object or value managed by a React component that represents data which can change over time.\n\nWhen state is updated using its setter, React schedules a re-render so the UI can reflect the updated value.",
+      "hinglish": "State React component ka internal data hota hai jo time ke saath change ho sakta hai.\n\nJab State update hoti hai, toh React component ko re-render schedule karta hai, jisse UI updated value show kar sake.\n\nExample: Counter application mein count ki value State mein store hoti hai.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function App() {\n    const [count, setCount] = useState(0);\n\n    return (\n        <div>\n            <h2>{count}</h2>\n\n            <button onClick={() => setCount(count + 1)}>\n                Increase\n            </button>\n        </div>\n    );\n}"
+      }
+    },
+    {
+      "id": 12,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What is the useState Hook?",
+      "english": "`useState` is a React Hook that allows functional components to add and manage state.\n\nIt returns an array containing:\n1. Current state value.\n2. A setter function used to update the state.\n\nSyntax: const [state, setState] = useState(initialValue);",
+      "hinglish": "`useState` ek React Hook hai jiska use Functional Component mein State create aur manage karne ke liye hota hai.\n\nYe 2 cheezein return karta hai:\n1. Current state value.\n2. State update karne wala setter function.\n\nExample:\n- count = Current value.\n- setCount = Value update karta hai.\n- 0 = Initial value.\n\nJab setCount call hota hai, React updated state ke saath re-render schedule karta hai.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import { useState } from \"react\";\n\nfunction Counter() {\n    const [count, setCount] = useState(0);\n\n    return (\n        <div>\n            <h2>{count}</h2>\n\n            <button onClick={() => setCount(prev => prev + 1)}>\n                Increase\n            </button>\n        </div>\n    );\n}"
+      }
+    },
+    {
+      "id": 13,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What is the useEffect Hook?",
+      "english": "`useEffect` is a React Hook used to synchronize a component with external systems.\n\nCommon use cases include:\n1. Fetching data from APIs.\n2. Setting up event listeners.\n3. Managing timers.\n4. Connecting to external services.\n5. Cleaning up subscriptions or listeners.\n\nSyntax:\nuseEffect(() => {\n    // Side effect logic\n    return () => {\n        // Cleanup logic\n    };\n}, [dependencies]);\n\nDependency Array:\n| Syntax | Behavior |\n|---|---|\n| No dependency array | Runs after every committed render. |\n| [] | Runs after initial mount; cleanup on unmount. |\n| [count] | Runs after initial mount and when count changes. |",
+      "hinglish": "`useEffect` ek React Hook hai jo component ko external systems ke saath synchronize karne ke liye use hota hai.\n\nIska use:\n1. API se data fetch karna.\n2. Event Listeners manage karna.\n3. Timers manage karna.\n4. External services ke saath connection manage karna.\n5. Cleanup operations perform karna.\n\nDependency Array ka meaning:\n- Dependency array nahi diya = Har committed render ke baad Effect.\n- [] = Initial mount ke baad Effect.\n- [count] = Jab count change hoga, Effect dobara run hoga.\n\nImportant: React Strict Mode mein development ke time Effect ka extra setup-cleanup cycle bhi ho sakta hai.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import { useState, useEffect } from \"react\";\n\nfunction App() {\n    const [count, setCount] = useState(0);\n\n    useEffect(() => {\n        console.log(\"Count changed:\", count);\n    }, [count]);\n\n    return (\n        <button onClick={() => setCount(count + 1)}>\n            Click {count}\n        </button>\n    );\n}"
+      }
+    },
+    {
+      "id": 14,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What is the difference between useState and useEffect?",
+      "english": "- useState is used to store and update component data.\n- useEffect is used to synchronize a component with external systems.\n\n| useState | useEffect |\n|---|---|\n| Manages component state. | Manages side-effect synchronization. |\n| Returns state and setter. | Does not return a value. |\n| State updates can trigger re-rendering. | Runs after commits according to dependencies. |\n| Used for counters, forms and toggles. | Used for API connections, subscriptions and timers. |",
+      "hinglish": "- useState: Component ke data ko store aur update karne ke liye use hota hai.\n- useEffect: Component ko external systems ke saath synchronize karne ke liye use hota hai.\n\nExample:\n- useState = Counter ki value manage karna.\n- useEffect = Count change hone par koi external action perform karna.",
+      "code": null
+    },
+    {
+      "id": 15,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What are React Hooks?",
+      "english": "Hooks are special React functions that allow functional components to use React features such as state, context, refs and effects.\n\nHooks were introduced in React 16.8.\n\nCommon Hooks:\n1. useState() - Manages state.\n2. useEffect() - Synchronizes with external systems.\n3. useRef() - Stores mutable values and references DOM elements.\n4. useContext() - Reads context values.\n5. useMemo() - Caches calculated values.\n6. useCallback() - Caches function definitions.\n7. useReducer() - Manages state using a reducer function.",
+      "hinglish": "Hooks special React functions hote hain jo Functional Components mein React features use karne ki facility dete hain.\n\nInki help se hum State, Context, Refs aur Effects manage kar sakte hain.\n\nExamples:\n- useState - State manage karna.\n- useEffect - External effects handle karna.\n- useRef - Reference store karna.\n- useContext - Context data access karna.\n- useMemo - Calculated value cache karna.\n- useCallback - Function reference cache karna.\n- useReducer - Complex state manage karna.",
+      "code": null
+    },
+    {
+      "id": 16,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What are the Rules of Hooks?",
+      "english": "React Hooks follow two main rules:\n1. Only Call Hooks at the Top Level: Do not call Hooks inside loops, conditions or nested functions.\n2. Only Call Hooks from React Functions: Call Hooks inside functional components or custom Hooks.\n\nHooks must be called in the same order during every render.",
+      "hinglish": "React Hooks ke 2 main rules hain:\n1. Top Level par Call Karo: Hooks ko loops, conditions ya nested functions ke andar call nahi karna chahiye.\n2. React Functions ke Andar Call Karo: Hooks ko Functional Components ya Custom Hooks ke andar call karna chahiye.\n\nHar render mein Hooks ka order same rehna chahiye.",
+      "code": null
+    },
+    {
+      "id": 17,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What is the useRef Hook?",
+      "english": "`useRef` is a React Hook that creates a mutable reference object whose value persists between renders without causing a re-render when changed.\n\nIt is commonly used for:\n1. Accessing DOM elements.\n2. Storing timer IDs.\n3. Keeping mutable values between renders.\n4. Managing focus.",
+      "hinglish": "`useRef` ek React Hook hai jo mutable reference create karta hai aur uski value different renders ke beech preserve rehti hai.\n\nIsko update karne se component re-render nahi hota.\n\nUses:\n- DOM elements access karna.\n- Input ko focus karna.\n- Timer IDs store karna.\n- Mutable values maintain karna.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import { useRef } from \"react\";\n\nfunction App() {\n    const inputRef = useRef(null);\n\n    function handleClick() {\n        inputRef.current.focus();\n    }\n\n    return (\n        <div>\n            <input ref={inputRef} />\n\n            <button onClick={handleClick}>\n                Focus Input\n            </button>\n        </div>\n    );\n}"
+      }
+    },
+    {
+      "id": 18,
+      "category": "State & Hooks",
+      "subcategory": null,
+      "question": "What is the useContext Hook?",
+      "english": "`useContext` is a React Hook used to access values from a React Context without passing props through every intermediate component.\n\nIt helps solve Prop Drilling.",
+      "hinglish": "`useContext` ek React Hook hai jo Context ke through shared data access karne ke liye use hota hai.\n\nIsse baar-baar Parent se Child aur beech ke components ko Props pass karne ki zaroorat kam ho jati hai.\n\nExample: Theme, authentication user aur language jaise common data ko multiple components mein access karna.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import { createContext, useContext } from \"react\";\n\nconst ThemeContext = createContext(\"light\");\n\nfunction Child() {\n    const theme = useContext(ThemeContext);\n\n    return <h2>Theme: {theme}</h2>;\n}\n\nfunction App() {\n    return (\n        <ThemeContext.Provider value=\"dark\">\n            <Child />\n        </ThemeContext.Provider>\n    );\n}"
+      }
+    },
+    {
+      "id": 19,
+      "category": "Component Lifecycle & Rendering",
+      "subcategory": null,
+      "question": "What is Component Lifecycle in React?",
+      "english": "Component Lifecycle refers to the different stages a component goes through during its existence in a React application.\n\nThe traditional lifecycle stages are:\n1. Mounting.\n2. Updating.\n3. Unmounting.\n\nFunctional components manage lifecycle-related synchronization using Hooks such as `useEffect`.",
+      "hinglish": "Component Lifecycle ka matlab hai React component apni existence ke dauran kin-kin stages se pass hota hai.\n\nIske 3 main stages hain:\n1. Mounting.\n2. Updating.\n3. Unmounting.\n\nFunctional Components mein lifecycle-related behavior manage karne ke liye useEffect jaise Hooks use hote hain.",
+      "code": null
+    },
+    {
+      "id": 20,
+      "category": "Component Lifecycle & Rendering",
+      "subcategory": null,
+      "question": "What are the three phases of Component Lifecycle?",
+      "english": "1. Mounting: When a component is created and added to the DOM.\n2. Updating: When a component re-renders because its state, props or relevant context changes.\n3. Unmounting: When a component is removed from the DOM.\n\nClass Component Lifecycle Methods:\n| Phase | Important Methods |\n|---|---|\n| Mounting | constructor(), render(), componentDidMount() |\n| Updating | render(), componentDidUpdate() |\n| Unmounting | componentWillUnmount() |",
+      "hinglish": "1. Mounting: Jab component first time create hokar DOM mein add hota hai.\n2. Updating: Jab Props ya State change hone ki wajah se component dobara render hota hai.\n3. Unmounting: Jab component DOM se remove ho jata hai.\n\nClass Components mein lifecycle methods use hote hain, jabki Functional Components mein useEffect ke setup aur cleanup ka use hota hai.",
+      "code": null
+    },
+    {
+      "id": 21,
+      "category": "Component Lifecycle & Rendering",
+      "subcategory": null,
+      "question": "What is Re-rendering in React?",
+      "english": "Re-rendering is the process in which React executes a component again to calculate its updated UI.\n\nIt can happen when:\n1. State changes.\n2. Props change.\n3. Consumed Context changes.\n4. A parent component re-renders.\n\nReact then determines which DOM updates are necessary.",
+      "hinglish": "Re-rendering ka matlab React component ko dobara execute karna hai taaki updated UI calculate ho sake.\n\nRe-rendering ke common reasons:\n1. State change hona.\n2. Props change hona.\n3. Consumed Context change hona.\n4. Parent component ka re-render hona.\n\nImportant: Re-render hone ka matlab ye nahi ki poora Real DOM dobara create ho jayega. React required DOM updates hi commit karta hai.",
+      "code": null
+    },
+    {
+      "id": 22,
+      "category": "Component Lifecycle & Rendering",
+      "subcategory": null,
+      "question": "What is the difference between Reloading and Re-rendering?",
+      "english": "Reloading: Reloading means the browser reloads the webpage or document, usually starting a new page load.\nRe-rendering: Re-rendering means React executes a component again to update the UI without necessarily reloading the entire webpage.\n\n| Reloading | Re-rendering |\n|---|---|\n| Browser page reloads. | React component renders again. |\n| Usually starts a new document load. | Does not require a full page reload. |\n| Can reset in-memory application state. | React state can be preserved. |\n| Browser handles page loading. | React manages component rendering. |",
+      "hinglish": "- Reloading: Browser poore webpage ko reload karta hai.\n- Re-rendering: React component ko dobara execute karke UI update karta hai, bina poori webpage reload kiye.\n\nMain Difference: Reloading browser-level operation hai, jabki Re-rendering React-level operation hai.",
+      "code": null
+    },
+    {
+      "id": 23,
+      "category": "Component Lifecycle & Rendering",
+      "subcategory": null,
+      "question": "What is Conditional Rendering in React?",
+      "english": "Conditional Rendering means displaying different UI elements based on a condition.\n\nIt can be achieved using:\n1. if-else statements.\n2. Ternary operator.\n3. Logical AND (&&).",
+      "hinglish": "Conditional Rendering ka matlab condition ke according different UI display karna hota hai.\n\nIske liye:\n- if-else.\n- Ternary Operator.\n- Logical AND (&&).\n\nuse kar sakte hain.\n\nExample: Agar user logged in hai toh Welcome show hoga, otherwise Login message show hoga.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function App() {\n    const isLoggedIn = true;\n\n    return (\n        <div>\n            {isLoggedIn ? (\n                <h2>Welcome User</h2>\n            ) : (\n                <h2>Please Login</h2>\n            )}\n        </div>\n    );\n}"
+      }
+    },
+    {
+      "id": 24,
+      "category": "Events & Forms",
+      "subcategory": null,
+      "question": "How does Event Handling work in React?",
+      "english": "Event Handling in React allows developers to respond to user interactions such as clicks, typing, form submissions and mouse movements.\n\nEvents are handled by passing functions to event attributes written in camelCase.",
+      "hinglish": "React mein Event Handling ka use user interactions handle karne ke liye hota hai, jaise button click, typing aur form submission.\n\nEvent handlers ko camelCase mein likhte hain aur unmein function pass karte hain.\n\nExample: onClick ke through button click handle karna.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function App() {\n    function handleClick() {\n        alert(\"Button Clicked\");\n    }\n\n    return (\n        <button onClick={handleClick}>\n            Click Me\n        </button>\n    );\n}"
+      }
+    },
+    {
+      "id": 25,
+      "category": "Events & Forms",
+      "subcategory": null,
+      "question": "What is the difference between HTML Events and React Events?",
+      "english": "| HTML Events | React Events |\n|---|---|\n| Traditionally written in lowercase. | Written in camelCase. |\n| Inline HTML can use JavaScript strings. | Event handlers receive function references. |\n| Example: onclick. | Example: onClick. |\n| Browser event APIs are used. | React provides a consistent event handling interface. |",
+      "hinglish": "- HTML mein event names traditionally lowercase hote hain, jaise onclick.\n- React mein event names camelCase mein hote hain, jaise onClick.\n- HTML inline handlers mein JavaScript string likh sakte hain.\n- React mein function reference pass karte hain.\n\nMain Difference: React event handling ka syntax different hota hai aur React consistent event interface provide karta hai.",
+      "code": {
+        "language": "jsx",
+        "snippet": "// HTML\n<button onclick=\"handleClick()\">Click</button>\n\n// React\n<button onClick={handleClick}>Click</button>"
+      }
+    },
+    {
+      "id": 26,
+      "category": "Events & Forms",
+      "subcategory": null,
+      "question": "What are Controlled and Uncontrolled Components?",
+      "english": "1. Controlled Components: In controlled components, form data is managed by React state. Input values are controlled using state and updated through event handlers.\n2. Uncontrolled Components: In uncontrolled components, form data is managed by the DOM itself. Values can be accessed using refs.",
+      "hinglish": "Controlled Component: Ismein input field ki value React State ke through control hoti hai. value aur onChange use karte hain.\n\nUncontrolled Component: Ismein input ki value DOM khud manage karta hai. Value access karne ke liye commonly useRef use karte hain.\n\nMain Difference:\n- Controlled = React State.\n- Uncontrolled = DOM manages value.",
+      "code": {
+        "language": "jsx",
+        "snippet": "// Controlled Component\nimport { useState } from \"react\";\n\nfunction App() {\n    const [name, setName] = useState(\"\");\n\n    return (\n        <input\n            value={name}\n            onChange={(e) => setName(e.target.value)}\n        />\n    );\n}\n\n// Uncontrolled Component\nimport { useRef } from \"react\";\n\nfunction App() {\n    const inputRef = useRef(null);\n\n    function handleClick() {\n        console.log(inputRef.current.value);\n    }\n\n    return (\n        <div>\n            <input ref={inputRef} />\n\n            <button onClick={handleClick}>\n                Submit\n            </button>\n        </div>\n    );\n}"
+      }
+    },
+    {
+      "id": 27,
+      "category": "Events & Forms",
+      "subcategory": null,
+      "question": "What is the difference between onChange and onClick?",
+      "english": "- onChange: Used to handle changes in input values or selections.\n- onClick: Used to handle click events on elements.\n\n| onChange | onClick |\n|---|---|\n| Handles value changes. | Handles click actions. |\n| Commonly used with inputs and select elements. | Commonly used with buttons and clickable elements. |\n| Example: Typing in an input. | Example: Clicking a button. |",
+      "hinglish": "- onChange: Input field ki value change hone par trigger hota hai.\n- onClick: Kisi element par click hone par trigger hota hai.\n\nExample:\n- Input mein typing = onChange.\n- Button click = onClick.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function App() {\n    return (\n        <div>\n            <input\n                onChange={(e) => console.log(e.target.value)}\n            />\n\n            <button onClick={() => alert(\"Clicked\")}>\n                Submit\n            </button>\n        </div>\n    );\n}"
+      }
+    },
+    {
+      "id": 28,
+      "category": "Lists, Keys & Routing",
+      "subcategory": null,
+      "question": "How do you render Lists in React?",
+      "english": "Lists in React are commonly rendered using JavaScript array methods such as map().\n\nEach rendered item should have a unique and stable key.",
+      "hinglish": "React mein Lists render karne ke liye commonly JavaScript ka map() method use hota hai.\n\nmap() array ke har element ko JSX element mein convert kar sakta hai.\n\nHar list item ko unique aur stable key deni chahiye.",
+      "code": {
+        "language": "jsx",
+        "snippet": "function App() {\n    const students = [\"Rahul\", \"Aman\", \"Rohit\"];\n\n    return (\n        <ul>\n            {students.map((student, index) => (\n                <li key={index}>\n                    {student}\n                </li>\n            ))}\n        </ul>\n    );\n}"
+      }
+    },
+    {
+      "id": 29,
+      "category": "Lists, Keys & Routing",
+      "subcategory": null,
+      "question": "Why are Keys important in React?",
+      "english": "Keys are special attributes used by React to identify elements in a list between renders.\n\nThey help React identify which items have been added, removed or reordered.\n\nImportant Points:\n1. Keys should be unique among siblings.\n2. Prefer stable IDs.\n3. Avoid array indexes as keys when list items can be reordered, inserted or deleted.\n4. Keys are not automatically passed as component props.",
+      "hinglish": "Keys React ko identify karne mein help karti hain ki list mein kaunsa item add, remove ya reorder hua hai.\n\nImportant:\n- Keys siblings ke beech unique honi chahiye.\n- Stable ID use karna better hai.\n- Dynamic lists mein index ko key banana avoid karna chahiye.\n- Key component ko normal Props ki tarah receive nahi hoti.",
+      "code": {
+        "language": "jsx",
+        "snippet": "const students = [\n    { id: 1, name: \"Rahul\" },\n    { id: 2, name: \"Aman\" }\n];\n\nfunction App() {\n    return (\n        <ul>\n            {students.map(student => (\n                <li key={student.id}>\n                    {student.name}\n                </li>\n            ))}\n        </ul>\n    );\n}"
+      }
+    },
+    {
+      "id": 30,
+      "category": "Lists, Keys & Routing",
+      "subcategory": null,
+      "question": "What is React Router?",
+      "english": "React Router is a routing library used to manage navigation between different views or pages in a React application without requiring a full page reload.\n\nIt is commonly used to build Single Page Applications.",
+      "hinglish": "React Router ek routing library hai jiska use React application mein different pages ya views ke beech navigation manage karne ke liye hota hai.\n\nIsse generally page ko completely reload kiye bina route change kar sakte hain.\n\nExample: /about URL par About component show karna.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import {\n    BrowserRouter,\n    Routes,\n    Route\n} from \"react-router-dom\";\n\nfunction App() {\n    return (\n        <BrowserRouter>\n            <Routes>\n                <Route path=\"/\" element={<Home />} />\n                <Route path=\"/about\" element={<About />} />\n            </Routes>\n        </BrowserRouter>\n    );\n}"
+      }
+    },
+    {
+      "id": 31,
+      "category": "Lists, Keys & Routing",
+      "subcategory": null,
+      "question": "What is the difference between BrowserRouter, Routes and Route?",
+      "english": "These are commonly used components from React Router.\n\n1. BrowserRouter: Provides routing context using the browser History API.\n2. Routes: Looks through its child Route elements and renders the best matching route.\n3. Route: Defines which component or element should render for a particular path.\n\n| BrowserRouter | Routes | Route |\n|---|---|---|\n| Sets up browser-based routing. | Selects matching routes. | Defines a path and its UI. |\n| Provides routing context. | Contains Route elements. | Declares URL-to-component mapping. |\n| Usually wraps the application. | Used inside the router. | Used inside Routes or supported route configuration. |",
+      "hinglish": "- BrowserRouter: Application mein browser-based routing setup karta hai.\n- Routes: Available routes mein se matching route select karta hai.\n- Route: Define karta hai ki kis URL par kaunsa component show hoga.\n\nEasy Trick:\n- BrowserRouter = Setup.\n- Routes = Select.\n- Route = Define.",
+      "code": {
+        "language": "jsx",
+        "snippet": "<BrowserRouter>\n    <Routes>\n        <Route path=\"/\" element={<Home />} />\n        <Route path=\"/about\" element={<About />} />\n        <Route path=\"/contact\" element={<Contact />} />\n    </Routes>\n</BrowserRouter>"
+      }
+    },
+    {
+      "id": 32,
+      "category": "Advanced React Concepts",
+      "subcategory": null,
+      "question": "What is Prop Drilling?",
+      "english": "Prop Drilling is a situation where data is passed from a parent component to a deeply nested child component through multiple intermediate components, even when those intermediate components do not need the data.\n\nIt can make component structure difficult to maintain.",
+      "hinglish": "Prop Drilling tab hoti hai jab parent component se kisi deeply nested child component tak data pass karne ke liye multiple intermediate components ke through Props pass karne padte hain.\n\nIsmein beech ke components ko khud data ki requirement nahi hoti, phir bhi unhe Props forward karne padte hain.",
+      "code": null
+    },
+    {
+      "id": 33,
+      "category": "Advanced React Concepts",
+      "subcategory": null,
+      "question": "What is Context API?",
+      "english": "Context API is a built-in React feature that allows components to share data without passing props manually through every level of the component tree.\n\nIt is useful for sharing:\n1. Theme.\n2. Authentication information.\n3. Language preferences.\n4. User information.",
+      "hinglish": "Context API React ka built-in feature hai jo different components ke beech data share karne ki facility deta hai bina har level par manually Props pass kiye.\n\nExamples:\n- Dark/Light Theme.\n- Login User Information.\n- Language Settings.\n- Authentication State.\n\nMain Benefit: Prop Drilling reduce hoti hai.",
+      "code": null
+    },
+    {
+      "id": 34,
+      "category": "Advanced React Concepts",
+      "subcategory": null,
+      "question": "What is React Fragment?",
+      "english": "React Fragment allows us to group multiple JSX elements without adding an extra DOM element.\n\nIt is useful when a component needs to return multiple sibling elements.",
+      "hinglish": "React Fragment ka use multiple JSX elements ko group karne ke liye hota hai bina extra DOM element add kiye.\n\nExample: Agar ek component se multiple elements return karne hain, toh Fragment use kar sakte hain.\n\nSyntax: <>...</>",
+      "code": {
+        "language": "jsx",
+        "snippet": "function App() {\n    return (\n        <>\n            <h1>Hello</h1>\n            <p>Welcome to React</p>\n        </>\n    );\n}"
+      }
+    },
+    {
+      "id": 35,
+      "category": "Advanced React Concepts",
+      "subcategory": null,
+      "question": "What is React.memo()?",
+      "english": "`React.memo()` is a higher-order component used to memoize a functional component.\n\nIt can skip re-rendering a component when its props have not changed according to a shallow comparison.\n\nHowever, changes in the component's own state or consumed context can still cause re-rendering.",
+      "hinglish": "`React.memo()` ek higher-order component hai jo Functional Component ko memoize karta hai.\n\nAgar Props change nahi hote, toh React unnecessary re-rendering skip kar sakta hai.\n\nLekin component ki khud ki State ya Context change hone par component phir bhi re-render ho sakta hai.\n\nMain Purpose: Unnecessary re-rendering reduce karna aur performance improve karna.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import React from \"react\";\n\nconst Child = React.memo(function Child({ name }) {\n    console.log(\"Child Rendered\");\n\n    return <h2>Hello {name}</h2>;\n});"
+      }
+    },
+    {
+      "id": 36,
+      "category": "Advanced React Concepts",
+      "subcategory": null,
+      "question": "What is the difference between useMemo and useCallback?",
+      "english": "Both are React Hooks used for performance optimization.\n\n1. useMemo(): Caches the result of a calculation between renders when dependencies remain unchanged.\n2. useCallback(): Caches a function definition between renders when dependencies remain unchanged.\n\n| useMemo | useCallback |\n|---|---|\n| Caches a calculated value. | Caches a function definition. |\n| Returns the memoized value. | Returns the memoized function. |\n| Used for expensive calculations. | Used to preserve function identity. |\n| Depends on dependency array. | Depends on dependency array. |",
+      "hinglish": "- useMemo: Kisi calculation ke result ko cache karta hai.\n- useCallback: Function ki definition/reference ko cache karta hai.\n\nExample:\n- useMemo = Total calculate karke result remember karna.\n- useCallback = Button click handler ka function reference remember karna.\n\nEasy Trick:\n- useMemo = Value.\n- useCallback = Function.\n\nImportant: Dono performance optimization ke liye hain. Har component mein unnecessarily use karne ki zaroorat nahi hoti.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import { useMemo, useCallback } from \"react\";\n\nfunction App({ numbers }) {\n\n    const total = useMemo(() => {\n        return numbers.reduce((sum, num) => sum + num, 0);\n    }, [numbers]);\n\n    const handleClick = useCallback(() => {\n        console.log(\"Button clicked\");\n    }, []);\n\n    return <button onClick={handleClick}>{total}</button>;\n}"
+      }
+    },
+    {
+      "id": 37,
+      "category": "Performance & Project Concepts",
+      "subcategory": null,
+      "question": "What is Lazy Loading in React?",
+      "english": "Lazy Loading is a technique in which a component or module is loaded only when it is required instead of loading everything initially.\n\nReact provides React.lazy() along with Suspense to support lazy loading of components.\n\nAdvantages:\n1. Reduces initial JavaScript loading.\n2. Improves initial loading performance.\n3. Loads components when required.",
+      "hinglish": "Lazy Loading ek technique hai jisme component ko tabhi load kiya jata hai jab uski requirement hoti hai.\n\nReact mein React.lazy() aur Suspense ka use karke components ko lazy load kar sakte hain.\n\nAdvantages:\n- Initial JavaScript bundle chhota ho sakta hai.\n- Initial loading improve hoti hai.\n- Unnecessary components initially load nahi hote.",
+      "code": {
+        "language": "jsx",
+        "snippet": "import React, { Suspense } from \"react\";\n\nconst About = React.lazy(() => import(\"./About\"));\n\nfunction App() {\n    return (\n        <Suspense fallback={<h2>Loading...</h2>}>\n            <About />\n        </Suspense>\n    );\n}"
+      }
+    },
+    {
+      "id": 38,
+      "category": "Performance & Project Concepts",
+      "subcategory": null,
+      "question": "What is Code Splitting?",
+      "english": "Code Splitting is a technique of dividing a large JavaScript application into smaller bundles or chunks that can be loaded when needed.\n\nIt helps reduce the amount of JavaScript loaded initially.\n\nCommon techniques:\n1. Dynamic import().\n2. React.lazy().\n3. Route-based code splitting.",
+      "hinglish": "Code Splitting ek technique hai jisme large JavaScript application ko small bundles ya chunks mein divide kiya jata hai.\n\nIska benefit ye hai ki initially poori application ka JavaScript load karne ki requirement kam ho sakti hai.\n\nExamples:\n- Dynamic import().\n- React.lazy().\n- Route-based code splitting.\n\nDifference from Lazy Loading: Code Splitting code ko chunks mein divide karta hai, jabki Lazy Loading required chunk ko need ke time load karta hai.",
+      "code": null
+    },
+    {
+      "id": 39,
+      "category": "Performance & Project Concepts",
+      "subcategory": null,
+      "question": "What is the difference between Vite and Create React App?",
+      "english": "Vite and Create React App (CRA) are development tools used to set up React projects.\n\n| Vite | Create React App |\n|---|---|\n| Uses a fast development server based on native ES modules. | Uses a Webpack-based setup through react-scripts. |\n| Generally provides faster startup and HMR. | Development startup can be slower in larger projects. |\n| Uses a modern build pipeline. | Uses an integrated, older build configuration. |\n| Configuration can be customized through Vite configuration. | Configuration is hidden by default unless ejected or extended through other approaches. |\n| Common choice for new lightweight React projects. | Deprecated for new React apps. |",
+      "hinglish": "Vite aur Create React App dono React projects setup karne ke tools hain.\n\nVite:\n- Fast development server provide karta hai.\n- Native ES Modules ka use karta hai.\n- Fast Hot Module Replacement (HMR) support karta hai.\n- Modern development setup hai.\n\nCreate React App:\n- Webpack aur react-scripts based setup use karta hai.\n- Pehle React projects create karne ke liye commonly use hota tha.\n- Ab officially deprecated hai.\n\nImportant Interview Point: React team ne February 14, 2025 ko Create React App ko new applications ke liye deprecate kar diya tha. Existing projects ab bhi work kar sakte hain, lekin new projects ke liye ise recommend nahi kiya jata.",
+      "code": null
+    },
+    {
+      "id": 40,
+      "category": "Performance & Project Concepts",
+      "subcategory": null,
+      "question": "What is the difference between SPA and MPA?",
+      "english": "1. SPA (Single Page Application): A web application that loads a single HTML document and updates its content dynamically without requiring a full document reload for every navigation. Examples: Gmail and many React applications.\n2. MPA (Multi Page Application): A web application in which navigation commonly requests and loads separate HTML documents for different pages. Examples: Traditional multi-page websites and many content-heavy websites.\n\n| SPA | MPA |\n|---|---|\n| Loads one main HTML document. | Uses multiple HTML documents/pages. |\n| Navigation usually updates content without full page reload. | Navigation commonly loads a new document. |\n| Often uses client-side routing. | Often uses server-side routing. |\n| Can provide app-like navigation. | Suitable for independently served pages. |\n| Initial JavaScript bundle may be larger. | Pages can load their own resources. |",
+      "hinglish": "SPA (Single Page Application): SPA mein generally ek main HTML document load hota hai aur navigation ke time content dynamically update hota hai bina poora page reload kiye. Examples: Gmail aur many React applications.\n\nMPA (Multi Page Application): MPA mein different pages ke liye generally separate HTML documents load hote hain. Examples: Traditional multi-page websites.\n\nMain Difference:\n- SPA = Single document, dynamic navigation.\n- MPA = Multiple documents, page-based navigation.",
+      "code": null
+    }
+  ],
+  "quick_revision_hooks": [
+    { "hook": "useState", "purpose": "Component state manage karna." },
+    { "hook": "useEffect", "purpose": "External systems ke saath synchronization." },
+    { "hook": "useRef", "purpose": "Mutable reference aur DOM access." },
+    { "hook": "useContext", "purpose": "Shared Context data access." },
+    { "hook": "useMemo", "purpose": "Calculated values cache karna." },
+    { "hook": "useCallback", "purpose": "Function references cache karna." },
+    { "hook": "useReducer", "purpose": "Complex state management." },
+    { "hook": "useLayoutEffect", "purpose": "Browser repaint se pehle layout-related work." },
+    { "hook": "useId", "purpose": "Accessibility-related unique IDs generate karna." },
+    { "hook": "useTransition", "purpose": "Non-urgent UI updates ko manage karna." }
+  ],
+  "most_important_topics_for_freshers": [
+    "What is React.js?",
+    "JSX and Virtual DOM",
+    "Components and their types",
+    "Functional vs Class Components",
+    "Props vs State",
+    "useState Hook",
+    "useEffect Hook",
+    "Rules of Hooks",
+    "useRef and useContext",
+    "Component Lifecycle",
+    "Reloading vs Re-rendering",
+    "Controlled vs Uncontrolled Components",
+    "Event Handling",
+    "Lists and Keys",
+    "React Router",
+    "Prop Drilling and Context API",
+    "React Fragment",
+    "React.memo()",
+    "useMemo vs useCallback",
+    "Lazy Loading and Code Splitting",
+    "Vite vs Create React App",
+    "SPA vs MPA"
+  ],
+  "practical_react_interview_questions": [
+    { "id": 1, "title": "Counter Application", "description": "Create a counter using useState with Increment, Decrement and Reset buttons." },
+    { "id": 2, "title": "Show/Hide Password", "description": "Create an input field where a button toggles password visibility." },
+    { "id": 3, "title": "Todo Application", "description": "Add, delete and mark tasks as completed using React State." },
+    { "id": 4, "title": "Fetch API Data", "description": "Use useEffect and fetch() to display users from an API." },
+    { "id": 5, "title": "Search Filter", "description": "Create a search input that filters a list of students using filter()." },
+    { "id": 6, "title": "Parent to Child Communication", "description": "Create two components and pass data from Parent to Child using Props." },
+    { "id": 7, "title": "Controlled Form", "description": "Create a form using useState and handle input changes and submission." },
+    { "id": 8, "title": "Conditional Rendering", "description": "Show Login and Logout buttons depending on the user's login state." },
+    { "id": 9, "title": "React Router", "description": "Create Home, About and Contact pages using BrowserRouter, Routes and Route." },
+    { "id": 10, "title": "Context API", "description": "Create a Dark/Light Theme application using createContext and useContext." }
+  ],
+  "interview_tip": "React ke liye sirf definitions yaad mat karna. useState, useEffect, Props, Components aur Routing ke small projects khud build karna. Interviewer code snippet dekar output ya working bhi pooch sakta hai."
+}
