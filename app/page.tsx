@@ -24,8 +24,9 @@ function parseHowSteps(how?:string):string[]{
 import { supabaseBrowser } from '@/lib/supabase';
 import { TechnicalRound, TechnicalProgressSection, TechnicalSavedSection } from '@/components/TechnicalRound';
 import type { TechView, TechOpen } from '@/components/TechnicalRound';
-import { MAX_REVISIONS, EMPTY_TECH_ROW, techKey } from '@/lib/technicalTypes';
-import type { TechProgress, TechRow, TechSubject, TechSubjectKey } from '@/lib/technicalTypes';
+import { MAX_REVISIONS, EMPTY_TECH_ROW, EMPTY_TECH_CUSTOM, mergeTechnical, techKey } from '@/lib/technicalTypes';
+import type { TechCustom, TechProgress, TechRow, TechSubject, TechSubjectKey } from '@/lib/technicalTypes';
+import type { TechManage } from '@/components/TechnicalManage';
 import type { CustomQuestion, DsaQuestion, PlacementQuestion, ProgressRow, TestCase } from '@/lib/types';
 import { addDays, addMonths, addYears, differenceInYears, format, startOfDay, subDays, subMonths } from 'date-fns';
 import {
@@ -316,7 +317,9 @@ export default function Home(){
   const [techProgress,setTechProgress]=useState<TechProgress>({});
   const techRef=useRef<TechProgress>({});
   const techChain=useRef<Record<string,Promise<void>>>({});
-  const [techData,setTechData]=useState<TechSubject[]|null>(null);
+  const [techData,setTechData]=useState<TechSubject[]|null>(null);            // built-in subjects (the JSON files), loaded on demand
+  const [techCustom,setTechCustom]=useState<TechCustom>(EMPTY_TECH_CUSTOM);     // own courses, categories and questions (Supabase)
+  const techSubjects=useMemo(()=>techData?mergeTechnical(techData,techCustom):null,[techData,techCustom]);
   const [techView,setTechView]=useState<TechView>({subject:null,category:null});
   const [techOpen,setTechOpen]=useState<TechOpen>(null);
   const [loading,setLoading]=useState(true);
@@ -350,14 +353,14 @@ export default function Home(){
     return ()=>clearTimeout(t);
   },[theme]);
   const sessionRef=useRef<any>(null); sessionRef.current=session;
-  const latestRef=useRef<any>({}); latestRef.current={progress,placementProgress,customProgress,techProgress};
+  const latestRef=useRef<any>({}); latestRef.current={progress,placementProgress,customProgress,techProgress,techCustom};
   const uidRef=useRef<string|null>(null);       // user we have already bootstrapped data for
   const hydrated=useRef(false);                 // true once state holds real (cached or fetched) data
   const pullingRef=useRef(false);
   const lastPullRef=useRef(0);
 
   function applyCache(c:any){
-    setDisplayName(c.displayName||'Student'); setProgress(c.progress||{}); setPlacementProgress(c.placementProgress||{}); setActivity(c.activity||{}); setPlacementActivity(c.placementActivity||{}); setNotes(c.notes||{}); setCustom(c.custom||[]); setCustomProgress(c.customProgress||{}); techRef.current=c.techProgress||{}; setTechProgress(c.techProgress||{});
+    setDisplayName(c.displayName||'Student'); setProgress(c.progress||{}); setPlacementProgress(c.placementProgress||{}); setActivity(c.activity||{}); setPlacementActivity(c.placementActivity||{}); setNotes(c.notes||{}); setCustom(c.custom||[]); setCustomProgress(c.customProgress||{}); techRef.current=c.techProgress||{}; setTechProgress(c.techProgress||{}); setTechCustom(c.techCustom||EMPTY_TECH_CUSTOM);
   }
 
   // Keep the local saved copy in sync with every change (including offline edits), but never before real
@@ -367,11 +370,11 @@ export default function Home(){
   useEffect(()=>{
     const uid=session?.user?.id;
     if(!uid || !hydrated.current) return;
-    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress};
+    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom};
     snapRef.current={uid,snap};
     const t=setTimeout(()=>{ if(snapRef.current){ saveCache(snapRef.current.uid,snapRef.current.snap); snapRef.current=null; } },600);
     return ()=>clearTimeout(t);
-  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress]);
+  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom]);
   useEffect(()=>{
     const flush=()=>{ const sn=snapRef.current; if(sn){ saveCache(sn.uid,sn.snap); snapRef.current=null; } };
     const onHide=()=>{ if(document.visibilityState==='hidden') flush(); };
@@ -588,9 +591,12 @@ export default function Home(){
         supa!.from('placement_notes').select('*').eq('user_id',uid),
         supa!.from('custom_questions').select('*').eq('user_id',uid).order('created_at',{ascending:false}),
         supa!.from('custom_question_progress').select('*').eq('user_id',uid),
-        supa!.from('technical_progress').select('*').eq('user_id',uid)
+        supa!.from('technical_progress').select('*').eq('user_id',uid),
+        supa!.from('technical_courses').select('*').eq('user_id',uid),
+        supa!.from('technical_categories').select('*').eq('user_id',uid),
+        supa!.from('technical_questions').select('*').eq('user_id',uid)
       ]);
-      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp,tp]=results as any[];
+      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp,tp,tcourses,tcats,tqs]=results as any[];
       if(results.some((r:any)=>r.error && isOfflineError(r.error))) throw new Error('offline');
       const nextProgress=Object.fromEntries((dprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
       const nextPlacementProgress=Object.fromEntries((pprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
@@ -604,6 +610,12 @@ export default function Home(){
       const mCustom=keepLocalLang(keepLocalCode2(nextCustomProgress,latestRef.current.customProgress||{}),latestRef.current.customProgress||{});
       const nextTech:TechProgress={};
       for(const r of (tp?.data||[])){ const n=Number(r.revision_count)||0; nextTech[techKey(r.subject,r.question_id)]={subject:r.subject,question_id:r.question_id,revision_count:n,completed:n>=MAX_REVISIONS,bookmarked:!!r.bookmarked,notes:r.notes||'',revised_at:r.revised_at,updated_at:r.updated_at}; }
+      const prevCustom:TechCustom=latestRef.current.techCustom||EMPTY_TECH_CUSTOM;
+      const nextTechCustom:TechCustom={     // (a table that is not created yet just keeps what this device already has)
+        courses:tcourses?.error?prevCustom.courses:(tcourses?.data||[]),
+        categories:tcats?.error?prevCustom.categories:(tcats?.data||[]),
+        questions:tqs?.error?prevCustom.questions:(tqs?.data||[]),
+      };
       const mTech=keepLocalTech(nextTech,latestRef.current.techProgress||{});   // (a missing table just gives no rows — local changes are kept and synced later)
       const name=profile.data?.display_name||displayName;
       if(profile.data && Object.prototype.hasOwnProperty.call(profile.data,'heatmap_start')){
@@ -612,8 +624,8 @@ export default function Home(){
       }
       hydrated.current=true;
       setDisplayName(name);
-      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom); techRef.current=mTech; setTechProgress(mTech);
-      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom,techProgress:mTech});
+      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom); techRef.current=mTech; setTechProgress(mTech); setTechCustom(nextTechCustom);
+      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom,techProgress:mTech,techCustom:nextTechCustom});
     }catch(e){
       ok=false;
       // No connection: keep what is on screen. Only when nothing is on screen yet
@@ -811,14 +823,110 @@ export default function Home(){
     onBookmark:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{bookmarked:!techRef.current[techKey(subject,id)]?.bookmarked}),
     onSaveNotes:(subject:TechSubjectKey,id:number,text:string)=>techWrite(subject,id,{notes:text}),
   };
-  // the question data (5 JSON files) is loaded the first time a page that needs it is opened
+
+  // ---- Technical Round: the student's own courses, categories and questions. Each function returns an error message, or null when it worked. ----
+  const newTechId=(prefix:string)=>prefix+'_'+Array.from(crypto.getRandomValues(new Uint8Array(8))).map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,12);
+  const manageError=(error:any):string=>{
+    const m=String(error?.message||'');
+    if(isOfflineError(error)) return 'You appear to be offline. Connect to the internet to create, edit or delete courses, categories and questions.';
+    if(/technical_(courses|categories|questions)/i.test(m)) return 'Custom courses need the new database tables — run supabase/schema.sql in Supabase first.';
+    if(error?.code==='23505') return 'That ID is already used here. Choose a different ID.';
+    return m||'Something went wrong. Please try again.';
+  };
+  const techManage:TechManage={
+    async saveCourse(v){
+      const uid=session?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+      const now=new Date().toISOString();
+      if(v.id){
+        const {error}=await supa.from('technical_courses').update({name:v.name,description:v.description,icon:v.icon,updated_at:now}).eq('user_id',uid).eq('id',v.id);
+        if(error) return manageError(error);
+        setTechCustom(c=>({...c,courses:c.courses.map(x=>x.id===v.id?{...x,name:v.name,description:v.description,icon:v.icon}:x)}));
+      } else {
+        const row={id:newTechId('c'),name:v.name,description:v.description,icon:v.icon,created_at:now};
+        const {error}=await supa.from('technical_courses').insert({user_id:uid,...row,updated_at:now});
+        if(error) return manageError(error);
+        setTechCustom(c=>({...c,courses:[...c.courses,row]}));
+      }
+      return null;
+    },
+    async deleteCourse(id){
+      const uid=session?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+      for(const table of ['technical_progress','technical_questions','technical_categories']){
+        const {error}=await supa.from(table).delete().eq('user_id',uid).eq('subject',id);
+        if(error) return manageError(error);
+      }
+      const {error}=await supa.from('technical_courses').delete().eq('user_id',uid).eq('id',id);
+      if(error) return manageError(error);
+      techRef.current=Object.fromEntries(Object.entries(techRef.current).filter(([,r])=>r.subject!==id)); setTechProgress(techRef.current);
+      setTechCustom(c=>({courses:c.courses.filter(x=>x.id!==id),categories:c.categories.filter(x=>x.subject!==id),questions:c.questions.filter(x=>x.subject!==id)}));
+      return null;
+    },
+    async saveCategory(v){
+      const uid=session?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+      const now=new Date().toISOString();
+      if(v.id){
+        const {error}=await supa.from('technical_categories').update({name:v.name,updated_at:now}).eq('user_id',uid).eq('id',v.id);
+        if(error) return manageError(error);
+        setTechCustom(c=>({...c,categories:c.categories.map(x=>x.id===v.id?{...x,name:v.name}:x)}));
+      } else {
+        const row={id:newTechId('k'),subject:v.subject,name:v.name,created_at:now};
+        const {error}=await supa.from('technical_categories').insert({user_id:uid,...row,updated_at:now});
+        if(error) return manageError(error);
+        setTechCustom(c=>({...c,categories:[...c.categories,row]}));
+      }
+      return null;
+    },
+    async deleteCategory(id){
+      const uid=session?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+      const qs=techCustom.questions.filter(q=>q.category_id===id);
+      for(const sub of Array.from(new Set(qs.map(q=>q.subject)))){
+        const ids=qs.filter(q=>q.subject===sub).map(q=>q.question_id);
+        const {error}=await supa.from('technical_progress').delete().eq('user_id',uid).eq('subject',sub).in('question_id',ids);
+        if(error) return manageError(error);
+      }
+      const {error}=await supa.from('technical_categories').delete().eq('user_id',uid).eq('id',id);   // its questions go with it (database cascade)
+      if(error) return manageError(error);
+      const gone=new Set(qs.map(q=>techKey(q.subject,q.question_id)));
+      techRef.current=Object.fromEntries(Object.entries(techRef.current).filter(([k])=>!gone.has(k))); setTechProgress(techRef.current);
+      setTechCustom(c=>({...c,categories:c.categories.filter(x=>x.id!==id),questions:c.questions.filter(x=>x.category_id!==id)}));
+      return null;
+    },
+    async saveQuestion(v){
+      const uid=session?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+      const now=new Date().toISOString();
+      const fields={subcategory:v.subcategory||null,question:v.question,english:v.english,hinglish:v.hinglish,code_language:v.code_snippet?(v.code_language||null):null,code_snippet:v.code_snippet||null};
+      if(v.isNew){
+        const row={subject:v.subject,question_id:v.question_id,category_id:v.category_id,builtin_category:v.builtin_category,...fields,created_at:now};
+        const {error}=await supa.from('technical_questions').insert({user_id:uid,...row,updated_at:now});
+        if(error) return manageError(error);
+        setTechCustom(c=>({...c,questions:[...c.questions,row]}));
+      } else {
+        const {error}=await supa.from('technical_questions').update({...fields,updated_at:now}).eq('user_id',uid).eq('subject',v.subject).eq('question_id',v.question_id);
+        if(error) return manageError(error);
+        setTechCustom(c=>({...c,questions:c.questions.map(q=>q.subject===v.subject&&q.question_id===v.question_id?{...q,...fields}:q)}));
+      }
+      return null;
+    },
+    async deleteQuestion(subject,questionId){
+      const uid=session?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+      let r=await supa.from('technical_progress').delete().eq('user_id',uid).eq('subject',subject).eq('question_id',questionId);
+      if(r.error) return manageError(r.error);
+      r=await supa.from('technical_questions').delete().eq('user_id',uid).eq('subject',subject).eq('question_id',questionId);
+      if(r.error) return manageError(r.error);
+      const k=techKey(subject,questionId);
+      techRef.current=Object.fromEntries(Object.entries(techRef.current).filter(([key])=>key!==k)); setTechProgress(techRef.current);
+      setTechCustom(c=>({...c,questions:c.questions.filter(q=>!(q.subject===subject&&q.question_id===questionId))}));
+      return null;
+    },
+  };
+  // the built-in question data (the JSON files) is loaded the first time a page that needs it is opened
   useEffect(()=>{
     if(techData) return;
     if(module==='technical'||module==='progress'||module==='notes'){ import('@/lib/technicalRound').then(m=>setTechData(m.TECH_SUBJECTS)).catch(()=>{}); }
   },[module,techData]);
   function openTechQuestion(subject:TechSubjectKey,id:number){
-    const q=techData?.find(s=>s.key===subject)?.categories.flatMap(c=>c.questions).find(x=>x.id===id);
-    setTechView({subject,category:q?q.category:null}); setTechOpen({subject,id}); setModule('technical');
+    const q=techSubjects?.find(s=>s.key===subject)?.categories.flatMap(c=>c.questions).find(x=>x.id===id);
+    setTechView({subject,category:q?q.categoryKey:null}); setTechOpen({subject,id}); setModule('technical');
   }
   async function syncActivity(type:'dsa'|'placement'|'custom',oldSolved:boolean,newSolved:boolean,oldSolvedAt:string|null){
     if(type==='custom' || oldSolved===newSolved) return;
@@ -924,9 +1032,9 @@ export default function Home(){
         {module==='placement' && <ProblemPage title="Placement Preparation" subtitle="Unthinkable Solutions LLP • Daffodil Software" badge="281 curated questions" questions={pFiltered} progress={placementProgress} filters={placementFilters} setFilters={setPlacementFilters} type="placement" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'placement',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('placement',String(id))} onEditor={(id:any)=>setEditorSel({type:'placement',id:String(id)})}/>} 
         {module==='my' && <ProblemPage title="My Questions" subtitle="Practice and track any additional questions you want to add." badge={`${myList.length} total`} questions={cFiltered} progress={customProgress} filters={filters} setFilters={setFilters} type="custom" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'custom',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('custom',String(id))} onEditor={(id:any)=>setEditorSel({type:'custom',id:String(id)})} addQuestion={()=>setAddOpen(true)}/>} 
         {module==='covered' && <ProblemPage title="Covered Questions" subtitle="Questions you have already covered — add them here, practise with the code editor and keep your solutions." eyebrow="COVERED" badge={`${coveredList.length} total`} questions={covFiltered} progress={customProgress} filters={filters} setFilters={setFilters} type="custom" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'custom',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('custom',String(id))} onEditor={(id:any)=>setEditorSel({type:'custom',id:String(id)})} addQuestion={()=>setAddCoveredOpen(true)}/>}
-        {module==='technical' && <TechnicalRound subjects={techData} progress={techProgress} view={techView} setView={setTechView} open={techOpen} setOpen={setTechOpen} handlers={techHandlers}/>}
-        {module==='notes' && <NotesPage techData={techData} techProgress={techProgress} onOpenTech={openTechQuestion} dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
-        {module==='progress' && <ProgressPage techData={techData} techProgress={techProgress} dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
+        {module==='technical' && <TechnicalRound manage={techManage} subjects={techSubjects} progress={techProgress} view={techView} setView={setTechView} open={techOpen} setOpen={setTechOpen} handlers={techHandlers}/>}
+        {module==='notes' && <NotesPage techData={techSubjects} techProgress={techProgress} onOpenTech={openTechQuestion} dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
+        {module==='progress' && <ProgressPage techData={techSubjects} techProgress={techProgress} dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
         {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
       </div>
     </main>
