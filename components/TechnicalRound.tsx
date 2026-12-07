@@ -4,9 +4,11 @@
 // Only the app's existing theme variables and classes are used, so every theme works without extra colours.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { ArrowLeft, Bookmark, BookmarkCheck, Boxes, Check, ChevronLeft, ChevronRight, Cpu, Database, Layers, ListChecks, MessagesSquare, Network, NotebookPen, RotateCcw, Save, Target, X } from 'lucide-react';
+import { ArrowLeft, Atom, Bookmark, BookmarkCheck, BookOpen, Boxes, Check, ChevronLeft, ChevronRight, Cpu, Database, FileCode, FolderPlus, Globe, Layers, ListChecks, MessagesSquare, Network, NotebookPen, Palette, Pencil, Plus, RotateCcw, Save, Server, Target, Trash2, X } from 'lucide-react';
 import { MAX_REVISIONS, EMPTY_TECH_ROW, allTechQuestions, overallStats, statsFor, subjectStats, techKey } from '../lib/technicalTypes';
-import type { TechProgress, TechQuestion, TechRow, TechSubject, TechSubjectKey } from '../lib/technicalTypes';
+import type { TechCategory, TechProgress, TechQuestion, TechRow, TechSubject, TechSubjectKey } from '../lib/technicalTypes';
+import { CategoryForm, ConfirmDialog, CourseForm, CourseIcon, QuestionForm } from './TechnicalManage';
+import type { TechManage } from './TechnicalManage';
 
 // The Markdown renderer is only downloaded when an answer is opened.
 const TechMarkdown = dynamic(() => import('./TechMarkdown'), { ssr: false, loading: () => <div className="tech-md ghost">Loading…</div> });
@@ -22,7 +24,10 @@ export type TechHandlers = {
 
 const SUBJECT_ICON: Record<string, React.ReactNode> = {
   computer_networks: <Network size={20} />, oops: <Boxes size={20} />, operating_system: <Cpu size={20} />, dbms: <Database size={20} />, hr: <MessagesSquare size={20} />,
+  javascript: <FileCode size={20} />, nodejs_express: <Server size={20} />, html: <Globe size={20} />, css: <Palette size={20} />, react: <Atom size={20} />,
 };
+// Built-in subjects have a fixed icon; courses created on the website use the icon that was picked for them.
+const subjectIcon = (s: TechSubject): React.ReactNode => (s.custom ? <CourseIcon name={s.icon} size={20} /> : SUBJECT_ICON[s.key] || <BookOpen size={20} />);
 const rowOf = (p: TechProgress, q: { subject: TechSubjectKey; id: number }): TechRow => p[techKey(q.subject, q.id)] || EMPTY_TECH_ROW(q.subject, q.id);
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
@@ -66,14 +71,16 @@ function BookmarkButton({ on, onClick, label }: { on: boolean; onClick: () => vo
 }
 
 // ---- Question card ----
-function QuestionCard({ q, row, h, onOpen }: { q: TechQuestion; row: TechRow; h: TechHandlers; onOpen: () => void }) {
+function QuestionCard({ q, row, h, onOpen, onEdit, onDelete }: { q: TechQuestion; row: TechRow; h: TechHandlers; onOpen: () => void; onEdit?: () => void; onDelete?: () => void }) {
   return (
     <article className={`panel tech-q lvl-${row.revision_count}`}>
       <button type="button" className="tech-q-main" onClick={onOpen} aria-label={`Open question ${q.id}: ${q.question}`}>
         <span className="tech-id">Q{q.id}</span>
-        <span className="tech-q-body"><strong>{q.question}</strong><span className="tech-preview">{previewOf(q)}</span></span>
+        <span className="tech-q-body"><strong>{q.question}{q.custom && <span className="badge tech-mine">My question</span>}</strong><span className="tech-preview">{previewOf(q)}</span></span>
       </button>
       <div className="tech-q-actions">
+        {q.custom && onEdit && <button type="button" className="tech-tool" title="Edit question" aria-label="Edit question" onClick={(e) => { e.stopPropagation(); onEdit(); }}><Pencil size={14} /></button>}
+        {q.custom && onDelete && <button type="button" className="tech-tool danger" title="Delete question" aria-label="Delete question" onClick={(e) => { e.stopPropagation(); onDelete(); }}><Trash2 size={14} /></button>}
         <BookmarkButton on={row.bookmarked} onClick={() => h.onBookmark(q.subject, q.id)} />
         <RevisionButton count={row.revision_count} compact onClick={() => h.onRevise(q.subject, q.id)} />
       </div>
@@ -116,7 +123,7 @@ function NotesBox({ keyId, value, onSave }: { keyId: string; value: string; onSa
 }
 
 // ---- Full question details ----
-function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther }: { subject: TechSubject; q: TechQuestion; siblings: TechQuestion[]; row: TechRow; h: TechHandlers; onClose: () => void; onOpenOther: (id: number) => void }) {
+function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther, onEdit, onDelete }: { subject: TechSubject; q: TechQuestion; siblings: TechQuestion[]; row: TechRow; h: TechHandlers; onClose: () => void; onOpenOther: (id: number) => void; onEdit?: () => void; onDelete?: () => void }) {
   const idx = siblings.findIndex((x) => x.id === q.id);
   const prev = idx > 0 ? siblings[idx - 1] : null, next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
   const [confirmReset, setConfirmReset] = useState(false);
@@ -135,7 +142,11 @@ function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther }: 
             <div className="eyebrow">{subject.name.toUpperCase()}</div>
             <div className="tech-crumbs"><span>{q.category}</span>{q.subcategory && <span className="badge">{q.subcategory}</span>}</div>
           </div>
-          <button className="close" onClick={onClose} aria-label="Close"><X size={18} /></button>
+          <div className="tech-head-actions">
+            {q.custom && onEdit && <button type="button" className="notes-btn" onClick={onEdit}><Pencil size={14} /> Edit</button>}
+            {q.custom && onDelete && <button type="button" className="notes-btn tech-danger-btn" onClick={onDelete}><Trash2 size={14} /> Delete</button>}
+            <button className="close" onClick={onClose} aria-label="Close"><X size={18} /></button>
+          </div>
         </div>
 
         <div className="tech-title"><span className="tech-id big">Q{q.id}</span><h2>{q.question}</h2></div>
@@ -178,7 +189,7 @@ function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther }: 
 // ---- Quick revision material that ships inside each JSON file (full forms / keywords, important topics, tips) ----
 function Extras({ subject }: { subject: TechSubject }) {
   const e = subject.extras;
-  if (!e.fullForms && e.lists.every((l) => l.items.length === 0) && e.notes.every((n) => !n.text)) return null;
+  if (!e.fullForms && !e.practice && e.lists.every((l) => l.items.length === 0) && e.notes.every((n) => !n.text)) return null;
   return (
     <details className="panel tech-extra">
       <summary><ListChecks size={16} /> Quick revision &amp; interview tips</summary>
@@ -189,6 +200,7 @@ function Extras({ subject }: { subject: TechSubject }) {
               <tbody>{e.fullForms.rows.map(([a, b], i) => <tr key={i}><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div></div>
         )}
         {e.lists.filter((l) => l.items.length > 0).map((l) => <div key={l.title}><h4>{l.title}</h4><ul>{l.items.map((it, i) => <li key={i}>{it}</li>)}</ul></div>)}
+        {e.practice && <div><h4>{e.practice.title}</h4><ol className="tech-practice">{e.practice.items.map((it, i) => <li key={i}><strong>{it.title}</strong>{it.description && <p>{it.description}</p>}{it.code && <pre className="tech-code"><code>{it.code}</code></pre>}</li>)}</ol></div>}
         {e.notes.filter((n) => n.text).map((n) => <div key={n.title} className="tech-tip"><strong>{n.title}</strong><p>{n.text}</p></div>)}
       </div>
     </details>
@@ -196,46 +208,93 @@ function Extras({ subject }: { subject: TechSubject }) {
 }
 
 // ================= Main page: subjects -> categories -> questions =================
-export function TechnicalRound({ subjects, progress, view, setView, open, setOpen, handlers }: { subjects: TechSubject[] | null; progress: TechProgress; view: TechView; setView: (v: TechView) => void; open: TechOpen; setOpen: (o: TechOpen) => void; handlers: TechHandlers }) {
+type FormState =
+  | { kind: 'course'; edit?: TechSubject }
+  | { kind: 'category'; subject: TechSubject; edit?: TechCategory }
+  | { kind: 'question'; subject: TechSubject; category: TechCategory; edit?: TechQuestion }
+  | { kind: 'delete'; title: string; body: React.ReactNode; confirm: string; run: () => Promise<string | null> };
+
+export function TechnicalRound({ subjects, progress, view, setView, open, setOpen, handlers, manage }: { subjects: TechSubject[] | null; progress: TechProgress; view: TechView; setView: (v: TechView) => void; open: TechOpen; setOpen: (o: TechOpen) => void; handlers: TechHandlers; manage: TechManage }) {
+  const [form, setForm] = useState<FormState | null>(null);
   const subject = subjects?.find((s) => s.key === view.subject) || null;
-  const category = subject?.categories.find((c) => c.name === view.category) || null;
+  const category = subject?.categories.find((c) => c.key === view.category) || null;
   const total = useMemo(() => (subjects ? overallStats(subjects, progress) : null), [subjects, progress]);
   const openSubject = open && subjects ? subjects.find((s) => s.key === open.subject) || null : null;
   const openQuestion = open && openSubject ? allTechQuestions(openSubject).find((q) => q.id === open.id) || null : null;
-  const openSiblings = openSubject && openQuestion ? openSubject.categories.find((c) => c.name === openQuestion.category)?.questions || [] : [];
+  const openSiblings = openSubject && openQuestion ? openSubject.categories.find((c) => c.key === openQuestion.categoryKey)?.questions || [] : [];
 
   if (!subjects) return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">INTERVIEW PREPARATION</div><h1>Technical Round</h1><p>Loading questions…</p></div></div></div>;
 
+  // ---- own content: forms and delete confirmations ----
+  const askDelete = (title: string, body: React.ReactNode, confirm: string, run: () => Promise<string | null>, after: () => void) =>
+    setForm({ kind: 'delete', title, body, confirm, run: async () => { const err = await run(); if (!err) after(); return err; } });
+  const deleteCourse = (s: TechSubject) => askDelete(`Delete course "${s.name}"?`,
+    <p>This permanently deletes the course with its {s.categories.length} {s.categories.length === 1 ? 'category' : 'categories'}, {plural(s.total, 'question')} and all your revisions, bookmarks and notes for them. This cannot be undone.</p>,
+    'Delete course', () => manage.deleteCourse(s.key), () => { if (view.subject === s.key) setView({ subject: null, category: null }); if (open && open.subject === s.key) setOpen(null); });
+  const deleteCategory = (sub: TechSubject, c: TechCategory) => askDelete(`Delete category "${c.name}"?`,
+    <p>This permanently deletes the category with its {plural(c.questions.length, 'question')} and all your revisions, bookmarks and notes for them. This cannot be undone.</p>,
+    'Delete category', () => manage.deleteCategory(c.id!), () => { if (view.subject === sub.key && view.category === c.key) setView({ subject: sub.key, category: null }); if (open && open.subject === sub.key && openQuestion?.categoryKey === c.key) setOpen(null); });
+  const deleteQuestion = (q: TechQuestion) => askDelete(`Delete question Q${q.id}?`,
+    <p><strong>{q.question}</strong><br />Your revisions, bookmark and notes for this question are deleted too. This cannot be undone.</p>,
+    'Delete question', () => manage.deleteQuestion(q.subject, q.id), () => { if (open && open.subject === q.subject && open.id === q.id) setOpen(null); });
+  const editQuestion = (sub: TechSubject, q: TechQuestion) => { const cat = sub.categories.find((c) => c.key === q.categoryKey); if (cat) setForm({ kind: 'question', subject: sub, category: cat, edit: q }); };
+
   const detail = openSubject && openQuestion && (
     <QuestionDetail subject={openSubject} q={openQuestion} siblings={openSiblings} row={rowOf(progress, openQuestion)} h={handlers}
-      onClose={() => setOpen(null)} onOpenOther={(id) => { setOpen({ subject: openSubject.key, id }); const q = openSiblings.find((x) => x.id === id); if (q) setView({ subject: openSubject.key, category: q.category }); }} />
+      onEdit={() => editQuestion(openSubject, openQuestion)} onDelete={() => deleteQuestion(openQuestion)}
+      onClose={() => setOpen(null)} onOpenOther={(id) => { setOpen({ subject: openSubject.key, id }); const q = openSiblings.find((x) => x.id === id); if (q) setView({ subject: openSubject.key, category: q.categoryKey }); }} />
   );
+  let formUi: React.ReactNode = null;
+  if (form?.kind === 'course') {
+    const e = form.edit;
+    formUi = <CourseForm initial={e ? { id: e.key, name: e.name, description: e.description || '', icon: e.icon || 'book' } : undefined} onSubmit={manage.saveCourse} onClose={() => setForm(null)} />;
+  } else if (form?.kind === 'category') {
+    const { subject: sub, edit } = form;
+    formUi = <CategoryForm initial={edit ? { id: edit.id!, name: edit.name } : undefined} subjectName={sub.name} takenNames={sub.categories.filter((c) => c.key !== edit?.key).map((c) => c.name)}
+      onSubmit={(name) => manage.saveCategory({ id: edit?.id, subject: sub.key, name })} onClose={() => setForm(null)} />;
+  } else if (form?.kind === 'question') {
+    const { subject: sub, category: cat, edit } = form;
+    const taken = new Set(allTechQuestions(sub).map((q) => q.id));
+    formUi = <QuestionForm subjectName={sub.name} categoryName={cat.name} takenIds={taken} suggestedId={Math.max(0, ...taken) + 1}
+      initial={edit ? { question_id: edit.id, question: edit.question, english: edit.english, hinglish: edit.hinglish, code_language: edit.code?.language || '', code_snippet: edit.code?.snippet || '', subcategory: edit.subcategory || '' } : undefined}
+      onSubmit={(v) => manage.saveQuestion({ ...v, isNew: !edit, subject: sub.key, category_id: cat.custom ? cat.id! : null, builtin_category: cat.custom ? null : cat.name })} onClose={() => setForm(null)} />;
+  } else if (form?.kind === 'delete') {
+    formUi = <ConfirmDialog title={form.title} body={form.body} confirmText={form.confirm} onConfirm={form.run} onClose={() => setForm(null)} />;
+  }
 
   // 1) Subject cards
   if (!subject) {
     return (
       <div className="page-stack">
         <div className="page-title-row"><div><div className="eyebrow">INTERVIEW PREPARATION</div><h1>Technical Round</h1><p>Pick a subject. Revise every question three times to complete it.</p></div>
-          {total && <div className="title-actions"><span className="badge">{total.completed} / {total.total} completed</span></div>}</div>
+          <div className="title-actions">{total && <span className="badge">{total.completed} / {total.total} completed</span>}<button type="button" className="primary" onClick={() => setForm({ kind: 'course' })}><Plus size={16} /> Add course</button></div></div>
         {total && <section className="panel tech-overall"><div className="tech-overall-top"><strong>Overall progress</strong><span>{total.completed} of {total.total} questions completed · {total.pct}%</span></div><Bar pct={total.pct} label="Overall Technical Round progress" /></section>}
         <div className="tech-grid">
           {subjects.map((s) => {
             const st = subjectStats(s, progress);
             return (
-              <button type="button" key={s.key} className="panel tech-card" onClick={() => setView({ subject: s.key, category: null })}>
-                <span className="stat-icon tech-card-icon">{SUBJECT_ICON[s.key]}</span>
-                <span className="tech-card-body">
-                  <strong>{s.name}</strong>
-                  <span className="tech-card-meta">{plural(st.total, 'question')} · {s.categories.length} {s.categories.length === 1 ? 'category' : 'categories'}</span>
-                  <Bar pct={st.pct} label={`${s.name} progress`} />
-                  <span className="tech-card-prog"><b>{st.completed}/{st.total}</b> completed <em>{st.pct}%</em></span>
-                </span>
-                <ChevronRight size={18} className="tech-card-arrow" />
-              </button>
+              <div className="tech-card-shell" key={s.key}>
+                <button type="button" className="panel tech-card" onClick={() => setView({ subject: s.key, category: null })}>
+                  <span className="stat-icon tech-card-icon">{subjectIcon(s)}</span>
+                  <span className="tech-card-body">
+                    <strong>{s.name}{s.custom && <span className="badge tech-mine">My course</span>}</strong>
+                    {s.custom && s.description && <span className="tech-card-desc">{s.description}</span>}
+                    <span className="tech-card-meta">{plural(st.total, 'question')} · {s.categories.length} {s.categories.length === 1 ? 'category' : 'categories'}</span>
+                    <Bar pct={st.pct} label={`${s.name} progress`} />
+                    <span className="tech-card-prog"><b>{st.completed}/{st.total}</b> completed <em>{st.pct}%</em></span>
+                  </span>
+                  <ChevronRight size={18} className="tech-card-arrow" />
+                </button>
+                {s.custom && <div className="tech-card-tools">
+                  <button type="button" className="tech-tool" title="Edit course" aria-label={`Edit course ${s.name}`} onClick={() => setForm({ kind: 'course', edit: s })}><Pencil size={14} /></button>
+                  <button type="button" className="tech-tool danger" title="Delete course" aria-label={`Delete course ${s.name}`} onClick={() => deleteCourse(s)}><Trash2 size={14} /></button>
+                </div>}
+              </div>
             );
           })}
         </div>
         {detail}
+        {formUi}
       </div>
     );
   }
@@ -253,26 +312,35 @@ export function TechnicalRound({ subjects, progress, view, setView, open, setOpe
     return (
       <div className="page-stack">
         {crumbs}
-        <div className="page-title-row"><div><div className="eyebrow">TECHNICAL ROUND</div><h1>{subject.name}</h1><p>{plural(st.total, 'question')} in {st.categories.length} categories · {st.completed} completed ({st.pct}%)</p></div>
-          <div className="title-actions"><button type="button" className="notes-btn" onClick={() => setView({ subject: null, category: null })}><ArrowLeft size={14} /> All subjects</button></div></div>
+        <div className="page-title-row"><div><div className="eyebrow">TECHNICAL ROUND</div><h1>{subject.name}</h1><p>{subject.custom && subject.description ? `${subject.description} · ` : ''}{plural(st.total, 'question')} in {st.categories.length} {st.categories.length === 1 ? 'category' : 'categories'} · {st.completed} completed ({st.pct}%)</p></div>
+          <div className="title-actions"><button type="button" className="notes-btn" onClick={() => setView({ subject: null, category: null })}><ArrowLeft size={14} /> All subjects</button>
+            <button type="button" className="primary" onClick={() => setForm({ kind: 'category', subject })}><FolderPlus size={16} /> Create category</button></div></div>
+        {subject.categories.length === 0 && <section className="panel tech-empty"><strong>No categories yet</strong><p>Create your first category, then add your questions inside it.</p><button type="button" className="primary" onClick={() => setForm({ kind: 'category', subject })}><FolderPlus size={16} /> Create category</button></section>}
         <div className="tech-grid">
           {subject.categories.map((c, i) => {
             const cs = st.categories[i];
             return (
-              <button type="button" key={c.name} className="panel tech-card" onClick={() => setView({ subject: subject.key, category: c.name })}>
-                <span className="tech-card-body">
-                  <strong>{c.name}</strong>
-                  <span className="tech-card-meta">{plural(cs.total, 'question')} · {cs.completed} completed</span>
-                  <Bar pct={cs.pct} label={`${c.name} progress`} />
-                  <span className="tech-card-prog"><b>{cs.completed}/{cs.total}</b> completed <em>{cs.pct}%</em></span>
-                </span>
-                <ChevronRight size={18} className="tech-card-arrow" />
-              </button>
+              <div className="tech-card-shell" key={c.key}>
+                <button type="button" className="panel tech-card" onClick={() => setView({ subject: subject.key, category: c.key })}>
+                  <span className="tech-card-body">
+                    <strong>{c.name}{c.custom && <span className="badge tech-mine">Mine</span>}</strong>
+                    <span className="tech-card-meta">{plural(cs.total, 'question')} · {cs.completed} completed</span>
+                    <Bar pct={cs.pct} label={`${c.name} progress`} />
+                    <span className="tech-card-prog"><b>{cs.completed}/{cs.total}</b> completed <em>{cs.pct}%</em></span>
+                  </span>
+                  <ChevronRight size={18} className="tech-card-arrow" />
+                </button>
+                {c.custom && <div className="tech-card-tools">
+                  <button type="button" className="tech-tool" title="Edit category" aria-label={`Edit category ${c.name}`} onClick={() => setForm({ kind: 'category', subject, edit: c })}><Pencil size={14} /></button>
+                  <button type="button" className="tech-tool danger" title="Delete category" aria-label={`Delete category ${c.name}`} onClick={() => deleteCategory(subject, c)}><Trash2 size={14} /></button>
+                </div>}
+              </div>
             );
           })}
         </div>
         <Extras subject={subject} />
         {detail}
+        {formUi}
       </div>
     );
   }
@@ -289,15 +357,18 @@ export function TechnicalRound({ subjects, progress, view, setView, open, setOpe
     <div className="page-stack">
       {crumbs}
       <div className="page-title-row"><div><div className="eyebrow">{subject.name.toUpperCase()}</div><h1>{category.name}</h1><p>{plural(cs.total, 'question')} · {cs.completed} completed ({cs.pct}%) · {cs.bookmarked} bookmarked</p></div>
-        <div className="title-actions"><button type="button" className="notes-btn" onClick={() => setView({ subject: subject.key, category: null })}><ArrowLeft size={14} /> All categories</button></div></div>
+        <div className="title-actions"><button type="button" className="notes-btn" onClick={() => setView({ subject: subject.key, category: null })}><ArrowLeft size={14} /> All categories</button>
+          <button type="button" className="primary" onClick={() => setForm({ kind: 'question', subject, category })}><Plus size={16} /> Add question</button></div></div>
+      {category.questions.length === 0 && <section className="panel tech-empty"><strong>No questions in this category yet</strong><p>Add your first question with its English and Hinglish answer.</p><button type="button" className="primary" onClick={() => setForm({ kind: 'question', subject, category })}><Plus size={16} /> Add question</button></section>}
       <section className="panel tech-overall"><div className="tech-overall-top"><strong>Category progress</strong><span>{cs.completed} of {cs.total} completed · {cs.pct}%</span></div><Bar pct={cs.pct} label="Category progress" /></section>
       {groups.map((g) => (
         <div key={g.title || 'main'} className="tech-group">
           {g.title && <h3 className="tech-sub-title">{g.title} <span className="badge">{g.qs.length}</span></h3>}
-          <div className="tech-list">{g.qs.map((q) => <QuestionCard key={q.id} q={q} row={rowOf(progress, q)} h={handlers} onOpen={() => setOpen({ subject: q.subject, id: q.id })} />)}</div>
+          <div className="tech-list">{g.qs.map((q) => <QuestionCard key={q.id} q={q} row={rowOf(progress, q)} h={handlers} onOpen={() => setOpen({ subject: q.subject, id: q.id })} onEdit={() => editQuestion(subject, q)} onDelete={() => deleteQuestion(q)} />)}</div>
         </div>
       ))}
       {detail}
+      {formUi}
     </div>
   );
 }
@@ -328,7 +399,7 @@ export function TechnicalProgressSection({ subjects, progress }: { subjects: Tec
             const st = per[i];
             return (
               <section className="panel tech-subject-panel" key={s.key}>
-                <div className="panel-head"><div className="tech-subject-head"><span className="stat-icon">{SUBJECT_ICON[s.key]}</span><div><h2>{s.name}</h2><p>{st.completed} of {st.total} completed · {st.remaining} remaining</p></div></div><span className="badge">{st.pct}%</span></div>
+                <div className="panel-head"><div className="tech-subject-head"><span className="stat-icon">{subjectIcon(s)}</span><div><h2>{s.name}</h2><p>{st.completed} of {st.total} completed · {st.remaining} remaining</p></div></div><span className="badge">{st.pct}%</span></div>
                 <Bar pct={st.pct} label={`${s.name} completion`} />
                 <div className="chips tech-mini"><span className="badge">1st revision: {st.once}</span><span className="badge">2nd revision: {st.twice}</span><span className="badge">Completed: {st.completed}</span><span className="badge">Bookmarked: {st.bookmarked}</span></div>
                 <div className="progress-bars tech-cat-bars">
