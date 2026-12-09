@@ -1110,3 +1110,30 @@ html[data-theme=brutalism] .ebq-ex{border:2px solid #000;border-radius:10px}
 .in-editor-bottom .rev-list{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px}
 .in-editor-bottom .rev-item{padding:7px 9px;gap:8px}
 @media (max-width:760px){.in-editor-bottom .rev-list{grid-template-columns:1fr}}
+
+/* How each revision went: solved on my own = blue (--info) · used a hint = yellow (--hint) · saw the solution = red (--danger) */
+.rev-tick.rev-done.m-solved{--rt:var(--info);border-color:var(--info);background:color-mix(in srgb,var(--info) 24%,transparent)}
+.rev-tick.rev-done.m-hint{--rt:var(--hint);border-color:var(--hint);background:color-mix(in srgb,var(--hint) 24%,transparent)}
+.rev-tick.rev-done.m-seen{--rt:var(--danger);border-color:var(--danger);background:color-mix(in srgb,var(--danger) 22%,transparent)}
+.rev-tick.locked{opacity:.45;cursor:not-allowed}
+.rev-tick.locked:hover{background:transparent;transform:none}
+.rev-mode{--rm:var(--muted);text-decoration:none;display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font:800 9.5px Inter,sans-serif;vertical-align:middle;color:var(--rm);border:1px solid color-mix(in srgb,var(--rm) 42%,transparent);background:color-mix(in srgb,var(--rm) 14%,transparent)}
+.rev-mode.m-solved{--rm:var(--info)}.rev-mode.m-hint{--rm:var(--hint)}.rev-mode.m-seen{--rm:var(--danger)}
+.rev-menu-backdrop{position:fixed;inset:0;z-index:300}
+.rev-menu{position:fixed;z-index:301;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:10px;display:grid;gap:6px;font-family:Inter,sans-serif}
+.rev-menu-title{font-size:12px;font-weight:800;padding:2px 4px 4px}
+.rev-menu-opt{--om:var(--muted);display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--border);background:var(--soft);cursor:pointer}
+.rev-menu-opt i{width:12px;height:12px;border-radius:50%;background:var(--om);flex:none}
+.rev-menu-opt span{flex:1;min-width:0}
+.rev-menu-opt b{display:block;font-size:12px}
+.rev-menu-opt small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.rev-menu-opt.m-solved{--om:var(--info)}.rev-menu-opt.m-hint{--om:var(--hint)}.rev-menu-opt.m-seen{--om:var(--danger)}
+.rev-menu-opt:hover,.rev-menu-opt.on{border-color:var(--om);background:color-mix(in srgb,var(--om) 14%,transparent)}
+.rev-menu-undo{padding:7px 10px;border-radius:10px;border:1px dashed var(--border);color:var(--muted);font-size:11px;font-weight:700;background:transparent;cursor:pointer}
+.rev-menu-undo:disabled{opacity:.45;cursor:not-allowed}
+html[data-theme=brutalism] .rev-menu{border:3px solid #000;border-radius:12px}
+html[data-theme=brutalism] .rev-menu-opt{border:2px solid #000;border-radius:8px}
+
+/* Revision page */
+.rev-page{display:grid;gap:16px}
+.rev-summary{display:flex;gap:8px;flex-wrap:wrap}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { RevisionProvider, RevisionMini, RevisionPanel, UpcomingRevisions, StatusPill, type RevisionCtx } from '@/components/RevisionTracker';
+import { RevisionProvider, RevisionMini, RevisionPanel, RevisionPage, StatusPill, type RevisionCtx } from '@/components/RevisionTracker';
 import * as REV from '@/lib/revision';
 import { QuestionFields, CustomProblemView, EMPTY_QFORM, qFormFrom, qFormPayload, type QForm } from '@/components/QuestionForm';
 import { toTrackerRow, mergeTracker } from '@/lib/revision';
@@ -36,7 +36,7 @@ import type { TechManage } from '@/components/TechnicalManage';
 import type { CustomQuestion, DsaQuestion, PlacementQuestion, ProgressRow, TestCase } from '@/lib/types';
 import { addDays, addMonths, addYears, differenceInYears, format, startOfDay, subDays, subMonths } from 'date-fns';
 import {
-  Archive, ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList,
+  Archive, ArrowLeft, CalendarClock, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList,
   Code2, Copy, Download, Eye, Filter, Flame, Grid2X2, Lightbulb, ListFilter, LogOut, Menu, Palette,
   BookCheck, GraduationCap, NotebookPen, Pencil, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
 } from 'lucide-react';
@@ -135,7 +135,7 @@ async function editorFilesCached():Promise<boolean>{
 }
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered'|'technical';
+type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered'|'technical'|'revision';
 // ---------- Offline-first: local cache + write outbox ----------
 type OutboxItem = { key:string; table:string; row:any; ts:number };
 function cacheKey(uid:string){ return `dph_cache_${uid}`; }
@@ -847,7 +847,7 @@ export default function Home(){
   const techHandlers={
     // the Technical Round revision button and the new 3-tick tracker are ONE record: technical_progress.revision_count always equals the number of ticks done
     onRevise:(subject:TechSubjectKey,id:number)=>{ const qk=REV.techQKey(subject,id); const row=trackerRef.current[qk]||touchQuestion(qk); if(!row) return; const n=REV.REV_NUMBERS.find(x=>!REV.doneAtOf(row,x)); if(n) setTick(qk,n,true); },
-    onResetRevisions:(subject:TechSubjectKey,id:number)=>{ const qk=REV.techQKey(subject,id); const row=trackerRef.current[qk]; if(row){ let r=row; const now=new Date(); for(const n of REV.REV_NUMBERS) r=REV.withTick(r,n,false,now); commitTracker(r,false); } techWrite(subject,id,{revision_count:0}); },
+    onResetRevisions:(subject:TechSubjectKey,id:number)=>{ const qk=REV.techQKey(subject,id); const row=trackerRef.current[qk]; if(row){ let r=row; const now=new Date(); for(const n of [3,2,1] as RevNo[]) r=REV.withTick(r,n,false,now); commitTracker(r,false); } techWrite(subject,id,{revision_count:0}); },
     onBookmark:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{bookmarked:!techRef.current[techKey(subject,id)]?.bookmarked}),
     onSaveNotes:(subject:TechSubjectKey,id:number,text:string)=>techWrite(subject,id,{notes:text}),
   };
@@ -885,10 +885,14 @@ export default function Home(){
   function commitTracker(row:TrackerRow,isNew:boolean){
     const uid=sessionRef.current?.user?.id; if(!uid||!supa) return;
     trackerRef.current={...trackerRef.current,[row.qkey]:row}; setTracker(trackerRef.current);
-    const dbRow:any={user_id:uid,qkey:row.qkey,module:row.module,title:row.title,category:row.category,first_seen_at:row.first_seen_at,rev1_due:row.rev1_due,rev2_due:row.rev2_due,rev3_due:row.rev3_due,rev1_done_at:row.rev1_done_at,rev2_done_at:row.rev2_done_at,rev3_done_at:row.rev3_done_at,updated_at:row.updated_at};
+    const dbRow:any={user_id:uid,qkey:row.qkey,module:row.module,title:row.title,category:row.category,first_seen_at:row.first_seen_at,rev1_due:row.rev1_due,rev2_due:row.rev2_due,rev3_due:row.rev3_due,rev1_done_at:row.rev1_done_at,rev2_done_at:row.rev2_done_at,rev3_done_at:row.rev3_done_at,rev1_mode:row.rev1_mode,rev2_mode:row.rev2_mode,rev3_mode:row.rev3_mode,attempted_at:row.attempted_at,updated_at:row.updated_at};
     const send=async()=>{
       // a brand-new row never overwrites one that already exists (another device); the database also refuses to move an existing schedule
-      const {error}=await supa!.from('question_tracker').upsert(dbRow,{onConflict:'user_id,qkey',ignoreDuplicates:isNew});
+      let {error}=await supa!.from('question_tracker').upsert(dbRow,{onConflict:'user_id,qkey',ignoreDuplicates:isNew});
+      if(error && /rev\d_mode|attempted_at/i.test(error.message||'')){   // the v32 / v33 columns are not created yet: still save the ticks themselves
+        const {rev1_mode:_a,rev2_mode:_b,rev3_mode:_c,attempted_at:_d,...rest}=dbRow; ({error}=await supa!.from('question_tracker').upsert(rest,{onConflict:'user_id,qkey',ignoreDuplicates:isNew}));
+        if(!error){ setNotice('Revisions saved — run the new SQL (supabase/schema.sql) to also keep how each revision went'); setTimeout(()=>setNotice(''),3200); }
+      }
       if(error){
         queueWrite(uid,'question_tracker',dbRow);
         if(!isOfflineError(error)){ setNotice(/question_tracker/i.test(error.message)?'Revision tracking is saved on this device — run the new SQL (supabase/schema.sql) to sync it':error.message); setTimeout(()=>setNotice(''),3200); }
@@ -905,10 +909,19 @@ export default function Home(){
     commitTracker(row,true);
     return row;
   }
-  function setTick(qkey:string,n:RevNo,done:boolean){
+  // "Seen" (red) is shown only after a real attempt: Run code or Submit. Just opening a question does not count.
+  function markAttempted(qkey:string){
+    const row=trackerRef.current[qkey]||touchQuestion(qkey); if(!row||row.attempted_at) return;
+    commitTracker({...row,attempted_at:new Date().toISOString(),updated_at:new Date().toISOString()},false);
+  }
+  function setTick(qkey:string,n:RevNo,done:boolean,mode?:REV.RevMode|null){
     if(!sessionRef.current?.user?.id){ setNotice('Login to save revisions'); setTimeout(()=>setNotice(''),1800); return; }
     const row=trackerRef.current[qkey]||touchQuestion(qkey); if(!row) return;
-    const next=REV.withTick(row,n,done,new Date());
+    const next=REV.withTick(row,n,done,new Date(),mode);
+    if(next===row){   // the order rule: 1st → 2nd → 3rd
+      if(done!==!!REV.doneAtOf(row,n)){ setNotice(done?`Complete the ${n===2?'1st':'2nd'} revision first`:`Take back the ${n===1?'2nd':'3rd'} revision first`); setTimeout(()=>setNotice(''),1800); }
+      return;
+    }
     commitTracker(next,false);
     const k=REV.parseQKey(qkey);
     if(k&&k.kind==='tech') techWrite(k.subject,k.id,{revision_count:REV.doneCount(next)});
@@ -922,7 +935,7 @@ export default function Home(){
   function openQKey(qkey:string){
     const k=REV.parseQKey(qkey); if(!k) return;
     if(k.kind==='tech'){ openTechQuestion(k.subject,k.id); return; }
-    setNotesOpen(false); setSelected({type:k.kind,id:k.id});
+    setNotesOpen(false); setSelected(null); setEditorSel({type:k.kind,id:k.id});   // opens the question straight in the Code Editor
   }
   // opening a question anywhere (detail drawer, code editor, Technical Round page) is the first activity
   useEffect(()=>{ if(selected&&session) touchQuestion(REV.qkeyFor(selected.type,selected.id)); },[selected?.type,selected?.id,session?.user?.id,custom.length]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -943,7 +956,7 @@ export default function Home(){
       const k=REV.parseQKey(qkey);
       if(k&&k.kind==='tech'){   // revisions made in the Technical Round before the tracker existed: shown as done, scheduled from the next open
         const n=techProgress[techKey(k.subject,k.id)]?.revision_count||0;
-        if(n>0) return {qkey,module:'Technical Round',title:'',category:'',first_seen_at:'',rev1_due:'',rev2_due:'',rev3_due:'',rev1_done_at:n>=1?'legacy':null,rev2_done_at:n>=2?'legacy':null,rev3_done_at:n>=3?'legacy':null,updated_at:''};
+        if(n>0) return {qkey,module:'Technical Round',title:'',category:'',first_seen_at:'',rev1_due:'',rev2_due:'',rev3_due:'',rev1_done_at:n>=1?'legacy':null,rev2_done_at:n>=2?'legacy':null,rev3_done_at:n>=3?'legacy':null,rev1_mode:null,rev2_mode:null,rev3_mode:null,attempted_at:null,updated_at:''};
       }
       return undefined;
     },
@@ -1159,12 +1172,13 @@ export default function Home(){
         <NavButton active={module==='progress'} icon={<Archive size={18}/>} text="Progress" onClick={()=>{setModule('progress');setMobileOpen(false)}}/>
         <NavButton active={module==='my'} icon={<ClipboardList size={18}/>} text="My Questions" onClick={()=>{setModule('my');setMobileOpen(false)}}/>
         <NavButton active={module==='covered'} icon={<BookCheck size={18}/>} text="Covered Questions" onClick={()=>{setModule('covered');setMobileOpen(false)}}/>
+        <NavButton active={module==='revision'} icon={<CalendarClock size={18}/>} text="Revision" onClick={()=>{setModule('revision');setMobileOpen(false)}}/>
         <NavButton active={module==='settings'} icon={<Settings size={18}/>} text="Settings" onClick={()=>{setModule('settings');setMobileOpen(false)}}/>
       </nav>
       <div className="sidebar-bottom"><button className="nav-button logout" onClick={logout}><LogOut size={18}/><span>Logout</span></button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':module==='revision'?'Revision':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
       <div className="content">
         {module==='dashboard' && <Dashboard heatStart={heatStart} displayName={displayName} dsaSolved={dsaSolved} placementSolved={placementSolved} dsaStreak={dsaStreak} placementStreak={pStreak} lastDsa={lastDsa} lastPlacement={lastPlacement} dsaChart={dsaChart} pChart={pChart} combinedActivity={combinedActivity} setModule={setModule} theme={theme} animations={animations} thought={thoughtIdx>=0?THOUGHTS[thoughtIdx]:null} onNextThought={nextThought} onCopyThought={copyThought} thoughtCopied={thoughtCopied}/>}        
         {module==='dsa' && <ProblemPage title="DSA Problems" subtitle="355 curated" questions={dsaFiltered} progress={progress} filters={filters} setFilters={setFilters} type="dsa" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'dsa',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('dsa',String(id))} onEditor={(id:any)=>setEditorSel({type:'dsa',id:String(id)})}/>} 
@@ -1174,6 +1188,7 @@ export default function Home(){
         {module==='technical' && <TechnicalRound manage={techManage} subjects={techSubjects} progress={techProgress} view={techView} setView={setTechView} open={techOpen} setOpen={setTechOpen} handlers={techHandlers}/>}
         {module==='notes' && <NotesPage techData={techSubjects} techProgress={techProgress} onOpenTech={openTechQuestion} dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
         {module==='progress' && <ProgressPage techData={techSubjects} techProgress={techProgress} dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
+        {module==='revision' && <RevisionPage/>}
         {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
       </div>
     </main>
@@ -1183,7 +1198,7 @@ export default function Home(){
     {editOpen && selected?.type==='custom' && selectedQuestion && <EditQuestion q={selectedQuestion as CustomQuestion} onClose={()=>setEditOpen(false)} onSave={async(values:any)=>{const {data,error}=await supa!.from('custom_questions').update(values).eq('id',selected.id).eq('user_id',session.user.id).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>v.map(x=>x.id===selected.id?data:x));setEditOpen(false);setNotice('Question updated');setTimeout(()=>setNotice(''),1400)}} onDelete={async()=>{const {error}=await supa!.from('custom_questions').delete().eq('id',selected.id).eq('user_id',session.user.id);if(error){setNotice(error.message);return;}setCustom(v=>v.filter(x=>x.id!==selected.id));dropTracker([REV.qkeyFor('custom',selected.id)]);setEditOpen(false);setSelected(null);setNotice('Question deleted');setTimeout(()=>setNotice(''),1400)}}/>}
     {addCoveredOpen && <AddCoveredQuestion onClose={()=>setAddCoveredOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,kind:'covered',user_id:session.user.id}).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddCoveredOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
     {addOpen && <AddQuestion onClose={()=>setAddOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,user_id:session.user.id}).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
-    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} onToggleStatus={(k:any)=>toggleStatus(editorSel.type,editorSel.id,k)} ov={overrides[REV.qkeyFor(editorSel.type,editorSel.id)]} onEditBuiltin={editorSel.type!=='custom'?()=>setEditBuiltin({type:editorSel.type as 'dsa'|'placement',id:editorSel.id}):undefined} animations={animations}/>}
+    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} onToggleStatus={(k:any)=>toggleStatus(editorSel.type,editorSel.id,k)} onAttempt={()=>markAttempted(REV.qkeyFor(editorSel.type,editorSel.id))} ov={overrides[REV.qkeyFor(editorSel.type,editorSel.id)]} onEditBuiltin={editorSel.type!=='custom'?()=>setEditBuiltin({type:editorSel.type as 'dsa'|'placement',id:editorSel.id}):undefined} animations={animations}/>}
     {editBuiltin && <EditBuiltinQuestion {...builtinEditProps(editBuiltin)} onClose={()=>setEditBuiltin(null)} onSave={saveOverride} onReset={resetOverride}/>}
   </div></RevisionProvider>
 }
@@ -1225,7 +1240,6 @@ function Dashboard({heatStart,displayName,dsaSolved,placementSolved,dsaStreak,pl
   <div className="stats-grid"><StatCard title="DSA Problems Solved" value={`${dsaSolved} / 355`} meta={`${Math.round(dsaSolved/355*100)}% complete`} icon={<Target/>} tone="purple"/><StatCard title="Placement Solved" value={`${placementSolved} / 281`} meta={`${Math.round(placementSolved/281*100)}% complete`} icon={<Flame/>} tone="amber"/><StatCard title="DSA Streak" value={`${dsaStreak} days`} meta="active-day streak" icon={<Zap/>} tone="green"/><StatCard title="Placement Streak" value={`${placementStreak} days`} meta="active-day streak" icon={<Sparkles/>} tone="red"/></div>
   <div className="two-col"><ChartCard title="DSA Problem Overview" subtitle="Solved vs remaining by section" data={dsaChart} colors={colors} animate={animations}/><ChartCard title="Placement Overview" subtitle="Solved vs remaining by topic" data={pChart} colors={colors} animate={animations}/></div>
   <ActivityPanel activity={combinedActivity} accountStart={heatStart}/>
-  <UpcomingRevisions/>
   <section className="panel recent"><div className="panel-head"><div><h2>Continue where you left off</h2><p>Latest solved item across both tracks</p></div><button className="ghost" onClick={()=>setModule(lastPlacement?'placement':'dsa')}>Open track <ArrowRight size={15}/></button></div><div className="recent-grid">{lastDsa && <div className="recent-item"><Badge tone="purple">DSA</Badge><strong>Q{lastDsa.id} · {lastDsa.title}</strong><span>{lastDsa.section}</span></div>}{lastPlacement && <div className="recent-item"><Badge tone="amber">Placement</Badge><strong>Q{lastPlacement.id} · {lastPlacement.title}</strong><span>{lastPlacement.topic}</span></div>}{!lastDsa&&!lastPlacement&&<div className="empty">Solve your first question to populate this stream.</div>}</div></section>
 </div>}
 function StatCard({title,value,meta,icon,tone}:{title:string;value:string;meta:string;icon:React.ReactNode;tone:string}){return <div className={`stat-card tone-${tone}`}><div className="stat-icon">{icon}</div><div><span>{title}</span><strong>{value}</strong><small>{meta}</small></div></div>}
@@ -1531,7 +1545,7 @@ self.postMessage({ok:true,logs:__logs});
     worker.onerror=(e)=>finish({ok:false,logs:[],error:e.message,stack:e.filename?`:${e.lineno}:${e.colno}`:''});
   });
 }
-function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSaveLang,onLangSubmitted,onSubmitSolved,onToggleStatus,ov,onEditBuiltin,animations=true}:{q:any;ov?:QOverride;onEditBuiltin?:()=>void;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSaveLang:(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>void;onLangSubmitted:(lang:ExtraLang,code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;onToggleStatus?:(k:'solved'|'hint_used'|'solution_seen')=>void;animations?:boolean}){
+function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSaveLang,onLangSubmitted,onSubmitSolved,onToggleStatus,onAttempt,ov,onEditBuiltin,animations=true}:{q:any;onAttempt?:()=>void;ov?:QOverride;onEditBuiltin?:()=>void;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSaveLang:(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>void;onLangSubmitted:(lang:ExtraLang,code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;onToggleStatus?:(k:'solved'|'hint_used'|'solution_seen')=>void;animations?:boolean}){
   const storageKey=`${qType}_editor_${userId}_${q.id}`;      // Method 1 local draft (unchanged)
   const storageKey2=`${qType}_editor2_${userId}_${q.id}`;    // Method 2 local draft
   const examples=testCases.slice(0,3);
@@ -1657,6 +1671,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   // offline, runner not set up — it is saved but NOT marked submitted.)
   const submitLang=async()=>{
     if(submittingL||running||submitting2) return;
+    onAttempt?.();
     const l=lang as ExtraLang; const c=l==='java'?codeJ:codeP; const st=l==='java'?starterJ:starterP; const name=`${LANG_LABEL[l]} Method`;
     if(!c.trim()){ setNotice2(`Write your ${name} solution first.`); setTimeout(()=>setNotice2(''),2200); return; }
     setSubmittingL(true); setOutL(o=>({...o,[l]:null})); setRunNote('');
@@ -1672,6 +1687,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const code=method===1?code1:code2;
   const run=async()=>{
     if(running||submitting2||submittingL) return;
+    onAttempt?.();
     if(lang!=='javascript'){ await runLang(); return; }
     const m=method, c=m===1?code1:code2;            // runs ONLY the selected method's code
     setRunning(true); setOut(o=>({...o,[m]:null}));
@@ -1684,6 +1700,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   // runtime error never blocks it - there is no expected output to compare with.
   const submit2=async()=>{
     if(submitting2||running) return;
+    onAttempt?.();
     const c=code2;
     if(!c.trim()){ setNotice2('Write your Method 2 solution first.'); setTimeout(()=>setNotice2(''),2200); return; }
     setSubmitting2(true);
