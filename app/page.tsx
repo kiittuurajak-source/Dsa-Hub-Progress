@@ -1557,6 +1557,8 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const [confirmReset,setConfirmReset]=useState(false);
   const [clipMsg,setClipMsg]=useState('');
   const hints=useMemo(()=>{ const base=hintsFor(q); return ov?.hint?.trim()?[ov.hint.trim(),...base]:base; },[q,ov]);
+  const hintShown=Math.min(hintIndex,hints.length);   // always valid, even if the number of hints changes
+  useEffect(()=>{ setHintIndex(0); },[hints.join('\u0001')]);   // a hint was added / edited: start the progressive hints again
   const editorRef=useRef<any>(null);
   const skip1Ref=useRef(true), skip2Ref=useRef(true);
   const runRef=useRef<()=>void>(()=>{});
@@ -1777,7 +1779,6 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       {onEditBuiltin && <button type="button" className="notes-btn edit-q-btn" onClick={onEditBuiltin}><Pencil size={14}/> Edit question</button>}
       <div className="chips editor-left-chips">{qType==='placement'&&<PriorityBadge priority={q.priority}/>}{(q.topic||q.section)&&<Badge>{q.topic||q.section}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{q.source&&<Badge tone="purple">{q.source}</Badge>}</div>
       <div className="editor-tracker"><StatusPill qkey={REV.qkeyFor(qType,String(q.id))}/>{onToggleStatus&&<StatusButtons p={p} onToggle={onToggleStatus}/>}</div>
-      <RevisionPanel qkey={REV.qkeyFor(qType,String(q.id))} className="in-editor"/>
       {qType!=='custom' && description && <p className="editor-description">{description}</p>}
       {qType==='custom' && <CustomProblemView q={q} p={p} onReveal={onToggleStatus}/>}
       <WhatToDo steps={howSteps}/>
@@ -1839,13 +1840,13 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
           {activeOut && !activeOut.ok && <><div className="output-status err">⚠ {activeOut.error}{activeOut.line?` (around line ${activeOut.line} in your code)`:''}</div>{activeOut.logs.map((l,i)=><div key={i}>{l}</div>)}</>}
         </div>
       </div>
-      <div className="smart-hint-panel"><div className="info-label"><Lightbulb size={13}/> SMART HINT</div><p>{hintIndex===0?'Click "Show next hint" below for a progressive hint — it won\'t give away the full solution.':hints[hintIndex-1]}</p></div>
+      <div className="smart-hint-panel"><div className="info-label"><Lightbulb size={13}/> SMART HINT</div><p>{hintShown===0?'Click "Show next hint" below for a progressive hint — it won\'t give away the full solution.':hints[hintShown-1]}</p></div>
       <div className="editor-hint-row">
         <span className="save-line">{saveState==='saving'?'Saving…':'Saved ✓'}</span>
         <div className="editor-hint-actions">
           <button className="primary run-sticky" disabled={running||submitting2||submittingL} onClick={run}><Play size={14}/> Run</button>
           <button className="notes-btn" onClick={saveNow}><Save size={14}/> Save</button>
-          {hintIndex<hints.length && <button className="notes-btn" onClick={()=>setHintIndex(v=>v+1)}><Lightbulb size={14}/> Show next hint ({hintIndex}/{hints.length})</button>}
+          {hintShown<hints.length && <button className="notes-btn" onClick={()=>{ if(hintShown===0 && onToggleStatus && !p?.hint_used && !p?.solution_seen) onToggleStatus('hint_used'); setHintIndex(hintShown+1); }}><Lightbulb size={14}/> Show next hint ({hintShown}/{hints.length})</button>}
           {!confirmReset && <button className="notes-btn" onClick={()=>setConfirmReset(true)}><RotateCcw size={14}/> Reset Code</button>}
           {confirmReset && <span className="reset-confirm">Reset {lang!=='javascript'?`your ${LANG_LABEL[lang]}`:method===2?'Method 2':'your'} code? <button className="notes-btn" onClick={()=>setConfirmReset(false)}>Cancel</button><button className="danger-btn" onClick={doReset}>Reset</button></span>}
           {lang!=='javascript'
@@ -1855,6 +1856,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
             : <button className="primary submit-btn submit2" disabled={submitting2||running} title="Runs Method 2, shows its output and saves it" onClick={submit2}>{submitting2?<><span className="mini-spin"/> Running…</>:<><Check size={15}/> Submit</>}</button>}
         </div>
       </div>
+      <RevisionPanel qkey={REV.qkeyFor(qType,String(q.id))} className="in-editor-bottom"/>
     </div>
   </div></div>;
 }

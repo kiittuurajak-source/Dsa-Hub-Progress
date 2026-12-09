@@ -1104,3 +1104,9 @@ html[data-theme=brutalism] .form-grid.qform textarea{border:2px solid #000;borde
 .ebq-note{margin:0;font-size:11px;color:var(--muted);line-height:1.5}
 .ebq-err{margin:0 0 10px;color:var(--danger);font-size:12px;line-height:1.5}
 html[data-theme=brutalism] .ebq-ex{border:2px solid #000;border-radius:10px}
+
+/* Revision tracker at the bottom of the code editor (under Smart Hint and the buttons): three revisions side by side */
+.rev-panel.in-editor-bottom{margin:0;padding:11px 13px}
+.in-editor-bottom .rev-list{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px}
+.in-editor-bottom .rev-item{padding:7px 9px;gap:8px}
+@media (max-width:760px){.in-editor-bottom .rev-list{grid-template-columns:1fr}}
