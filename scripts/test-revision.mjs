@@ -27,18 +27,24 @@ test('due state follows simulated dates (Upcoming → Due Today → Overdue)', (
 test('ticks are independent and the schedule never moves', () => {
   let r = R.newTrackerRow('dsa:1', META, at(2026, 12, 9));
   const sched = [r.first_seen_at, r.rev1_due, r.rev2_due, r.rev3_due];
-  r = R.withTick(r, 2, true, at(2026, 12, 20));           // 2nd without the 1st
-  assert.deepEqual([!!r.rev1_done_at, !!r.rev2_done_at, !!r.rev3_done_at], [false, true, false]);
-  r = R.withTick(r, 1, true, at(2026, 12, 21));
-  r = R.withTick(r, 2, false, at(2026, 12, 22));          // un-tick
+  assert.equal(R.withTick(r, 2, true, at(2026, 12, 20)), r);          // 2nd is refused until the 1st is done
+  assert.equal(R.withTick(r, 3, true, at(2026, 12, 20)), r);          // 3rd is refused until the 2nd is done
+  r = R.withTick(r, 1, true, at(2026, 12, 21), 'solved');
+  r = R.withTick(r, 2, true, at(2026, 12, 21), 'hint');
+  assert.equal(R.withTick(r, 1, false, at(2026, 12, 22)), r);         // cannot take back the 1st while the 2nd is done
+  r = R.withTick(r, 2, false, at(2026, 12, 22));                      // take back the last one first
   assert.deepEqual([!!r.rev1_done_at, !!r.rev2_done_at, !!r.rev3_done_at], [true, false, false]);
+  assert.equal(r.rev2_mode, null);
   assert.deepEqual([r.first_seen_at, r.rev1_due, r.rev2_due, r.rev3_due], sched);
-  const again = R.withTick(r, 1, true, at(2027, 1, 1));   // ticking an already-done tick keeps its original time
+  const again = R.withTick(r, 1, true, at(2027, 1, 1), 'seen');   // changing the result keeps the original completion time
   assert.equal(again.rev1_done_at, r.rev1_done_at);
+  assert.equal(again.rev1_mode, 'seen');
 });
 test('status colours: red → yellow → green → purple, solved kept separate from revisions', () => {
   const none = R.questionStatus(undefined, undefined); assert.equal(none, 'none');
   let r = R.newTrackerRow('dsa:1', META, at(2026, 12, 9));
+  assert.equal(R.questionStatus(r, undefined), 'none');                 // opening alone is NOT "Seen"
+  r = { ...r, attempted_at: at(2026, 12, 9, 11).toISOString() };       // Run code / Submit
   assert.equal(R.questionStatus(r, undefined), 'seen');
   assert.equal(R.questionStatus(r, { hint_used: true }), 'hint');
   assert.equal(R.questionStatus(r, { solution_seen: true }), 'hint');
@@ -46,7 +52,7 @@ test('status colours: red → yellow → green → purple, solved kept separate 
   assert.equal(R.questionStatus(r, { solved: true }), 'solved');
   r = R.withTick(r, 1, true, at(2026, 12, 14)); r = R.withTick(r, 2, true, at(2026, 12, 19));
   assert.equal(R.questionStatus(r, { solved: true }), 'solved');          // 2/3 is still green
-  assert.equal(R.questionStatus(r, undefined), 'seen');                   // revisions alone never mean "solved"
+  assert.equal(R.questionStatus(r, undefined), 'none');                   // a ticked revision hides "Seen" (and never means "solved")
   r = R.withTick(r, 3, true, at(2026, 12, 24));
   assert.equal(R.questionStatus(r, { solved: true }), 'mastered');        // only 3/3 turns purple
   assert.equal(R.questionStatus(r, undefined), 'mastered');
@@ -62,19 +68,17 @@ test('reminders: ordering, completed revisions removed, next upcoming only', () 
   const c = R.newTrackerRow('placement:3', { module: 'placement', title: 'C', category: 'Trees' }, at(2026, 12, 8)); // due 13 / 18 / 23
   const today = '2026-12-09';
   let rem = R.buildReminders([a, b, c], today);
-  assert.deepEqual(rem.map((x) => `${x.title}${x.rev}:${x.state}`), ['A1:overdue', 'B1:due', 'A2:upcoming', 'C1:upcoming', 'B2:upcoming']);   // overdue → due today → upcoming by date
+  assert.deepEqual(rem.map((x) => `${x.title}${x.rev}:${x.state}`), ['A1:overdue', 'B1:due', 'C1:upcoming']);   // ONE per question: only its next revision
   assert.equal(rem[0].days, -3);
-  // completing A's 1st revision removes it from pending reminders
-  const a2 = R.withTick(a, 1, true, at(2026, 12, 9));
+  // the 2nd revision is not shown before the 1st is done; completing the 1st brings the 2nd (and removes the 1st)
+  const a2 = R.withTick(a, 1, true, at(2026, 12, 9), 'solved');
   rem = R.buildReminders([a2, b, c], today);
   assert.ok(!rem.some((x) => x.title === 'A' && x.rev === 1));
-  // 2 simulated days later B1 is overdue and ranks first; Day 10 reminders appear
+  assert.deepEqual(rem.map((x) => `${x.title}${x.rev}:${x.state}`), ['B1:due', 'A2:upcoming', 'C1:upcoming']);
   rem = R.buildReminders([a2, b, c], '2026-12-11');
   assert.deepEqual(rem.slice(0, 2).map((x) => `${x.title}${x.rev}:${x.state}`), ['B1:overdue', 'A2:due']);
-  // a fully completed question has no reminders at all
-  let d = a; for (const n of [1, 2, 3]) d = R.withTick(d, n, true, at(2026, 12, 9));
+  let d = a; for (const n of [1, 2, 3]) d = R.withTick(d, n, true, at(2026, 12, 9), 'solved');
   assert.equal(R.buildReminders([d], '2027-02-01').length, 0);
-  // a deleted question (resolver returns null) is skipped
   assert.equal(R.buildReminders([a], today, () => null).length, 0);
 });
 test('qkeys are shared by every screen and parse back', () => {
@@ -107,7 +111,7 @@ test('all 11 themes define every token the tracker uses, and the tracker CSS har
   const { readFileSync } = await import('node:fs');
   const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8');
   const themes = ['light', 'mist', 'sepia', 'coffee', 'dark', 'space', 'universe', 'linear', 'cyberpunk', 'brutalism', 'apple'];
-  const need = ['--danger', '--hint', '--good', '--soft', '--accent', '--border', '--panel2', '--muted', '--text', '--purple'];
+  const need = ['--danger', '--hint', '--good', '--soft', '--accent', '--border', '--panel2', '--muted', '--text', '--purple', '--info'];
   for (const th of themes) {
     const blocks = [...css.matchAll(new RegExp('(?:html\\[data-theme=' + th + '\\]|:root,html\\[data-theme=light\\])\\{([^}]*)\\}', 'g'))].filter((m) => th !== 'light' || m[0].startsWith(':root')).map((m) => m[1]).join(';');
     const declared = th === 'light' ? blocks : blocks;
@@ -118,4 +122,32 @@ test('all 11 themes define every token the tracker uses, and the tracker CSS har
   const block = css.slice(mark).split('\n').filter((l) => !l.includes('--purple:') && !l.includes('data-theme=brutalism'));   // per-theme purple values and brutalism's black / white outlines are the only literals
   const literal = block.filter((l) => /#[0-9a-fA-F]{3,8}\b|rgba?\(/.test(l));
   assert.deepEqual(literal, [], 'hard-coded colours in the tracker CSS');
+});
+
+test('completed revisions stay visible for 2 days, newest first, and survive a reload', () => {
+  let a = R.newTrackerRow('dsa:1', { module: 'DSA', title: 'A', category: 'Arrays' }, at(2026, 12, 1));
+  let b = R.newTrackerRow('dsa:2', { module: 'DSA', title: 'B', category: 'Arrays' }, at(2026, 12, 1));
+  a = R.withTick(a, 1, true, at(2026, 12, 9, 9));            // 1 day before "now"
+  b = R.withTick(b, 1, true, at(2026, 12, 10, 8));           // 2 hours before "now"
+  b = R.withTick(b, 2, true, at(2026, 12, 6, 8));            // 4 days ago -> already gone (set before the 1st only for this time test)
+  const now = at(2026, 12, 10, 10);
+  assert.deepEqual(R.recentlyCompleted([a, b], now).map((x) => `${x.title}${x.rev}`), ['B1', 'A1']);
+  assert.deepEqual(R.recentlyCompleted([a, b], at(2026, 12, 11, 10)).map((x) => `${x.title}${x.rev}`), ['B1']);   // A1 is now 49 h old -> gone
+  const reloaded = R.toTrackerRow(JSON.parse(JSON.stringify(a)));
+  assert.equal(R.recentlyCompleted([reloaded], now).length, 1);
+  const undone = R.withTick(a, 1, false, now);                                     // Undo removes it from the list
+  assert.equal(R.recentlyCompleted([undone], now).length, 0);
+  assert.equal(R.recentlyCompleted([R.newTrackerRow('tech:oops:1', META, now, 2)].map((r) => ({ ...r, rev1_done_at: 'legacy', rev2_done_at: 'legacy' })), now).length, 0);   // pre-tracker revisions have no time
+});
+
+test('each revision remembers how it went (solved / hint / seen) and it round-trips', () => {
+  let r = R.newTrackerRow('dsa:1', META, at(2026, 12, 9));
+  r = R.withTick(r, 1, true, at(2026, 12, 14), 'solved');
+  r = R.withTick(r, 2, true, at(2026, 12, 19), 'hint');
+  r = R.withTick(r, 3, true, at(2026, 12, 24), 'seen');
+  assert.deepEqual([R.modeOf(r, 1), R.modeOf(r, 2), R.modeOf(r, 3)], ['solved', 'hint', 'seen']);
+  const back = R.toTrackerRow(JSON.parse(JSON.stringify(r)));
+  assert.deepEqual([R.modeOf(back, 1), R.modeOf(back, 2), R.modeOf(back, 3)], ['solved', 'hint', 'seen']);
+  assert.equal(R.toTrackerRow({ ...r, rev1_mode: 'bogus' }).rev1_mode, null);        // unknown values are ignored
+  assert.equal(R.recentlyCompleted([r], at(2026, 12, 24, 12))[0].mode, 'seen');
 });
