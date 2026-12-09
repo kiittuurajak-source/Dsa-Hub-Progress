@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "next lint",
     "seed": "tsx scripts/seed.ts",
+    "test:revision": "node scripts/test-revision.mjs",
     "postinstall": "node scripts/copy-monaco.mjs && node scripts/copy-pyodide.mjs"
   },
   "dependencies": {
