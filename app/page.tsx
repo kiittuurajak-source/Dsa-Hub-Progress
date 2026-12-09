@@ -6,6 +6,7 @@ import * as REV from '@/lib/revision';
 import { QuestionFields, CustomProblemView, EMPTY_QFORM, qFormFrom, qFormPayload, type QForm } from '@/components/QuestionForm';
 import { toTrackerRow, mergeTracker } from '@/lib/revision';
 import type { TrackerMap, TrackerRow, RevNo, Resolver } from '@/lib/revision';
+import { EditBuiltinQuestion, type QOverride } from '@/components/EditBuiltinQuestion';
 import dsaQuestions from '@/lib/dsaQuestions.json';
 import placementQuestions from '@/lib/placementQuestions.json';
 import placementTestCasesJson from '@/lib/placementTestCases.json';
@@ -37,7 +38,7 @@ import { addDays, addMonths, addYears, differenceInYears, format, startOfDay, su
 import {
   Archive, ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList,
   Code2, Copy, Download, Eye, Filter, Flame, Grid2X2, Lightbulb, ListFilter, LogOut, Menu, Palette,
-  BookCheck, GraduationCap, NotebookPen, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
+  BookCheck, GraduationCap, NotebookPen, Pencil, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 // The code editor (Monaco) is served from this app (public/monaco, copied on npm install)
@@ -319,7 +320,11 @@ export default function Home(){
   const [tracker,setTracker]=useState<TrackerMap>({});
   const trackerRef=useRef<TrackerMap>({});
   const trackerChain=useRef<Record<string,Promise<void>>>({});
+  const overridesRef=useRef<Record<string,QOverride>>({});
   const [today,setToday]=useState(()=>REV.localDateStr(new Date()));
+  // Edits to the built-in DSA / Placement questions (name, description, examples, hint). Stored per user; the built-in data itself is never changed.
+  const [overrides,setOverrides]=useState<Record<string,QOverride>>({});
+  const [editBuiltin,setEditBuiltin]=useState<{type:'dsa'|'placement';id:string}|null>(null);
   useEffect(()=>{   // the due status follows the calendar: re-check every minute and when the tab becomes visible again
     const upd=()=>{ const d=REV.localDateStr(new Date()); setToday(p=>p===d?p:d); };
     const t=setInterval(upd,60000); document.addEventListener('visibilitychange',upd);
@@ -352,8 +357,8 @@ export default function Home(){
   const [savingOffline,setSavingOffline]=useState(false);
   const [thoughtIdx,setThoughtIdx]=useState(-1);
   const [thoughtCopied,setThoughtCopied]=useState(false);
-  const dsa=dsaQuestions as unknown as DsaQuestion[];
-  const placement=placementQuestions as unknown as PlacementQuestion[];
+  const dsa=useMemo(()=>(dsaQuestions as unknown as DsaQuestion[]).map(q=>{ const o=overrides['dsa:'+q.id]; return o?.title?.trim()?{...q,title:o.title.trim()}:q; }),[overrides]);
+  const placement=useMemo(()=>(placementQuestions as unknown as PlacementQuestion[]).map(q=>{ const o=overrides['placement:'+q.id]; return o?.title?.trim()?{...q,title:o.title.trim()}:q; }),[overrides]);
 
   // Smooth theme switching: while the theme changes, <html> gets data-theme-switching for a moment so the CSS can
   // cross-fade colours. Not applied on first load (previous theme === current theme), and never in Performance Mode.
@@ -375,7 +380,7 @@ export default function Home(){
   const lastPullRef=useRef(0);
 
   function applyCache(c:any){
-    trackerRef.current=c.tracker||{}; setTracker(c.tracker||{});
+    trackerRef.current=c.tracker||{}; setTracker(c.tracker||{}); setOverrides(c.overrides||{});
     setDisplayName(c.displayName||'Student'); setProgress(c.progress||{}); setPlacementProgress(c.placementProgress||{}); setActivity(c.activity||{}); setPlacementActivity(c.placementActivity||{}); setNotes(c.notes||{}); setCustom(c.custom||[]); setCustomProgress(c.customProgress||{}); techRef.current=c.techProgress||{}; setTechProgress(c.techProgress||{}); setTechCustom(c.techCustom||EMPTY_TECH_CUSTOM);
   }
 
@@ -386,11 +391,11 @@ export default function Home(){
   useEffect(()=>{
     const uid=session?.user?.id;
     if(!uid || !hydrated.current) return;
-    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom,tracker};
+    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom,tracker,overrides};
     snapRef.current={uid,snap};
     const t=setTimeout(()=>{ if(snapRef.current){ saveCache(snapRef.current.uid,snapRef.current.snap); snapRef.current=null; } },600);
     return ()=>clearTimeout(t);
-  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom,tracker]);
+  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom,tracker,overrides]);
   useEffect(()=>{
     const flush=()=>{ const sn=snapRef.current; if(sn){ saveCache(sn.uid,sn.snap); snapRef.current=null; } };
     const onHide=()=>{ if(document.visibilityState==='hidden') flush(); };
@@ -611,9 +616,10 @@ export default function Home(){
         supa!.from('technical_courses').select('*').eq('user_id',uid),
         supa!.from('technical_categories').select('*').eq('user_id',uid),
         supa!.from('technical_questions').select('*').eq('user_id',uid),
-        supa!.from('question_tracker').select('*').eq('user_id',uid)
+        supa!.from('question_tracker').select('*').eq('user_id',uid),
+        supa!.from('question_overrides').select('*').eq('user_id',uid)
       ]);
-      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp,tp,tcourses,tcats,tqs,qtr]=results as any[];
+      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp,tp,tcourses,tcats,tqs,qtr,qov]=results as any[];
       if(results.some((r:any)=>r.error && isOfflineError(r.error))) throw new Error('offline');
       const nextProgress=Object.fromEntries((dprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
       const nextPlacementProgress=Object.fromEntries((pprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
@@ -635,6 +641,7 @@ export default function Home(){
       };
       const mTech=keepLocalTech(nextTech,latestRef.current.techProgress||{});   // (a missing table just gives no rows — local changes are kept and synced later)
       const mTracker=mergeTracker(qtr?.error?{}:Object.fromEntries((qtr?.data||[]).map((r:any)=>[r.qkey,toTrackerRow(r)])),trackerRef.current);   // (a table that is not created yet keeps what this device has)
+      const mOverrides:Record<string,QOverride>=qov?.error?overridesRef.current:Object.fromEntries((qov?.data||[]).map((r:any)=>[r.qkey,{qkey:r.qkey,title:r.title||'',description:r.description||'',hint:r.hint||'',examples:Array.isArray(r.examples)?r.examples:[],updated_at:r.updated_at}]));
       const name=profile.data?.display_name||displayName;
       if(profile.data && Object.prototype.hasOwnProperty.call(profile.data,'heatmap_start')){
         const hv=(profile.data as any).heatmap_start||null; setHeatPref(hv);
@@ -642,8 +649,8 @@ export default function Home(){
       }
       hydrated.current=true;
       setDisplayName(name);
-      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom); techRef.current=mTech; setTechProgress(mTech); setTechCustom(nextTechCustom); trackerRef.current=mTracker; setTracker(mTracker);
-      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom,techProgress:mTech,techCustom:nextTechCustom,tracker:mTracker});
+      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom); techRef.current=mTech; setTechProgress(mTech); setTechCustom(nextTechCustom); trackerRef.current=mTracker; setTracker(mTracker); overridesRef.current=mOverrides; setOverrides(mOverrides);
+      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom,techProgress:mTech,techCustom:nextTechCustom,tracker:mTracker,overrides:mOverrides});
     }catch(e){
       ok=false;
       // No connection: keep what is on screen. Only when nothing is on screen yet
@@ -845,6 +852,25 @@ export default function Home(){
     onSaveNotes:(subject:TechSubjectKey,id:number,text:string)=>techWrite(subject,id,{notes:text}),
   };
 
+  // ---- Editing a built-in question: saved per user in question_overrides; "reset" removes it ----
+  async function saveOverride(v:QOverride):Promise<string|null>{
+    const uid=sessionRef.current?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+    const row:QOverride={...v,updated_at:new Date().toISOString()};
+    overridesRef.current={...overridesRef.current,[v.qkey]:row}; setOverrides(overridesRef.current);   // shown immediately
+    const db={user_id:uid,...row};
+    const {error}=await supa.from('question_overrides').upsert(db,{onConflict:'user_id,qkey'});
+    if(error){
+      if(isOfflineError(error)){ queueWrite(uid,'question_overrides',db); return null; }
+      return /question_overrides/i.test(error.message)?'Saved on this screen only — run the new SQL (supabase/schema.sql) in Supabase so it is kept permanently':error.message;
+    }
+    return null;
+  }
+  async function resetOverride(qkey:string):Promise<string|null>{
+    const uid=sessionRef.current?.user?.id; if(!uid||!supa) return 'Please sign in first.';
+    const {[qkey]:_gone,...rest}=overridesRef.current; overridesRef.current=rest; setOverrides(rest);
+    const {error}=await supa.from('question_overrides').delete().eq('user_id',uid).eq('qkey',qkey);
+    return error&&!isOfflineError(error)?error.message:null;
+  }
   // ---- Smart Revision & Question Tracking ----------------------------------------------------------------------------
   // The tracker row (first activity, fixed Day 5/10/15 schedule, 3 independent ticks) is created ONCE, on the first activity.
   // Solved / hint / solution state is read from the existing progress records, so every screen shows the same thing.
@@ -902,6 +928,14 @@ export default function Home(){
   useEffect(()=>{ if(selected&&session) touchQuestion(REV.qkeyFor(selected.type,selected.id)); },[selected?.type,selected?.id,session?.user?.id,custom.length]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{ if(editorSel&&session) touchQuestion(REV.qkeyFor(editorSel.type,editorSel.id)); },[editorSel?.type,editorSel?.id,session?.user?.id,custom.length]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{ if(techOpen&&session&&techSubjects) touchQuestion(REV.techQKey(techOpen.subject,techOpen.id)); },[techOpen?.subject,techOpen?.id,session?.user?.id,!!techSubjects]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // original (built-in) values of a question, so the edit form can show them and "reset" knows what to go back to
+  function builtinEditProps(sel:{type:'dsa'|'placement';id:string}){
+    const raw=(sel.type==='dsa'?dsaQuestions:placementQuestions) as any[]; const q=raw.find(x=>String(x.id)===sel.id)||{};
+    const tcs=(sel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(sel.id)]||[];
+    const orig={title:String(q.title||''),description:String((sel.type==='dsa'?DSA_DESCRIPTIONS:PLACEMENT_DESCRIPTIONS)[Number(sel.id)]||''),hint:hintsFor(q)[0]||'',examples:tcs.slice(0,3).map(ex=>({input:JSON.stringify(ex.input),output:JSON.stringify(ex.expected)}))};
+    const qkey=REV.qkeyFor(sel.type,sel.id);
+    return {qkey,qnum:sel.id,orig,current:overrides[qkey]};
+  }
   const revCtx:RevisionCtx={
     rows:tracker, today,
     rowFor:(qkey)=>{
@@ -1144,12 +1178,13 @@ export default function Home(){
       </div>
     </main>
     {notice && <div className="toast"><Zap size={15}/>{notice}</div>}
-    {selectedQuestion && !notesOpen && <DetailDrawer selected={selected!} q={selectedQuestion as any} p={selected!.type==='dsa'?progress[selected!.id]:selected!.type==='placement'?placementProgress[selected!.id]:customProgress[selected!.id]} note={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>setSelected(null)} onToggle={toggleStatus} onOpenNotes={()=>setNotesOpen(true)} onEdit={selected?.type==='custom'?()=>setEditOpen(true):undefined}/>}    
+    {selectedQuestion && !notesOpen && <DetailDrawer selected={selected!} q={selectedQuestion as any} p={selected!.type==='dsa'?progress[selected!.id]:selected!.type==='placement'?placementProgress[selected!.id]:customProgress[selected!.id]} note={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>setSelected(null)} onToggle={toggleStatus} onOpenNotes={()=>setNotesOpen(true)} onEdit={selected?.type==='custom'?()=>setEditOpen(true):undefined} ov={overrides[REV.qkeyFor(selected!.type,selected!.id)]} onEditBuiltin={selected&&selected.type!=='custom'?()=>setEditBuiltin({type:selected.type as 'dsa'|'placement',id:selected.id}):undefined}/>}    
     {selectedQuestion && notesOpen && <NotesDrawer selected={selected!} q={selectedQuestion as any} initial={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>{setNotesOpen(false);setSelected(null)}} onSave={saveNote}/>}
     {editOpen && selected?.type==='custom' && selectedQuestion && <EditQuestion q={selectedQuestion as CustomQuestion} onClose={()=>setEditOpen(false)} onSave={async(values:any)=>{const {data,error}=await supa!.from('custom_questions').update(values).eq('id',selected.id).eq('user_id',session.user.id).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>v.map(x=>x.id===selected.id?data:x));setEditOpen(false);setNotice('Question updated');setTimeout(()=>setNotice(''),1400)}} onDelete={async()=>{const {error}=await supa!.from('custom_questions').delete().eq('id',selected.id).eq('user_id',session.user.id);if(error){setNotice(error.message);return;}setCustom(v=>v.filter(x=>x.id!==selected.id));dropTracker([REV.qkeyFor('custom',selected.id)]);setEditOpen(false);setSelected(null);setNotice('Question deleted');setTimeout(()=>setNotice(''),1400)}}/>}
     {addCoveredOpen && <AddCoveredQuestion onClose={()=>setAddCoveredOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,kind:'covered',user_id:session.user.id}).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddCoveredOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
     {addOpen && <AddQuestion onClose={()=>setAddOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,user_id:session.user.id}).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
-    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} onToggleStatus={(k:any)=>toggleStatus(editorSel.type,editorSel.id,k)} animations={animations}/>}
+    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} onToggleStatus={(k:any)=>toggleStatus(editorSel.type,editorSel.id,k)} ov={overrides[REV.qkeyFor(editorSel.type,editorSel.id)]} onEditBuiltin={editorSel.type!=='custom'?()=>setEditBuiltin({type:editorSel.type as 'dsa'|'placement',id:editorSel.id}):undefined} animations={animations}/>}
+    {editBuiltin && <EditBuiltinQuestion {...builtinEditProps(editBuiltin)} onClose={()=>setEditBuiltin(null)} onSave={saveOverride} onReset={resetOverride}/>}
   </div></RevisionProvider>
 }
 
@@ -1249,10 +1284,10 @@ function WhatToDo({steps}:{steps:string[]}){
     {open && <ol className="what-to-do-steps">{steps.map((s,i)=><li key={i}>{s}</li>)}</ol>}
   </div>;
 }
-function DetailDrawer({selected,q,p,note,onClose,onToggle,onOpenNotes,onEdit}:any){
-  const description=selected.type==='dsa'?DSA_DESCRIPTIONS[Number(selected.id)]:selected.type==='placement'?PLACEMENT_DESCRIPTIONS[Number(selected.id)]:null;
+function DetailDrawer({selected,q,p,note,ov,onClose,onToggle,onOpenNotes,onEdit,onEditBuiltin}:any){
+  const description=ov?.description?.trim()?ov.description:selected.type==='dsa'?DSA_DESCRIPTIONS[Number(selected.id)]:selected.type==='placement'?PLACEMENT_DESCRIPTIONS[Number(selected.id)]:null;
   const howSteps=selected.type==='dsa'?parseHowSteps(DSA_HOW[Number(selected.id)]):selected.type==='placement'?parseHowSteps(PLACEMENT_HOW[Number(selected.id)]):[];
-  return <div className="overlay"><aside className="drawer"><div className="drawer-head"><div><div className="eyebrow">QUESTION DETAIL</div><h2>{q.title}</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="drawer-meta">{selected.type==='placement'&&<PriorityBadge priority={q.priority}/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><Badge>{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{selected.type!=='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}<StatusPill qkey={REV.qkeyFor(selected.type,selected.id)}/></div>{description && <div className="statement"><h3>Description</h3><p>{description}</p></div>}<WhatToDo steps={howSteps}/>{selected.type==='custom'&&<CustomProblemView q={q} p={p} onReveal={(k)=>onToggle(selected.type,selected.id,k)}/>}<RevisionPanel qkey={REV.qkeyFor(selected.type,selected.id)}/><div className="drawer-actions"><StatusButtons p={p} onToggle={(k)=>onToggle(selected.type,selected.id,k)}/><div className="drawer-action-right"><button className="primary" onClick={onOpenNotes}><NotebookPen size={16}/> Open notes</button>{onEdit&&<button className="danger-btn" onClick={onEdit}>Edit</button>}</div></div><div className="timestamp">Last activity: {p?.last_viewed_at?format(new Date(p.last_viewed_at),'dd MMM yyyy, HH:mm'):'Not yet viewed'}</div></aside></div>}
+  return <div className="overlay"><aside className="drawer"><div className="drawer-head"><div><div className="eyebrow">QUESTION DETAIL</div><h2>{q.title}</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="drawer-meta">{selected.type==='placement'&&<PriorityBadge priority={q.priority}/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><Badge>{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{selected.type!=='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}<StatusPill qkey={REV.qkeyFor(selected.type,selected.id)}/></div>{description && <div className="statement"><h3>Description</h3><p>{description}</p></div>}<WhatToDo steps={howSteps}/>{selected.type==='custom'&&<CustomProblemView q={q} p={p} onReveal={(k)=>onToggle(selected.type,selected.id,k)}/>}<RevisionPanel qkey={REV.qkeyFor(selected.type,selected.id)}/><div className="drawer-actions"><StatusButtons p={p} onToggle={(k)=>onToggle(selected.type,selected.id,k)}/><div className="drawer-action-right"><button className="primary" onClick={onOpenNotes}><NotebookPen size={16}/> Open notes</button>{onEdit&&<button className="danger-btn" onClick={onEdit}>Edit</button>}{onEditBuiltin&&<button className="primary" onClick={onEditBuiltin}><Pencil size={15}/> Edit question</button>}</div></div><div className="timestamp">Last activity: {p?.last_viewed_at?format(new Date(p.last_viewed_at),'dd MMM yyyy, HH:mm'):'Not yet viewed'}</div></aside></div>}
 function NotesDrawer({selected,q,initial,onClose,onSave}:any){const [value,setValue]=useState(initial);const [saved,setSaved]=useState(true);useEffect(()=>{if(value===initial)return;setSaved(false);const t=setTimeout(async()=>{await onSave(selected.type,selected.id,value);setSaved(true)},650);return()=>clearTimeout(t)},[value]);return <div className="overlay"><aside className="drawer notes-drawer"><div className="drawer-head"><div><div className="eyebrow">PRIVATE NOTES</div><h2>{q.title}</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="drawer-meta">{selected.type==='placement'&&<PriorityBadge priority={q.priority}/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><Badge>{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{q.source&&<Badge tone="purple">{q.source}</Badge>}</div><textarea value={value} onChange={e=>setValue(e.target.value)} placeholder="Write your approach, edge cases, hints…"/><div className="save-line">{saved?'Saved':'Saving…'}</div></aside></div>}
 
 // ---------- Placement code editor ----------
@@ -1496,12 +1531,14 @@ self.postMessage({ok:true,logs:__logs});
     worker.onerror=(e)=>finish({ok:false,logs:[],error:e.message,stack:e.filename?`:${e.lineno}:${e.colno}`:''});
   });
 }
-function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSaveLang,onLangSubmitted,onSubmitSolved,onToggleStatus,animations=true}:{q:any;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSaveLang:(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>void;onLangSubmitted:(lang:ExtraLang,code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;onToggleStatus?:(k:'solved'|'hint_used'|'solution_seen')=>void;animations?:boolean}){
+function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSaveLang,onLangSubmitted,onSubmitSolved,onToggleStatus,ov,onEditBuiltin,animations=true}:{q:any;ov?:QOverride;onEditBuiltin?:()=>void;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSaveLang:(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>void;onLangSubmitted:(lang:ExtraLang,code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;onToggleStatus?:(k:'solved'|'hint_used'|'solution_seen')=>void;animations?:boolean}){
   const storageKey=`${qType}_editor_${userId}_${q.id}`;      // Method 1 local draft (unchanged)
   const storageKey2=`${qType}_editor2_${userId}_${q.id}`;    // Method 2 local draft
   const examples=testCases.slice(0,3);
   const sampleCase=testCases[0];
-  const description=qType==='dsa'?DSA_DESCRIPTIONS[Number(q.id)]:qType==='placement'?PLACEMENT_DESCRIPTIONS[Number(q.id)]:(q.statement||'');
+  const description=ov?.description?.trim()&&qType!=='custom'?ov.description:qType==='dsa'?DSA_DESCRIPTIONS[Number(q.id)]:qType==='placement'?PLACEMENT_DESCRIPTIONS[Number(q.id)]:(q.statement||'');
+  // examples SHOWN on screen (your edited ones, or the originals). The test cases that judge your code are never changed by an edit.
+  const exTexts=ov?.examples?.length?ov.examples:examples.map(ex=>({input:JSON.stringify(ex.input),output:JSON.stringify(ex.expected)}));
   const howSteps=useMemo(()=>qType==='custom'?[]:parseHowSteps(qType==='dsa'?DSA_HOW[Number(q.id)]:PLACEMENT_HOW[Number(q.id)]),[qType,q.id]);
   const starter1=useMemo(()=>starterCodeFor(q,sampleCase,1),[qType,q.id]);
   const starter2=useMemo(()=>starterCodeFor(q,sampleCase,2),[qType,q.id]);
@@ -1519,7 +1556,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const [hintIndex,setHintIndex]=useState(0);
   const [confirmReset,setConfirmReset]=useState(false);
   const [clipMsg,setClipMsg]=useState('');
-  const hints=useMemo(()=>hintsFor(q),[q]);
+  const hints=useMemo(()=>{ const base=hintsFor(q); return ov?.hint?.trim()?[ov.hint.trim(),...base]:base; },[q,ov]);
   const editorRef=useRef<any>(null);
   const skip1Ref=useRef(true), skip2Ref=useRef(true);
   const runRef=useRef<()=>void>(()=>{});
@@ -1737,17 +1774,18 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     <div className="editor-left">
       <div className="eyebrow">Q{qType==='custom'?q.serial:q.id} · {q.difficulty?.toUpperCase()}</div>
       <h2>{q.title}</h2>
+      {onEditBuiltin && <button type="button" className="notes-btn edit-q-btn" onClick={onEditBuiltin}><Pencil size={14}/> Edit question</button>}
       <div className="chips editor-left-chips">{qType==='placement'&&<PriorityBadge priority={q.priority}/>}{(q.topic||q.section)&&<Badge>{q.topic||q.section}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{q.source&&<Badge tone="purple">{q.source}</Badge>}</div>
       <div className="editor-tracker"><StatusPill qkey={REV.qkeyFor(qType,String(q.id))}/>{onToggleStatus&&<StatusButtons p={p} onToggle={onToggleStatus}/>}</div>
       <RevisionPanel qkey={REV.qkeyFor(qType,String(q.id))} className="in-editor"/>
       {qType!=='custom' && description && <p className="editor-description">{description}</p>}
       {qType==='custom' && <CustomProblemView q={q} p={p} onReveal={onToggleStatus}/>}
       <WhatToDo steps={howSteps}/>
-      {examples.length===0 && qType!=='custom' && <div className="info-box"><span className="ghost">No sample examples available for this question yet.</span></div>}
-      {examples.map((ex,i)=><div className="info-box example-box" key={i}>
+      {exTexts.length===0 && qType!=='custom' && <div className="info-box"><span className="ghost">No sample examples available for this question yet.</span></div>}
+      {exTexts.map((ex,i)=><div className="info-box example-box" key={i}>
         <div className="info-label">EXAMPLE {i+1}</div>
-        <div className="example-line"><strong>Input:</strong> <code>{JSON.stringify(ex.input)}</code></div>
-        <div className="example-line"><strong>Output:</strong> <code>{JSON.stringify(ex.expected)}</code></div>
+        <div className="example-line"><strong>Input:</strong> <code>{ex.input}</code></div>
+        <div className="example-line"><strong>Output:</strong> <code>{ex.output}</code></div>
       </div>)}
       <div className="info-box hint-preview-box"><div className="info-label"><Lightbulb size={13}/> HINT AVAILABLE</div><p>{hints[0]}</p></div>
     </div>

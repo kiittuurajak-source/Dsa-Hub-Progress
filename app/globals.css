@@ -1092,3 +1092,15 @@ html[data-theme=brutalism] .rev-tick,html[data-theme=brutalism] .qs-pill,html[da
 html[data-theme=brutalism] .pv-pre{border:2px solid #000;border-radius:8px}
 html[data-theme=cyberpunk] .rev-tick.rev-done,html[data-theme=cyberpunk] .qs-solved,html[data-theme=cyberpunk] .qs-mastered{box-shadow:0 0 10px color-mix(in srgb,var(--qs,var(--good)) 45%,transparent)}
 html[data-theme=brutalism] .form-grid.qform textarea{border:2px solid #000;border-radius:8px;background:#fff;color:#000}
+
+/* Edit built-in question */
+.edit-q-btn{margin:6px 0 2px;display:inline-flex;align-items:center;gap:6px}
+.ebq-examples{display:grid;gap:10px}
+.ebq-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);font-weight:700}
+.ebq-ex{border:1px solid var(--border);border-radius:14px;padding:11px 12px;background:var(--panel);display:grid;gap:8px}
+.ebq-ex-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.ebq-ex label{font-size:10px;color:var(--muted)}
+.ebq-ex textarea.mono{min-height:48px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.ebq-note{margin:0;font-size:11px;color:var(--muted);line-height:1.5}
+.ebq-err{margin:0 0 10px;color:var(--danger);font-size:12px;line-height:1.5}
+html[data-theme=brutalism] .ebq-ex{border:2px solid #000;border-radius:10px}
