@@ -354,3 +354,22 @@ create trigger question_tracker_keep_schedule before update on question_tracker 
 alter table question_tracker enable row level security;
 drop policy if exists question_tracker_self on question_tracker;
 create policy question_tracker_self on question_tracker for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+
+-- ============================================================================================================
+-- v29: edit the built-in DSA / Placement questions (name, description, examples, hint).
+-- The built-in data is never changed: your edits are stored per user here and shown instead of the original.
+-- "Reset" simply deletes the row. qkey = 'dsa:<id>' or 'placement:<id>'.
+-- ============================================================================================================
+create table if not exists question_overrides (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  qkey text not null check (char_length(qkey) between 3 and 60),
+  title text not null default '',
+  description text not null default '',
+  hint text not null default '',
+  examples jsonb not null default '[]'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, qkey)
+);
+alter table question_overrides enable row level security;
+drop policy if exists question_overrides_self on question_overrides;
+create policy question_overrides_self on question_overrides for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
