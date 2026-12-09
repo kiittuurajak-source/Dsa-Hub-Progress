@@ -5,6 +5,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { ArrowLeft, Atom, Bookmark, BookmarkCheck, BookOpen, Boxes, Check, ChevronLeft, ChevronRight, Cpu, Database, FileCode, FolderPlus, Globe, Layers, ListChecks, MessagesSquare, Network, NotebookPen, Palette, Pencil, Plus, RotateCcw, Save, Server, Target, Trash2, X } from 'lucide-react';
+import { RevisionPanel, StatusPill } from './RevisionTracker';
+import { techQKey } from '@/lib/revision';
 import { MAX_REVISIONS, EMPTY_TECH_ROW, allTechQuestions, overallStats, statsFor, subjectStats, techKey } from '../lib/technicalTypes';
 import type { TechCategory, TechProgress, TechQuestion, TechRow, TechSubject, TechSubjectKey } from '../lib/technicalTypes';
 import { CategoryForm, ConfirmDialog, CourseForm, CourseIcon, QuestionForm } from './TechnicalManage';
@@ -24,7 +26,7 @@ export type TechHandlers = {
 
 const SUBJECT_ICON: Record<string, React.ReactNode> = {
   computer_networks: <Network size={20} />, oops: <Boxes size={20} />, operating_system: <Cpu size={20} />, dbms: <Database size={20} />, hr: <MessagesSquare size={20} />,
-  javascript: <FileCode size={20} />, nodejs_express: <Server size={20} />, html: <Globe size={20} />, css: <Palette size={20} />, react: <Atom size={20} />,
+  javascript: <FileCode size={20} />, nodejs_express: <Server size={20} />, html: <Globe size={20} />, css: <Palette size={20} />, react: <Atom size={20} />, dsa_theory: <Layers size={20} />,
 };
 // Built-in subjects have a fixed icon; courses created on the website use the icon that was picked for them.
 const subjectIcon = (s: TechSubject): React.ReactNode => (s.custom ? <CourseIcon name={s.icon} size={20} /> : SUBJECT_ICON[s.key] || <BookOpen size={20} />);
@@ -81,6 +83,7 @@ function QuestionCard({ q, row, h, onOpen, onEdit, onDelete }: { q: TechQuestion
       <div className="tech-q-actions">
         {q.custom && onEdit && <button type="button" className="tech-tool" title="Edit question" aria-label="Edit question" onClick={(e) => { e.stopPropagation(); onEdit(); }}><Pencil size={14} /></button>}
         {q.custom && onDelete && <button type="button" className="tech-tool danger" title="Delete question" aria-label="Delete question" onClick={(e) => { e.stopPropagation(); onDelete(); }}><Trash2 size={14} /></button>}
+        <StatusPill qkey={techQKey(q.subject, q.id)} compact />
         <BookmarkButton on={row.bookmarked} onClick={() => h.onBookmark(q.subject, q.id)} />
         <RevisionButton count={row.revision_count} compact onClick={() => h.onRevise(q.subject, q.id)} />
       </div>
@@ -159,9 +162,7 @@ function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther, on
               <BookmarkButton on={row.bookmarked} label onClick={() => h.onBookmark(q.subject, q.id)} />
             </div>
           </div>
-          <ol className="tech-steps">
-            {[1, 2, 3].map((n) => <li key={n} className={`step ${row.revision_count >= n ? `on lvl-${n}` : ''}`}><Check size={13} />{n === 1 ? '1st' : n === 2 ? '2nd' : '3rd'} revision</li>)}
-          </ol>
+          <RevisionPanel qkey={techQKey(q.subject, q.id)} className="in-tech" />
           {row.revision_count > 0 && (confirmReset
             ? <div className="tech-reset"><span>Reset revisions for this question to 0?</span><button type="button" className="notes-btn" onClick={() => { h.onResetRevisions(q.subject, q.id); setConfirmReset(false); }}>Yes, reset</button><button type="button" className="notes-btn" onClick={() => setConfirmReset(false)}>Cancel</button></div>
             : <button type="button" className="tech-reset-link" onClick={() => setConfirmReset(true)}><RotateCcw size={12} /> Reset revisions</button>)}
