@@ -373,3 +373,13 @@ create table if not exists question_overrides (
 alter table question_overrides enable row level security;
 drop policy if exists question_overrides_self on question_overrides;
 create policy question_overrides_self on question_overrides for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+
+-- ============================================================================================================
+-- v32: how each revision went (solved on my own / used a hint / saw the solution), saved per revision.
+-- ============================================================================================================
+alter table question_tracker add column if not exists rev1_mode text check (rev1_mode in ('solved','hint','seen'));
+alter table question_tracker add column if not exists rev2_mode text check (rev2_mode in ('solved','hint','seen'));
+alter table question_tracker add column if not exists rev3_mode text check (rev3_mode in ('solved','hint','seen'));
+
+-- v33: a question is shown as "Seen" (red) only after a real attempt (Run code / Submit), not when it is merely opened.
+alter table question_tracker add column if not exists attempted_at timestamptz;
