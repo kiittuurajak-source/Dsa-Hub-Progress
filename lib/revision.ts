@@ -12,8 +12,14 @@ export type TrackerRow = {
   first_seen_at: string;                         // ISO time of the first activity — never changes
   rev1_due: string; rev2_due: string; rev3_due: string;   // 'YYYY-MM-DD' (first activity day + 5 / 10 / 15) — never change
   rev1_done_at: string | null; rev2_done_at: string | null; rev3_done_at: string | null;
+  rev1_mode: RevMode | null; rev2_mode: RevMode | null; rev3_mode: RevMode | null;   // how each revision went (null = not recorded, e.g. ticks made before this existed)
+  attempted_at: string | null;                   // first Run / Submit in the code editor — only then is a question shown as "Seen"
   updated_at: string;
 };
+// solved = did it on my own · hint = needed a hint · seen = looked at the solution
+export type RevMode = 'solved' | 'hint' | 'seen';
+export const REV_MODES: RevMode[] = ['solved', 'hint', 'seen'];
+export const MODE_LABEL: Record<RevMode, string> = { solved: 'Solved on my own', hint: 'Used a hint', seen: 'Saw the solution' };
 export type TrackerMap = Record<string, TrackerRow>;
 export type QType = 'dsa' | 'placement' | 'custom';
 export const REVISION_DAYS = [5, 10, 15] as const;
@@ -46,7 +52,7 @@ export function newTrackerRow(qkey: string, meta: RowMeta, now: Date, legacyDone
   return {
     qkey, module: meta.module, title: meta.title, category: meta.category, first_seen_at: iso,
     rev1_due: addDays(today, REVISION_DAYS[0]), rev2_due: addDays(today, REVISION_DAYS[1]), rev3_due: addDays(today, REVISION_DAYS[2]),
-    rev1_done_at: done(1), rev2_done_at: done(2), rev3_done_at: done(3), updated_at: iso,
+    rev1_done_at: done(1), rev2_done_at: done(2), rev3_done_at: done(3), rev1_mode: null, rev2_mode: null, rev3_mode: null, attempted_at: null, updated_at: iso,
   };
 }
 
@@ -55,11 +61,22 @@ export const doneAtOf = (r: TrackerRow, n: RevNo) => (n === 1 ? r.rev1_done_at :
 export const doneCount = (r: TrackerRow | undefined | null) => (r ? REV_NUMBERS.filter((n) => !!doneAtOf(r, n)).length : 0);
 export const allRevisionsDone = (r: TrackerRow | undefined | null) => doneCount(r) === 3;
 
-// Turn one tick on / off. The schedule (first_seen_at and the due dates) is copied untouched.
-export function withTick(r: TrackerRow, n: RevNo, done: boolean, now: Date): TrackerRow {
+export const modeOf = (r: TrackerRow, n: RevNo): RevMode | null => (n === 1 ? r.rev1_mode : n === 2 ? r.rev2_mode : r.rev3_mode);
+// Revisions go in order: the 2nd needs the 1st, the 3rd needs the 2nd. A revision can only be taken back when no later one is done.
+export function canTick(r: TrackerRow, n: RevNo, done: boolean): boolean {
+  if (done) return n === 1 || !!doneAtOf(r, (n - 1) as RevNo);
+  return n === 3 || !doneAtOf(r, (n + 1) as RevNo);
+}
+// Turn one tick on / off (optionally recording how it went). The schedule (first_seen_at and the due dates) is copied untouched.
+// Returns the row unchanged when the order rule does not allow the change.
+export function withTick(r: TrackerRow, n: RevNo, done: boolean, now: Date, mode?: RevMode | null): TrackerRow {
+  const doneKey = (n === 1 ? 'rev1_done_at' : n === 2 ? 'rev2_done_at' : 'rev3_done_at') as 'rev1_done_at' | 'rev2_done_at' | 'rev3_done_at';
+  const modeKey = (n === 1 ? 'rev1_mode' : n === 2 ? 'rev2_mode' : 'rev3_mode') as 'rev1_mode' | 'rev2_mode' | 'rev3_mode';
+  const already = !!r[doneKey];
+  if (done === already && mode === undefined) return r;                 // nothing to change
+  if (done !== already && !canTick(r, n, done)) return r;
   const iso = now.toISOString();
-  const key = (n === 1 ? 'rev1_done_at' : n === 2 ? 'rev2_done_at' : 'rev3_done_at') as 'rev1_done_at' | 'rev2_done_at' | 'rev3_done_at';
-  return { ...r, [key]: done ? (r[key] || iso) : null, updated_at: iso };
+  return { ...r, [doneKey]: done ? (r[doneKey] || iso) : null, [modeKey]: done ? (mode === undefined ? r[modeKey] : mode) : null, updated_at: iso };
 }
 
 // ---- revision state of one tick ----
@@ -81,7 +98,8 @@ export function questionStatus(r: TrackerRow | undefined | null, p: ProgressLike
   if (allRevisionsDone(r)) return 'mastered';
   if (p?.solved) return 'solved';
   if (p?.hint_used || p?.solution_seen) return 'hint';
-  if (r || p?.last_viewed_at) return 'seen';
+  // red "Seen": only after an attempt (Run / Submit), and never once a revision is ticked or the question is solved
+  if (r?.attempted_at && doneCount(r) === 0) return 'seen';
   return 'none';
 }
 export const STATUS_LABEL: Record<QStatus, string> = { none: 'Not started', seen: 'Seen', hint: 'Hint / solution viewed', solved: 'Solved', mastered: 'Mastered 3/3' };
@@ -89,29 +107,27 @@ export const STATUS_LABEL: Record<QStatus, string> = { none: 'Not started', seen
 // ---- dashboard reminders ----
 export type Reminder = { qkey: string; rev: RevNo; due: string; state: Exclude<RevState, 'done'>; days: number; title: string; category: string; module: string };
 export type Resolver = (qkey: string, row: TrackerRow) => { title: string; category: string } | null;
-// Every unfinished revision that is due today or late, plus the next upcoming one of each question.
+// One reminder per question: its NEXT unfinished revision (the 2nd is not shown before the 1st is done, the 3rd not before the 2nd).
 // Completed revisions never appear. Order: overdue (latest first) → due today → upcoming (soonest first).
 export function buildReminders(rows: TrackerRow[], today: string, resolve?: Resolver): Reminder[] {
   const out: Reminder[] = [];
   for (const r of rows) {
     const info = resolve ? resolve(r.qkey, r) : { title: r.title, category: r.category };
     if (!info) continue;
-    let upcomingAdded = false;
-    for (const n of REV_NUMBERS) {
-      const st = revState(r, n, today); if (st === 'done') continue;
-      if (st === 'upcoming') { if (upcomingAdded) continue; upcomingAdded = true; }
-      out.push({ qkey: r.qkey, rev: n, due: dueOf(r, n), state: st, days: daysBetween(today, dueOf(r, n)), title: info.title, category: info.category, module: r.module });
-    }
+    const n = REV_NUMBERS.find((x) => !doneAtOf(r, x)); if (!n) continue;
+    const st = revState(r, n, today); if (st === 'done') continue;
+    out.push({ qkey: r.qkey, rev: n, due: dueOf(r, n), state: st, days: daysBetween(today, dueOf(r, n)), title: info.title, category: info.category, module: r.module });
   }
   const rank = { overdue: 0, due: 1, upcoming: 2 } as const;
   return out.sort((a, b) => rank[a.state] - rank[b.state] || a.days - b.days || a.rev - b.rev || a.title.localeCompare(b.title));
 }
 
 // ---- saving / loading ----
+const modeFrom = (v: any): RevMode | null => (v === 'solved' || v === 'hint' || v === 'seen' ? v : null);
 // A database row (dates may arrive as 'YYYY-MM-DD' or full timestamps) → TrackerRow
 export function toTrackerRow(r: any): TrackerRow {
   const d = (v: any) => String(v || '').slice(0, 10);
-  return { qkey: r.qkey, module: r.module || '', title: r.title || '', category: r.category || '', first_seen_at: r.first_seen_at, rev1_due: d(r.rev1_due), rev2_due: d(r.rev2_due), rev3_due: d(r.rev3_due), rev1_done_at: r.rev1_done_at || null, rev2_done_at: r.rev2_done_at || null, rev3_done_at: r.rev3_done_at || null, updated_at: r.updated_at || r.first_seen_at };
+  return { qkey: r.qkey, module: r.module || '', title: r.title || '', category: r.category || '', first_seen_at: r.first_seen_at, rev1_due: d(r.rev1_due), rev2_due: d(r.rev2_due), rev3_due: d(r.rev3_due), rev1_done_at: r.rev1_done_at || null, rev2_done_at: r.rev2_done_at || null, rev3_done_at: r.rev3_done_at || null, rev1_mode: modeFrom(r.rev1_mode), rev2_mode: modeFrom(r.rev2_mode), rev3_mode: modeFrom(r.rev3_mode), attempted_at: r.attempted_at || null, updated_at: r.updated_at || r.first_seen_at };
 }
 // Server rows + this device's rows. The earliest first activity owns the schedule (it can never move); the most recently changed row owns the ticks.
 export function mergeTracker(server: TrackerMap, local: TrackerMap): TrackerMap {
@@ -123,4 +139,22 @@ export function mergeTracker(server: TrackerMap, local: TrackerMap): TrackerMap 
     out[k] = { ...newer, first_seen_at: base.first_seen_at, rev1_due: base.rev1_due, rev2_due: base.rev2_due, rev3_due: base.rev3_due };
   }
   return out;
+}
+
+// ---- recently completed revisions (shown on the dashboard for 2 days after you complete them) ----
+export type DoneItem = { qkey: string; rev: RevNo; doneAt: string; mode: RevMode | null; title: string; category: string; module: string };
+export const DONE_VISIBLE_HOURS = 48;
+export function recentlyCompleted(rows: TrackerRow[], now: Date, resolve?: Resolver, hours = DONE_VISIBLE_HOURS): DoneItem[] {
+  const out: DoneItem[] = [];
+  for (const r of rows) {
+    const info = resolve ? resolve(r.qkey, r) : { title: r.title, category: r.category };
+    if (!info) continue;
+    for (const n of REV_NUMBERS) {
+      const at = doneAtOf(r, n); if (!at) continue;
+      const t = new Date(at).getTime(); if (isNaN(t)) continue;          // revisions made before the tracker existed have no time
+      if (now.getTime() - t > hours * 3600000 || t > now.getTime() + 60000) continue;
+      out.push({ qkey: r.qkey, rev: n, doneAt: at, mode: modeOf(r, n), title: info.title, category: info.category, module: r.module });
+    }
+  }
+  return out.sort((a, b) => b.doneAt.localeCompare(a.doneAt) || a.rev - b.rev);
 }
