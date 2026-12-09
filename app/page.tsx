@@ -1,6 +1,11 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { RevisionProvider, RevisionMini, RevisionPanel, UpcomingRevisions, StatusPill, type RevisionCtx } from '@/components/RevisionTracker';
+import * as REV from '@/lib/revision';
+import { QuestionFields, CustomProblemView, EMPTY_QFORM, qFormFrom, qFormPayload, type QForm } from '@/components/QuestionForm';
+import { toTrackerRow, mergeTracker } from '@/lib/revision';
+import type { TrackerMap, TrackerRow, RevNo, Resolver } from '@/lib/revision';
 import dsaQuestions from '@/lib/dsaQuestions.json';
 import placementQuestions from '@/lib/placementQuestions.json';
 import placementTestCasesJson from '@/lib/placementTestCases.json';
@@ -147,7 +152,7 @@ function queueWrite(uid:string,table:string,row:any){
   // offline hint/solved toggle and a separately-queued code save for the same
   // question both survive as one consolidated upsert instead of one clobbering
   // the other.
-  const rowId=(t:string,r:any)=>`${t}:${r.subject?r.subject+'/':''}${r.question_id ?? r.date}`;   // technical rows: subject + question id
+  const rowId=(t:string,r:any)=>`${t}:${r.subject?r.subject+'/':''}${r.question_id ?? r.qkey ?? r.date}`;   // technical rows: subject + question id
   const idKey=rowId(table,row);
   const existingIdx=items.findIndex(i=>rowId(i.table,i.row)===idKey);
   if(existingIdx>=0){ items[existingIdx]={key:idKey,table,row:{...items[existingIdx].row,...row},ts:Date.now()}; }
@@ -310,6 +315,16 @@ export default function Home(){
   const [placementProgress,setPlacementProgress]=useState<Record<string,ProgressRow>>({});
   const [activity,setActivity]=useState<Record<string,number>>({});
   const [placementActivity,setPlacementActivity]=useState<Record<string,number>>({});
+  // Smart Revision: one saved row per question (qkey). trackerRef is updated synchronously so quick repeated clicks never lose a tick.
+  const [tracker,setTracker]=useState<TrackerMap>({});
+  const trackerRef=useRef<TrackerMap>({});
+  const trackerChain=useRef<Record<string,Promise<void>>>({});
+  const [today,setToday]=useState(()=>REV.localDateStr(new Date()));
+  useEffect(()=>{   // the due status follows the calendar: re-check every minute and when the tab becomes visible again
+    const upd=()=>{ const d=REV.localDateStr(new Date()); setToday(p=>p===d?p:d); };
+    const t=setInterval(upd,60000); document.addEventListener('visibilitychange',upd);
+    return ()=>{ clearInterval(t); document.removeEventListener('visibilitychange',upd); };
+  },[]);
   const [notes,setNotes]=useState<Record<string,string>>({});
   const [custom,setCustom]=useState<CustomQuestion[]>([]);
   const [customProgress,setCustomProgress]=useState<Record<string,ProgressRow>>({});
@@ -360,6 +375,7 @@ export default function Home(){
   const lastPullRef=useRef(0);
 
   function applyCache(c:any){
+    trackerRef.current=c.tracker||{}; setTracker(c.tracker||{});
     setDisplayName(c.displayName||'Student'); setProgress(c.progress||{}); setPlacementProgress(c.placementProgress||{}); setActivity(c.activity||{}); setPlacementActivity(c.placementActivity||{}); setNotes(c.notes||{}); setCustom(c.custom||[]); setCustomProgress(c.customProgress||{}); techRef.current=c.techProgress||{}; setTechProgress(c.techProgress||{}); setTechCustom(c.techCustom||EMPTY_TECH_CUSTOM);
   }
 
@@ -370,11 +386,11 @@ export default function Home(){
   useEffect(()=>{
     const uid=session?.user?.id;
     if(!uid || !hydrated.current) return;
-    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom};
+    const snap={displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom,tracker};
     snapRef.current={uid,snap};
     const t=setTimeout(()=>{ if(snapRef.current){ saveCache(snapRef.current.uid,snapRef.current.snap); snapRef.current=null; } },600);
     return ()=>clearTimeout(t);
-  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom]);
+  },[displayName,progress,placementProgress,activity,placementActivity,notes,custom,customProgress,techProgress,techCustom,tracker]);
   useEffect(()=>{
     const flush=()=>{ const sn=snapRef.current; if(sn){ saveCache(sn.uid,sn.snap); snapRef.current=null; } };
     const onHide=()=>{ if(document.visibilityState==='hidden') flush(); };
@@ -594,9 +610,10 @@ export default function Home(){
         supa!.from('technical_progress').select('*').eq('user_id',uid),
         supa!.from('technical_courses').select('*').eq('user_id',uid),
         supa!.from('technical_categories').select('*').eq('user_id',uid),
-        supa!.from('technical_questions').select('*').eq('user_id',uid)
+        supa!.from('technical_questions').select('*').eq('user_id',uid),
+        supa!.from('question_tracker').select('*').eq('user_id',uid)
       ]);
-      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp,tp,tcourses,tcats,tqs]=results as any[];
+      const [profile,dprog,pprog,dact,pact,dnotes,pnotes,cq,cp,tp,tcourses,tcats,tqs,qtr]=results as any[];
       if(results.some((r:any)=>r.error && isOfflineError(r.error))) throw new Error('offline');
       const nextProgress=Object.fromEntries((dprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
       const nextPlacementProgress=Object.fromEntries((pprog.data||[]).map((r:any)=>[String(r.question_id),{question_id:r.question_id,solved:r.solved,hint_used:r.hint_used,solution_seen:r.solution_seen,solved_at:r.solved_at,last_viewed_at:r.last_viewed_at,code:r.code,code_updated_at:r.code_updated_at,code2:r.code2,code2_updated_at:r.code2_updated_at,code2_passed_hash:r.code2_passed_hash,code2_passed_at:r.code2_passed_at,...langFields(r)}] ));
@@ -617,6 +634,7 @@ export default function Home(){
         questions:tqs?.error?prevCustom.questions:(tqs?.data||[]),
       };
       const mTech=keepLocalTech(nextTech,latestRef.current.techProgress||{});   // (a missing table just gives no rows — local changes are kept and synced later)
+      const mTracker=mergeTracker(qtr?.error?{}:Object.fromEntries((qtr?.data||[]).map((r:any)=>[r.qkey,toTrackerRow(r)])),trackerRef.current);   // (a table that is not created yet keeps what this device has)
       const name=profile.data?.display_name||displayName;
       if(profile.data && Object.prototype.hasOwnProperty.call(profile.data,'heatmap_start')){
         const hv=(profile.data as any).heatmap_start||null; setHeatPref(hv);
@@ -624,8 +642,8 @@ export default function Home(){
       }
       hydrated.current=true;
       setDisplayName(name);
-      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom); techRef.current=mTech; setTechProgress(mTech); setTechCustom(nextTechCustom);
-      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom,techProgress:mTech,techCustom:nextTechCustom});
+      setProgress(mProgress); setPlacementProgress(mPlacement); setActivity(nextActivity); setPlacementActivity(nextPlacementActivity); setNotes(nextNotes); setCustom(nextCustom); setCustomProgress(mCustom); techRef.current=mTech; setTechProgress(mTech); setTechCustom(nextTechCustom); trackerRef.current=mTracker; setTracker(mTracker);
+      saveCache(uid,{displayName:name,progress:mProgress,placementProgress:mPlacement,activity:nextActivity,placementActivity:nextPlacementActivity,notes:nextNotes,custom:nextCustom,customProgress:mCustom,techProgress:mTech,techCustom:nextTechCustom,tracker:mTracker});
     }catch(e){
       ok=false;
       // No connection: keep what is on screen. Only when nothing is on screen yet
@@ -686,6 +704,7 @@ export default function Home(){
 
   async function toggleStatus(type:'dsa'|'placement'|'custom',id:string,key:'solved'|'hint_used'|'solution_seen'){
     if(!session){setNotice('Connect Supabase + login to persist progress.'); return;}
+    touchQuestion(REV.qkeyFor(type,id));   // a solve / hint / solution action is first activity too
     const source=type==='dsa'?progress:type==='placement'?placementProgress:customProgress;
     const old=source[id]||{question_id:id,solved:false,hint_used:false,solution_seen:false,solved_at:null,last_viewed_at:null};
     const col=key==='solved'?'solved':key;
@@ -708,6 +727,7 @@ export default function Home(){
   }
   async function markSolved(type:'dsa'|'placement'|'custom',id:string,code?:string){
     if(!session) return;
+    touchQuestion(REV.qkeyFor(type,id));
     const source=type==='dsa'?progress:type==='placement'?placementProgress:customProgress;
     const old=source[id]||{question_id:id,solved:false,hint_used:false,solution_seen:false,solved_at:null,last_viewed_at:null};
     const now=new Date().toISOString();
@@ -818,10 +838,92 @@ export default function Home(){
     techChain.current[key]=(techChain.current[key]||Promise.resolve()).then(send,send);   // writes for one question go out in order
   }
   const techHandlers={
-    onRevise:(subject:TechSubjectKey,id:number)=>{ const cur=techRef.current[techKey(subject,id)]?.revision_count||0; if(cur>=MAX_REVISIONS) return; techWrite(subject,id,{revision_count:cur+1}); },
-    onResetRevisions:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{revision_count:0}),
+    // the Technical Round revision button and the new 3-tick tracker are ONE record: technical_progress.revision_count always equals the number of ticks done
+    onRevise:(subject:TechSubjectKey,id:number)=>{ const qk=REV.techQKey(subject,id); const row=trackerRef.current[qk]||touchQuestion(qk); if(!row) return; const n=REV.REV_NUMBERS.find(x=>!REV.doneAtOf(row,x)); if(n) setTick(qk,n,true); },
+    onResetRevisions:(subject:TechSubjectKey,id:number)=>{ const qk=REV.techQKey(subject,id); const row=trackerRef.current[qk]; if(row){ let r=row; const now=new Date(); for(const n of REV.REV_NUMBERS) r=REV.withTick(r,n,false,now); commitTracker(r,false); } techWrite(subject,id,{revision_count:0}); },
     onBookmark:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{bookmarked:!techRef.current[techKey(subject,id)]?.bookmarked}),
     onSaveNotes:(subject:TechSubjectKey,id:number,text:string)=>techWrite(subject,id,{notes:text}),
+  };
+
+  // ---- Smart Revision & Question Tracking ----------------------------------------------------------------------------
+  // The tracker row (first activity, fixed Day 5/10/15 schedule, 3 independent ticks) is created ONCE, on the first activity.
+  // Solved / hint / solution state is read from the existing progress records, so every screen shows the same thing.
+  function metaForKey(qkey:string):REV.RowMeta|null{
+    const k=REV.parseQKey(qkey); if(!k) return null;
+    if(k.kind==='dsa'){ const q=dsa.find(x=>String(x.id)===k.id); return q?{module:'DSA',title:q.title,category:q.section}:null; }
+    if(k.kind==='placement'){ const q=placement.find(x=>String(x.id)===k.id); return q?{module:'Placement',title:q.title,category:q.topic}:null; }
+    if(k.kind==='custom'){ const q=custom.find(x=>x.id===k.id); return q?{module:q.kind==='covered'?'Covered Questions':'My Questions',title:q.title,category:q.topic||''}:null; }
+    const sub=techSubjects?.find(x=>x.key===k.subject); const q=sub?.categories.flatMap(c=>c.questions).find(x=>x.id===k.id);
+    return q&&sub?{module:'Technical Round',title:q.question,category:`${sub.name} · ${q.category}`}:null;
+  }
+  function commitTracker(row:TrackerRow,isNew:boolean){
+    const uid=sessionRef.current?.user?.id; if(!uid||!supa) return;
+    trackerRef.current={...trackerRef.current,[row.qkey]:row}; setTracker(trackerRef.current);
+    const dbRow:any={user_id:uid,qkey:row.qkey,module:row.module,title:row.title,category:row.category,first_seen_at:row.first_seen_at,rev1_due:row.rev1_due,rev2_due:row.rev2_due,rev3_due:row.rev3_due,rev1_done_at:row.rev1_done_at,rev2_done_at:row.rev2_done_at,rev3_done_at:row.rev3_done_at,updated_at:row.updated_at};
+    const send=async()=>{
+      // a brand-new row never overwrites one that already exists (another device); the database also refuses to move an existing schedule
+      const {error}=await supa!.from('question_tracker').upsert(dbRow,{onConflict:'user_id,qkey',ignoreDuplicates:isNew});
+      if(error){
+        queueWrite(uid,'question_tracker',dbRow);
+        if(!isOfflineError(error)){ setNotice(/question_tracker/i.test(error.message)?'Revision tracking is saved on this device — run the new SQL (supabase/schema.sql) to sync it':error.message); setTimeout(()=>setNotice(''),3200); }
+      }
+    };
+    trackerChain.current[row.qkey]=(trackerChain.current[row.qkey]||Promise.resolve()).then(send,send);   // writes for one question go out in order
+  }
+  function touchQuestion(qkey:string):TrackerRow|null{
+    if(!sessionRef.current?.user?.id||!supa) return null;
+    const existing=trackerRef.current[qkey]; if(existing) return existing;
+    const meta=metaForKey(qkey); if(!meta) return null;
+    const k=REV.parseQKey(qkey); const legacy=k&&k.kind==='tech'?(techRef.current[techKey(k.subject,k.id)]?.revision_count||0):0;
+    const row=REV.newTrackerRow(qkey,meta,new Date(),legacy);
+    commitTracker(row,true);
+    return row;
+  }
+  function setTick(qkey:string,n:RevNo,done:boolean){
+    if(!sessionRef.current?.user?.id){ setNotice('Login to save revisions'); setTimeout(()=>setNotice(''),1800); return; }
+    const row=trackerRef.current[qkey]||touchQuestion(qkey); if(!row) return;
+    const next=REV.withTick(row,n,done,new Date());
+    commitTracker(next,false);
+    const k=REV.parseQKey(qkey);
+    if(k&&k.kind==='tech') techWrite(k.subject,k.id,{revision_count:REV.doneCount(next)});
+  }
+  async function dropTracker(keys:string[]){
+    if(!keys.length) return;
+    const gone=new Set(keys);
+    trackerRef.current=Object.fromEntries(Object.entries(trackerRef.current).filter(([k])=>!gone.has(k))); setTracker(trackerRef.current);
+    const uid=sessionRef.current?.user?.id; if(uid&&supa) await supa.from('question_tracker').delete().eq('user_id',uid).in('qkey',keys);
+  }
+  function openQKey(qkey:string){
+    const k=REV.parseQKey(qkey); if(!k) return;
+    if(k.kind==='tech'){ openTechQuestion(k.subject,k.id); return; }
+    setNotesOpen(false); setSelected({type:k.kind,id:k.id});
+  }
+  // opening a question anywhere (detail drawer, code editor, Technical Round page) is the first activity
+  useEffect(()=>{ if(selected&&session) touchQuestion(REV.qkeyFor(selected.type,selected.id)); },[selected?.type,selected?.id,session?.user?.id,custom.length]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(()=>{ if(editorSel&&session) touchQuestion(REV.qkeyFor(editorSel.type,editorSel.id)); },[editorSel?.type,editorSel?.id,session?.user?.id,custom.length]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(()=>{ if(techOpen&&session&&techSubjects) touchQuestion(REV.techQKey(techOpen.subject,techOpen.id)); },[techOpen?.subject,techOpen?.id,session?.user?.id,!!techSubjects]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const revCtx:RevisionCtx={
+    rows:tracker, today,
+    rowFor:(qkey)=>{
+      const r=tracker[qkey]; if(r) return r;
+      const k=REV.parseQKey(qkey);
+      if(k&&k.kind==='tech'){   // revisions made in the Technical Round before the tracker existed: shown as done, scheduled from the next open
+        const n=techProgress[techKey(k.subject,k.id)]?.revision_count||0;
+        if(n>0) return {qkey,module:'Technical Round',title:'',category:'',first_seen_at:'',rev1_due:'',rev2_due:'',rev3_due:'',rev1_done_at:n>=1?'legacy':null,rev2_done_at:n>=2?'legacy':null,rev3_done_at:n>=3?'legacy':null,updated_at:''};
+      }
+      return undefined;
+    },
+    progressOf:(qkey)=>{ const k=REV.parseQKey(qkey); if(!k||k.kind==='tech') return undefined; return (k.kind==='dsa'?progress:k.kind==='placement'?placementProgress:customProgress)[k.id]; },
+    hasProgress:(qkey)=>REV.parseQKey(qkey)?.kind!=='tech',
+    tick:setTick,
+    open:openQKey,
+    resolve:((qkey,row)=>{
+      const m=metaForKey(qkey); if(m) return {title:m.title,category:m.category};
+      const k=REV.parseQKey(qkey); if(!k) return null;
+      if(k.kind==='custom') return null;                                // deleted question
+      if(k.kind==='tech') return techSubjects?null:{title:row.title,category:row.category};   // data not loaded yet → use the saved name; loaded and missing → deleted
+      return {title:row.title,category:row.category};
+    }) as Resolver,
   };
 
   // ---- Technical Round: the student's own courses, categories and questions. Each function returns an error message, or null when it worked. ----
@@ -858,6 +960,7 @@ export default function Home(){
       const {error}=await supa.from('technical_courses').delete().eq('user_id',uid).eq('id',id);
       if(error) return manageError(error);
       techRef.current=Object.fromEntries(Object.entries(techRef.current).filter(([,r])=>r.subject!==id)); setTechProgress(techRef.current);
+      await dropTracker(Object.keys(trackerRef.current).filter(k=>k.startsWith(`tech:${id}:`)));
       setTechCustom(c=>({courses:c.courses.filter(x=>x.id!==id),categories:c.categories.filter(x=>x.subject!==id),questions:c.questions.filter(x=>x.subject!==id)}));
       return null;
     },
@@ -886,6 +989,7 @@ export default function Home(){
       }
       const {error}=await supa.from('technical_categories').delete().eq('user_id',uid).eq('id',id);   // its questions go with it (database cascade)
       if(error) return manageError(error);
+      await dropTracker(qs.map(q=>REV.techQKey(q.subject,q.question_id)));
       const gone=new Set(qs.map(q=>techKey(q.subject,q.question_id)));
       techRef.current=Object.fromEntries(Object.entries(techRef.current).filter(([k])=>!gone.has(k))); setTechProgress(techRef.current);
       setTechCustom(c=>({...c,categories:c.categories.filter(x=>x.id!==id),questions:c.questions.filter(x=>x.category_id!==id)}));
@@ -913,6 +1017,7 @@ export default function Home(){
       if(r.error) return manageError(r.error);
       r=await supa.from('technical_questions').delete().eq('user_id',uid).eq('subject',subject).eq('question_id',questionId);
       if(r.error) return manageError(r.error);
+      await dropTracker([REV.techQKey(subject,questionId)]);
       const k=techKey(subject,questionId);
       techRef.current=Object.fromEntries(Object.entries(techRef.current).filter(([key])=>key!==k)); setTechProgress(techRef.current);
       setTechCustom(c=>({...c,questions:c.questions.filter(q=>!(q.subject===subject&&q.question_id===questionId))}));
@@ -1008,7 +1113,7 @@ export default function Home(){
   function openDetail(type:'dsa'|'placement'|'custom',id:string){setSelected({type,id});}
   const selectedQuestion=selected ? (selected.type==='dsa'?dsa.find(x=>String(x.id)===selected.id):selected.type==='placement'?placement.find(x=>String(x.id)===selected.id):custom.find(x=>x.id===selected.id)) : null;
 
-  return <>{sceneEl}<div className="app-shell">
+  return <RevisionProvider value={revCtx}>{sceneEl}<div className="app-shell">
     <aside className={`sidebar ${mobileOpen?'open':''}`}>
       <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>DSA Progress Hub</strong><small>Placement-ready practice</small></div></div>
       <nav>
@@ -1041,11 +1146,11 @@ export default function Home(){
     {notice && <div className="toast"><Zap size={15}/>{notice}</div>}
     {selectedQuestion && !notesOpen && <DetailDrawer selected={selected!} q={selectedQuestion as any} p={selected!.type==='dsa'?progress[selected!.id]:selected!.type==='placement'?placementProgress[selected!.id]:customProgress[selected!.id]} note={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>setSelected(null)} onToggle={toggleStatus} onOpenNotes={()=>setNotesOpen(true)} onEdit={selected?.type==='custom'?()=>setEditOpen(true):undefined}/>}    
     {selectedQuestion && notesOpen && <NotesDrawer selected={selected!} q={selectedQuestion as any} initial={notes[`${selected!.type}-${selected!.id}`]||''} onClose={()=>{setNotesOpen(false);setSelected(null)}} onSave={saveNote}/>}
-    {editOpen && selected?.type==='custom' && selectedQuestion && <EditQuestion q={selectedQuestion as CustomQuestion} onClose={()=>setEditOpen(false)} onSave={async(values:any)=>{const {data,error}=await supa!.from('custom_questions').update(values).eq('id',selected.id).eq('user_id',session.user.id).select().single();if(error){setNotice(error.message);return;}setCustom(v=>v.map(x=>x.id===selected.id?data:x));setEditOpen(false);setNotice('Question updated');setTimeout(()=>setNotice(''),1400)}} onDelete={async()=>{const {error}=await supa!.from('custom_questions').delete().eq('id',selected.id).eq('user_id',session.user.id);if(error){setNotice(error.message);return;}setCustom(v=>v.filter(x=>x.id!==selected.id));setEditOpen(false);setSelected(null);setNotice('Question deleted');setTimeout(()=>setNotice(''),1400)}}/>}
-    {addCoveredOpen && <AddCoveredQuestion onClose={()=>setAddCoveredOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,kind:'covered',user_id:session.user.id}).select().single();if(error){setNotice(/kind/i.test(error.message)?'Covered Questions needs the new database column — run supabase/schema.sql in Supabase first':error.message);setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddCoveredOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
-    {addOpen && <AddQuestion onClose={()=>setAddOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,user_id:session.user.id}).select().single();if(error){setNotice(error.message);return;}setCustom(v=>[data,...v]);setAddOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
-    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} animations={animations}/>}
-  </div></>
+    {editOpen && selected?.type==='custom' && selectedQuestion && <EditQuestion q={selectedQuestion as CustomQuestion} onClose={()=>setEditOpen(false)} onSave={async(values:any)=>{const {data,error}=await supa!.from('custom_questions').update(values).eq('id',selected.id).eq('user_id',session.user.id).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>v.map(x=>x.id===selected.id?data:x));setEditOpen(false);setNotice('Question updated');setTimeout(()=>setNotice(''),1400)}} onDelete={async()=>{const {error}=await supa!.from('custom_questions').delete().eq('id',selected.id).eq('user_id',session.user.id);if(error){setNotice(error.message);return;}setCustom(v=>v.filter(x=>x.id!==selected.id));dropTracker([REV.qkeyFor('custom',selected.id)]);setEditOpen(false);setSelected(null);setNotice('Question deleted');setTimeout(()=>setNotice(''),1400)}}/>}
+    {addCoveredOpen && <AddCoveredQuestion onClose={()=>setAddCoveredOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,kind:'covered',user_id:session.user.id}).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddCoveredOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
+    {addOpen && <AddQuestion onClose={()=>setAddOpen(false)} onSave={async(q:any)=>{const {data,error}=await supa!.from('custom_questions').insert({...q,user_id:session.user.id}).select().single();if(error){setNotice(questionDbError(error.message));setTimeout(()=>setNotice(''),3500);return;}setCustom(v=>[data,...v]);setAddOpen(false);setNotice('Question added');setTimeout(()=>setNotice(''),1500)}}/>}
+    {editorSel && editorQuestion && <CodeEditorDrawer q={editorQuestion as any} qType={editorSel.type} p={editorProgress} testCases={editorSel.type==='custom'?[]:(editorSel.type==='dsa'?DSA_TESTCASES:PLACEMENT_TESTCASES)[Number(editorSel.id)]||[]} theme={theme} userId={session.user.id} onClose={()=>setEditorSel(null)} onSaveCode={(code:string)=>saveCode(editorSel.type,editorSel.id,code)} onSaveCode2={(code:string,opts?:{clear?:boolean})=>saveCode2(editorSel.type,editorSel.id,code,opts)} onMethod2Passed={(code:string)=>markMethod2Passed(editorSel.type,editorSel.id,code)} onSaveLang={(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>saveLangCode(editorSel.type,editorSel.id,lang,code,opts)} onLangSubmitted={(lang:ExtraLang,code:string)=>markLangSubmitted(editorSel.type,editorSel.id,lang,code)} onSubmitSolved={async(code:string)=>{ await markSolved(editorSel.type,editorSel.id,code); setEditorSel(null); }} onToggleStatus={(k:any)=>toggleStatus(editorSel.type,editorSel.id,k)} animations={animations}/>}
+  </div></RevisionProvider>
 }
 
 function streak(activity:Record<string,number>){
@@ -1085,6 +1190,7 @@ function Dashboard({heatStart,displayName,dsaSolved,placementSolved,dsaStreak,pl
   <div className="stats-grid"><StatCard title="DSA Problems Solved" value={`${dsaSolved} / 355`} meta={`${Math.round(dsaSolved/355*100)}% complete`} icon={<Target/>} tone="purple"/><StatCard title="Placement Solved" value={`${placementSolved} / 281`} meta={`${Math.round(placementSolved/281*100)}% complete`} icon={<Flame/>} tone="amber"/><StatCard title="DSA Streak" value={`${dsaStreak} days`} meta="active-day streak" icon={<Zap/>} tone="green"/><StatCard title="Placement Streak" value={`${placementStreak} days`} meta="active-day streak" icon={<Sparkles/>} tone="red"/></div>
   <div className="two-col"><ChartCard title="DSA Problem Overview" subtitle="Solved vs remaining by section" data={dsaChart} colors={colors} animate={animations}/><ChartCard title="Placement Overview" subtitle="Solved vs remaining by topic" data={pChart} colors={colors} animate={animations}/></div>
   <ActivityPanel activity={combinedActivity} accountStart={heatStart}/>
+  <UpcomingRevisions/>
   <section className="panel recent"><div className="panel-head"><div><h2>Continue where you left off</h2><p>Latest solved item across both tracks</p></div><button className="ghost" onClick={()=>setModule(lastPlacement?'placement':'dsa')}>Open track <ArrowRight size={15}/></button></div><div className="recent-grid">{lastDsa && <div className="recent-item"><Badge tone="purple">DSA</Badge><strong>Q{lastDsa.id} · {lastDsa.title}</strong><span>{lastDsa.section}</span></div>}{lastPlacement && <div className="recent-item"><Badge tone="amber">Placement</Badge><strong>Q{lastPlacement.id} · {lastPlacement.title}</strong><span>{lastPlacement.topic}</span></div>}{!lastDsa&&!lastPlacement&&<div className="empty">Solve your first question to populate this stream.</div>}</div></section>
 </div>}
 function StatCard({title,value,meta,icon,tone}:{title:string;value:string;meta:string;icon:React.ReactNode;tone:string}){return <div className={`stat-card tone-${tone}`}><div className="stat-icon">{icon}</div><div><span>{title}</span><strong>{value}</strong><small>{meta}</small></div></div>}
@@ -1106,7 +1212,7 @@ function LangBadges({p}:{p?:ProgressRow}){
   };
   return <>{one('java')}{one('python')}</>;
 }
-function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const rowClass=`question-row ${(type==='placement'||type==='dsa')?'has-editor':''} ${p?.solved?'solved-row':p?.solution_seen?'solution-seen':p?.hint_used?'hint-seen':''}`;return <div className={rowClass}><StatusButtons p={p} onToggle={(k)=>onToggle(type,String(q.id),k)}/><div className="qid">{type==='custom'?`Q${q.serial??''}`:`Q${q.id}`}</div><div className="qmain"><strong>{q.title}</strong><div className="chips">{(q.section||q.topic)&&<Badge tone="muted">{q.section||q.topic}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{type==='placement'&&<Badge tone="purple">{q.source}</Badge>}{type==='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}{p?.code2 ? (p.code2_passed_hash===hashCode(p.code2) ? <span title="Method 2 passed all test cases"><Badge tone="green">2 Methods ✓</Badge></span> : <span title="Method 2 solution saved"><Badge tone="purple">2 Methods</Badge></span>) : null}<LangBadges p={p}/></div></div>{type==='placement'?<PriorityBadge priority={q.priority}/>:<span/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><div className="row-actions"><button className="notes-btn" onClick={()=>onNotes(q.id)}><NotebookPen size={15}/> Notes</button>{onEditor&&<button className="notes-btn editor-btn" onClick={()=>onEditor(q.id)}><Code2 size={15}/> Editor</button>}</div><button className="row-arrow" onClick={()=>onDetail(q.id)}><ArrowRight size={16}/></button></div>}
+function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const rowClass=`question-row ${(type==='placement'||type==='dsa')?'has-editor':''} ${p?.solved?'solved-row':p?.solution_seen?'solution-seen':p?.hint_used?'hint-seen':''}`;return <div className={rowClass}><StatusButtons p={p} onToggle={(k)=>onToggle(type,String(q.id),k)}/><div className="qid">{type==='custom'?`Q${q.serial??''}`:`Q${q.id}`}</div><div className="qmain"><strong>{q.title}</strong><div className="chips">{(q.section||q.topic)&&<Badge tone="muted">{q.section||q.topic}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{type==='placement'&&<Badge tone="purple">{q.source}</Badge>}{type==='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}{p?.code2 ? (p.code2_passed_hash===hashCode(p.code2) ? <span title="Method 2 passed all test cases"><Badge tone="green">2 Methods ✓</Badge></span> : <span title="Method 2 solution saved"><Badge tone="purple">2 Methods</Badge></span>) : null}<LangBadges p={p}/><RevisionMini qkey={REV.qkeyFor(type,String(q.id))}/></div></div>{type==='placement'?<PriorityBadge priority={q.priority}/>:<span/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><div className="row-actions"><button className="notes-btn" onClick={()=>onNotes(q.id)}><NotebookPen size={15}/> Notes</button>{onEditor&&<button className="notes-btn editor-btn" onClick={()=>onEditor(q.id)}><Code2 size={15}/> Editor</button>}</div><button className="row-arrow" onClick={()=>onDetail(q.id)}><ArrowRight size={16}/></button></div>}
 
 function NotesPage({techData,techProgress,onOpenTech,dsa,placement,custom,progress,placementProgress,customProgress,notes,onOpen}:any){const rows=[...dsa.filter((q:any)=>notes[`dsa-${q.id}`]).map((q:any)=>({type:'dsa',id:q.id,title:q.title,meta:q.section})),...placement.filter((q:any)=>notes[`placement-${q.id}`]).map((q:any)=>({type:'placement',id:q.id,title:q.title,meta:q.topic})),...custom.filter((q:any)=>notes[`custom-${q.id}`]).map((q:any)=>({type:'custom',id:q.id,title:q.title,meta:q.topic}))];return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h1>Bookmarks / Notes</h1><p>Your saved notes across DSA, Placement and My Questions.</p></div></div><section className="panel notes-list">{rows.length===0?<div className="empty">No saved notes yet. Open any question and start writing.</div>:rows.map(r=><button key={`${r.type}-${r.id}`} className="saved-note" onClick={()=>onOpen(r.type,r.id)}><NotebookPen size={17}/><div><strong>{r.title}</strong><span>{r.meta}</span></div><ArrowRight size={16}/></button>)}</section><TechnicalSavedSection subjects={techData} progress={techProgress} onOpen={onOpenTech}/></div>}
 function ProgressPage({techData,techProgress,dsa,placement,progress,placementProgress,activity,placementActivity}:any){const easy=dsa.filter((q:any)=>q.difficulty==='Easy'&&progress[String(q.id)]?.solved).length;const med=dsa.filter((q:any)=>q.difficulty==='Medium'&&progress[String(q.id)]?.solved).length;const hard=dsa.filter((q:any)=>q.difficulty==='Hard'&&progress[String(q.id)]?.solved).length;const pe=placement.filter((q:any)=>placementProgress[String(q.id)]?.solved).length;return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">ANALYTICS</div><h1>Progress</h1><p>Official DSA and Placement metrics stay completely independent.</p></div></div><div className="stats-grid"><StatCard title="DSA solved" value={`${Object.values(progress).filter((p:any)=>p.solved).length} / 355`} meta={`${Math.round(Object.values(progress).filter((p:any)=>p.solved).length/355*100)}%`} icon={<Target/>} tone="purple"/><StatCard title="Easy / Medium / Hard" value={`${easy} / ${med} / ${hard}`} meta="DSA solved by difficulty" icon={<ListFilter/>} tone="green"/><StatCard title="Placement solved" value={`${pe} / 281`} meta={`${Math.round(pe/281*100)}%`} icon={<Flame/>} tone="amber"/><StatCard title="Active days" value={`${Object.values(activity).filter(Boolean).length} / ${Object.values(placementActivity).filter(Boolean).length}`} meta="DSA / Placement" icon={<Zap/>} tone="red"/></div><div className="two-col"><section className="panel"><div className="panel-head"><div><h2>DSA completion by section</h2><p>Real-time from your progress rows.</p></div></div><ProgressBars items={dsa} progress={progress}/></section><section className="panel"><div className="panel-head"><div><h2>Placement completion by topic</h2><p>Real-time from your placement rows.</p></div></div><ProgressBars items={placement} placement progress={placementProgress}/></section></div><TechnicalProgressSection subjects={techData} progress={techProgress}/></div>}
@@ -1146,7 +1252,7 @@ function WhatToDo({steps}:{steps:string[]}){
 function DetailDrawer({selected,q,p,note,onClose,onToggle,onOpenNotes,onEdit}:any){
   const description=selected.type==='dsa'?DSA_DESCRIPTIONS[Number(selected.id)]:selected.type==='placement'?PLACEMENT_DESCRIPTIONS[Number(selected.id)]:null;
   const howSteps=selected.type==='dsa'?parseHowSteps(DSA_HOW[Number(selected.id)]):selected.type==='placement'?parseHowSteps(PLACEMENT_HOW[Number(selected.id)]):[];
-  return <div className="overlay"><aside className="drawer"><div className="drawer-head"><div><div className="eyebrow">QUESTION DETAIL</div><h2>{q.title}</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="drawer-meta">{selected.type==='placement'&&<PriorityBadge priority={q.priority}/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><Badge>{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{q.source&&<Badge tone="purple">{q.source}</Badge>}</div>{description && <div className="statement"><h3>Description</h3><p>{description}</p></div>}<WhatToDo steps={howSteps}/>{selected.type==='custom'&&<div className="statement"><h3>Problem statement</h3><p>{q.statement||'No problem statement added.'}</p>{q.link&&<a href={q.link} target="_blank">Open external link</a>}</div>}<div className="drawer-actions"><StatusButtons p={p} onToggle={(k)=>onToggle(selected.type,selected.id,k)}/><div className="drawer-action-right"><button className="primary" onClick={onOpenNotes}><NotebookPen size={16}/> Open notes</button>{onEdit&&<button className="danger-btn" onClick={onEdit}>Edit</button>}</div></div><div className="timestamp">Last activity: {p?.last_viewed_at?format(new Date(p.last_viewed_at),'dd MMM yyyy, HH:mm'):'Not yet viewed'}</div></aside></div>}
+  return <div className="overlay"><aside className="drawer"><div className="drawer-head"><div><div className="eyebrow">QUESTION DETAIL</div><h2>{q.title}</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="drawer-meta">{selected.type==='placement'&&<PriorityBadge priority={q.priority}/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><Badge>{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{selected.type!=='custom'&&q.source&&<Badge tone="purple">{q.source}</Badge>}<StatusPill qkey={REV.qkeyFor(selected.type,selected.id)}/></div>{description && <div className="statement"><h3>Description</h3><p>{description}</p></div>}<WhatToDo steps={howSteps}/>{selected.type==='custom'&&<CustomProblemView q={q} p={p} onReveal={(k)=>onToggle(selected.type,selected.id,k)}/>}<RevisionPanel qkey={REV.qkeyFor(selected.type,selected.id)}/><div className="drawer-actions"><StatusButtons p={p} onToggle={(k)=>onToggle(selected.type,selected.id,k)}/><div className="drawer-action-right"><button className="primary" onClick={onOpenNotes}><NotebookPen size={16}/> Open notes</button>{onEdit&&<button className="danger-btn" onClick={onEdit}>Edit</button>}</div></div><div className="timestamp">Last activity: {p?.last_viewed_at?format(new Date(p.last_viewed_at),'dd MMM yyyy, HH:mm'):'Not yet viewed'}</div></aside></div>}
 function NotesDrawer({selected,q,initial,onClose,onSave}:any){const [value,setValue]=useState(initial);const [saved,setSaved]=useState(true);useEffect(()=>{if(value===initial)return;setSaved(false);const t=setTimeout(async()=>{await onSave(selected.type,selected.id,value);setSaved(true)},650);return()=>clearTimeout(t)},[value]);return <div className="overlay"><aside className="drawer notes-drawer"><div className="drawer-head"><div><div className="eyebrow">PRIVATE NOTES</div><h2>{q.title}</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="drawer-meta">{selected.type==='placement'&&<PriorityBadge priority={q.priority}/>}<Badge tone={q.difficulty==='Easy'?'green':q.difficulty==='Medium'?'amber':'red'}>{q.difficulty}</Badge><Badge>{q.section||q.topic}</Badge><Badge>{q.pattern}</Badge>{q.source&&<Badge tone="purple">{q.source}</Badge>}</div><textarea value={value} onChange={e=>setValue(e.target.value)} placeholder="Write your approach, edge cases, hints…"/><div className="save-line">{saved?'Saved':'Saving…'}</div></aside></div>}
 
 // ---------- Placement code editor ----------
@@ -1390,7 +1496,7 @@ self.postMessage({ok:true,logs:__logs});
     worker.onerror=(e)=>finish({ok:false,logs:[],error:e.message,stack:e.filename?`:${e.lineno}:${e.colno}`:''});
   });
 }
-function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSaveLang,onLangSubmitted,onSubmitSolved,animations=true}:{q:any;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSaveLang:(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>void;onLangSubmitted:(lang:ExtraLang,code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;animations?:boolean}){
+function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,onSaveCode2,onMethod2Passed,onSaveLang,onLangSubmitted,onSubmitSolved,onToggleStatus,animations=true}:{q:any;qType:'dsa'|'placement'|'custom';p?:ProgressRow;testCases:TestCase[];theme:Theme;userId:string;onClose:()=>void;onSaveCode:(code:string)=>void;onSaveCode2:(code:string,opts?:{clear?:boolean})=>void;onMethod2Passed:(code:string)=>Promise<void>;onSaveLang:(lang:ExtraLang,code:string,opts?:{clear?:boolean})=>void;onLangSubmitted:(lang:ExtraLang,code:string)=>Promise<void>;onSubmitSolved:(code:string)=>void;onToggleStatus?:(k:'solved'|'hint_used'|'solution_seen')=>void;animations?:boolean}){
   const storageKey=`${qType}_editor_${userId}_${q.id}`;      // Method 1 local draft (unchanged)
   const storageKey2=`${qType}_editor2_${userId}_${q.id}`;    // Method 2 local draft
   const examples=testCases.slice(0,3);
@@ -1632,8 +1738,10 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       <div className="eyebrow">Q{qType==='custom'?q.serial:q.id} · {q.difficulty?.toUpperCase()}</div>
       <h2>{q.title}</h2>
       <div className="chips editor-left-chips">{qType==='placement'&&<PriorityBadge priority={q.priority}/>}{(q.topic||q.section)&&<Badge>{q.topic||q.section}</Badge>}{q.pattern&&<Badge>{q.pattern}</Badge>}{q.source&&<Badge tone="purple">{q.source}</Badge>}</div>
-      {description && <p className="editor-description">{description}</p>}
-      {!description && qType==='custom' && <p className="editor-description ghost">No problem statement was added for this question — write your solution in the editor.</p>}
+      <div className="editor-tracker"><StatusPill qkey={REV.qkeyFor(qType,String(q.id))}/>{onToggleStatus&&<StatusButtons p={p} onToggle={onToggleStatus}/>}</div>
+      <RevisionPanel qkey={REV.qkeyFor(qType,String(q.id))} className="in-editor"/>
+      {qType!=='custom' && description && <p className="editor-description">{description}</p>}
+      {qType==='custom' && <CustomProblemView q={q} p={p} onReveal={onToggleStatus}/>}
       <WhatToDo steps={howSteps}/>
       {examples.length===0 && qType!=='custom' && <div className="info-box"><span className="ghost">No sample examples available for this question yet.</span></div>}
       {examples.map((ex,i)=><div className="info-box example-box" key={i}>
@@ -1714,22 +1822,33 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
 }
 
 
-function AddQuestion({onClose,onSave}:any){const [f,setF]=useState({title:'',difficulty:'Medium',topic:'',pattern:'',statement:'',source:'',link:'',tags:''});return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">CUSTOM PRACTICE</div><h2>Add question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="form-grid"><label>Question title<input value={f.title} onChange={e=>setF({...f,title:e.target.value})}/></label><label>Difficulty<select value={f.difficulty} onChange={e=>setF({...f,difficulty:e.target.value})}><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Topic / Section<input value={f.topic} onChange={e=>setF({...f,topic:e.target.value})}/></label><label>Pattern<input value={f.pattern} onChange={e=>setF({...f,pattern:e.target.value})}/></label><label className="full">Problem statement<textarea value={f.statement} onChange={e=>setF({...f,statement:e.target.value})}/></label><label>Source<input value={f.source} onChange={e=>setF({...f,source:e.target.value})}/></label><label>Link<input value={f.link} onChange={e=>setF({...f,link:e.target.value})}/></label><label className="full">Tags<input value={f.tags} onChange={e=>setF({...f,tags:e.target.value})}/></label></div><button className="primary wide" disabled={!f.title.trim()} onClick={()=>onSave({title:f.title,difficulty:f.difficulty,topic:f.topic,pattern:f.pattern,statement:f.statement,source:f.source||null,link:f.link||null,tags:f.tags.split(',').map((x:string)=>x.trim()).filter(Boolean)})}><Plus size={17}/> Save Question</button></aside></div>}
-// Covered Questions: the short form — title, difficulty, topic / section and pattern. Save adds the question straight away.
-function AddCoveredQuestion({onClose,onSave}:any){
-  const [f,setF]=useState({title:'',difficulty:'Medium',topic:'',pattern:''});
-  const [saving,setSaving]=useState(false);
-  const submit=async()=>{ if(!f.title.trim()||saving) return; setSaving(true); await onSave({title:f.title.trim(),difficulty:f.difficulty,topic:f.topic.trim(),pattern:f.pattern.trim(),statement:'',source:null,link:null,tags:[]}); setSaving(false); };
-  return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">COVERED QUESTION</div><h2>Add question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div>
-    <div className="form-grid">
-      <label className="full">Question title<input value={f.title} autoFocus onChange={e=>setF({...f,title:e.target.value})} onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></label>
-      <label>Difficulty<select value={f.difficulty} onChange={e=>setF({...f,difficulty:e.target.value})}><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
-      <label>Topic / Section<input value={f.topic} onChange={e=>setF({...f,topic:e.target.value})} onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></label>
-      <label className="full">Pattern<input value={f.pattern} onChange={e=>setF({...f,pattern:e.target.value})} onKeyDown={e=>{ if(e.key==='Enter') submit(); }}/></label>
-    </div>
+function AddQuestion({onClose,onSave}:any){
+  const [f,setF]=useState<QForm>(EMPTY_QFORM); const [saving,setSaving]=useState(false);
+  const submit=async()=>{ if(!f.title.trim()||saving) return; setSaving(true); await onSave(qFormPayload(f)); setSaving(false); };
+  return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">CUSTOM PRACTICE</div><h2>Add question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div>
+    <QuestionFields f={f} setF={setF}/>
     <button className="primary wide" disabled={!f.title.trim()||saving} onClick={submit}>{saving?<><span className="mini-spin"/> Saving…</>:<><Plus size={17}/> Save Question</>}</button></aside></div>;
 }
-function EditQuestion({q,onClose,onSave,onDelete}:any){const [f,setF]=useState({title:q.title,difficulty:q.difficulty,topic:q.topic,pattern:q.pattern,statement:q.statement||'',source:q.source||'',link:q.link||'',tags:(q.tags||[]).join(', ')});return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">CUSTOM PRACTICE</div><h2>Edit question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div><div className="form-grid"><label>Question title<input value={f.title} onChange={e=>setF({...f,title:e.target.value})}/></label><label>Difficulty<select value={f.difficulty} onChange={e=>setF({...f,difficulty:e.target.value})}><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Topic / Section<input value={f.topic} onChange={e=>setF({...f,topic:e.target.value})}/></label><label>Pattern<input value={f.pattern} onChange={e=>setF({...f,pattern:e.target.value})}/></label><label className="full">Problem statement<textarea value={f.statement} onChange={e=>setF({...f,statement:e.target.value})}/></label><label>Source<input value={f.source} onChange={e=>setF({...f,source:e.target.value})}/></label><label>Link<input value={f.link} onChange={e=>setF({...f,link:e.target.value})}/></label><label className="full">Tags<input value={f.tags} onChange={e=>setF({...f,tags:e.target.value})}/></label></div><div className="edit-footer"><button className="danger-btn" onClick={onDelete}>Delete</button><button className="primary" disabled={!f.title.trim()} onClick={()=>onSave({title:f.title,difficulty:f.difficulty,topic:f.topic,pattern:f.pattern,statement:f.statement,source:f.source||null,link:f.link||null,tags:f.tags.split(',').map((x:string)=>x.trim()).filter(Boolean),updated_at:new Date().toISOString()})}>Save changes</button></div></aside></div>}
-
+function AddCoveredQuestion({onClose,onSave}:any){
+  const [f,setF]=useState<QForm>(EMPTY_QFORM);
+  const [saving,setSaving]=useState(false);
+  const submit=async()=>{ if(!f.title.trim()||saving) return; setSaving(true); await onSave(qFormPayload(f)); setSaving(false); };
+  return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">COVERED QUESTION</div><h2>Add question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div>
+    <QuestionFields f={f} setF={setF}/>
+    <button className="primary wide" disabled={!f.title.trim()||saving} onClick={submit}>{saving?<><span className="mini-spin"/> Saving…</>:<><Plus size={17}/> Save Question</>}</button></aside></div>;
+}
+function EditQuestion({q,onClose,onSave,onDelete}:any){
+  const [f,setF]=useState<QForm>(()=>qFormFrom(q));
+  return <div className="overlay"><aside className="drawer add-drawer"><div className="drawer-head"><div><div className="eyebrow">CUSTOM PRACTICE</div><h2>Edit question</h2></div><button className="close" onClick={onClose}><X size={18}/></button></div>
+    <QuestionFields f={f} setF={setF}/>
+    <div className="edit-footer"><button className="danger-btn" onClick={onDelete}>Delete</button><button className="primary" disabled={!f.title.trim()} onClick={()=>onSave({...qFormPayload(f),updated_at:new Date().toISOString()})}>Save changes</button></div></aside></div>;
+}
 function Login({supa}:any){const [mode,setMode]=useState<'login'|'register'|'reset'>('login');const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [name,setName]=useState('');const [msg,setMsg]=useState('');const submit=async()=>{setMsg('');let r:any;if(mode==='register')r=await supa.auth.signUp({email,password,options:{data:{display_name:name||'Student'}}});else if(mode==='reset')r=await supa.auth.resetPasswordForEmail(email,{redirectTo:`${location.origin}/update-password`});else r=await supa.auth.signInWithPassword({email,password});setMsg(r.error?.message|| (mode==='reset'?'Reset email sent. Check your inbox.':mode==='register'?'Account created — check email verification if enabled.':''));};return <div className="auth-screen"><div className="auth-card"><div className="brand auth-brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>DSA Progress Hub</strong><small>DSA + Placement workspace</small></div></div><div className="auth-tabs"><button className={mode==='login'?'on':''} onClick={()=>setMode('login')}>Login</button><button className={mode==='register'?'on':''} onClick={()=>setMode('register')}>Register</button><button className={mode==='reset'?'on':''} onClick={()=>setMode('reset')}>Reset</button></div>{mode==='register'&&<input placeholder="Display name" value={name} onChange={e=>setName(e.target.value)}/>}<input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/>{mode!=='reset'&&<input type="password" placeholder="Password" value={password} onChange={e=>setPassword(e.target.value)}/>}<button className="primary wide" onClick={submit}>{mode==='login'?'Login':mode==='register'?'Create account':'Send reset email'}</button>{msg&&<p className="auth-msg">{msg}</p>}<p className="auth-foot">Your official DSA (355) and Placement (281) progress are stored separately.</p></div></div>}
 function AuthRequired({onRefresh}:{onRefresh:()=>void}){return <div className="auth-screen"><div className="auth-card"><div className="brand auth-brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>DSA Progress Hub</strong><small>Supabase connection required</small></div></div><h2>Connect your database</h2><p>Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> from your Supabase project, then reload.</p><button className="primary wide" onClick={onRefresh}><RefreshCw size={17}/> Reload</button></div></div>}
+
+// The structured question fields (and Covered Questions) need the v28 columns; say so clearly instead of showing a raw database error.
+function questionDbError(msg:string):string{
+  return /\b(kind|input_format|output_format|example|hint|solution)\b/i.test(msg||'')
+    ? 'Questions need the new database columns — run supabase/schema.sql in the Supabase SQL editor first'
+    : (msg||'Could not save the question');
+}

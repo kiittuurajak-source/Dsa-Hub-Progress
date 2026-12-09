@@ -1006,3 +1006,89 @@ html[data-theme=brutalism] .tech-form .form-grid textarea{border:2px solid #000}
 html[data-theme=brutalism] .tech-card-tools{top:12px;right:12px}
 
 .form-grid .full{grid-column:1/-1}
+
+/* =====================================================================================================
+   Smart Revision & Question Tracking + structured problem view.
+   Every colour is a theme variable (--danger red · --hint yellow · --good green · --purple · --accent · --border · --soft …),
+   so all 11 themes restyle these controls automatically. --purple is the only new token (one value per theme).
+   ===================================================================================================== */
+:root,html[data-theme=light]{--purple:#7c4dbd}
+html[data-theme=mist]{--purple:#7a5ac8}
+html[data-theme=sepia]{--purple:#7b4f9e}
+html[data-theme=coffee]{--purple:#b88ee6}
+html[data-theme=dark]{--purple:#b58cf5}
+html[data-theme=space]{--purple:#c19bff}
+html[data-theme=universe]{--purple:#b57bff}
+html[data-theme=linear]{--purple:#a78bfa}
+html[data-theme=cyberpunk]{--purple:#c77dff}
+html[data-theme=brutalism]{--purple:#7a2bd9}
+html[data-theme=apple]{--purple:#8e4ec6}
+
+.qs-pill{--qs:var(--muted);display:inline-flex;align-items:center;gap:5px;min-height:22px;padding:0 9px;border-radius:999px;font:700 10px Inter,sans-serif;white-space:nowrap;color:var(--qs);border:1px solid color-mix(in srgb,var(--qs) 40%,transparent);background:color-mix(in srgb,var(--qs) 14%,transparent)}
+.qs-pill i{width:7px;height:7px;border-radius:50%;background:var(--qs);flex:none}
+.qs-seen{--qs:var(--danger)}.qs-hint{--qs:var(--hint)}.qs-solved{--qs:var(--good)}.qs-mastered{--qs:var(--purple)}.qs-none{--qs:var(--muted)}
+
+.rev-mini{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.rev-ticks{display:inline-flex;gap:4px}
+.rev-tick{--rt:var(--muted);width:28px;height:28px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font:800 11px Inter,sans-serif;cursor:pointer;color:var(--rt);background:transparent;border:1.5px solid color-mix(in srgb,var(--rt) 55%,transparent);transition:background .15s,border-color .15s,transform .12s}
+.rev-tick.small{width:21px;height:21px;font-size:10px}
+.rev-tick:hover{background:color-mix(in srgb,var(--rt) 16%,transparent);transform:translateY(-1px)}
+.rev-tick.rev-due{--rt:var(--hint)}.rev-tick.rev-overdue{--rt:var(--danger)}
+.rev-tick.rev-done{--rt:var(--good);border-color:var(--good);background:color-mix(in srgb,var(--good) 22%,transparent)}
+
+.rev-panel{border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--soft);margin:14px 0;font-family:Inter,sans-serif}
+.rev-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.rev-panel-head strong{display:block;font-size:13px}
+.rev-panel-head span{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.rev-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.rev-item{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:12px;border:1px solid var(--border);background:var(--panel2)}
+.rev-item>div{flex:1;min-width:0}
+.rev-item b{display:block;font-size:12px}
+.rev-item>div span{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+li.rev-item.rev-overdue{border-color:color-mix(in srgb,var(--danger) 50%,var(--border))}
+li.rev-item.rev-due{border-color:color-mix(in srgb,var(--hint) 55%,var(--border))}
+li.rev-item.rev-done{border-color:color-mix(in srgb,var(--good) 40%,var(--border))}
+.rev-state{--rs:var(--accent);font-style:normal;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--rs);border:1px solid color-mix(in srgb,var(--rs) 42%,transparent);background:color-mix(in srgb,var(--rs) 14%,transparent)}
+em.rev-state.rev-overdue{--rs:var(--danger)}em.rev-state.rev-due{--rs:var(--hint)}em.rev-state.rev-upcoming{--rs:var(--accent)}em.rev-state.rev-done{--rs:var(--good)}
+.chips .rev-state.rev-overdue{--rs:var(--danger)}.chips .rev-state.rev-due{--rs:var(--hint)}
+.editor-tracker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}
+.rev-panel.in-editor{margin:12px 0}
+.rev-panel.in-tech{margin:12px 0 4px}
+
+/* Dashboard: Upcoming Revisions */
+.rev-upcoming .panel-head h2{display:flex;align-items:center;gap:8px}
+.rev-reminders{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.rev-reminder{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--border);border-radius:14px;background:var(--panel2)}
+.rev-reminder.rev-overdue{border-color:color-mix(in srgb,var(--danger) 50%,var(--border))}
+.rev-reminder.rev-due{border-color:color-mix(in srgb,var(--hint) 55%,var(--border))}
+.rev-reminder-main strong{display:block;font-size:13px;margin-bottom:6px;overflow-wrap:anywhere}
+.rev-when{font-size:11px;color:var(--muted)}
+.rev-reminder-actions{display:flex;gap:7px;align-items:center}
+.rev-complete{height:32px;padding:0 12px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
+.rev-empty{color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.6}
+.rev-more{margin-top:10px}
+@media (max-width:760px){.rev-reminder{grid-template-columns:1fr}.rev-reminder-actions{justify-content:flex-start}}
+
+/* Structured problem view (My Questions / Covered Questions) */
+.pv{display:grid;gap:14px;margin:14px 0;font-family:Inter,sans-serif}
+.pv-block{border:1px solid var(--border);border-radius:14px;padding:13px 15px;background:var(--panel2)}
+.pv-block h3{margin:0 0 8px;font:800 10.5px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.pv-text{white-space:pre-wrap;font-size:13.5px;line-height:1.68;color:var(--text);overflow-wrap:anywhere}
+.pv-io{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.pv-io{grid-template-columns:1fr}}
+.pv-pre{margin:0;padding:11px 13px;border-radius:10px;background:var(--soft);border:1px solid var(--border);font:12.5px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto;color:var(--text)}
+.pv-empty{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55}
+.pv-reveal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pv-reveal-head h3{margin:0}
+.pv-reveal.open .pv-text{margin-top:10px}
+.pv-source{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pv-source a{display:inline-flex;gap:5px;align-items:center;color:var(--accent);font-size:12px;font-weight:700;text-decoration:none}
+.qform label small{color:var(--muted);font-weight:500}
+.qform textarea{min-height:64px}
+.qform textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* neo-brutalism keeps its hard outlines */
+html[data-theme=brutalism] .rev-panel,html[data-theme=brutalism] .rev-item,html[data-theme=brutalism] .rev-reminder,html[data-theme=brutalism] .pv-block{border:2px solid #000;border-radius:10px}
+html[data-theme=brutalism] .rev-tick,html[data-theme=brutalism] .qs-pill,html[data-theme=brutalism] .rev-state{border-width:2px;border-color:#000}
+html[data-theme=brutalism] .pv-pre{border:2px solid #000;border-radius:8px}
+html[data-theme=cyberpunk] .rev-tick.rev-done,html[data-theme=cyberpunk] .qs-solved,html[data-theme=cyberpunk] .qs-mastered{box-shadow:0 0 10px color-mix(in srgb,var(--qs,var(--good)) 45%,transparent)}
+html[data-theme=brutalism] .form-grid.qform textarea{border:2px solid #000;border-radius:8px;background:#fff;color:#000}
