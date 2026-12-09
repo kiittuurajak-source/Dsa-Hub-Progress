@@ -147,6 +147,32 @@ alter table custom_question_progress add column if not exists code2_updated_at t
 alter table custom_question_progress add column if not exists code2_passed_hash text;
 alter table custom_question_progress add column if not exists code2_passed_at timestamptz;
 
+-- Java / Python solutions (separate from JavaScript Method 1 `code` and Method 2 `code2`)
+alter table dsa_progress add column if not exists java_code text;
+alter table dsa_progress add column if not exists java_updated_at timestamptz;
+alter table dsa_progress add column if not exists java_passed_hash text;
+alter table dsa_progress add column if not exists java_passed_at timestamptz;
+alter table dsa_progress add column if not exists python_code text;
+alter table dsa_progress add column if not exists python_updated_at timestamptz;
+alter table dsa_progress add column if not exists python_passed_hash text;
+alter table dsa_progress add column if not exists python_passed_at timestamptz;
+alter table placement_progress add column if not exists java_code text;
+alter table placement_progress add column if not exists java_updated_at timestamptz;
+alter table placement_progress add column if not exists java_passed_hash text;
+alter table placement_progress add column if not exists java_passed_at timestamptz;
+alter table placement_progress add column if not exists python_code text;
+alter table placement_progress add column if not exists python_updated_at timestamptz;
+alter table placement_progress add column if not exists python_passed_hash text;
+alter table placement_progress add column if not exists python_passed_at timestamptz;
+alter table custom_question_progress add column if not exists java_code text;
+alter table custom_question_progress add column if not exists java_updated_at timestamptz;
+alter table custom_question_progress add column if not exists java_passed_hash text;
+alter table custom_question_progress add column if not exists java_passed_at timestamptz;
+alter table custom_question_progress add column if not exists python_code text;
+alter table custom_question_progress add column if not exists python_updated_at timestamptz;
+alter table custom_question_progress add column if not exists python_passed_hash text;
+alter table custom_question_progress add column if not exists python_passed_at timestamptz;
+
 alter table profiles enable row level security;
 alter table dsa_progress enable row level security;
 alter table dsa_notes enable row level security;
@@ -200,3 +226,131 @@ end; $$;
 
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
+
+-- Covered Questions (stored in custom_questions, told apart by `kind`) and a per-account heatmap start date
+alter table custom_questions add column if not exists kind text not null default 'custom';
+alter table profiles add column if not exists heatmap_start date;
+
+-- ============================================================================================================
+-- Technical Round (Computer Networks, OOPS, Operating System, DBMS, HR Round)
+-- One row per user + subject + question id. Revisions (0-3), bookmark and personal notes are saved here.
+-- `completed` is derived by the database: true once the 3rd revision is reached.
+-- ============================================================================================================
+create table if not exists technical_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  subject text not null check (char_length(subject) between 1 and 40),
+  question_id integer not null,
+  revision_count smallint not null default 0 check (revision_count between 0 and 3),
+  completed boolean generated always as (revision_count >= 3) stored,
+  bookmarked boolean not null default false,
+  notes text not null default '',
+  revised_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, subject, question_id)
+);
+alter table technical_progress enable row level security;
+drop policy if exists technical_progress_self on technical_progress;
+create policy technical_progress_self on technical_progress for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+
+-- ============================================================================================================
+-- Technical Round: your own courses, categories and questions (created on the website, stored per user).
+-- The built-in subjects (JSON files) are never touched. A "subject" key is either a built-in key (e.g. 'oops')
+-- or the id of one of your courses; technical_progress (revisions, bookmarks, notes) uses the same key + question id.
+-- ============================================================================================================
+create table if not exists technical_courses (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  id text not null check (char_length(id) between 1 and 40),
+  name text not null check (char_length(name) between 1 and 120),
+  description text not null default '',
+  icon text not null default 'book',
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, id)
+);
+create table if not exists technical_categories (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  id text not null check (char_length(id) between 1 and 40),
+  subject text not null check (char_length(subject) between 1 and 40),
+  name text not null check (char_length(name) between 1 and 160),
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, id)
+);
+create table if not exists technical_questions (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  subject text not null check (char_length(subject) between 1 and 40),
+  question_id integer not null check (question_id > 0),
+  category_id text,
+  builtin_category text,
+  subcategory text,
+  question text not null check (char_length(question) between 1 and 1000),
+  english text not null default '',
+  hinglish text not null default '',
+  code_language text,
+  code_snippet text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, subject, question_id),
+  foreign key (user_id, category_id) references technical_categories(user_id, id) on delete cascade,
+  check ((category_id is not null) <> (builtin_category is not null))
+);
+alter table technical_courses enable row level security;
+alter table technical_categories enable row level security;
+alter table technical_questions enable row level security;
+drop policy if exists technical_courses_self on technical_courses;
+create policy technical_courses_self on technical_courses for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+drop policy if exists technical_categories_self on technical_categories;
+create policy technical_categories_self on technical_categories for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+drop policy if exists technical_questions_self on technical_questions;
+create policy technical_questions_self on technical_questions for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+
+-- ============================================================================================================
+-- v28 (1/2): structured questions for My Questions & Covered Questions.
+-- Extra fields are additive: every existing question keeps working and simply has these fields empty.
+-- ============================================================================================================
+alter table custom_questions add column if not exists input_format text not null default '';
+alter table custom_questions add column if not exists output_format text not null default '';
+alter table custom_questions add column if not exists example text not null default '';
+alter table custom_questions add column if not exists hint text not null default '';
+alter table custom_questions add column if not exists solution text not null default '';
+
+-- ============================================================================================================
+-- v28 (2/2): Smart Revision & Question Tracking.
+-- ONE row per user + question (qkey):  'dsa:<id>' · 'placement:<id>' · 'custom:<uuid>' (My + Covered) · 'tech:<subject>:<id>'.
+-- Solved / hint / solution state stays in the existing progress tables (shared by every screen); this table holds the
+-- first-activity date, the fixed Day 5 / 10 / 15 schedule and the three independent revision ticks.
+-- ============================================================================================================
+create table if not exists question_tracker (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  qkey text not null check (char_length(qkey) between 3 and 120),
+  module text not null default '',
+  title text not null default '',
+  category text not null default '',
+  first_seen_at timestamptz not null default now(),
+  rev1_due date not null,
+  rev2_due date not null,
+  rev3_due date not null,
+  rev1_done_at timestamptz,
+  rev2_done_at timestamptz,
+  rev3_done_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, qkey)
+);
+create index if not exists question_tracker_user_idx on question_tracker (user_id);
+-- The original schedule can never be reset or moved, whichever device / request writes the row.
+create or replace function question_tracker_keep_schedule() returns trigger language plpgsql as $$
+begin
+  new.first_seen_at := old.first_seen_at;
+  new.rev1_due := old.rev1_due;
+  new.rev2_due := old.rev2_due;
+  new.rev3_due := old.rev3_due;
+  return new;
+end $$;
+drop trigger if exists question_tracker_keep_schedule on question_tracker;
+create trigger question_tracker_keep_schedule before update on question_tracker for each row execute function question_tracker_keep_schedule();
+alter table question_tracker enable row level security;
+drop policy if exists question_tracker_self on question_tracker;
+create policy question_tracker_self on question_tracker for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
