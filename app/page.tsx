@@ -898,12 +898,12 @@ export default function Home(){
   function commitTracker(row:TrackerRow,isNew:boolean){
     const uid=sessionRef.current?.user?.id; if(!uid||!supa) return;
     trackerRef.current={...trackerRef.current,[row.qkey]:row}; setTracker(trackerRef.current);
-    const dbRow:any={user_id:uid,qkey:row.qkey,module:row.module,title:row.title,category:row.category,first_seen_at:row.first_seen_at,rev1_due:row.rev1_due,rev2_due:row.rev2_due,rev3_due:row.rev3_due,rev1_done_at:row.rev1_done_at,rev2_done_at:row.rev2_done_at,rev3_done_at:row.rev3_done_at,rev1_mode:row.rev1_mode,rev2_mode:row.rev2_mode,rev3_mode:row.rev3_mode,attempted_at:row.attempted_at,updated_at:row.updated_at};
+    const dbRow:any={user_id:uid,qkey:row.qkey,module:row.module,title:row.title,category:row.category,first_seen_at:row.first_seen_at,rev1_due:row.rev1_due,rev2_due:row.rev2_due,rev3_due:row.rev3_due,rev1_done_at:row.rev1_done_at,rev2_done_at:row.rev2_done_at,rev3_done_at:row.rev3_done_at,rev1_mode:row.rev1_mode,rev2_mode:row.rev2_mode,rev3_mode:row.rev3_mode,attempted_at:row.attempted_at,archived_at:row.archived_at,updated_at:row.updated_at};
     const send=async()=>{
       // a brand-new row never overwrites one that already exists (another device); the database also refuses to move an existing schedule
       let {error}=await supa!.from('question_tracker').upsert(dbRow,{onConflict:'user_id,qkey',ignoreDuplicates:isNew});
-      if(error && /rev\d_mode|attempted_at/i.test(error.message||'')){   // the v32 / v33 columns are not created yet: still save the ticks themselves
-        const {rev1_mode:_a,rev2_mode:_b,rev3_mode:_c,attempted_at:_d,...rest}=dbRow; ({error}=await supa!.from('question_tracker').upsert(rest,{onConflict:'user_id,qkey',ignoreDuplicates:isNew}));
+      if(error && /rev\d_mode|attempted_at|archived_at/i.test(error.message||'')){   // the v32 / v33 / v39 columns are not created yet: still save the ticks themselves
+        const {rev1_mode:_a,rev2_mode:_b,rev3_mode:_c,attempted_at:_d,archived_at:_e,...rest}=dbRow; ({error}=await supa!.from('question_tracker').upsert(rest,{onConflict:'user_id,qkey',ignoreDuplicates:isNew}));
         if(!error){ setNotice('Revisions saved — run the new SQL (supabase/schema.sql) to also keep how each revision went'); setTimeout(()=>setNotice(''),3200); }
       }
       if(error){
@@ -939,7 +939,8 @@ export default function Home(){
       return;
     }
     const row=trackerRef.current[qkey]||touchQuestion(qkey); if(!row) return;
-    const next=REV.withTick(row,n,done,new Date(),mode);
+    let next=REV.withTick(row,n,done,new Date(),mode);
+    if(next!==row&&done&&row.archived_at) next={...next,archived_at:null};   // a new tick brings an archived question back
     if(next===row){   // the order rule: 1st → 2nd → 3rd
       if(done!==!!REV.doneAtOf(row,n)){ setNotice(done?`Complete the ${n===2?'1st':'2nd'} revision first`:`Take back the ${n===1?'2nd':'3rd'} revision first`); setTimeout(()=>setNotice(''),1800); }
       return;
@@ -977,7 +978,7 @@ export default function Home(){
       if(!(k&&k.kind==='tech')){ const r=tracker[qkey]; if(r) return r; }
       if(k&&k.kind==='tech'){   // revisions made in the Technical Round before the tracker existed: shown as done, scheduled from the next open
         const n=techProgress[techKey(k.subject,k.id)]?.revision_count||0;
-        if(n>0) return {qkey,module:'Technical Round',title:'',category:'',first_seen_at:'',rev1_due:'',rev2_due:'',rev3_due:'',rev1_done_at:n>=1?'legacy':null,rev2_done_at:n>=2?'legacy':null,rev3_done_at:n>=3?'legacy':null,rev1_mode:null,rev2_mode:null,rev3_mode:null,attempted_at:null,updated_at:''};
+        if(n>0) return {qkey,module:'Technical Round',title:'',category:'',first_seen_at:'',rev1_due:'',rev2_due:'',rev3_due:'',rev1_done_at:n>=1?'legacy':null,rev2_done_at:n>=2?'legacy':null,rev3_done_at:n>=3?'legacy':null,rev1_mode:null,rev2_mode:null,rev3_mode:null,attempted_at:null,archived_at:null,updated_at:''};
       }
       return undefined;
     },
@@ -985,6 +986,7 @@ export default function Home(){
     hasProgress:(qkey)=>REV.parseQKey(qkey)?.kind!=='tech',
     tick:setTick,
     clear:(keys)=>{ dropTracker(keys); },
+    archive:(keys,archived)=>{ const now=new Date().toISOString(); for(const k of keys){ const r=trackerRef.current[k]; if(r) commitTracker({...r,archived_at:archived?now:null,updated_at:now},false); } },
     open:openQKey,
     resolve:((qkey,row)=>{
       const m=metaForKey(qkey); if(m) return {title:m.title,category:m.category};
