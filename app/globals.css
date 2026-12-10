@@ -1152,3 +1152,6 @@ html[data-theme=brutalism] .tech-rev-row{border:2px solid #000;border-radius:10p
 .rev-clear-ask{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 12px Inter,sans-serif}
 .rev-clear,.rev-clear-all{display:inline-flex;align-items:center;gap:5px}
 .rev-reminder-actions{flex-wrap:wrap}
+
+/* Technical Revision page */
+.tech-rev-page-ticks{gap:8px}

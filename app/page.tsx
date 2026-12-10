@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { RevisionProvider, RevisionMini, RevisionPanel, RevisionPage, StatusPill, type RevisionCtx } from '@/components/RevisionTracker';
+import { RevisionProvider, RevisionMini, RevisionPanel, RevisionPage, TechRevisionPage, StatusPill, type RevisionCtx } from '@/components/RevisionTracker';
 import * as REV from '@/lib/revision';
 import { QuestionFields, CustomProblemView, EMPTY_QFORM, qFormFrom, qFormPayload, type QForm } from '@/components/QuestionForm';
 import { toTrackerRow, mergeTracker } from '@/lib/revision';
@@ -135,7 +135,7 @@ async function editorFilesCached():Promise<boolean>{
 }
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered'|'technical'|'revision';
+type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered'|'technical'|'revision'|'techrevision';
 // ---------- Offline-first: local cache + write outbox ----------
 type OutboxItem = { key:string; table:string; row:any; ts:number };
 function cacheKey(uid:string){ return `dph_cache_${uid}`; }
@@ -632,7 +632,7 @@ export default function Home(){
       const mPlacement=keepLocalLang(keepLocalCode2(nextPlacementProgress,latestRef.current.placementProgress||{}),latestRef.current.placementProgress||{});
       const mCustom=keepLocalLang(keepLocalCode2(nextCustomProgress,latestRef.current.customProgress||{}),latestRef.current.customProgress||{});
       const nextTech:TechProgress={};
-      for(const r of (tp?.data||[])){ const n=Number(r.revision_count)||0; nextTech[techKey(r.subject,r.question_id)]={subject:r.subject,question_id:r.question_id,revision_count:n,completed:n>=MAX_REVISIONS,bookmarked:!!r.bookmarked,notes:r.notes||'',revised_at:r.revised_at,updated_at:r.updated_at}; }
+      for(const r of (tp?.data||[])){ const n=Number(r.revision_count)||0; nextTech[techKey(r.subject,r.question_id)]={subject:r.subject,question_id:r.question_id,revision_count:n,completed:n>=MAX_REVISIONS,bookmarked:!!r.bookmarked,notes:r.notes||'',revised_at:r.revised_at,updated_at:r.updated_at,rev_started_on:r.rev_started_on||null,rev_archived:!!r.rev_archived}; }
       const prevCustom:TechCustom=latestRef.current.techCustom||EMPTY_TECH_CUSTOM;
       const nextTechCustom:TechCustom={     // (a table that is not created yet just keeps what this device already has)
         courses:tcourses?.error?prevCustom.courses:(tcourses?.data||[]),
@@ -825,10 +825,15 @@ export default function Home(){
   }
 
   // ---- Technical Round: revisions, bookmarks and notes. One row per user + subject + question, saved with upsert ----
-  function techWrite(subject:TechSubjectKey,id:number,patch:{revision_count?:number;bookmarked?:boolean;notes?:string}){
+  function techWrite(subject:TechSubjectKey,id:number,patch:{revision_count?:number;bookmarked?:boolean;notes?:string;rev_started_on?:string|null;rev_archived?:boolean}){
     const uid=session?.user?.id; if(!uid||!supa) return;
     const key=techKey(subject,id); const now=new Date().toISOString();
     const prev=techRef.current[key]||EMPTY_TECH_ROW(subject,id);
+    patch={...patch};
+    if((patch.revision_count||0)>0){   // a revision tick adds the question to Technical Revision (and brings it back from the Archive)
+      if(!prev.rev_started_on&&patch.rev_started_on===undefined) patch.rev_started_on=REV.localDateStr(new Date());
+      if(prev.rev_archived&&patch.rev_archived===undefined) patch.rev_archived=false;
+    }
     const next:TechRow={...prev,...patch,updated_at:now};
     const row:any={user_id:uid,subject,question_id:id,updated_at:now,...patch};   // (completed is derived by the database from revision_count)
     if(patch.revision_count!==undefined){
@@ -838,7 +843,11 @@ export default function Home(){
     techRef.current={...techRef.current,[key]:next};   // synchronous, so quick repeated clicks always build on the latest count
     setTechProgress(techRef.current);
     const send=async()=>{
-      const {error}=await supa!.from('technical_progress').upsert(row,{onConflict:'user_id,subject,question_id'});
+      let {error}=await supa!.from('technical_progress').upsert(row,{onConflict:'user_id,subject,question_id'});
+      if(error && /rev_started_on|rev_archived/i.test(error.message||'')){   // the v38 columns are not created yet: still save the revision itself
+        const {rev_started_on:_s,rev_archived:_a,...rest}=row; ({error}=await supa!.from('technical_progress').upsert(rest,{onConflict:'user_id,subject,question_id'}));
+        if(!error){ setNotice('Saved — run the new SQL (supabase/schema.sql) to keep the Technical Revision dates and archive'); setTimeout(()=>setNotice(''),3200); }
+      }
       if(error){
         queueWrite(uid,'technical_progress',row);    // kept on this device and retried until it is saved
         if(!isOfflineError(error)){ setNotice(/technical_progress/i.test(error.message)?'Technical Round is saved on this device — run the new SQL (supabase/schema.sql) to sync it':error.message); setTimeout(()=>setNotice(''),3200); }
@@ -850,6 +859,8 @@ export default function Home(){
     // Technical Round revisions are saved ONLY here (technical_progress.revision_count); they are not part of the Revision page.
     onRevise:(subject:TechSubjectKey,id:number)=>{ const cur=techRef.current[techKey(subject,id)]?.revision_count||0; if(cur>=MAX_REVISIONS) return; techWrite(subject,id,{revision_count:cur+1}); },
     onResetRevisions:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{revision_count:0}),
+    onAddRevision:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{rev_started_on:REV.localDateStr(new Date()),rev_archived:false}),
+    onArchiveRevision:(subject:TechSubjectKey,id:number,archived:boolean)=>techWrite(subject,id,{rev_archived:archived}),
     onBookmark:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{bookmarked:!techRef.current[techKey(subject,id)]?.bookmarked}),
     onSaveNotes:(subject:TechSubjectKey,id:number,text:string)=>techWrite(subject,id,{notes:text}),
   };
@@ -1085,7 +1096,7 @@ export default function Home(){
   // the built-in question data (the JSON files) is loaded the first time a page that needs it is opened
   useEffect(()=>{
     if(techData) return;
-    if(module==='technical'||module==='progress'||module==='notes'){ import('@/lib/technicalRound').then(m=>setTechData(m.TECH_SUBJECTS)).catch(()=>{}); }
+    if(module==='technical'||module==='progress'||module==='notes'||module==='techrevision'){ import('@/lib/technicalRound').then(m=>setTechData(m.TECH_SUBJECTS)).catch(()=>{}); }
   },[module,techData]);
   function openTechQuestion(subject:TechSubjectKey,id:number){
     const q=techSubjects?.find(s=>s.key===subject)?.categories.flatMap(c=>c.questions).find(x=>x.id===id);
@@ -1184,12 +1195,13 @@ export default function Home(){
         <NavButton active={module==='my'} icon={<ClipboardList size={18}/>} text="My Questions" onClick={()=>{setModule('my');setMobileOpen(false)}}/>
         <NavButton active={module==='covered'} icon={<BookCheck size={18}/>} text="Covered Questions" onClick={()=>{setModule('covered');setMobileOpen(false)}}/>
         <NavButton active={module==='revision'} icon={<CalendarClock size={18}/>} text="Revision" onClick={()=>{setModule('revision');setMobileOpen(false)}}/>
+        <NavButton active={module==='techrevision'} icon={<BookCheck size={18}/>} text="Technical Revision" onClick={()=>{setModule('techrevision');setMobileOpen(false)}}/>
         <NavButton active={module==='settings'} icon={<Settings size={18}/>} text="Settings" onClick={()=>{setModule('settings');setMobileOpen(false)}}/>
       </nav>
       <div className="sidebar-bottom"><button className="nav-button logout" onClick={logout}><LogOut size={18}/><span>Logout</span></button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':module==='revision'?'Revision':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':module==='revision'?'Revision':module==='techrevision'?'Technical Revision':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
       <div className="content">
         {module==='dashboard' && <Dashboard heatStart={heatStart} displayName={displayName} dsaSolved={dsaSolved} placementSolved={placementSolved} dsaStreak={dsaStreak} placementStreak={pStreak} lastDsa={lastDsa} lastPlacement={lastPlacement} dsaChart={dsaChart} pChart={pChart} combinedActivity={combinedActivity} setModule={setModule} theme={theme} animations={animations} thought={thoughtIdx>=0?THOUGHTS[thoughtIdx]:null} onNextThought={nextThought} onCopyThought={copyThought} thoughtCopied={thoughtCopied}/>}        
         {module==='dsa' && <ProblemPage title="DSA Problems" subtitle="355 curated" questions={dsaFiltered} progress={progress} filters={filters} setFilters={setFilters} type="dsa" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'dsa',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('dsa',String(id))} onEditor={(id:any)=>setEditorSel({type:'dsa',id:String(id)})}/>} 
@@ -1200,6 +1212,7 @@ export default function Home(){
         {module==='notes' && <NotesPage techData={techSubjects} techProgress={techProgress} onOpenTech={openTechQuestion} dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
         {module==='progress' && <ProgressPage techData={techSubjects} techProgress={techProgress} dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
         {module==='revision' && <RevisionPage/>}
+        {module==='techrevision' && <TechRevisionPage subjects={techSubjects as any} progress={techProgress as any} onOpen={openTechQuestion} onArchive={(sub:any,id:number,a:boolean)=>techHandlers.onArchiveRevision(sub,id,a)}/>}
         {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
       </div>
     </main>
