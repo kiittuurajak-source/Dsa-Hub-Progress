@@ -23,6 +23,8 @@ export type TechRow = {
   subject: TechSubjectKey; question_id: number;
   revision_count: number; completed: boolean; bookmarked: boolean; notes: string;
   revised_at?: string | null; updated_at?: string | null;
+  rev_started_on?: string | null;   // day the question was added to Technical Revision (its Day 5 / 10 / 15 start)
+  rev_archived?: boolean;           // cleared from the Technical Revision list into its Archive
 };
 export type TechProgress = Record<string, TechRow>;
 export const techKey = (subject: string, id: number | string) => `${subject}:${id}`;
