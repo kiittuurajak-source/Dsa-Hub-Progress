@@ -13,6 +13,7 @@ export type TrackerRow = {
   rev1_due: string; rev2_due: string; rev3_due: string;   // 'YYYY-MM-DD' (first activity day + 5 / 10 / 15) — never change
   rev1_done_at: string | null; rev2_done_at: string | null; rev3_done_at: string | null;
   rev1_mode: RevMode | null; rev2_mode: RevMode | null; rev3_mode: RevMode | null;   // how each revision went (null = not recorded, e.g. ticks made before this existed)
+  archived_at: string | null;                    // cleared from the Revision page into the Archive (schedule and ticks are kept)
   attempted_at: string | null;                   // first Run / Submit in the code editor — only then is a question shown as "Seen"
   updated_at: string;
 };
@@ -52,7 +53,7 @@ export function newTrackerRow(qkey: string, meta: RowMeta, now: Date, legacyDone
   return {
     qkey, module: meta.module, title: meta.title, category: meta.category, first_seen_at: iso,
     rev1_due: addDays(today, REVISION_DAYS[0]), rev2_due: addDays(today, REVISION_DAYS[1]), rev3_due: addDays(today, REVISION_DAYS[2]),
-    rev1_done_at: done(1), rev2_done_at: done(2), rev3_done_at: done(3), rev1_mode: null, rev2_mode: null, rev3_mode: null, attempted_at: null, updated_at: iso,
+    rev1_done_at: done(1), rev2_done_at: done(2), rev3_done_at: done(3), rev1_mode: null, rev2_mode: null, rev3_mode: null, attempted_at: null, archived_at: null, updated_at: iso,
   };
 }
 
@@ -112,6 +113,7 @@ export type Resolver = (qkey: string, row: TrackerRow) => { title: string; categ
 export function buildReminders(rows: TrackerRow[], today: string, resolve?: Resolver): Reminder[] {
   const out: Reminder[] = [];
   for (const r of rows) {
+    if (r.archived_at) continue;                                      // archived questions leave the reminders
     const info = resolve ? resolve(r.qkey, r) : { title: r.title, category: r.category };
     if (!info) continue;
     const n = REV_NUMBERS.find((x) => !doneAtOf(r, x)); if (!n) continue;
@@ -127,7 +129,7 @@ const modeFrom = (v: any): RevMode | null => (v === 'solved' || v === 'hint' || 
 // A database row (dates may arrive as 'YYYY-MM-DD' or full timestamps) → TrackerRow
 export function toTrackerRow(r: any): TrackerRow {
   const d = (v: any) => String(v || '').slice(0, 10);
-  return { qkey: r.qkey, module: r.module || '', title: r.title || '', category: r.category || '', first_seen_at: r.first_seen_at, rev1_due: d(r.rev1_due), rev2_due: d(r.rev2_due), rev3_due: d(r.rev3_due), rev1_done_at: r.rev1_done_at || null, rev2_done_at: r.rev2_done_at || null, rev3_done_at: r.rev3_done_at || null, rev1_mode: modeFrom(r.rev1_mode), rev2_mode: modeFrom(r.rev2_mode), rev3_mode: modeFrom(r.rev3_mode), attempted_at: r.attempted_at || null, updated_at: r.updated_at || r.first_seen_at };
+  return { qkey: r.qkey, module: r.module || '', title: r.title || '', category: r.category || '', first_seen_at: r.first_seen_at, rev1_due: d(r.rev1_due), rev2_due: d(r.rev2_due), rev3_due: d(r.rev3_due), rev1_done_at: r.rev1_done_at || null, rev2_done_at: r.rev2_done_at || null, rev3_done_at: r.rev3_done_at || null, rev1_mode: modeFrom(r.rev1_mode), rev2_mode: modeFrom(r.rev2_mode), rev3_mode: modeFrom(r.rev3_mode), attempted_at: r.attempted_at || null, archived_at: r.archived_at || null, updated_at: r.updated_at || r.first_seen_at };
 }
 // Server rows + this device's rows. The earliest first activity owns the schedule (it can never move); the most recently changed row owns the ticks.
 export function mergeTracker(server: TrackerMap, local: TrackerMap): TrackerMap {
@@ -147,6 +149,7 @@ export const DONE_VISIBLE_HOURS = 48;
 export function recentlyCompleted(rows: TrackerRow[], now: Date, resolve?: Resolver, hours = DONE_VISIBLE_HOURS): DoneItem[] {
   const out: DoneItem[] = [];
   for (const r of rows) {
+    if (r.archived_at) continue;
     const info = resolve ? resolve(r.qkey, r) : { title: r.title, category: r.category };
     if (!info) continue;
     for (const n of REV_NUMBERS) {
@@ -157,4 +160,17 @@ export function recentlyCompleted(rows: TrackerRow[], now: Date, resolve?: Resol
     }
   }
   return out.sort((a, b) => b.doneAt.localeCompare(a.doneAt) || a.rev - b.rev);
+}
+
+// ---- Archive ----
+export type ArchivedItem = { qkey: string; title: string; category: string; module: string; archivedAt: string; done: number };
+export function archivedItems(rows: TrackerRow[], resolve?: Resolver): ArchivedItem[] {
+  const out: ArchivedItem[] = [];
+  for (const r of rows) {
+    if (!r.archived_at) continue;
+    const info = resolve ? resolve(r.qkey, r) : { title: r.title, category: r.category };
+    if (!info) continue;
+    out.push({ qkey: r.qkey, title: info.title, category: info.category, module: r.module, archivedAt: r.archived_at, done: doneCount(r) });
+  }
+  return out.sort((a, b) => b.archivedAt.localeCompare(a.archivedAt));
 }
