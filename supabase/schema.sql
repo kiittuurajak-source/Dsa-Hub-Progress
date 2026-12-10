@@ -383,3 +383,7 @@ alter table question_tracker add column if not exists rev3_mode text check (rev3
 
 -- v33: a question is shown as "Seen" (red) only after a real attempt (Run code / Submit), not when it is merely opened.
 alter table question_tracker add column if not exists attempted_at timestamptz;
+
+-- v38: Technical Revision page (dates + archive). Technical Round revisions stay in technical_progress.
+alter table technical_progress add column if not exists rev_started_on date;
+alter table technical_progress add column if not exists rev_archived boolean not null default false;
