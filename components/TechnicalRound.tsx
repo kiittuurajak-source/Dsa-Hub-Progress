@@ -5,7 +5,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { ArrowLeft, Atom, Bookmark, BookmarkCheck, BookOpen, Boxes, Check, ChevronLeft, ChevronRight, Cpu, Database, FileCode, FolderPlus, Globe, Layers, ListChecks, MessagesSquare, Network, NotebookPen, Palette, Pencil, Plus, RotateCcw, Save, Server, Target, Trash2, X } from 'lucide-react';
-import { RevisionPanel, StatusPill } from './RevisionTracker';
+import { TechRevisionRow, StatusPill } from './RevisionTracker';
 import { techQKey } from '@/lib/revision';
 import { MAX_REVISIONS, EMPTY_TECH_ROW, allTechQuestions, overallStats, statsFor, subjectStats, techKey } from '../lib/technicalTypes';
 import type { TechCategory, TechProgress, TechQuestion, TechRow, TechSubject, TechSubjectKey } from '../lib/technicalTypes';
@@ -162,7 +162,6 @@ function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther, on
               <BookmarkButton on={row.bookmarked} label onClick={() => h.onBookmark(q.subject, q.id)} />
             </div>
           </div>
-          <RevisionPanel qkey={techQKey(q.subject, q.id)} className="in-tech" />
           {row.revision_count > 0 && (confirmReset
             ? <div className="tech-reset"><span>Reset revisions for this question to 0?</span><button type="button" className="notes-btn" onClick={() => { h.onResetRevisions(q.subject, q.id); setConfirmReset(false); }}>Yes, reset</button><button type="button" className="notes-btn" onClick={() => setConfirmReset(false)}>Cancel</button></div>
             : <button type="button" className="tech-reset-link" onClick={() => setConfirmReset(true)}><RotateCcw size={12} /> Reset revisions</button>)}
@@ -176,6 +175,7 @@ function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther, on
           </section>
         )}
         <section className="tech-sec"><h3>Personal notes</h3><NotesBox keyId={techKey(q.subject, q.id)} value={row.notes} onSave={(t) => h.onSaveNotes(q.subject, q.id, t)} /></section>
+        <TechRevisionRow qkey={techQKey(q.subject, q.id)} />
 
         <div className="tech-pager">
           <button type="button" className="notes-btn" disabled={!prev} onClick={() => prev && onOpenOther(prev.id)}><ChevronLeft size={15} /> {prev ? `Q${prev.id}` : 'Previous'}</button>

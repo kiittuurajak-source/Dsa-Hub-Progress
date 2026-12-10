@@ -4,7 +4,7 @@
 // so a question shows the same status and ticks on every screen.
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, Check, CalendarClock } from 'lucide-react';
+import { ArrowRight, Check, CalendarClock, X } from 'lucide-react';
 import {
   REV_LABEL, REV_NUMBERS, REV_STATE_LABEL, STATUS_LABEL, buildReminders, recentlyCompleted, doneAtOf, doneCount, dueOf, questionStatus, revState,
   MODE_LABEL, REV_MODES, canTick, modeOf, type ProgressLike, type Resolver, type RevMode, type RevNo, type TrackerMap, type TrackerRow,
@@ -16,6 +16,7 @@ export type RevisionCtx = {
   rowFor: (qkey: string) => TrackerRow | undefined;       // the saved row (Technical Round: also a display-only row for revisions made before the tracker existed)
   progressOf: (qkey: string) => ProgressLike;             // solved / hint / solution state from the existing progress tables
   tick: (qkey: string, n: RevNo, done: boolean, mode?: RevMode | null) => void;  // creates the row on first use, then saves the tick
+  clear: (qkeys: string[]) => void;                       // remove questions from the revision schedule (their ticks too; solved / hint state is kept)
   open: (qkey: string) => void;                           // opens the question where it lives
   resolve: Resolver;                                      // current title / category of a question (null = question no longer exists)
   hasProgress: (qkey: string) => boolean;                 // false for kinds without hint / solution / solve (Technical Round)
@@ -78,7 +79,7 @@ function Tick({ qkey, n, small }: { qkey: string; n: RevNo; small?: boolean }) {
   const title = locked ? `Complete the ${ORD[(n - 1) as RevNo]} revision first` : `${REV_LABEL[n]} (day ${n * 5}) — ${dueText(row, n, c.today)}${done ? ` · ${label} · click to change` : ' · click to mark done'}`;
   return <>
     <button type="button" className={`rev-tick rev-${st}${mode ? ` m-${mode}` : ''}${small ? ' small' : ''}${locked ? ' locked' : ''}`} title={title} aria-disabled={locked} aria-label={`${REV_LABEL[n]}: ${label}`}
-      onClick={(e) => { e.stopPropagation(); if (locked) { c.tick(qkey, n, true); return; } setAnchor(e.currentTarget.getBoundingClientRect()); }}>
+      onClick={(e) => { e.stopPropagation(); if (locked) { c.tick(qkey, n, true); return; } if (qkey.startsWith('tech:')) { c.tick(qkey, n, !done); return; } setAnchor(e.currentTarget.getBoundingClientRect()); }}>
       {done ? <Check size={small ? 11 : 14} strokeWidth={3} /> : <span>{n}</span>}
     </button>
     {anchor && <TickMenu qkey={qkey} n={n} anchor={anchor} onClose={() => setAnchor(null)} />}
@@ -125,6 +126,16 @@ export function RevisionPanel({ qkey, className }: { qkey: string; className?: s
   </section>;
 }
 
+// ---- Technical Round: small 3-tick row (saved in the question's own Technical Round revision count, not in the Revision page) ----
+export function TechRevisionRow({ qkey }: { qkey: string }) {
+  const c = useRevision(); if (!c) return null;
+  const row = c.rowFor(qkey); const n = doneCount(row);
+  return <section className="tech-rev-row" aria-label="Revision">
+    <div><strong>Revision</strong><span>{n} of 3 done</span></div>
+    <div className="tech-rev-ticks">{REV_NUMBERS.map((k) => <span key={k} className="tech-rev-tick"><Tick qkey={qkey} n={k} small /><em>{ORD[k]}</em></span>)}</div>
+  </section>;
+}
+
 // ---- Revision page: pending revisions grouped by day (Day 5 / Day 10 / Day 15) ----
 const GROUPS: { rev: RevNo; day: number; title: string; empty: string }[] = [
   { rev: 1, day: 5, title: 'Day 5 · 1st revision', empty: 'No question is waiting for its 1st revision.' },
@@ -132,7 +143,7 @@ const GROUPS: { rev: RevNo; day: number; title: string; empty: string }[] = [
   { rev: 3, day: 15, title: 'Day 15 · 3rd revision', empty: 'No question is waiting for its 3rd revision.' },
 ];
 function ReminderRow({ i }: { i: ReturnType<typeof buildReminders>[number] }) {
-  const c = useRevision()!;
+  const c = useRevision()!; const [ask, setAsk] = useState(false);
   return <li className={`rev-reminder rev-${i.state}`}>
     <div className="rev-reminder-main">
       <strong>{i.title}</strong>
@@ -142,18 +153,24 @@ function ReminderRow({ i }: { i: ReturnType<typeof buildReminders>[number] }) {
     <div className="rev-reminder-actions">
       <button type="button" className="notes-btn" onClick={() => c.open(i.qkey)}>Open <ArrowRight size={14} /></button>
       <CompleteButton qkey={i.qkey} n={i.rev} />
+      {ask
+        ? <span className="rev-clear-ask"><button type="button" className="danger-btn" onClick={() => c.clear([i.qkey])}>Remove</button><button type="button" className="notes-btn" onClick={() => setAsk(false)}>Keep</button></span>
+        : <button type="button" className="notes-btn rev-clear" title="Remove this question from revision" onClick={() => setAsk(true)}><X size={14} /> Clear</button>}
     </div>
   </li>;
 }
 export function RevisionPage() {
-  const c = useRevision();
-  const items = useMemo(() => (c ? buildReminders(Object.values(c.rows), c.today, c.resolve) : []), [c?.rows, c?.today, c?.resolve]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const c = useRevision(); const [askAll, setAskAll] = useState(false);
+  const items = useMemo(() => (c ? buildReminders((Object.values(c.rows) as TrackerRow[]).filter((r) => !r.qkey.startsWith('tech:')), c.today, c.resolve) : []), [c?.rows, c?.today, c?.resolve]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return null;
   const late = items.filter((i) => i.state === 'overdue').length, due = items.filter((i) => i.state === 'due').length;
   return <div className="page-stack rev-page">
     <div className="page-title-row"><div><div className="eyebrow">SMART REVISION</div><h1>Revision</h1><p>Every question you open is scheduled for revision on day 5, 10 and 15. The 2nd revision shows up only after the 1st is done, the 3rd after the 2nd.</p></div></div>
     <div className="rev-summary">
       <span className="rev-state rev-overdue">{late} overdue</span><span className="rev-state rev-due">{due} due today</span><span className="rev-state rev-upcoming">{items.length - late - due} upcoming</span>
+      {items.length > 0 && (askAll
+        ? <span className="rev-clear-ask">Remove all {items.length} from revision?<button type="button" className="danger-btn" onClick={() => { c.clear(items.map((i) => i.qkey)); setAskAll(false); }}>Yes, clear all</button><button type="button" className="notes-btn" onClick={() => setAskAll(false)}>Cancel</button></span>
+        : <button type="button" className="notes-btn rev-clear-all" onClick={() => setAskAll(true)}><X size={14} /> Clear all</button>)}
     </div>
     {GROUPS.map((g) => {
       const list = items.filter((i) => i.rev === g.rev);
@@ -172,7 +189,7 @@ export function RevisionPage() {
 // ---- Dashboard: revisions you completed in the last 2 days (below Upcoming Revisions) ----
 export function CompletedRevisions() {
   const c = useRevision();
-  const items = useMemo(() => (c ? recentlyCompleted(Object.values(c.rows), new Date(), c.resolve) : []), [c?.rows, c?.today, c?.resolve]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const items = useMemo(() => (c ? recentlyCompleted((Object.values(c.rows) as TrackerRow[]).filter((r) => !r.qkey.startsWith('tech:')), new Date(), c.resolve) : []), [c?.rows, c?.today, c?.resolve]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return null;
   const when = (iso: string) => { const d = new Date(iso); const hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0'); return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${hh}:${mm}`; };
   return <section className="panel rev-upcoming rev-completed" aria-label="Completed revisions">
