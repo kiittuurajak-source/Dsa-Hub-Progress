@@ -1137,3 +1137,18 @@ html[data-theme=brutalism] .rev-menu-opt{border:2px solid #000;border-radius:8px
 /* Revision page */
 .rev-page{display:grid;gap:16px}
 .rev-summary{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Technical Round: small revision row under Personal notes */
+.tech-rev-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 4px;padding:9px 13px;border:1px solid var(--border);border-radius:14px;background:var(--soft);font-family:Inter,sans-serif}
+.tech-rev-row strong{font-size:12px;margin-right:8px}
+.tech-rev-row span{font-size:11px;color:var(--muted)}
+.tech-rev-ticks{display:flex;gap:12px}
+.tech-rev-tick{display:inline-flex;align-items:center;gap:5px}
+.tech-rev-tick em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:700}
+html[data-theme=brutalism] .tech-rev-row{border:2px solid #000;border-radius:10px}
+
+/* Clear from the Revision page */
+.rev-summary{align-items:center}
+.rev-clear-ask{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 12px Inter,sans-serif}
+.rev-clear,.rev-clear-all{display:inline-flex;align-items:center;gap:5px}
+.rev-reminder-actions{flex-wrap:wrap}

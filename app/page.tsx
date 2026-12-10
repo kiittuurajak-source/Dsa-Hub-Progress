@@ -642,6 +642,8 @@ export default function Home(){
       const mTech=keepLocalTech(nextTech,latestRef.current.techProgress||{});   // (a missing table just gives no rows — local changes are kept and synced later)
       const mTracker=mergeTracker(qtr?.error?{}:Object.fromEntries((qtr?.data||[]).map((r:any)=>[r.qkey,toTrackerRow(r)])),trackerRef.current);   // (a table that is not created yet keeps what this device has)
       const mOverrides:Record<string,QOverride>=qov?.error?overridesRef.current:Object.fromEntries((qov?.data||[]).map((r:any)=>[r.qkey,{qkey:r.qkey,title:r.title||'',description:r.description||'',hint:r.hint||'',examples:Array.isArray(r.examples)?r.examples:[],updated_at:r.updated_at}]));
+      const oldTech=Object.keys(mTracker).filter(k=>k.startsWith('tech:'));   // Technical Round questions no longer use the Revision page: remove the old rows for good
+      if(oldTech.length){ for(const k of oldTech) delete mTracker[k]; supa!.from('question_tracker').delete().eq('user_id',uid).in('qkey',oldTech).then(()=>{},()=>{}); }
       const name=profile.data?.display_name||displayName;
       if(profile.data && Object.prototype.hasOwnProperty.call(profile.data,'heatmap_start')){
         const hv=(profile.data as any).heatmap_start||null; setHeatPref(hv);
@@ -845,9 +847,9 @@ export default function Home(){
     techChain.current[key]=(techChain.current[key]||Promise.resolve()).then(send,send);   // writes for one question go out in order
   }
   const techHandlers={
-    // the Technical Round revision button and the new 3-tick tracker are ONE record: technical_progress.revision_count always equals the number of ticks done
-    onRevise:(subject:TechSubjectKey,id:number)=>{ const qk=REV.techQKey(subject,id); const row=trackerRef.current[qk]||touchQuestion(qk); if(!row) return; const n=REV.REV_NUMBERS.find(x=>!REV.doneAtOf(row,x)); if(n) setTick(qk,n,true); },
-    onResetRevisions:(subject:TechSubjectKey,id:number)=>{ const qk=REV.techQKey(subject,id); const row=trackerRef.current[qk]; if(row){ let r=row; const now=new Date(); for(const n of [3,2,1] as RevNo[]) r=REV.withTick(r,n,false,now); commitTracker(r,false); } techWrite(subject,id,{revision_count:0}); },
+    // Technical Round revisions are saved ONLY here (technical_progress.revision_count); they are not part of the Revision page.
+    onRevise:(subject:TechSubjectKey,id:number)=>{ const cur=techRef.current[techKey(subject,id)]?.revision_count||0; if(cur>=MAX_REVISIONS) return; techWrite(subject,id,{revision_count:cur+1}); },
+    onResetRevisions:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{revision_count:0}),
     onBookmark:(subject:TechSubjectKey,id:number)=>techWrite(subject,id,{bookmarked:!techRef.current[techKey(subject,id)]?.bookmarked}),
     onSaveNotes:(subject:TechSubjectKey,id:number,text:string)=>techWrite(subject,id,{notes:text}),
   };
@@ -902,6 +904,7 @@ export default function Home(){
   }
   function touchQuestion(qkey:string):TrackerRow|null{
     if(!sessionRef.current?.user?.id||!supa) return null;
+    if(qkey.startsWith('tech:')) return null;   // Technical Round revisions live only in technical_progress.revision_count
     const existing=trackerRef.current[qkey]; if(existing) return existing;
     const meta=metaForKey(qkey); if(!meta) return null;
     const k=REV.parseQKey(qkey); const legacy=k&&k.kind==='tech'?(techRef.current[techKey(k.subject,k.id)]?.revision_count||0):0;
@@ -916,6 +919,14 @@ export default function Home(){
   }
   function setTick(qkey:string,n:RevNo,done:boolean,mode?:REV.RevMode|null){
     if(!sessionRef.current?.user?.id){ setNotice('Login to save revisions'); setTimeout(()=>setNotice(''),1800); return; }
+    const tk=REV.parseQKey(qkey);
+    if(tk&&tk.kind==='tech'){   // Technical Round: plain 1 → 2 → 3 count in technical_progress.revision_count
+      const cur=techRef.current[techKey(tk.subject,tk.id)]?.revision_count||0;
+      if(done){ if(n===cur+1) techWrite(tk.subject,tk.id,{revision_count:n}); else if(n>cur+1){ setNotice(`Complete the ${n===2?'1st':'2nd'} revision first`); setTimeout(()=>setNotice(''),1800); } }
+      else if(n===cur) techWrite(tk.subject,tk.id,{revision_count:n-1});
+      else if(n<cur){ setNotice(`Take back the ${n===1?'2nd':'3rd'} revision first`); setTimeout(()=>setNotice(''),1800); }
+      return;
+    }
     const row=trackerRef.current[qkey]||touchQuestion(qkey); if(!row) return;
     const next=REV.withTick(row,n,done,new Date(),mode);
     if(next===row){   // the order rule: 1st → 2nd → 3rd
@@ -940,7 +951,6 @@ export default function Home(){
   // opening a question anywhere (detail drawer, code editor, Technical Round page) is the first activity
   useEffect(()=>{ if(selected&&session) touchQuestion(REV.qkeyFor(selected.type,selected.id)); },[selected?.type,selected?.id,session?.user?.id,custom.length]);   // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(()=>{ if(editorSel&&session) touchQuestion(REV.qkeyFor(editorSel.type,editorSel.id)); },[editorSel?.type,editorSel?.id,session?.user?.id,custom.length]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(()=>{ if(techOpen&&session&&techSubjects) touchQuestion(REV.techQKey(techOpen.subject,techOpen.id)); },[techOpen?.subject,techOpen?.id,session?.user?.id,!!techSubjects]);   // eslint-disable-line react-hooks/exhaustive-deps
   // original (built-in) values of a question, so the edit form can show them and "reset" knows what to go back to
   function builtinEditProps(sel:{type:'dsa'|'placement';id:string}){
     const raw=(sel.type==='dsa'?dsaQuestions:placementQuestions) as any[]; const q=raw.find(x=>String(x.id)===sel.id)||{};
@@ -952,8 +962,8 @@ export default function Home(){
   const revCtx:RevisionCtx={
     rows:tracker, today,
     rowFor:(qkey)=>{
-      const r=tracker[qkey]; if(r) return r;
       const k=REV.parseQKey(qkey);
+      if(!(k&&k.kind==='tech')){ const r=tracker[qkey]; if(r) return r; }
       if(k&&k.kind==='tech'){   // revisions made in the Technical Round before the tracker existed: shown as done, scheduled from the next open
         const n=techProgress[techKey(k.subject,k.id)]?.revision_count||0;
         if(n>0) return {qkey,module:'Technical Round',title:'',category:'',first_seen_at:'',rev1_due:'',rev2_due:'',rev3_due:'',rev1_done_at:n>=1?'legacy':null,rev2_done_at:n>=2?'legacy':null,rev3_done_at:n>=3?'legacy':null,rev1_mode:null,rev2_mode:null,rev3_mode:null,attempted_at:null,updated_at:''};
@@ -963,6 +973,7 @@ export default function Home(){
     progressOf:(qkey)=>{ const k=REV.parseQKey(qkey); if(!k||k.kind==='tech') return undefined; return (k.kind==='dsa'?progress:k.kind==='placement'?placementProgress:customProgress)[k.id]; },
     hasProgress:(qkey)=>REV.parseQKey(qkey)?.kind!=='tech',
     tick:setTick,
+    clear:(keys)=>{ dropTracker(keys); },
     open:openQKey,
     resolve:((qkey,row)=>{
       const m=metaForKey(qkey); if(m) return {title:m.title,category:m.category};
