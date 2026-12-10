@@ -141,14 +141,23 @@ export function TechRevisionRow({ qkey, added, archived, onAdd, onRestore }: { q
   </section>;
 }
 
+// What "Clear" offers: put it in the Archive, remove it completely (back to 0), or keep it where it is
+function ClearChoices({ onArchive, onRemove, onKeep }: { onArchive: () => void; onRemove: () => void; onKeep: () => void }) {
+  return <span className="rev-clear-ask">
+    <button type="button" className="notes-btn" onClick={onArchive} title="Move to the Archive — revisions are kept, restore any time"><Archive size={14} /> Archive</button>
+    <button type="button" className="danger-btn" onClick={onRemove} title="Remove completely — its revisions go back to 0">Remove</button>
+    <button type="button" className="notes-btn" onClick={onKeep}>Keep</button>
+  </span>;
+}
+
 // ---- Technical Revision page: Technical Round questions you added (or started revising), with Day 5 / 10 / 15 dates and 3 ticks ----
 type TechSubjectLite = { key: string; name: string; categories: { questions: { id: number; question: string; category: string }[] }[] };
 type TechRowLite = { subject: string; question_id: number; revision_count: number; revised_at?: string | null; updated_at?: string | null; rev_started_on?: string | null; rev_archived?: boolean };
-export function TechRevisionPage({ subjects, progress, onOpen, onArchive }: {
+export function TechRevisionPage({ subjects, progress, onOpen, onArchive, onRemove }: {
   subjects: TechSubjectLite[] | null; progress: Record<string, TechRowLite>;
-  onOpen: (subject: any, id: number) => void; onArchive: (subject: any, id: number, archived: boolean) => void;
+  onOpen: (subject: any, id: number) => void; onArchive: (subject: any, id: number, archived: boolean) => void; onRemove: (subject: any, id: number) => void;
 }) {
-  const c = useRevision();
+  const c = useRevision(); const [ask, setAsk] = useState<string | null>(null);
   const info = useMemo(() => {
     const m = new Map<string, { title: string; subject: string; category: string }>();
     for (const sub of subjects || []) for (const cat of sub.categories) for (const q of cat.questions) m.set(`${sub.key}:${q.id}`, { title: q.question, subject: sub.name, category: q.category });
@@ -173,9 +182,9 @@ export function TechRevisionPage({ subjects, progress, onOpen, onArchive }: {
     { n: 2, day: 15, title: 'Day 15 · 3rd revision', empty: 'No question is waiting for its 3rd revision.' },
   ];
   const when = (iso?: string | null) => { if (!iso) return ''; const d = new Date(iso); return isNaN(d.getTime()) ? '' : `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
-  const Row = ({ i, mode }: { i: (typeof items)[number]; mode: 'pending' | 'done' | 'archive' }) => {
+  const renderRow = (i: (typeof items)[number], mode: 'pending' | 'done' | 'archive') => {
     const q = info.get(i.k)!; const qkey = `tech:${i.k}`;
-    return <li className={`rev-reminder ${mode === 'pending' ? `rev-${i.state}` : 'rev-done'}`}>
+    return <li key={i.k} className={`rev-reminder ${mode === 'pending' ? `rev-${i.state}` : 'rev-done'}`}>
       <div className="rev-reminder-main">
         <strong>{q.title}</strong>
         <div className="chips"><span className="badge">{q.subject} · {q.category}</span>
@@ -189,7 +198,9 @@ export function TechRevisionPage({ subjects, progress, onOpen, onArchive }: {
         <button type="button" className="notes-btn" onClick={() => onOpen(i.r.subject, i.r.question_id)}>Open <ArrowRight size={14} /></button>
         {mode === 'archive'
           ? <button type="button" className="notes-btn" onClick={() => onArchive(i.r.subject, i.r.question_id, false)}>Restore</button>
-          : <button type="button" className="notes-btn rev-clear" title="Clear from this list into the Archive (your revisions are kept)" onClick={() => onArchive(i.r.subject, i.r.question_id, true)}><X size={14} /> Clear</button>}
+          : ask === i.k
+            ? <ClearChoices onArchive={() => { onArchive(i.r.subject, i.r.question_id, true); setAsk(null); }} onRemove={() => { onRemove(i.r.subject, i.r.question_id); setAsk(null); }} onKeep={() => setAsk(null)} />
+            : <button type="button" className="notes-btn rev-clear" title="Archive it, remove it, or keep it" onClick={() => setAsk(i.k)}><X size={14} /> Clear</button>}
       </div>
     </li>;
   };
@@ -209,16 +220,16 @@ export function TechRevisionPage({ subjects, progress, onOpen, onArchive }: {
           <div><div className="eyebrow">DAY {g.day}</div><h2><CalendarClock size={18} /> {g.title}</h2></div>
           <div className="chips"><span className="badge">{list.length} question{list.length === 1 ? '' : 's'}</span></div>
         </div>
-        {list.length === 0 ? <p className="rev-empty">{g.empty}</p> : <ul className="rev-reminders">{list.map((i) => <Row key={i.k} i={i} mode="pending" />)}</ul>}
+        {list.length === 0 ? <p className="rev-empty">{g.empty}</p> : <ul className="rev-reminders">{list.map((i) => renderRow(i, 'pending'))}</ul>}
       </section>;
     })}
     {subjects && <section className="panel rev-upcoming rev-completed" aria-label="Completed">
       <div className="panel-head"><div><div className="eyebrow">DONE</div><h2><Check size={18} /> Completed · 3 of 3</h2></div><div className="chips"><span className="badge">{active.filter((i) => i.n === 3).length} questions</span></div></div>
-      {active.filter((i) => i.n === 3).length === 0 ? <p className="rev-empty">No question has all 3 revisions yet.</p> : <ul className="rev-reminders">{active.filter((i) => i.n === 3).map((i) => <Row key={i.k} i={i} mode="done" />)}</ul>}
+      {active.filter((i) => i.n === 3).length === 0 ? <p className="rev-empty">No question has all 3 revisions yet.</p> : <ul className="rev-reminders">{active.filter((i) => i.n === 3).map((i) => renderRow(i, 'done'))}</ul>}
     </section>}
     {subjects && <section className="panel rev-upcoming rev-archive" aria-label="Archive">
       <div className="panel-head"><div><div className="eyebrow">CLEARED</div><h2><Archive size={18} /> Archive</h2></div><div className="chips"><span className="badge">{archived.length} question{archived.length === 1 ? '' : 's'}</span></div></div>
-      {archived.length === 0 ? <p className="rev-empty">Questions you clear from the list above are kept here. Restore them any time.</p> : <ul className="rev-reminders">{archived.map((i) => <Row key={i.k} i={i} mode="archive" />)}</ul>}
+      {archived.length === 0 ? <p className="rev-empty">Questions you clear from the list above are kept here. Restore them any time.</p> : <ul className="rev-reminders">{archived.map((i) => renderRow(i, 'archive'))}</ul>}
     </section>}
   </div>;
 }
@@ -261,7 +272,7 @@ const GROUPS: { rev: RevNo; day: number; title: string; empty: string }[] = [
   { rev: 3, day: 15, title: 'Day 15 · 3rd revision', empty: 'No question is waiting for its 3rd revision.' },
 ];
 function ReminderRow({ i }: { i: ReturnType<typeof buildReminders>[number] }) {
-  const c = useRevision()!;
+  const c = useRevision()!; const [ask, setAsk] = useState(false);
   return <li className={`rev-reminder rev-${i.state}`}>
     <div className="rev-reminder-main">
       <strong>{i.title}</strong>
@@ -271,7 +282,9 @@ function ReminderRow({ i }: { i: ReturnType<typeof buildReminders>[number] }) {
     <div className="rev-reminder-actions">
       <button type="button" className="notes-btn" onClick={() => c.open(i.qkey)}>Open <ArrowRight size={14} /></button>
       <CompleteButton qkey={i.qkey} n={i.rev} />
-      <button type="button" className="notes-btn rev-clear" title="Move to the Archive (you can restore it any time)" onClick={() => c.archive([i.qkey], true)}><X size={14} /> Clear</button>
+      {ask
+        ? <ClearChoices onArchive={() => c.archive([i.qkey], true)} onRemove={() => c.clear([i.qkey])} onKeep={() => setAsk(false)} />
+        : <button type="button" className="notes-btn rev-clear" title="Archive it, remove it, or keep it" onClick={() => setAsk(true)}><X size={14} /> Clear</button>}
     </div>
   </li>;
 }
@@ -285,7 +298,7 @@ export function RevisionPage() {
     <div className="rev-summary">
       <span className="rev-state rev-overdue">{late} overdue</span><span className="rev-state rev-due">{due} due today</span><span className="rev-state rev-upcoming">{items.length - late - due} upcoming</span>
       {items.length > 0 && (askAll
-        ? <span className="rev-clear-ask">Move all {items.length} to the Archive?<button type="button" className="danger-btn" onClick={() => { c.archive(items.map((i) => i.qkey), true); setAskAll(false); }}>Yes, clear all</button><button type="button" className="notes-btn" onClick={() => setAskAll(false)}>Cancel</button></span>
+        ? <span className="rev-clear-ask">All {items.length} questions:<button type="button" className="notes-btn" onClick={() => { c.archive(items.map((i) => i.qkey), true); setAskAll(false); }}><Archive size={14} /> Archive all</button><button type="button" className="danger-btn" onClick={() => { c.clear(items.map((i) => i.qkey)); setAskAll(false); }}>Remove all</button><button type="button" className="notes-btn" onClick={() => setAskAll(false)}>Keep</button></span>
         : <button type="button" className="notes-btn rev-clear-all" onClick={() => setAskAll(true)}><X size={14} /> Clear all</button>)}
     </div>
     {GROUPS.map((g) => {
