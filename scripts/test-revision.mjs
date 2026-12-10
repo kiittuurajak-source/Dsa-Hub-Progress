@@ -151,3 +151,17 @@ test('each revision remembers how it went (solved / hint / seen) and it round-tr
   assert.equal(R.toTrackerRow({ ...r, rev1_mode: 'bogus' }).rev1_mode, null);        // unknown values are ignored
   assert.equal(R.recentlyCompleted([r], at(2026, 12, 24, 12))[0].mode, 'seen');
 });
+
+test('archive: archived questions leave reminders / completed, keep their schedule and ticks, and come back on restore', () => {
+  let a = R.newTrackerRow('dsa:1', { module: 'DSA', title: 'A', category: 'Arrays' }, at(2026, 12, 1));
+  a = R.withTick(a, 1, true, at(2026, 12, 9), 'solved');
+  const archived = { ...a, archived_at: at(2026, 12, 10).toISOString() };
+  assert.equal(R.buildReminders([archived], '2026-12-10').length, 0);
+  assert.equal(R.recentlyCompleted([archived], at(2026, 12, 10)).length, 0);
+  assert.deepEqual(R.archivedItems([archived]).map((x) => [x.qkey, x.done]), [['dsa:1', 1]]);
+  assert.equal(R.archivedItems([a]).length, 0);
+  const back = { ...archived, archived_at: null };                                  // Restore
+  assert.equal(R.buildReminders([back], '2026-12-10').length, 1);
+  assert.equal(back.rev2_due, a.rev2_due);                                          // schedule untouched
+  assert.equal(R.toTrackerRow(JSON.parse(JSON.stringify(archived))).archived_at, archived.archived_at);   // survives a reload
+});
