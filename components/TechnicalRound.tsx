@@ -22,6 +22,8 @@ export type TechHandlers = {
   onResetRevisions: (subject: TechSubjectKey, id: number) => void;
   onBookmark: (subject: TechSubjectKey, id: number) => void;
   onSaveNotes: (subject: TechSubjectKey, id: number, text: string) => void;
+  onAddRevision: (subject: TechSubjectKey, id: number) => void;
+  onArchiveRevision: (subject: TechSubjectKey, id: number, archived: boolean) => void;
 };
 
 const SUBJECT_ICON: Record<string, React.ReactNode> = {
@@ -175,7 +177,7 @@ function QuestionDetail({ subject, q, siblings, row, h, onClose, onOpenOther, on
           </section>
         )}
         <section className="tech-sec"><h3>Personal notes</h3><NotesBox keyId={techKey(q.subject, q.id)} value={row.notes} onSave={(t) => h.onSaveNotes(q.subject, q.id, t)} /></section>
-        <TechRevisionRow qkey={techQKey(q.subject, q.id)} />
+        <TechRevisionRow qkey={techQKey(q.subject, q.id)} added={!!row.rev_started_on || row.revision_count > 0} archived={!!row.rev_archived} onAdd={() => h.onAddRevision(q.subject, q.id)} onRestore={() => h.onArchiveRevision(q.subject, q.id, false)} />
 
         <div className="tech-pager">
           <button type="button" className="notes-btn" disabled={!prev} onClick={() => prev && onOpenOther(prev.id)}><ChevronLeft size={15} /> {prev ? `Q${prev.id}` : 'Previous'}</button>

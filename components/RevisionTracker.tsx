@@ -4,9 +4,9 @@
 // so a question shows the same status and ticks on every screen.
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, Check, CalendarClock, X } from 'lucide-react';
+import { Archive, ArrowRight, Check, CalendarClock, X } from 'lucide-react';
 import {
-  REV_LABEL, REV_NUMBERS, REV_STATE_LABEL, STATUS_LABEL, buildReminders, recentlyCompleted, doneAtOf, doneCount, dueOf, questionStatus, revState,
+  REV_LABEL, REV_NUMBERS, addDays, daysBetween, localDateStr, REV_STATE_LABEL, STATUS_LABEL, buildReminders, recentlyCompleted, doneAtOf, doneCount, dueOf, questionStatus, revState,
   MODE_LABEL, REV_MODES, canTick, modeOf, type ProgressLike, type Resolver, type RevMode, type RevNo, type TrackerMap, type TrackerRow,
 } from '@/lib/revision';
 
@@ -127,13 +127,99 @@ export function RevisionPanel({ qkey, className }: { qkey: string; className?: s
 }
 
 // ---- Technical Round: small 3-tick row (saved in the question's own Technical Round revision count, not in the Revision page) ----
-export function TechRevisionRow({ qkey }: { qkey: string }) {
+export function TechRevisionRow({ qkey, added, archived, onAdd, onRestore }: { qkey: string; added?: boolean; archived?: boolean; onAdd?: () => void; onRestore?: () => void }) {
   const c = useRevision(); if (!c) return null;
   const row = c.rowFor(qkey); const n = doneCount(row);
   return <section className="tech-rev-row" aria-label="Revision">
-    <div><strong>Revision</strong><span>{n} of 3 done</span></div>
-    <div className="tech-rev-ticks">{REV_NUMBERS.map((k) => <span key={k} className="tech-rev-tick"><Tick qkey={qkey} n={k} small /><em>{ORD[k]}</em></span>)}</div>
+    <div><strong>Revision</strong><span>{n} of 3 done{added ? (archived ? ' · in the Technical Revision archive' : ' · in Technical Revision') : ''}</span></div>
+    <div className="tech-rev-ticks">
+      {!added && onAdd && <button type="button" className="notes-btn" onClick={onAdd}>+ Add to Technical Revision</button>}
+      {archived && onRestore && <button type="button" className="notes-btn" onClick={onRestore}>Restore</button>}
+      {REV_NUMBERS.map((k) => <span key={k} className="tech-rev-tick"><Tick qkey={qkey} n={k} small /><em>{ORD[k]}</em></span>)}
+    </div>
   </section>;
+}
+
+// ---- Technical Revision page: Technical Round questions you added (or started revising), with Day 5 / 10 / 15 dates and 3 ticks ----
+type TechSubjectLite = { key: string; name: string; categories: { questions: { id: number; question: string; category: string }[] }[] };
+type TechRowLite = { subject: string; question_id: number; revision_count: number; revised_at?: string | null; updated_at?: string | null; rev_started_on?: string | null; rev_archived?: boolean };
+export function TechRevisionPage({ subjects, progress, onOpen, onArchive }: {
+  subjects: TechSubjectLite[] | null; progress: Record<string, TechRowLite>;
+  onOpen: (subject: any, id: number) => void; onArchive: (subject: any, id: number, archived: boolean) => void;
+}) {
+  const c = useRevision();
+  const info = useMemo(() => {
+    const m = new Map<string, { title: string; subject: string; category: string }>();
+    for (const sub of subjects || []) for (const cat of sub.categories) for (const q of cat.questions) m.set(`${sub.key}:${q.id}`, { title: q.question, subject: sub.name, category: q.category });
+    return m;
+  }, [subjects]);
+  const today = c?.today || localDateStr(new Date());
+  const items = useMemo(() => Object.values(progress)
+    .filter((r) => (r.rev_started_on || r.revision_count >= 1) && info.has(`${r.subject}:${r.question_id}`))
+    .map((r) => {
+      const base = r.rev_started_on || localDateStr(new Date(r.revised_at || r.updated_at || Date.now()));   // before this feature existed: the last revision day
+      const n = r.revision_count; const nextRev = Math.min(3, n + 1) as RevNo;
+      const due = addDays(base, 5 * nextRev); const days = daysBetween(today, due);
+      const state: 'overdue' | 'due' | 'upcoming' = days < 0 ? 'overdue' : days === 0 ? 'due' : 'upcoming';
+      return { r, n, due, days, state, archived: !!r.rev_archived, k: `${r.subject}:${r.question_id}` };
+    })
+    .sort((a, b) => a.days - b.days || String(b.r.revised_at || '').localeCompare(String(a.r.revised_at || ''))), [progress, info, today]);
+  const active = items.filter((i) => !i.archived), archived = items.filter((i) => i.archived);
+  const pending = active.filter((i) => i.n < 3);
+  const groups = [
+    { n: 0, day: 5, title: 'Day 5 · 1st revision', empty: 'No question is waiting for its 1st revision.' },
+    { n: 1, day: 10, title: 'Day 10 · 2nd revision', empty: 'No question is waiting for its 2nd revision.' },
+    { n: 2, day: 15, title: 'Day 15 · 3rd revision', empty: 'No question is waiting for its 3rd revision.' },
+  ];
+  const when = (iso?: string | null) => { if (!iso) return ''; const d = new Date(iso); return isNaN(d.getTime()) ? '' : `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const Row = ({ i, mode }: { i: (typeof items)[number]; mode: 'pending' | 'done' | 'archive' }) => {
+    const q = info.get(i.k)!; const qkey = `tech:${i.k}`;
+    return <li className={`rev-reminder ${mode === 'pending' ? `rev-${i.state}` : 'rev-done'}`}>
+      <div className="rev-reminder-main">
+        <strong>{q.title}</strong>
+        <div className="chips"><span className="badge">{q.subject} · {q.category}</span>
+          {mode === 'pending' && <span className="rev-when">Due {fmtDay(i.due)}{i.state === 'overdue' ? ` · ${-i.days} day${-i.days === 1 ? '' : 's'} late` : i.state === 'upcoming' ? ` · in ${i.days} day${i.days === 1 ? '' : 's'}` : ''}</span>}
+          {mode !== 'pending' && when(i.r.revised_at || i.r.updated_at) && <span className="rev-when">Last revised {when(i.r.revised_at || i.r.updated_at)}</span>}
+        </div>
+      </div>
+      <span className="rev-ticks tech-rev-page-ticks">{REV_NUMBERS.map((n) => <Tick key={n} qkey={qkey} n={n} />)}</span>
+      <div className="rev-reminder-actions">
+        {mode === 'pending' && <em className={`rev-state rev-${i.state}`}>{REV_STATE_LABEL[i.state]}</em>}
+        <button type="button" className="notes-btn" onClick={() => onOpen(i.r.subject, i.r.question_id)}>Open <ArrowRight size={14} /></button>
+        {mode === 'archive'
+          ? <button type="button" className="notes-btn" onClick={() => onArchive(i.r.subject, i.r.question_id, false)}>Restore</button>
+          : <button type="button" className="notes-btn rev-clear" title="Clear from this list into the Archive (your revisions are kept)" onClick={() => onArchive(i.r.subject, i.r.question_id, true)}><X size={14} /> Clear</button>}
+      </div>
+    </li>;
+  };
+  return <div className="page-stack rev-page">
+    <div className="page-title-row"><div><div className="eyebrow">TECHNICAL ROUND</div><h1>Technical Revision</h1><p>Add a Technical Round question (or tick its 1st revision) and it is scheduled for day 5, 10 and 15. Revisions go in order: 1st, then 2nd, then 3rd.</p></div></div>
+    <div className="rev-summary">
+      <span className="rev-state rev-overdue">{pending.filter((i) => i.state === 'overdue').length} overdue</span>
+      <span className="rev-state rev-due">{pending.filter((i) => i.state === 'due').length} due today</span>
+      <span className="rev-state rev-upcoming">{pending.filter((i) => i.state === 'upcoming').length} upcoming</span>
+      <span className="rev-state rev-done">{active.filter((i) => i.n === 3).length} completed</span>
+    </div>
+    {!subjects && <p className="rev-empty">Loading Technical Round questions…</p>}
+    {subjects && groups.map((g) => {
+      const list = active.filter((i) => i.n === g.n);
+      return <section key={g.n} className="panel rev-upcoming rev-group" aria-label={g.title}>
+        <div className="panel-head">
+          <div><div className="eyebrow">DAY {g.day}</div><h2><CalendarClock size={18} /> {g.title}</h2></div>
+          <div className="chips"><span className="badge">{list.length} question{list.length === 1 ? '' : 's'}</span></div>
+        </div>
+        {list.length === 0 ? <p className="rev-empty">{g.empty}</p> : <ul className="rev-reminders">{list.map((i) => <Row key={i.k} i={i} mode="pending" />)}</ul>}
+      </section>;
+    })}
+    {subjects && <section className="panel rev-upcoming rev-completed" aria-label="Completed">
+      <div className="panel-head"><div><div className="eyebrow">DONE</div><h2><Check size={18} /> Completed · 3 of 3</h2></div><div className="chips"><span className="badge">{active.filter((i) => i.n === 3).length} questions</span></div></div>
+      {active.filter((i) => i.n === 3).length === 0 ? <p className="rev-empty">No question has all 3 revisions yet.</p> : <ul className="rev-reminders">{active.filter((i) => i.n === 3).map((i) => <Row key={i.k} i={i} mode="done" />)}</ul>}
+    </section>}
+    {subjects && <section className="panel rev-upcoming rev-archive" aria-label="Archive">
+      <div className="panel-head"><div><div className="eyebrow">CLEARED</div><h2><Archive size={18} /> Archive</h2></div><div className="chips"><span className="badge">{archived.length} question{archived.length === 1 ? '' : 's'}</span></div></div>
+      {archived.length === 0 ? <p className="rev-empty">Questions you clear from the list above are kept here. Restore them any time.</p> : <ul className="rev-reminders">{archived.map((i) => <Row key={i.k} i={i} mode="archive" />)}</ul>}
+    </section>}
+  </div>;
 }
 
 // ---- Revision page: pending revisions grouped by day (Day 5 / Day 10 / Day 15) ----
