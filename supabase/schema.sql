@@ -387,3 +387,6 @@ alter table question_tracker add column if not exists attempted_at timestamptz;
 -- v38: Technical Revision page (dates + archive). Technical Round revisions stay in technical_progress.
 alter table technical_progress add column if not exists rev_started_on date;
 alter table technical_progress add column if not exists rev_archived boolean not null default false;
+
+-- v39: Archive on the Revision page (Clear moves a question to the Archive instead of deleting its schedule and ticks).
+alter table question_tracker add column if not exists archived_at timestamptz;
