@@ -1,8 +1,8 @@
 // Java code runner.  POST /api/run  { language:'java', code:string }
 //
 // A browser cannot run a JVM, so Java is executed on the server side. Two modes (the first one that applies wins):
-//   1. EXEC_API_URL set  -> forwards to a Piston-compatible sandbox (self-hosted Piston, etc.).  RECOMMENDED for production.
-//        EXEC_API_URL=https://your-piston-host/api/v2/execute      EXEC_API_KEY=optional token (sent as Authorization)
+//   1. EXEC_API_KEY set  -> runs the code on OnlineCompiler.io (sandboxed, compiler id openjdk-25).  RECOMMENDED for production.
+//        EXEC_API_KEY=your OnlineCompiler.io API key (server-side only; it is sent as the Authorization header)
 //   2. ALLOW_LOCAL_EXEC=true, or `next dev` -> runs the machine's own JDK (javac + java) in a temp folder.
 //        NOT a sandbox: only use it on your own computer (or a throw-away container).
 // Otherwise it answers 501 "not configured". Requests need a signed-in user unless RUNNER_REQUIRE_AUTH=false (testing).
@@ -111,23 +111,48 @@ async function runLocal(code: string): Promise<Out> {
   } finally { fs.rm(dir, { recursive: true, force: true }).catch(() => {}); }
 }
 
-// Piston-compatible sandbox:  POST {language,version,files[],stdin,...}  ->  { compile?:{code,stdout,stderr,output}, run:{code,signal,stdout,stderr,output} }
-async function runRemote(url: string, code: string): Promise<Out> {
+// OnlineCompiler.io sandbox:  POST https://api.onlinecompiler.io/api/run-code-sync/  { compiler, code, input }
+//   ->  { output (stdout), error (stderr or compiler errors), status, exit_code, signal, time, memory, truncated }
+// exit_code 124 = the run hit its time limit, 137 = the run was killed (memory / time).
+const ONLINECOMPILER_URL = 'https://api.onlinecompiler.io/api/run-code-sync/';
+const ONLINECOMPILER_JAVA = 'openjdk-25';
+
+async function runRemote(code: string): Promise<Out> {
   const className = detectClass(code);
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  if (process.env.EXEC_API_KEY) headers['Authorization'] = process.env.EXEC_API_KEY;
+  const key = (process.env.EXEC_API_KEY || '').trim();
+  if (!key) return { ok: false, logs: [], infra: true, error: 'The code runner is not configured (EXEC_API_KEY is missing on the server).' };
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), COMPILE_TIMEOUT_MS + RUN_TIMEOUT_MS + 5000);
+  const call = (authorization: string) => fetch(ONLINECOMPILER_URL, {
+    method: 'POST', signal: ctrl.signal,
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': authorization },
+    body: JSON.stringify({ compiler: ONLINECOMPILER_JAVA, code, input: '' }),
+  });
   try {
-    const res = await fetch(url, { method: 'POST', headers, signal: ctrl.signal, body: JSON.stringify({
-      language: 'java', version: '*', files: [{ name: className + '.java', content: code }], stdin: '',
-      compile_timeout: COMPILE_TIMEOUT_MS, run_timeout: RUN_TIMEOUT_MS, compile_memory_limit: -1, run_memory_limit: 512 * 1024 * 1024 }) });
+    let res = await call(/^bearer\s/i.test(key) ? key : 'Bearer ' + key);
+    if (res.status === 401 || res.status === 403) res = await call(key.replace(/^bearer\s+/i, ''));   // the bare key is accepted too
     const text = await res.text();
     let d: any = null; try { d = JSON.parse(text); } catch { /* not json */ }
-    if (!res.ok || !d) return { ok: false, logs: [], infra: true, error: 'The code runner answered with an error (HTTP ' + res.status + '): ' + (d?.message || text.slice(0, 160)) };
-    const comp = d.compile, run = d.run || {};
-    return normalize({ compileCode: comp ? (comp.code ?? 0) : 0, compileOut: (comp?.stderr || '') + (comp?.stdout || ''), runCode: run.code ?? null,
-      stdout: run.stdout || '', stderr: run.stderr || '', timedOut: run.signal === 'SIGKILL' && /timed out|time limit/i.test(run.message || run.stderr || '') || (run.signal === 'SIGKILL' && run.code === null), className });
+    if (res.status === 401 || res.status === 403) return { ok: false, logs: [], infra: true, error: 'The code runner rejected the API key (HTTP ' + res.status + '). Check EXEC_API_KEY on the server.' };
+    if (res.status === 429) return { ok: false, logs: [], infra: true, error: 'The code runner limit was reached — please try again in a little while.' };
+    if (!res.ok || !d || typeof d !== 'object') return { ok: false, logs: [], infra: true, error: 'The code runner answered with an error (HTTP ' + res.status + '): ' + (d?.message || d?.detail || (typeof d?.error === 'string' ? d.error : '') || text.slice(0, 160)) };
+
+    const output = typeof d.output === 'string' ? d.output : '';
+    const error = typeof d.error === 'string' ? d.error : '';
+    const status = String(d.status ?? '').toLowerCase();
+    const exitNum = d.exit_code === null || d.exit_code === undefined || d.exit_code === '' ? NaN : Number(d.exit_code);
+    const exit: number | null = Number.isFinite(exitNum) ? exitNum : null;
+
+    // javac errors look like  Main.java:5: error: ';' expected  (a stack trace uses "(Main.java:5)", so the two never mix up)
+    if (/\.java:\d+:\s*error:/.test(error)) return normalize({ compileCode: exit && exit !== 0 ? exit : 1, compileOut: error, runCode: null, stdout: '', stderr: '', timedOut: false, className });
+    const timedOut = exit === 124 || /time[\s_-]?(?:d[\s_-]?)?out|time[\s_-]?limit/.test(status);
+    if (!timedOut && exit === 137) return { ok: false, logs: lines(cap(output)), error: 'The program was stopped (exit code 137): it used too much memory or ran for too long.' };
+    // the API itself could not run the program (no exit code, nothing printed, status is not "success")
+    if (exit === null && !output && status && status !== 'success') return { ok: false, logs: [], infra: true, error: 'The code runner could not run the program: ' + (error || d.message || status).toString().slice(0, 200) };
+
+    const out = normalize({ compileCode: 0, compileOut: '', runCode: exit === null ? 0 : exit, stdout: output, stderr: error, timedOut, className });
+    if (d.truncated === true && !timedOut) out.logs = [...out.logs, '…(output truncated)'];
+    return out;
   } catch (e: any) {
     return { ok: false, logs: [], infra: true, error: e?.name === 'AbortError' ? 'The code runner took too long to answer.' : 'Could not reach the code runner: ' + (e?.message || e) };
   } finally { clearTimeout(t); }
@@ -142,9 +167,9 @@ export async function POST(req: NextRequest) {
   if (!code.trim()) return json({ ok: false, logs: [], error: 'Write some Java code first.' });
   if (code.length > MAX_CODE_CHARS) return json({ ok: false, logs: [], error: 'Code is too long to run (limit ' + MAX_CODE_CHARS + ' characters).' }, 413);
 
-  const remote = process.env.EXEC_API_URL;
+  const remote = !!process.env.EXEC_API_KEY;
   const local = process.env.ALLOW_LOCAL_EXEC === 'true' || process.env.NODE_ENV === 'development';
-  if (!remote && !local) return infra('Java execution is not set up on this server yet. The site owner needs to set EXEC_API_URL (a sandboxed runner) — see README. JavaScript and Python work without it.', 501);
+  if (!remote && !local) return infra('Java execution is not set up on this server yet. The site owner needs to set EXEC_API_KEY (an OnlineCompiler.io API key) — see README. JavaScript and Python work without it.', 501);
 
   const now = Date.now();
   if (now - (lastCall.get(uid) || 0) < 400) return infra('Please wait a moment between runs.', 429);
@@ -152,7 +177,7 @@ export async function POST(req: NextRequest) {
   if (lastCall.size > 2000) lastCall.clear();
   if (active >= MAX_CONCURRENT) return infra('The Java runner is busy — try again in a few seconds.', 503);
   active++;
-  try { return json(remote ? await runRemote(remote, code) : await runLocal(code)); }
+  try { return json(remote ? await runRemote(code) : await runLocal(code)); }
   catch (e: any) { return infra('Java runner error: ' + (e?.message || e), 500); }
   finally { active--; }
 }
