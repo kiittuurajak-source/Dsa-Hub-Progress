@@ -30,7 +30,11 @@ self.onmessage = async (e) => {
     await (ready || (ready = init()));
     py.setStdout({ batched: (s) => push(s) });
     py.setStderr({ batched: (s) => push('ERR: ' + s) });
-    py.setStdin({ stdin: () => undefined });          // no keyboard input: input() raises EOFError
+    // Custom input: one line per input() call (also sys.stdin.readline / read). When it is used up, input() raises EOFError.
+    const inText = String(m.input || '').replace(/\r\n/g, '\n').replace(/\n$/, '');
+    const inLines = m.input ? inText.split('\n') : [];
+    let inPos = 0;
+    py.setStdin({ stdin: () => (inPos < inLines.length ? inLines[inPos++] : undefined) });
     const ns = py.globals.get('dict')();               // fresh namespace for every run
     ns.set('__name__', '__main__');
     try {
