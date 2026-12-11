@@ -17,6 +17,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const MAX_CODE_CHARS = 60_000;
+const MAX_INPUT_CHARS = 20_000;
 const COMPILE_TIMEOUT_MS = 20_000;
 const RUN_TIMEOUT_MS = 6_000;
 const MAX_OUT_CHARS = 40_000;
@@ -77,12 +78,12 @@ function normalize(r: Raw): Out {
   return { ok: false, logs: [...out, ...trace], error: head ? head[1] : 'Program exited with code ' + r.runCode, line: at ? Number(at[1]) : null };
 }
 
-function exec(cmd: string, args: string[], cwd: string, timeoutMs: number): Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean; spawnError?: string }> {
+function exec(cmd: string, args: string[], cwd: string, timeoutMs: number, stdin?: string): Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean; spawnError?: string }> {
   return new Promise((resolve) => {
     let stdout = '', stderr = '', timedOut = false, done = false;
     const env: Record<string, string | undefined> = { PATH: process.env.PATH, JAVA_HOME: process.env.JAVA_HOME, HOME: cwd, TMPDIR: cwd, LANG: 'C.UTF-8', SystemRoot: process.env.SystemRoot };
     let child: ReturnType<typeof spawn>;
-    try { child = spawn(cmd, args, { cwd, env: env as NodeJS.ProcessEnv, detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] }); }
+    try { child = spawn(cmd, args, { cwd, env: env as NodeJS.ProcessEnv, detached: process.platform !== 'win32', stdio: [stdin === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe'] }); }
     catch (e: any) { resolve({ code: null, stdout: '', stderr: '', timedOut: false, spawnError: String(e?.message || e) }); return; }
     const kill = () => { try { if (process.platform !== 'win32' && child.pid) process.kill(-child.pid, 'SIGKILL'); else child.kill('SIGKILL'); } catch { /* already gone */ } };
     const timer = setTimeout(() => { timedOut = true; kill(); }, timeoutMs);
@@ -91,10 +92,11 @@ function exec(cmd: string, args: string[], cwd: string, timeoutMs: number): Prom
     const finish = (code: number | null, spawnError?: string) => { if (done) return; done = true; clearTimeout(timer); resolve({ code, stdout, stderr, timedOut, spawnError }); };
     child.on('error', (e: any) => finish(null, e?.code === 'ENOENT' ? 'ENOENT' : String(e?.message || e)));
     child.on('close', (code) => finish(code));
+    if (stdin !== undefined && child.stdin) { child.stdin.on('error', () => { /* the program ended before reading all input */ }); child.stdin.end(stdin); }
   });
 }
 
-async function runLocal(code: string): Promise<Out> {
+async function runLocal(code: string, input = ''): Promise<Out> {
   const className = detectClass(code);
   if (!/static\s+void\s+main\s*\(/.test(code)) return { ok: false, logs: [], error: 'No main method found. Your class needs: public static void main(String[] args)' };
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'dph-java-'));
@@ -105,7 +107,7 @@ async function runLocal(code: string): Promise<Out> {
     if (c.spawnError) return { ok: false, logs: [], infra: true, error: 'Could not start javac: ' + c.spawnError };
     if (c.timedOut) return { ok: false, logs: [], error: 'Compilation timed out.' };
     if (c.code !== 0) return normalize({ compileCode: c.code, compileOut: c.stderr + c.stdout, runCode: null, stdout: '', stderr: '', timedOut: false, className });
-    const r = await exec('java', ['-Xmx256m', '-Xss16m', '-XX:+UseSerialGC', '-XX:TieredStopAtLevel=1', '-Dfile.encoding=UTF-8', '-cp', dir, className], dir, RUN_TIMEOUT_MS);
+    const r = await exec('java', ['-Xmx256m', '-Xss16m', '-XX:+UseSerialGC', '-XX:TieredStopAtLevel=1', '-Dfile.encoding=UTF-8', '-cp', dir, className], dir, RUN_TIMEOUT_MS, input);
     if (r.spawnError === 'ENOENT') return { ok: false, logs: [], infra: true, error: 'java was not found on the server. Install a JDK/JRE and make sure "java" is on PATH.' };
     return normalize({ compileCode: 0, compileOut: '', runCode: r.code, stdout: r.stdout, stderr: r.stderr, timedOut: r.timedOut, className });
   } finally { fs.rm(dir, { recursive: true, force: true }).catch(() => {}); }
@@ -117,7 +119,7 @@ async function runLocal(code: string): Promise<Out> {
 const ONLINECOMPILER_URL = 'https://api.onlinecompiler.io/api/run-code-sync/';
 const ONLINECOMPILER_JAVA = 'openjdk-25';
 
-async function runRemote(code: string): Promise<Out> {
+async function runRemote(code: string, input = ''): Promise<Out> {
   const className = detectClass(code);
   const key = (process.env.EXEC_API_KEY || '').trim();
   if (!key) return { ok: false, logs: [], infra: true, error: 'The code runner is not configured (EXEC_API_KEY is missing on the server).' };
@@ -126,7 +128,7 @@ async function runRemote(code: string): Promise<Out> {
   const call = (authorization: string) => fetch(ONLINECOMPILER_URL, {
     method: 'POST', signal: ctrl.signal,
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Authorization': authorization },
-    body: JSON.stringify({ compiler: ONLINECOMPILER_JAVA, code, input: '' }),
+    body: JSON.stringify({ compiler: ONLINECOMPILER_JAVA, code, input }),
   });
   try {
     let res = await call(/^bearer\s/i.test(key) ? key : 'Bearer ' + key);
@@ -164,7 +166,9 @@ export async function POST(req: NextRequest) {
   let body: any; try { body = await req.json(); } catch { return infra('Invalid request.', 400); }
   const language = String(body?.language || ''), code = typeof body?.code === 'string' ? body.code : '';
   if (language !== 'java') return infra('Only Java is executed on the server (JavaScript and Python run in your browser).', 400);
+  const input = typeof body?.input === 'string' ? body.input : '';      // custom input (stdin) for Scanner(System.in)
   if (!code.trim()) return json({ ok: false, logs: [], error: 'Write some Java code first.' });
+  if (input.length > MAX_INPUT_CHARS) return json({ ok: false, logs: [], error: 'Custom input is too long (limit ' + MAX_INPUT_CHARS + ' characters).' }, 413);
   if (code.length > MAX_CODE_CHARS) return json({ ok: false, logs: [], error: 'Code is too long to run (limit ' + MAX_CODE_CHARS + ' characters).' }, 413);
 
   const remote = !!process.env.EXEC_API_KEY;
@@ -177,7 +181,7 @@ export async function POST(req: NextRequest) {
   if (lastCall.size > 2000) lastCall.clear();
   if (active >= MAX_CONCURRENT) return infra('The Java runner is busy — try again in a few seconds.', 503);
   active++;
-  try { return json(remote ? await runRemote(code) : await runLocal(code)); }
+  try { return json(remote ? await runRemote(code, input) : await runLocal(code, input)); }
   catch (e: any) { return infra('Java runner error: ' + (e?.message || e), 500); }
   finally { active--; }
 }

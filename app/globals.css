@@ -1155,3 +1155,7 @@ html[data-theme=brutalism] .tech-rev-row{border:2px solid #000;border-radius:10p
 
 /* Technical Revision page */
 .tech-rev-page-ticks{gap:8px}
+
+/* Custom input (stdin) box in the code editor */
+.editor-stdin{resize:vertical;min-height:64px;white-space:pre;overflow:auto}
+.editor-stdin::placeholder{color:var(--muted);opacity:.7}

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RevisionProvider, RevisionMini, RevisionPanel, RevisionPage, TechRevisionPage, StatusPill, type RevisionCtx } from '@/components/RevisionTracker';
 import * as REV from '@/lib/revision';
+import { buildWorkerSource } from '@/lib/jsRunner';
 import { QuestionFields, CustomProblemView, EMPTY_QFORM, qFormFrom, qFormPayload, type QForm } from '@/components/QuestionForm';
 import { toTrackerRow, mergeTracker } from '@/lib/revision';
 import type { TrackerMap, TrackerRow, RevNo, Resolver } from '@/lib/revision';
@@ -1512,7 +1513,7 @@ function ensurePython():Promise<void>{
   w.postMessage({type:'init'});
   return pyReady;
 }
-async function runPython(code:string,onLoading?:(note:string)=>void,timeoutMs=5000):Promise<RunOut>{
+async function runPython(code:string,onLoading?:(note:string)=>void,timeoutMs=5000,input=''):Promise<RunOut>{
   try{
     const cold=!pyWorker;
     if(cold) onLoading?.('Starting Python… (first run loads the runtime, later runs are instant)');
@@ -1526,22 +1527,22 @@ async function runPython(code:string,onLoading?:(note:string)=>void,timeoutMs=50
     const timer=setTimeout(()=>{ killPython(); finish({ok:false,logs:[],error:'Execution timed out (possible infinite loop).'}); },timeoutMs);
     w.onmessage=(e:MessageEvent)=>{ const d=e.data; if(d?.type==='result' && d.id===id) finish({ok:!!d.ok,logs:d.logs||[],error:d.error,line:d.line??null}); };
     w.onerror=(ev:ErrorEvent)=>{ killPython(); finish({ok:false,logs:[],infra:true,error:'Python stopped unexpectedly: '+(ev.message||'unknown error')}); };
-    w.postMessage({type:'run',id,code});
+    w.postMessage({type:'run',id,code,input});
   });
 }
 // ---- Java: executed by the server route /api/run (a browser cannot run a JVM) ----
-async function runJava(code:string):Promise<RunOut>{
+async function runJava(code:string,input=''):Promise<RunOut>{
   if(typeof navigator!=='undefined' && navigator.onLine===false) return {ok:false,logs:[],infra:true,error:'Java runs on the server, so it needs an internet connection. JavaScript and Python still work offline.'};
   const ctrl=new AbortController(); const t=setTimeout(()=>ctrl.abort(),45000);
   try{
-    const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:'java',code}),signal:ctrl.signal});
+    const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:'java',code,input}),signal:ctrl.signal});
     const d=await r.json().catch(()=>null);
     if(!d) return {ok:false,logs:[],infra:true,error:`The Java runner sent an unexpected response (HTTP ${r.status}).`};
     return {ok:!!d.ok,logs:d.logs||[],error:d.error,line:d.line??null,infra:!!d.infra};
   }catch(e:any){ return {ok:false,logs:[],infra:true,error:e?.name==='AbortError'?'The Java run took too long.':'Could not reach the Java runner: '+(e?.message||e)}; }
   finally{ clearTimeout(t); }
 }
-function runLanguage(lang:ExtraLang,code:string,onLoading?:(note:string)=>void):Promise<RunOut>{ return lang==='java'?runJava(code):runPython(code,onLoading); }
+function runLanguage(lang:ExtraLang,code:string,onLoading?:(note:string)=>void,input=''):Promise<RunOut>{ return lang==='java'?runJava(code,input):runPython(code,onLoading,5000,input); }
 const WORKER_PREAMBLE_LINES=4;
 function extractErrorLine(stack:string|undefined):number|null{
   if(!stack) return null;
@@ -1552,7 +1553,7 @@ function extractErrorLine(stack:string|undefined):number|null{
   const line=raw-WORKER_PREAMBLE_LINES;
   return line>0?line:null;
 }
-function runInWorker(code:string,timeoutMs=3000):Promise<{ok:boolean;logs:string[];error?:string;line?:number|null}>{
+function runInWorker(code:string,timeoutMs=3000,input=''):Promise<{ok:boolean;logs:string[];error?:string;line?:number|null}>{
   return new Promise((resolve)=>{
     let done=false;
     // NOTE: exactly WORKER_PREAMBLE_LINES lines before user code — keep in sync with extractErrorLine offset
@@ -1591,6 +1592,12 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const [out,setOut]=useState<{1:Out|null;2:Out|null}>({1:null,2:null});          // each method keeps its own output
   const [lastRun,setLastRun]=useState<{1:string|null;2:string|null}>({1:null,2:null});
   const [running,setRunning]=useState(false);
+  // Custom input (stdin) for the program: one box per language, remembered per question on this device.
+  type StdinMap={javascript:string;java:string;python:string};
+  const stdinKey=`${qType}_stdin_${userId}_${q.id}`;
+  const [stdin,setStdin]=useState<StdinMap>({javascript:'',java:'',python:''});
+  useEffect(()=>{ try{ const raw=localStorage.getItem(stdinKey); if(raw){ const v=JSON.parse(raw); setStdin({javascript:String(v.javascript||''),java:String(v.java||''),python:String(v.python||'')}); } }catch{} },[stdinKey]);
+  useEffect(()=>{ try{ if(stdin.javascript||stdin.java||stdin.python) localStorage.setItem(stdinKey,JSON.stringify(stdin)); else localStorage.removeItem(stdinKey); }catch{} },[stdin,stdinKey]);
   const [submitting2,setSubmitting2]=useState(false);
   const [notice2,setNotice2]=useState('');
   const [saveState,setSaveState]=useState<'saved'|'saving'>('saved');
@@ -1690,7 +1697,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const runLang=async()=>{
     const l=lang as ExtraLang; const c=l==='java'?codeJ:codeP;
     setRunning(true); setOutL(o=>({...o,[l]:null})); setRunNote('');
-    const res=await runLanguage(l,c,setRunNote);
+    const res=await runLanguage(l,c,setRunNote,stdin[l]);
     setOutL(o=>({...o,[l]:res})); setLastRunL(x=>({...x,[l]:c})); setRunning(false); setRunNote('');
   };
   // Java / Python Submit: same rules as JavaScript Method 2 — run the code, show the real output / error, save it and
@@ -1703,7 +1710,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     if(!c.trim()){ setNotice2(`Write your ${name} solution first.`); setTimeout(()=>setNotice2(''),2200); return; }
     setSubmittingL(true); setOutL(o=>({...o,[l]:null})); setRunNote('');
     try{
-      const res=await runLanguage(l,c,setRunNote);
+      const res=await runLanguage(l,c,setRunNote,stdin[l]);
       setOutL(o=>({...o,[l]:res})); setLastRunL(x=>({...x,[l]:c})); setRunNote('');
       if(res.infra){
         if(c.trim()!==st.trim()) onSaveLang(l,c);
@@ -1718,7 +1725,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     if(lang!=='javascript'){ await runLang(); return; }
     const m=method, c=m===1?code1:code2;            // runs ONLY the selected method's code
     setRunning(true); setOut(o=>({...o,[m]:null}));
-    const res=await runInWorker(c);
+    const res=await runInWorker(c,3000,stdin.javascript);
     setOut(o=>({...o,[m]:res})); setLastRun(l=>({...l,[m]:c})); setRunning(false);
   };
   runRef.current=run;
@@ -1732,7 +1739,7 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
     if(!c.trim()){ setNotice2('Write your Method 2 solution first.'); setTimeout(()=>setNotice2(''),2200); return; }
     setSubmitting2(true);
     try{
-      const res=await runInWorker(c);
+      const res=await runInWorker(c,3000,stdin.javascript);
       setOut(o=>({...o,2:res})); setLastRun(l=>({...l,2:c}));
       await onMethod2Passed(c);   // saves the code + marks this version as submitted (whatever the output was)
     } finally { setSubmitting2(false); }
@@ -1876,6 +1883,12 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
       {lang!=='javascript' && (lang==='java'?jStatus:pStatus)==='stale' && <div className="method-note" role="status">{LANG_LABEL[lang]} Method changed after your last submit — submit again to save this version.</div>}
       {lang==='javascript' && method===2 && m2Stale && <div className="method-note" role="status">Method 2 changed after your last submit — submit again to save this version.</div>}
       {notice2 && <div className="method-note warn" role="status">{notice2}</div>}
+      <div className="editor-io-panel editor-stdin-panel">
+        <div className="editor-io-label">CUSTOM INPUT (STDIN) · {lang==='java'?'READ WITH SCANNER(SYSTEM.IN)':lang==='python'?'READ WITH INPUT()':'READ WITH READLINE / FS.READFILESYNC(0)'}</div>
+        <textarea className="editor-io-box editor-stdin" value={stdin[lang as keyof StdinMap]} maxLength={20000} spellCheck={false} aria-label="Custom input"
+          onChange={(e)=>{ const v=e.target.value; setStdin(s=>({...s,[lang]:v})); }}
+          placeholder={lang==='java'?'Type the input here, one value or line per line — e.g.\n5\nAda':lang==='python'?'Type the input here, one line per input() call — e.g.\n5\nAda':'Type the input here — e.g.\n5\nAda'}/>
+      </div>
       <div className="editor-io-panel">
         <div className="editor-io-label">OUTPUT · {lang==='javascript'?`METHOD ${method}`:`${LANG_LABEL[lang].toUpperCase()} METHOD`} {matched && <span className="match-tick"><Check size={13}/> {lang!=='javascript'||qType==='custom'?'Ran successfully':method===1?'Matches expected output':'Ran successfully'}</span>}</div>
         <div className="editor-io-box editor-output">
