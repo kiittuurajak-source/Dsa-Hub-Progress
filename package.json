@@ -12,6 +12,7 @@
     "lint": "next lint",
     "seed": "tsx scripts/seed.ts",
     "test:revision": "node scripts/test-revision.mjs",
+    "test:stdin": "node scripts/test-stdin.cjs && node scripts/test-py-input.cjs && node scripts/test-java-input.cjs",
     "postinstall": "node scripts/copy-monaco.mjs && node scripts/copy-pyodide.mjs"
   },
   "dependencies": {

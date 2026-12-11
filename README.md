@@ -87,3 +87,12 @@ Both Add forms (and Edit) now have: Question title · Difficulty · Topic / Cate
 - Technical Round: the existing revision button and the new ticks are the same record (`technical_progress.revision_count` always equals the ticks done).
 - Colours come from theme variables (`--danger`, `--hint`, `--good`, `--purple`, …) so all 11 themes restyle everything automatically.
 - Logic tests with simulated dates: `npm run test:revision`.
+
+
+## Custom input (stdin) in the code editor
+Every language has a **Custom input** box above the output. Its text is passed to the program when you press Run (and Submit):
+- **Java** — `Scanner(System.in)` (sent to the server runner with the code).
+- **Python** — `input()` / `sys.stdin`; one line per `input()` call, `EOFError` when the input is used up.
+- **JavaScript** — `require('fs').readFileSync(0,'utf8')`, `readline` (`rl.on('line')`, `rl.question`, `for await … of rl`), `readline/promises`, `process.stdin.on('data'/'end')` and `prompt()`.
+
+The box is remembered per question on this device. Limit: 20,000 characters. Tests: `npm run test:stdin` (the Java test needs a JDK with `javac` on PATH).
