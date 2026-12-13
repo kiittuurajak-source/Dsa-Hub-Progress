@@ -390,3 +390,90 @@ alter table technical_progress add column if not exists rev_archived boolean not
 
 -- v39: Archive on the Revision page (Clear moves a question to the Archive instead of deleting its schedule and ticks).
 alter table question_tracker add column if not exists archived_at timestamptz;
+
+-- ============================================================================================================
+-- v50: Java DSA Lab. Completely separate from the DSA / Placement / Technical Round tables (own tables, own statistics).
+-- Every row belongs to one user; RLS lets a user read and write only their own rows.
+-- ============================================================================================================
+-- one row per question: status, bookmark, personal notes, the Java code and the custom input
+create table if not exists java_lab_items (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  qkey text not null check (char_length(qkey) between 3 and 120),
+  status text not null default 'todo' check (status in ('todo','attempted','solved')),
+  bookmarked boolean not null default false,
+  notes text not null default '' check (char_length(notes) <= 20000),
+  code text not null default '' check (char_length(code) <= 100000),
+  stdin text not null default '' check (char_length(stdin) <= 20000),
+  solved_at timestamptz,
+  last_opened_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, qkey)
+);
+-- Java revision tracker: same shape as question_tracker (Day 5 / 10 / 15, three independent ticks)
+create table if not exists java_lab_tracker (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  qkey text not null check (char_length(qkey) between 3 and 120),
+  module text not null default '',
+  title text not null default '',
+  category text not null default '',
+  first_seen_at timestamptz not null default now(),
+  rev1_due date not null,
+  rev2_due date not null,
+  rev3_due date not null,
+  rev1_done_at timestamptz,
+  rev2_done_at timestamptz,
+  rev3_done_at timestamptz,
+  rev1_mode text check (rev1_mode in ('solved','hint','seen')),
+  rev2_mode text check (rev2_mode in ('solved','hint','seen')),
+  rev3_mode text check (rev3_mode in ('solved','hint','seen')),
+  attempted_at timestamptz,
+  archived_at timestamptz,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, qkey)
+);
+drop trigger if exists java_lab_tracker_keep_schedule on java_lab_tracker;
+create trigger java_lab_tracker_keep_schedule before update on java_lab_tracker for each row execute function question_tracker_keep_schedule();
+-- Complexity practice: the answer the student selected (accuracy is calculated from these rows)
+create table if not exists java_lab_complexity (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  question_id text not null check (char_length(question_id) between 2 and 40),
+  selected text not null check (char_length(selected) <= 120),
+  correct boolean not null,
+  attempts int not null default 1 check (attempts >= 1),
+  first_try_correct boolean not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, question_id)
+);
+-- Learning-hub topics: roadmap topics, patterns, guide sections and the Arrays/Strings operation checklists
+create table if not exists java_lab_topics (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  key text not null check (char_length(key) between 3 and 120),
+  learned boolean not null default false,
+  revised boolean not null default false,
+  checks jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, key)
+);
+-- Learning activity: number of study actions per day
+create table if not exists java_lab_activity (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  day date not null,
+  count int not null default 0 check (count >= 0),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, day)
+);
+alter table java_lab_items enable row level security;
+alter table java_lab_tracker enable row level security;
+alter table java_lab_complexity enable row level security;
+alter table java_lab_topics enable row level security;
+alter table java_lab_activity enable row level security;
+drop policy if exists java_lab_items_self on java_lab_items;
+create policy java_lab_items_self on java_lab_items for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+drop policy if exists java_lab_tracker_self on java_lab_tracker;
+create policy java_lab_tracker_self on java_lab_tracker for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+drop policy if exists java_lab_complexity_self on java_lab_complexity;
+create policy java_lab_complexity_self on java_lab_complexity for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+drop policy if exists java_lab_topics_self on java_lab_topics;
+create policy java_lab_topics_self on java_lab_topics for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+drop policy if exists java_lab_activity_self on java_lab_activity;
+create policy java_lab_activity_self on java_lab_activity for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
