@@ -96,3 +96,15 @@ Every language has a **Custom input** box above the output. Its text is passed t
 - **JavaScript** — `require('fs').readFileSync(0,'utf8')`, `readline` (`rl.on('line')`, `rl.question`, `for await … of rl`), `readline/promises`, `process.stdin.on('data'/'end')` and `prompt()`.
 
 The box is remembered per question on this device. Limit: 20,000 characters. Tests: `npm run test:stdin` (the Java test needs a JDK with `javac` on PATH).
+
+
+## Java DSA Lab (sidebar → Java DSA Lab)
+A self-contained section with 7 hubs, all built from the 7 supplied JSON files (`lib/javalab/data/`): **Logic Mastery** (6 phases · 280 questions), **Arrays & Strings Practice Hub** (6 phases · 210 questions + 72 operation tasks), **Complexity Analysis – Practice Set** (25 questions, selectable Big-O answers, accuracy), **Time Complexity Master Guide**, **DSA Learning Hub** (21-topic roadmap + decision diagrams), **DSA Pattern Identification** (15 patterns + confusion zone) and **Java OOPS – Interview Preparation Hub** (8 stages · 12 categories · 140 questions).
+
+- **Run the SQL once:** the `v50: Java DSA Lab` block at the end of `supabase/schema.sql` creates `java_lab_items`, `java_lab_tracker`, `java_lab_complexity`, `java_lab_topics` and `java_lab_activity` (row level security: each user only sees their own rows). Until it is run the lab still works and keeps everything on the device; a banner explains the missing step.
+- **Separate statistics:** the lab has its own tables and its own numbers — your DSA, Placement and Technical Round progress, revision and Revision pages are untouched.
+- **Java editor:** Monaco (same themes / offline copy as the other editors) with Java colouring, suggestions and snippets, Run, Save, Reset, Submit, custom input (stdin), output and error panels, autosave and restore per question. It uses the existing `/api/run` Java runner (`EXEC_API_KEY`). *Submit* runs the program and marks the question **Solved** only if it compiles and runs without an error.
+- **Java Revision Tracker:** Day 5 / 10 / 15, three ordered ticks (with "solved / hint / solution"), overdue / due today / upcoming, archive — the same engine as the main Revision page, saved in `java_lab_tracker`.
+- **Sync:** every change is saved immediately on the device and uploaded to Supabase; changes made offline are queued and uploaded when the connection returns. The lab re-reads your account on open, on focus and when it comes back online, so PC and phone stay in step.
+- **Diagrams:** the flowcharts in the guide and the roadmap are drawn by a small built-in engine (`lib/javalab/mermaid.ts`) — zoom, drag, fullscreen, click a box to follow its path.
+- Tests: `npm run test:javalab`.
