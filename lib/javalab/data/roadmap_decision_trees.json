@@ -1,0 +1,46 @@
+{
+  "visual_decision_trees": [
+    {
+      "id": 1,
+      "title": "Array Pattern Identification",
+      "diagram_type": "flowchart",
+      "mermaid": "flowchart TD\nA[Start: Read Array Problem] --> B{Is it a contiguous subarray or substring?}\nB -->|Yes| C{What is required?}\nC -->|Maximum subarray sum only| D[Kadane's Algorithm]\nC -->|Fixed size K| E[Fixed Sliding Window]\nC -->|Condition based longest or shortest| F[Variable Sliding Window]\nC -->|Exact sum K or count| G[Prefix Sum + HashMap]\nB -->|No| H{Pair or Triplet + Target Sum?}\nH -->|Yes| I{Is array sorted or can be sorted?}\nI -->|Yes| J[Two Pointers: Opposite Direction]\nI -->|No| K[HashMap]\nH -->|No| L{Both-end comparison?}\nL -->|Yes| M[Two Pointers: Left and Right]\nL -->|No| N{In-place modification?}\nN -->|Yes| O[Two Pointers: Same Direction]\nN -->|No| P{Two Arrays?}\nP -->|Yes| Q[Two Pointers: Merge or Intersection]\nP -->|No| R[Explore Other Patterns]",
+      "description": "Identify array patterns using contiguous subarrays, pair sums, sorted arrays, in-place modifications and multiple arrays."
+    },
+    {
+      "id": 2,
+      "title": "Tree: DFS vs BFS",
+      "diagram_type": "flowchart",
+      "mermaid": "flowchart TD\nA[Start: Tree Problem] --> B{What does the problem ask?}\nB -->|Path, Depth, Height or Subtree| C[DFS]\nB -->|Level, Distance or Nearest Node| D[BFS]\nC --> E[Preorder, Inorder, Postorder]\nC --> F[Height, Diameter, Path Sum]\nC --> G[LCA and Ancestor Tracking]\nD --> H[Level Order Traversal]\nD --> I[Zigzag and Side View]\nD --> J[K Distance and Minimum Depth]\nK[Need to explore all paths or subtrees?] --> C\nL[Need level-by-level processing?] --> D",
+      "description": "Understand when to use Depth First Search and Breadth First Search in binary trees."
+    },
+    {
+      "id": 3,
+      "title": "Backtracking Identification",
+      "diagram_type": "flowchart",
+      "mermaid": "flowchart TD\nA[Start: Analyze Problem] --> B{Are multiple choices available?}\nB -->|No| C[Consider Other Patterns]\nB -->|Yes| D{Do we need ALL possible answers?}\nD -->|No| E[Consider DFS, Greedy or DP]\nD -->|Yes| F[Choose a Decision]\nF --> G[Explore Recursively]\nG --> H{Is the current solution valid?}\nH -->|Yes| I[Save Answer]\nH -->|No| J[Prune Invalid Path]\nI --> K[Undo Choice]\nJ --> K\nK --> L{More Choices?}\nL -->|Yes| F\nL -->|No| M[Backtracking Complete]",
+      "description": "Understand Choose, Explore, Unchoose, decision trees and pruning."
+    },
+    {
+      "id": 4,
+      "title": "Dynamic Programming Identification",
+      "diagram_type": "flowchart",
+      "mermaid": "flowchart TD\nA[Start: Analyze Problem] --> B{Can Problem Be Defined Using a State?}\nB -->|No| C[Not DP]\nB -->|Yes| D{Does the Same State Repeat?}\nD -->|No| E[Recursion or Divide and Conquer]\nD -->|Yes| F[Dynamic Programming]\nF --> G{What Defines the State?}\nG -->|Single Index i| H[Linear DP]\nG -->|Index + Capacity| I[Knapsack DP]\nG -->|Left + Right Range| J[Interval DP]\nG -->|Row + Column| K[Grid DP]\nG -->|Tree Node| L[Tree DP]\nG -->|Bitmask of Choices| M[Bitmask DP]\nG -->|Two Sequence Indices| N[String DP]",
+      "description": "Identify DP through state definition, overlapping subproblems and DP types."
+    }
+  ],
+  "diagram_ui": {
+    "renderer": "Mermaid.js",
+    "interactive": true,
+    "zoom": true,
+    "pan": true,
+    "show_yes_no_labels": true,
+    "show_direction_arrows": true,
+    "highlight_current_path": true,
+    "responsive": true,
+    "open_diagram_on_topic_click": true,
+    "show_explanation_on_node_click": true,
+    "allow_fullscreen": true,
+    "theme": "dark"
+  }
+}

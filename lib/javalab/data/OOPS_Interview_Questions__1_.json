@@ -1,0 +1,3213 @@
+{
+  "schema_version": "1.0.0",
+  "subject": {
+    "id": "OOPS-INTERVIEW",
+    "title": "OOPS Interview",
+    "description": "Object-Oriented Programming interview preparation in Java.",
+    "total_questions": 140,
+    "total_stages": 8,
+    "total_categories": 12,
+    "revisions_required_per_question": 3,
+    "source_document": "OOPS Interview Questions.pdf",
+    "source_pages": 49,
+    "questions_with_code": 39
+  },
+  "stages": [
+    {
+      "id": "OOPS-STAGE-01",
+      "stage_number": 1,
+      "title": "OOP Fundamentals",
+      "color": "green",
+      "question_range": [
+        1,
+        30
+      ],
+      "question_count": 30,
+      "category_ids": [
+        "OOPS-CAT-01",
+        "OOPS-CAT-02",
+        "OOPS-CAT-03"
+      ]
+    },
+    {
+      "id": "OOPS-STAGE-02",
+      "stage_number": 2,
+      "title": "Encapsulation",
+      "color": "yellow",
+      "question_range": [
+        31,
+        50
+      ],
+      "question_count": 20,
+      "category_ids": [
+        "OOPS-CAT-04",
+        "OOPS-CAT-05"
+      ]
+    },
+    {
+      "id": "OOPS-STAGE-03",
+      "stage_number": 3,
+      "title": "Inheritance",
+      "color": "orange",
+      "question_range": [
+        51,
+        70
+      ],
+      "question_count": 20,
+      "category_ids": [
+        "OOPS-CAT-06",
+        "OOPS-CAT-07"
+      ]
+    },
+    {
+      "id": "OOPS-STAGE-04",
+      "stage_number": 4,
+      "title": "Polymorphism",
+      "color": "blue",
+      "question_range": [
+        71,
+        90
+      ],
+      "question_count": 20,
+      "category_ids": [
+        "OOPS-CAT-08"
+      ]
+    },
+    {
+      "id": "OOPS-STAGE-05",
+      "stage_number": 5,
+      "title": "Abstraction",
+      "color": "purple",
+      "question_range": [
+        91,
+        110
+      ],
+      "question_count": 20,
+      "category_ids": [
+        "OOPS-CAT-09"
+      ]
+    },
+    {
+      "id": "OOPS-STAGE-06",
+      "stage_number": 6,
+      "title": "Object Relationships",
+      "color": "charcoal",
+      "question_range": [
+        111,
+        120
+      ],
+      "question_count": 10,
+      "category_ids": [
+        "OOPS-CAT-10"
+      ]
+    },
+    {
+      "id": "OOPS-STAGE-07",
+      "stage_number": 7,
+      "title": "Important OOP Keywords",
+      "color": "brown",
+      "question_range": [
+        121,
+        130
+      ],
+      "question_count": 10,
+      "category_ids": [
+        "OOPS-CAT-11"
+      ]
+    },
+    {
+      "id": "OOPS-STAGE-08",
+      "stage_number": 8,
+      "title": "Comparison-Based Topics",
+      "color": "orange",
+      "question_range": [
+        131,
+        140
+      ],
+      "question_count": 10,
+      "category_ids": [
+        "OOPS-CAT-12"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "OOPS-CAT-01",
+      "stage_id": "OOPS-STAGE-01",
+      "title": "Class & Object Basics",
+      "question_range": [
+        1,
+        10
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "OOPS-CAT-02",
+      "stage_id": "OOPS-STAGE-01",
+      "title": "Constructors & Initialization",
+      "question_range": [
+        11,
+        21
+      ],
+      "question_count": 11
+    },
+    {
+      "id": "OOPS-CAT-03",
+      "stage_id": "OOPS-STAGE-01",
+      "title": "Static, this Keyword, Instance vs Class Variables, Getters & Setters",
+      "question_range": [
+        22,
+        30
+      ],
+      "question_count": 9
+    },
+    {
+      "id": "OOPS-CAT-04",
+      "stage_id": "OOPS-STAGE-02",
+      "title": "Core Concept",
+      "question_range": [
+        31,
+        40
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "OOPS-CAT-05",
+      "stage_id": "OOPS-STAGE-02",
+      "title": "Practical Implementation",
+      "question_range": [
+        41,
+        50
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "OOPS-CAT-06",
+      "stage_id": "OOPS-STAGE-03",
+      "title": "Inheritance Fundamentals",
+      "question_range": [
+        51,
+        60
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "OOPS-CAT-07",
+      "stage_id": "OOPS-STAGE-03",
+      "title": "Implementation / Coding Questions – Inheritance",
+      "question_range": [
+        61,
+        70
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "OOPS-CAT-08",
+      "stage_id": "OOPS-STAGE-04",
+      "title": "Polymorphism",
+      "question_range": [
+        71,
+        90
+      ],
+      "question_count": 20
+    },
+    {
+      "id": "OOPS-CAT-09",
+      "stage_id": "OOPS-STAGE-05",
+      "title": "Abstraction",
+      "question_range": [
+        91,
+        110
+      ],
+      "question_count": 20
+    },
+    {
+      "id": "OOPS-CAT-10",
+      "stage_id": "OOPS-STAGE-06",
+      "title": "Object Relationships",
+      "question_range": [
+        111,
+        120
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "OOPS-CAT-11",
+      "stage_id": "OOPS-STAGE-07",
+      "title": "Important OOP Keywords",
+      "question_range": [
+        121,
+        130
+      ],
+      "question_count": 10
+    },
+    {
+      "id": "OOPS-CAT-12",
+      "stage_id": "OOPS-STAGE-08",
+      "title": "Comparison-Based Topics",
+      "question_range": [
+        131,
+        140
+      ],
+      "question_count": 10
+    }
+  ],
+  "questions": [
+    {
+      "id": "OOPS-Q001",
+      "question_number": 1,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "What is a class in Java?",
+      "english_answer": "A class is a blueprint or template for creating objects. It defines the state (data) and behavior (methods) of objects. The PDF compares a class to a cookie cutter and objects to the cookies made from it.",
+      "hinglish_answer": "Class ek blueprint ya template hoti hai jisme objects ke data (state) aur methods (behavior) define hote hain. Jaise Car class ka design hai, aur usse alag-alag car objects ban sakte hain.",
+      "code_example": {
+        "language": "java",
+        "code": "class Car {\n    String brand;\n    int speed;\n\n    void drive() {\n        System.out.println(brand + \" is driving at \" + speed + \" km/h\");\n    }\n}",
+        "source_page": 1
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 1
+    },
+    {
+      "id": "OOPS-Q002",
+      "question_number": 2,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "What is an object in Java?",
+      "english_answer": "An object a real-world instance of a class. It has its own state stored in memory and can use the class’s methods to perform behavior.",
+      "hinglish_answer": "Object class ka actual instance hota hai. Iske paas apni state/data hoti hai aur ye class ke methods ke through actions perform karta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "Car myCar = new Car();\nmyCar.brand = \"BMW\";\nmyCar.speed = 100;\nmyCar.drive(); // BMW is driving at 100 km/h",
+        "source_page": 1
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 1
+    },
+    {
+      "id": "OOPS-Q003",
+      "question_number": 3,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "How do you create an object in Java?",
+      "english_answer": "Objects are created using the new keyword, which allocates memory & calls the constructor. Car car1 = new Car(); // Object created Car car2 = new Car(); // Another object",
+      "hinglish_answer": "Object banane ke liye Java mein `new` keyword use hota hai. Ye heap par object ke liye memory allocate karta hai aur constructor ko call karke object initialize karta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "Car car1 = new Car(); // Object created\nCar car2 = new Car(); // Another object",
+        "source_page": 1
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 1
+    },
+    {
+      "id": "OOPS-Q004",
+      "question_number": 4,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "What is the difference between a class and an object?",
+      "english_answer": "Class Object Blueprint or template Instance of a class Defines state and behavior Holds actual values for state Exists in code Exists in memory (heap) Can’t perform action by itself Can perform actions using methods Example: Car is the class, myCar is the object.",
+      "hinglish_answer": "Class sirf blueprint hoti hai jo code mein define hoti hai; object us blueprint ka real instance hota hai jo memory mein banta hai aur actual values rakhta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 2
+    },
+    {
+      "id": "OOPS-Q005",
+      "question_number": 5,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "What is the purpose of the new keyword in Java?",
+      "english_answer": "● Allocates memory on the heap for a new object. ● Calls the constructor to initialize the object. Car car = new Car(); // 'new' allocates memory and calls constructor",
+      "hinglish_answer": "`new` keyword heap memory mein naya object banata hai aur us object ko initialize karne ke liye constructor call karta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "Car car = new Car(); // 'new' allocates memory and calls constructor",
+        "source_page": 2
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 2
+    },
+    {
+      "id": "OOPS-Q006",
+      "question_number": 6,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "What happens in memory when an object is created?",
+      "english_answer": "1. Memory is allocated on the heap for instance variables. 2. The constructor initializes the variables. 3. The reference variable points to the object’s memory location. Example shown in the PDF: Stack: car -> Heap: Car object {brand: null, speed: 0}.",
+      "hinglish_answer": "Object create hote waqt heap par instance data ke liye memory allocate hoti hai, constructor values initialize karta hai, aur stack ka reference variable heap object ko point karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 2
+    },
+    {
+      "id": "OOPS-Q007",
+      "question_number": 7,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "Can you have a class without any attributes or methods?",
+      "english_answer": "Yes, Java allows empty classes. Sometimes used as marker classes. class Marker {}",
+      "hinglish_answer": "Haan, Java mein empty class allowed hai. Isme attributes ya methods nahi hote; kabhi-kabhi marker class ke roop mein use hoti hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Marker {}",
+        "source_page": 2
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 2
+    },
+    {
+      "id": "OOPS-Q008",
+      "question_number": 8,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "What are instance variables and instance methods?",
+      "english_answer": "Instance Variables ● Definition: Variables that belong to an instance (object) of a class. ● Scope: Each object of the class has its own copy of instance variables. ● Declaration: Declared inside the class but outside any method , usually without static. ● Access: Accessed through the object reference . If you create two objects: Car car1 = new Car(); Car car2 = new Car(); car1.color = \"Red\"; car2.color = \"Blue\"; ● car1.color is \"Red\" and car2.color is \"Blue\" → each object has its own copy . Instance Methods ● Definition: Methods that belong to an instance (object) of a class. ● Access: Can access instance variables and other instance methods directly. ● Declaration: Normal methods without the static keyword. ● Example:",
+      "hinglish_answer": "Instance variables har object ka apna data store karte hain, isliye do objects ki values alag ho sakti hain. Instance methods object se related hote hain aur instance data ko directly access kar sakte hain.",
+      "code_example": {
+        "language": "java",
+        "code": "class Car {\n    String color; // instance variable\n    int speed;    // instance variable\n\n    void displayColor() { // instance method\n        System.out.println(\"Car color is: \" + color);\n    }\n}",
+        "source_page": 3
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 2
+    },
+    {
+      "id": "OOPS-Q009",
+      "question_number": 9,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "What is a static variable and how is it different from an instance variable?",
+      "english_answer": "● Static variable: A static variable (also called a class variable) is a variable that belongs to the class rather than to any specific object. It declared using the static keyword. All objects of the class share the same copy of a static variable. It mainly used to store common properties or values that are shared among all instances of the class. Difference Between Static and Instance Variables Feature Instance Variable Static Variable Belongs to Object (each object has its own copy) Class (shared by all objects) Memory Allocation Allocated when object is created Allocated only once when class is loaded Access Through object reference Through class name (or object) Purpose Store object-specific data Store class-level/shared data",
+      "hinglish_answer": "Static variable class ka hota hai, kisi ek object ka nahi. Iski ek hi shared copy hoti hai jo us class ke sabhi objects use karte hain.",
+      "code_example": {
+        "language": "java",
+        "code": "class Car {\n    static int numberOfCars; // shared by all Car objects\n}",
+        "source_page": 3
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 3
+    },
+    {
+      "id": "OOPS-Q010",
+      "question_number": 10,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-01",
+      "question": "Can static methods access instance variables? Why or why not?",
+      "english_answer": "No, static methods belong to the class, not any object. They cannot access instance variables directly because instance variables belong to objects. B. Constructors & Initialization",
+      "hinglish_answer": "Nahi, static method directly instance variable access nahi kar sakta, kyunki static method class se belong karta hai aur instance variable kisi specific object se.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 4
+    },
+    {
+      "id": "OOPS-Q011",
+      "question_number": 11,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "What is a constructor in Java?",
+      "english_answer": "A constructor a special block of code used to initialize objects. ● It has no return type (not even void). ● The name must match the class name. Tip: Always mention constructors are implicitly called when new is used.",
+      "hinglish_answer": "Constructor ek special block hai jo object create hone par initialize karta hai. Iska naam class ke naam jaisa hota hai aur iska koi return type nahi hota.",
+      "code_example": {
+        "language": "java",
+        "code": "class Car {\n    String brand;\n    int speed;\n\n    Car(String brand, int speed) {\n        this.brand = brand;\n        this.speed = speed;\n    }\n}\n\nCar myCar = new Car(\"BMW\", 120);",
+        "source_page": 5
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 5
+    },
+    {
+      "id": "OOPS-Q012",
+      "question_number": 12,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "What is the difference between a constructor and a method?",
+      "english_answer": "Constructor Method No return type Has return type (even void) Name = Class name Name = any valid identifier Called automatically when object is created Called explicitly Used to initialize object Used to perform operations",
+      "hinglish_answer": "Constructor object ko initialize karta hai, uska naam class ke naam jaisa hota hai aur woh object creation par call hota hai. Method ka apna naam aur return type hota hai aur use explicitly call karte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 5
+    },
+    {
+      "id": "OOPS-Q013",
+      "question_number": 13,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "What are the types of constructors in Java?",
+      "english_answer": "1. Default Constructor (No-Arg Constructor) ○ Definition: A constructor that takes no arguments. ○ Purpose: Initializes objects with default values. 2. Parameterized Constructor ● Definition: A constructor that accepts arguments to initialize an object with specific values. ● Purpose: Provides flexibility to create objects with different states. 3. Copy Constructor (Optional in Java, user-defined) ● Definition: A constructor that creates a new object by copying values from another object . ● Purpose: To duplicate an existing object.",
+      "hinglish_answer": "PDF mein teen types diye gaye hain: no-argument/default constructor, parameterized constructor aur user-defined copy constructor. Inka use object ko default, given ya kisi existing object ki copied values se initialize karna hai.",
+      "code_example": {
+        "language": "java",
+        "code": "// 1. Default / no-argument constructor\nclass DefaultCar {\n    String color;\n\n    DefaultCar() {\n        color = \"White\";\n    }\n}\nDefaultCar c = new DefaultCar();\n\n// 2. Parameterized constructor\nclass ParameterizedCar {\n    String color;\n\n    ParameterizedCar(String color) {\n        this.color = color;\n    }\n}\nParameterizedCar c1 = new ParameterizedCar(\"Red\");\nParameterizedCar c2 = new ParameterizedCar(\"Blue\");\n\n// 3. User-defined copy constructor\nclass CopyCar {\n    String color;\n\n    CopyCar(String color) {\n        this.color = color;\n    }\n\n    CopyCar(CopyCar other) {\n        this.color = other.color;\n    }\n}\nCopyCar original = new CopyCar(\"Red\");\nCopyCar copy = new CopyCar(original);",
+        "source_page": 6
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 5
+    },
+    {
+      "id": "OOPS-Q014",
+      "question_number": 14,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "What is a default constructor? When is it created by the compiler?",
+      "english_answer": "● A default constructor is a no-argument constructor automatically provided by the compiler if no constructors are defined. ● If you define any constructor, the compiler does not create a default one. class Car { } // compiler adds: Car() {}",
+      "hinglish_answer": "Compiler default no-argument constructor tab provide karta hai jab class mein koi constructor define nahi hota. Agar tum khud constructor likh do, compiler default constructor automatically nahi banata.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 6
+    },
+    {
+      "id": "OOPS-Q015",
+      "question_number": 15,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "Can a constructor be private? If yes, where is it useful?",
+      "english_answer": "Yes — private constructors are used for: ● Singleton design pattern ● Static utility classes (like Math)",
+      "hinglish_answer": "Haan, constructor private ho sakta hai. PDF ke according iska use Singleton pattern aur static utility classes mein hota hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Singleton {\n    private static Singleton instance = new Singleton();\n\n    private Singleton() {} // private constructor\n\n    public static Singleton getInstance() {\n        return instance;\n    }\n}",
+        "source_page": 6
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 6
+    },
+    {
+      "id": "OOPS-Q016",
+      "question_number": 16,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "Can a class have multiple constructors? How?",
+      "english_answer": "Yes — constructor overloading allows multiple constructors with different parameters.",
+      "hinglish_answer": "Haan, ek class mein multiple constructors ho sakte hain. Unhe different parameter lists ke saath define karte hain; isse constructor overloading kehte hain.",
+      "code_example": {
+        "language": "java",
+        "code": "class Car {\n    String brand;\n    int speed;\n\n    Car() { // no-argument constructor\n        brand = \"Unknown\";\n        speed = 0;\n    }\n\n    Car(String brand) { // one-argument constructor\n        this.brand = brand;\n        speed = 0;\n    }\n\n    Car(String brand, int speed) { // two-argument constructor\n        this.brand = brand;\n        this.speed = speed;\n    }\n}",
+        "source_page": 7
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 7
+    },
+    {
+      "id": "OOPS-Q017",
+      "question_number": 17,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "Can constructors be overloaded?",
+      "english_answer": "Yes — just like methods, constructors can have different parameter lists. ● Overloading allows creating objects in different ways.",
+      "hinglish_answer": "Haan, constructors overload ho sakte hain. Same class name ke constructors mein parameters ki count ya type alag honi chahiye.",
+      "code_example": {
+        "language": "java",
+        "code": "Car c1 = new Car();\nCar c2 = new Car(\"BMW\");\nCar c3 = new Car(\"Audi\", 150);",
+        "source_page": 7
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 7
+    },
+    {
+      "id": "OOPS-Q018",
+      "question_number": 18,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "What happens if you define a parameterized constructor but not a default one?",
+      "english_answer": "● Compiler does not provide a default constructor. ● Trying to create an object with no arguments will cause a compile-time error.",
+      "hinglish_answer": "Agar tum parameterized constructor define karte ho aur no-argument constructor nahi banate, to compiler default constructor provide nahi karega. `new ClassName()` se object banana compile-time error dega.",
+      "code_example": {
+        "language": "java",
+        "code": "class Car {\n    Car(String brand) {}\n}\n\n// Car c = new Car(); // Compile-time error: no no-argument constructor",
+        "source_page": 7
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 7
+    },
+    {
+      "id": "OOPS-Q019",
+      "question_number": 19,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "Can a constructor call another constructor? How?",
+      "english_answer": "Yes — use this() to call another constructor in the same class. ● Must be the first statement in the constructor.",
+      "hinglish_answer": "Haan, same class ke ek constructor se doosre constructor ko `this()` se call kar sakte hain. `this()` constructor ki first statement honi chahiye.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 8
+    },
+    {
+      "id": "OOPS-Q020",
+      "question_number": 20,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "What is constructor chaining?",
+      "english_answer": "Constructor chaining = calling one constructor from another (either within the same class using this() or from the parent class using super()). ● Helps avoid code duplication and initialize objects efficiently.",
+      "hinglish_answer": "Constructor chaining ka matlab ek constructor se doosre constructor ko call karna hai. Same class mein `this()` aur parent class mein `super()` use hota hai; isse repeated initialization code kam hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 8
+    },
+    {
+      "id": "OOPS-Q021",
+      "question_number": 21,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-02",
+      "question": "Can we inherit constructors from the parent class?",
+      "english_answer": "● No, constructors are not inherited. ● A subclass can call a parent constructor using super(), but cannot directly inherit it. C. Static, this Keyword, Instance vs Class Variables, Getters & Setters",
+      "hinglish_answer": "Nahi, constructors inherit nahi hote. Child class apne constructor se parent constructor ko `super()` ke through call kar sakti hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 8
+    },
+    {
+      "id": "OOPS-Q022",
+      "question_number": 22,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "What is this keyword in Java?",
+      "english_answer": "● this refers to the current object. ● Used to differentiate instance variables from parameters, call other constructors, or pass the current object.",
+      "hinglish_answer": "`this` current object ko refer karta hai. Iska use instance variable aur parameter mein difference batane, same class ka constructor call karne, ya current object pass karne ke liye hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 9
+    },
+    {
+      "id": "OOPS-Q023",
+      "question_number": 23,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "What is a static variable in Java?",
+      "english_answer": "● Belongs to the class, not individual objects. ● Shared by all instances of the class. ● Stored in method area (class memory), not heap.",
+      "hinglish_answer": "Static variable class-level variable hota hai. Class ke sabhi objects same copy share karte hain; PDF ise method area/class memory se associate karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 9
+    },
+    {
+      "id": "OOPS-Q024",
+      "question_number": 24,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "What is a static method in Java?",
+      "english_answer": "It belongs to class, can be called without creating an object & can access only static variables/methods. It cannot use this because no instance associated.",
+      "hinglish_answer": "Static method class ka method hota hai, isliye bina object banaye class name se call ho sakta hai. Ye directly static members access karta hai aur `this` use nahi kar sakta.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 9
+    },
+    {
+      "id": "OOPS-Q025",
+      "question_number": 25,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "Difference between instance variables and static variables?",
+      "english_answer": "Instance Variable Static Variable Belongs to object Belongs to class Unique per object Shared across all objects Stored in heap Stored in method area Accessed via object reference Accessed via class name",
+      "hinglish_answer": "Instance variable har object ke saath alag hota hai, jabki static variable class ke saath belong karta hai aur sab objects ke beech shared hota hai. PDF inke memory aur access differences bhi batata hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 10
+    },
+    {
+      "id": "OOPS-Q026",
+      "question_number": 26,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "What are getters and setters? Why do we use them?",
+      "english_answer": "● Methods used to access and modify private variables (encapsulation). ● Useful for validation and controlling access.",
+      "hinglish_answer": "Getter private variable ki value read/return karta hai aur setter uski value update karta hai. Inse controlled access aur validation possible hoti hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 10
+    },
+    {
+      "id": "OOPS-Q027",
+      "question_number": 27,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "Can a static method access instance variables?",
+      "english_answer": "● ❌ No, because instance variables belong to objects, and static methods belong to the class. ● To access instance variables, pass an object reference.",
+      "hinglish_answer": "Static method directly instance variable access nahi kar sakta. Instance data chahiye ho to method ko object reference pass karo, phir us reference se data access ho sakta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 10
+    },
+    {
+      "id": "OOPS-Q028",
+      "question_number": 28,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "Can this be used in a static method?",
+      "english_answer": "● ❌ No, this refers to the current object, but static methods don’t belong to any object.",
+      "hinglish_answer": "Nahi, static method mein `this` use nahi kar sakte, kyunki `this` current object ko refer karta hai aur static method kisi particular object se associated nahi hota.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 11
+    },
+    {
+      "id": "OOPS-Q029",
+      "question_number": 29,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "What happens if you don’t use getters/setters and make variables public?",
+      "english_answer": "● Encapsulation is broken → anyone can modify directly → no validation/control → higher chance of bugs. ● Using getters/setters makes your class maintainable and secure.",
+      "hinglish_answer": "Variables public karne par koi bhi class unhe directly modify kar sakti hai. Isse validation aur control toot sakta hai aur bugs ka chance badhta hai; getters/setters access ko control karte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 11
+    },
+    {
+      "id": "OOPS-Q030",
+      "question_number": 30,
+      "stage_id": "OOPS-STAGE-01",
+      "category_id": "OOPS-CAT-03",
+      "question": "Can static variables and methods be accessed via objects?",
+      "english_answer": "● ✅ Yes, but not recommended — should access via class name to indicate shared nature. STAGE 2: Encapsulation A. Core Concept",
+      "hinglish_answer": "Haan, Java technically static variable/method ko object reference se access karne deta hai, lekin PDF ke mutabik class name se access karna better hai kyunki ye class-level members hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 11
+    },
+    {
+      "id": "OOPS-Q031",
+      "question_number": 31,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "What is encapsulation in Java?",
+      "english_answer": "Encapsulation the mechanism of wrapping data (variables) and behavior (methods) together and restricting direct access to some components. ● Ensures controlled access to the object's state.",
+      "hinglish_answer": "Encapsulation data (variables) aur behavior (methods) ko ek class mein bundle karta hai aur kuch components ka direct access restrict karta hai. Isse object ki state controlled rehti hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 12
+    },
+    {
+      "id": "OOPS-Q032",
+      "question_number": 32,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "Why is encapsulation important in OOP?",
+      "english_answer": "● Protects object state from unintended modifications. ● Makes code more maintainable and flexible. ● Supports modular programming and team collaboration.\\",
+      "hinglish_answer": "Encapsulation object ke data ko unwanted changes se protect karta hai, code ko maintainable/flexible banata hai aur modular development/teamwork support karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 12
+    },
+    {
+      "id": "OOPS-Q033",
+      "question_number": 33,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "How does encapsulation differ from abstraction?",
+      "english_answer": "● Encapsulation: Hides implementation details at the object level using access modifiers. ● Abstraction: Hides complexity at class/method level, showing only what an object can do.",
+      "hinglish_answer": "Encapsulation object ke internal state ko access modifiers aur controlled methods se protect karta hai. Abstraction implementation complexity hide karke sirf required functionality dikhata hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 12
+    },
+    {
+      "id": "OOPS-Q034",
+      "question_number": 34,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "What is data hiding and how does Java achieve it?",
+      "english_answer": "Data hiding is a key part of encapsulation — it prevents outside classes from accessing the internal state directly. In Java, we achieve this using private access modifiers on variables and public getters/setters to provide controlled access. ● Data hiding is restricting access to object state. ● Achieved using private variables + public getters/setters.",
+      "hinglish_answer": "Data hiding ka matlab object ke internal data ko bahar ki classes se directly access hone se rokna hai. Java mein private variables aur public getters/setters se controlled access dete hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 12
+    },
+    {
+      "id": "OOPS-Q035",
+      "question_number": 35,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "What are the key features that enable encapsulation in Java?",
+      "english_answer": "● Private variables: Restrict direct access. ● Public/protected getters and setters: Controlled access. ● Final keyword: Helps create immutable fields. ● Access modifiers: Determine visibility (public, private, protected, default).",
+      "hinglish_answer": "Encapsulation ke liye private variables, controlled getters/setters, access modifiers aur immutable fields ke liye `final` useful features hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 13
+    },
+    {
+      "id": "OOPS-Q036",
+      "question_number": 36,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "Can encapsulation exist without access modifiers?",
+      "english_answer": "Not fully. While methods and variables are package-private by default, true encapsulation requires control over visibility, which only possible with access modifiers like private or protected. Without them, other classes in the same package can modify variables directly, breaking encapsulation.",
+      "hinglish_answer": "PDF ke according, access modifiers ke bina complete encapsulation nahi hota. Package-private members same package mein directly access ho sakte hain, isliye visibility control kam ho jata hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 13
+    },
+    {
+      "id": "OOPS-Q037",
+      "question_number": 37,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "Is encapsulation only about making variables private?",
+      "english_answer": "No. While making variables private is a key part, encapsulation also involves: ● Providing controlled access through methods ● Possibly making fields immutable for better control",
+      "hinglish_answer": "Nahi, encapsulation sirf variables private karna nahi hai. Methods ke through controlled access dena aur zarurat padne par fields immutable rakhna bhi iska part hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 13
+    },
+    {
+      "id": "OOPS-Q038",
+      "question_number": 38,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "How does encapsulation improve code maintainability and flexibility?",
+      "english_answer": "Encapsulation allows you to change internal implementation without affecting code that uses the class. For example:",
+      "hinglish_answer": "Encapsulation internal implementation change karne deta hai bina un classes ko affect kiye jo class ko use karti hain. Isse future changes maintain karna easier hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 13
+    },
+    {
+      "id": "OOPS-Q039",
+      "question_number": 39,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "What will happen if we make instance variables public?",
+      "english_answer": "If variables are public, any class can modify them directly. This can: ● Cause invalid states ● Break object integrity ● Lead to tightly coupled code",
+      "hinglish_answer": "Instance variables public hone par koi bhi class unhe directly update kar sakti hai. Isse invalid state, object integrity break aur tightly coupled code ho sakta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 13
+    },
+    {
+      "id": "OOPS-Q040",
+      "question_number": 40,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-04",
+      "question": "What are the disadvantages of not using encapsulation?",
+      "english_answer": "● Increased risk of invalid data ● Harder to maintain and refactor code ● Poor modularity and reusability ● Makes team collaboration more error-prone B. Practical Implementation",
+      "hinglish_answer": "Encapsulation na use karne se invalid data ka risk badhta hai, maintenance/refactoring difficult hoti hai, modularity/reusability kam hoti hai aur team coordination error-prone ho sakta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 13
+    },
+    {
+      "id": "OOPS-Q041",
+      "question_number": 41,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "What are getters and setters in Java?",
+      "english_answer": "● Getters: Methods that return the value of private variables. ● Setters: Methods that modify the value of private variables. ● Enable controlled access to fields.",
+      "hinglish_answer": "Getter private field ki value return karta hai, jabki setter private field ko update karta hai. Dono controlled access provide karte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 14
+    },
+    {
+      "id": "OOPS-Q042",
+      "question_number": 42,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "Why do we use getters and setters instead of accessing variables directly?",
+      "english_answer": "● To validate input before setting values. ● To encapsulate data, hiding implementation. ● To allow future changes without affecting external code.",
+      "hinglish_answer": "Getters/setters input validation, data hiding aur future implementation changes ko external code se isolate karne ke liye use hote hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 14
+    },
+    {
+      "id": "OOPS-Q043",
+      "question_number": 43,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "Can we have only a getter or only a setter in a class? Why?",
+      "english_answer": "✅ Yes. Getter-only → Read-only property (e.g., ID). Setter-only → Write-only property (e.g., password).",
+      "hinglish_answer": "Haan. Sirf getter doge to property read-only ban sakti hai, jaise ID; sirf setter doge to write-only property ho sakti hai, jaise password.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 14
+    },
+    {
+      "id": "OOPS-Q044",
+      "question_number": 44,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "Can you write a simple Java class that demonstrates encapsulation?",
+      "english_answer": "The Employee class demonstrates encapsulation: `name` and `salary` are private fields. Public getters return their values, and the salary setter validates that salary is greater than zero before updating it.",
+      "hinglish_answer": "Employee class mein name aur salary private hain, isliye unhe directly access nahi kar sakte. Public getters values read karte hain aur setter salary ko update karne se pehle check karta hai ki value zero se greater ho.",
+      "code_example": {
+        "language": "java",
+        "code": "class Employee {\n    private String name;\n    private double salary;\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public double getSalary() {\n        return salary;\n    }\n\n    public void setSalary(double salary) {\n        if (salary > 0) {\n            this.salary = salary;\n        } else {\n            System.out.println(\"Invalid salary\");\n        }\n    }\n}",
+        "source_page": 14
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 14
+    },
+    {
+      "id": "OOPS-Q045",
+      "question_number": 45,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "How do access modifiers affect encapsulation?",
+      "english_answer": "● Private → fully hidden, best for encapsulation ● Protected → accessible to subclasses, partial access ● Default → accessible within package ● Public → breaks encapsulation if applied to variables",
+      "hinglish_answer": "Private members ko class ke andar rakhta hai; protected members subclasses ko access dete hain; default package ke andar accessible hota hai; public sab jagah accessible hota hai. Public fields direct modification allow karte hain, isliye encapsulation weak hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 15
+    },
+    {
+      "id": "OOPS-Q046",
+      "question_number": 46,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "What is a POJO and how does it represent encapsulation?",
+      "english_answer": "POJO = Plain Old Java Object. ● Typically has private fields, public getters/setters, and no special annotations or logic. ● Represents encapsulation because fields are hidden and accessed only via controlled methods.",
+      "hinglish_answer": "POJO ka full form Plain Old Java Object hai. Isme aam taur par private fields aur public getters/setters hote hain, isliye data controlled methods se access hota hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Student {\n    private String name;\n    private int id;\n\n    public String getName() {\n        return name;\n    }\n\n    public void setName(String name) {\n        this.name = name;\n    }\n\n    public int getId() {\n        return id;\n    }\n\n    public void setId(int id) {\n        this.id = id;\n    }\n}",
+        "source_page": 15
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 15
+    },
+    {
+      "id": "OOPS-Q047",
+      "question_number": 47,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "How does encapsulation support immutability? Give an example.",
+      "english_answer": "Encapsulation allows you to hide fields and prevent setters, creating objects that cannot change state once created.",
+      "hinglish_answer": "Encapsulation fields ko hide karke aur setters provide na karke object ki state ko fixed rakhne mein help karta hai. Is tarah object banne ke baad uska data change nahi hota.",
+      "code_example": {
+        "language": "java",
+        "code": "final class Person {\n    private final String name;\n\n    Person(String name) {\n        this.name = name;\n    }\n\n    public String getName() {\n        return name;\n    } // No setter: the field cannot be changed after initialization.\n}",
+        "source_page": 15
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 15
+    },
+    {
+      "id": "OOPS-Q048",
+      "question_number": 48,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "How can you make a class immutable using encapsulation?",
+      "english_answer": "● Make class final ● Make all fields private final ● Provide no setters, only getters ● Ensure mutable fields are cloned before returning",
+      "hinglish_answer": "Immutable class ke liye class ko final, fields ko private final rakho, setters mat do aur getters se values return karo. Mutable objects hon to defensive copy return karo.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 16
+    },
+    {
+      "id": "OOPS-Q049",
+      "question_number": 49,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "How does encapsulation help in teams or large codebases?",
+      "english_answer": "● Limits who can modify object state ● Reduces bugs and unintended side-effects ● Allows modular development, one team can work on getters/setters without breaking others",
+      "hinglish_answer": "Encapsulation large codebase mein object state par control rakhta hai, unintended changes aur bugs kam karta hai, aur teams ko modules par independently kaam karne deta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 16
+    },
+    {
+      "id": "OOPS-Q050",
+      "question_number": 50,
+      "stage_id": "OOPS-STAGE-02",
+      "category_id": "OOPS-CAT-05",
+      "question": "Give a real-world example representing encapsulation.",
+      "english_answer": "ATM machine: You do not see the internal code or money-handling process; you interact through buttons and screens only. The object state is hidden, and access is controlled through methods (APIs).",
+      "hinglish_answer": "ATM machine encapsulation ka real-world example hai. Humein andar ka code ya money-handling process nahi dikhta; hum sirf buttons aur screen ke through interact karte hain. Object ka internal data hidden rehta hai aur methods (APIs) ke through controlled access milta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 16
+    },
+    {
+      "id": "OOPS-Q051",
+      "question_number": 51,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "What is inheritance in Java?",
+      "english_answer": "Inheritance is an OOP concept where a class (child/subclass) acquires the properties and behaviors of another class (parent/superclass). It promotes code reuse, extensibility, and establishes a hierarchical relationship between classes. Here, Dog inherits eat() from Animal — no need to write it again.",
+      "hinglish_answer": "Inheritance mein child/subclass parent/superclass ki accessible properties aur methods acquire karta hai. Isse code reuse, extensibility aur class hierarchy milti hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Animal {\n    void eat() {\n        System.out.println(\"Animal eats\");\n    }\n}\n\nclass Dog extends Animal {\n    void bark() {\n        System.out.println(\"Dog barks\");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Dog dog = new Dog();\n        dog.eat();  // inherited from Animal\n        dog.bark(); // specific to Dog\n    }\n}",
+        "source_page": 16
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 16
+    },
+    {
+      "id": "OOPS-Q052",
+      "question_number": 52,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "Why do we use inheritance?",
+      "english_answer": "● Code Reuse: Avoid duplicating code across classes. ● Extensibility: New classes can be added with minimal changes. ● Polymorphism Support: Enables method overriding and runtime behavior changes. ● Logical Hierarchy: Helps model real-world relationships naturally. Example: All vehicles share some features like start(). Instead of writing start() in each vehicle class, create a parent Vehicle class, and child classes inherit it.",
+      "hinglish_answer": "Inheritance duplicate code reduce karta hai, naye child classes add karna easy banata hai, polymorphism support karta hai aur real-world parent-child hierarchy represent karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 17
+    },
+    {
+      "id": "OOPS-Q053",
+      "question_number": 53,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "What is the difference between IS-A and HAS-A relationships?",
+      "english_answer": "Type Description Example IS-A Inheritance relationship; subclass is a type of superclass Dog IS-A Animal HAS-A Composition relationship; class has an object of another class Car HAS-A Engine ● IS-A → inheritance ● HAS-A → composition",
+      "hinglish_answer": "IS-A inheritance relationship hai, jaise Dog IS-A Animal. HAS-A mein ek class ke paas doosri class ka object hota hai, jaise Car HAS-A Engine.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 17
+    },
+    {
+      "id": "OOPS-Q054",
+      "question_number": 54,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "What different types of inheritance exist in Java?",
+      "english_answer": "Explain each. 1. Single Inheritance: One class inherits from another. 2. Multilevel Inheritance: A chain of inheritance. 3. Hierarchical Inheritance: Multiple subclasses inherit from a single superclass. 4. Multiple Inheritance (through interfaces): One class implements multiple interfaces (because Java classes cannot extend multiple classes).",
+      "hinglish_answer": "Java mein single, multilevel aur hierarchical class inheritance allowed hai. Multiple inheritance class ke through allowed nahi, lekin ek class multiple interfaces implement kar sakti hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 17
+    },
+    {
+      "id": "OOPS-Q055",
+      "question_number": 55,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "Why is multiple inheritance not allowed in Java using classes?",
+      "english_answer": "Java does not allow multiple inheritance with classes to avoid ambiguity and the “Diamond Problem”. Example of ambiguity: Java avoids this problem by disallowing multiple class inheritance but allows interfaces for multiple inheritance of behavior.",
+      "hinglish_answer": "Java classes ke through multiple inheritance allow nahi karta taaki Diamond Problem aur same method ke multiple parent implementations se ambiguity avoid ho.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 18
+    },
+    {
+      "id": "OOPS-Q056",
+      "question_number": 56,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "How does Java support multiple inheritance using interfaces?",
+      "english_answer": "● A class can implement multiple interfaces, thus inheriting behavior from multiple sources. ● This allows multiple inheritance of type/behavior, but not implementation conflicts. Here, C inherits contracts from both interfaces and provides its implementation.",
+      "hinglish_answer": "Java mein ek class multiple interfaces implement kar sakti hai. Isse multiple interfaces ke contracts/behavior ko combine kar sakte hain bina multiple parent classes extend kiye.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 18
+    },
+    {
+      "id": "OOPS-Q057",
+      "question_number": 57,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "What is the `super` keyword? Give an example.",
+      "english_answer": "`super` is a reference to the parent class. It is used to access parent-class methods, access parent-class fields, and call the parent-class constructor.",
+      "hinglish_answer": "`super` parent class ko refer karta hai. Isse parent ke fields/methods access kar sakte ho aur parent constructor call kar sakte ho.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 19
+    },
+    {
+      "id": "OOPS-Q058",
+      "question_number": 58,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "Can private members of a superclass be inherited? Why or why not?",
+      "english_answer": "Private members are not visible to subclasses, so they cannot be directly inherited. However, they can be accessed indirectly via public/protected getters and setters.",
+      "hinglish_answer": "Superclass ke private members subclass se directly visible/access nahi hote. Agar parent public/protected getter deta hai to subclass un values ko indirectly access kar sakta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 19
+    },
+    {
+      "id": "OOPS-Q059",
+      "question_number": 59,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "Can constructors be inherited?",
+      "english_answer": "No, constructors are not inherited, because a constructor is specific to the class. ● Each class must define its own constructor. ● Subclasses can call superclass constructors using super().",
+      "hinglish_answer": "Nahi, constructors inherit nahi hote kyunki har class ka constructor us class ke object initialization ke liye specific hota hai. Child `super()` se parent constructor call kar sakta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 20
+    },
+    {
+      "id": "OOPS-Q060",
+      "question_number": 60,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-06",
+      "question": "What is constructor chaining in inheritance?",
+      "english_answer": "● Constructor chaining is the process of calling one constructor from another. ● In inheritance, a subclass constructor calls the parent constructor using super(). ● Ensures the parent part of the object is initialized first. Output: Parent constructor Child constructor B. Implementation / Coding Questions – Inheritance",
+      "hinglish_answer": "Inheritance mein constructor chaining tab hoti hai jab child constructor `super()` ke through parent constructor call karta hai. Isse parent object portion pehle initialize hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 20
+    },
+    {
+      "id": "OOPS-Q061",
+      "question_number": 61,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Write a simple example of single inheritance (Parent → Child) in Java.",
+      "english_answer": "Single inheritance is when one class extends another. The child class inherits all accessible fields and methods from the parent class. Explanation: The Child class inherits greet() from Parent. This avoids code duplication and demonstrates the IS-A relationship: Child IS-A Parent.",
+      "hinglish_answer": "Single inheritance mein ek child class ek parent class ko extend karti hai. Child parent ke accessible methods inherit karke unhe bina dobara likhe use kar sakta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    void greet() {\n        System.out.println(\"Hello from Parent\");\n    }\n}\n\nclass Child extends Parent {\n    void greetChild() {\n        System.out.println(\"Hello from Child\");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Child c = new Child();\n        c.greet();\n        c.greetChild();\n    }\n}",
+        "source_page": 21
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 21
+    },
+    {
+      "id": "OOPS-Q062",
+      "question_number": 62,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Write an example of multilevel inheritance (GrandParent → Parent → Child).",
+      "english_answer": "Multilevel inheritance is a chain where a class inherits from another, which in turn inherits from another. Explanation: Child inherits all methods from Parent and GrandParent, showing code reuse and logical hierarchy.",
+      "hinglish_answer": "Multilevel inheritance mein inheritance chain banti hai: GrandParent se Parent aur Parent se Child. Child ko dono ancestor classes ke accessible members mil sakte hain.",
+      "code_example": {
+        "language": "java",
+        "code": "class GrandParent {\n    void message() {\n        System.out.println(\"GrandParent Message\");\n    }\n}\n\nclass Parent extends GrandParent {\n    void messageParent() {\n        System.out.println(\"Parent Message\");\n    }\n}\n\nclass Child extends Parent {\n    void messageChild() {\n        System.out.println(\"Child Message\");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Child child = new Child();\n        child.message();\n        child.messageParent();\n        child.messageChild();\n    }\n}",
+        "source_page": 22
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 21
+    },
+    {
+      "id": "OOPS-Q063",
+      "question_number": 63,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Show how to call the superclass constructor from a subclass.",
+      "english_answer": "In Java, a subclass can call a parent class constructor using super(). This is important for initializing parent class fields. Output: Parent Constructor Child Constructor",
+      "hinglish_answer": "Subclass ke constructor mein `super()` likhne se superclass constructor call hota hai. PDF ke example ka output pehle Parent Constructor aur phir Child Constructor hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    Parent() {\n        System.out.println(\"Parent Constructor\");\n    }\n}\n\nclass Child extends Parent {\n    Child() {\n        super(); // Call the parent constructor\n        System.out.println(\"Child Constructor\");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        new Child();\n    }\n}",
+        "source_page": 22
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 22
+    },
+    {
+      "id": "OOPS-Q064",
+      "question_number": 64,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Can we override a static method in Java? Explain with an example.",
+      "english_answer": "Static methods cannot be overridden. They belong to the class, not the instance. If you define a static method with the same signature in a subclass, it’s called method hiding, not overriding. Output: Parent static Explanation: The method is resolved at compile time, not runtime. True overriding requires instance methods.",
+      "hinglish_answer": "Static method override nahi hota kyunki woh object ke bajay class se belong karta hai. Subclass same signature ka static method banaye to use method hiding kehte hain.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    static void staticMethod() {\n        System.out.println(\"Parent static\");\n    }\n}\n\nclass Child extends Parent {\n    static void staticMethod() {\n        System.out.println(\"Child static\");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Parent p = new Child();\n        p.staticMethod(); // Calls Parent's static method\n    }\n}",
+        "source_page": 23
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 22
+    },
+    {
+      "id": "OOPS-Q065",
+      "question_number": 65,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "What happens if a subclass defines a method with the same name but different parameters as the superclass?",
+      "english_answer": "This is called method overloading, not overriding. Explanation: Overloaded methods are distinguished by parameters and are resolved at compile-time.",
+      "hinglish_answer": "Agar subclass same method name ke saath different parameters define kare, to woh overloading hai, overriding nahi. Method selection parameters ke basis par compile time par hota hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    void display() {\n        System.out.println(\"Parent display\");\n    }\n}\n\nclass Child extends Parent {\n    void display(String msg) {\n        System.out.println(\"Child display: \" + msg);\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Child c = new Child();\n        c.display();\n        c.display(\"Hello\");\n    }\n}",
+        "source_page": 23
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 23
+    },
+    {
+      "id": "OOPS-Q066",
+      "question_number": 66,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Can a subclass access protected members of the superclass in another package?",
+      "english_answer": "✅ Yes, but only through inheritance. Protected members are accessible to subclasses even in different packages, but not through object references. Explanation: Protected allows subclass access across packages but maintains encapsulation.",
+      "hinglish_answer": "Haan, different package mein subclass protected member access kar sakti hai inheritance ke through. Ye access subclass context ke rules ke according hota hai.",
+      "code_example": {
+        "language": "java",
+        "code": "// Parent class in package pkg1\npackage pkg1;\npublic class Parent {\n    protected int data = 100;\n}\n\n// Child class in package pkg2\npackage pkg2;\nimport pkg1.Parent;\n\nclass Child extends Parent {\n    void show() {\n        System.out.println(data); // Accessible through inheritance\n    }\n}",
+        "source_page": 24
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 24
+    },
+    {
+      "id": "OOPS-Q067",
+      "question_number": 67,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Write an example demonstrating method overriding in Java.",
+      "english_answer": "Overriding happens when a subclass provides a new implementation for a method inherited from the parent. In the PDF example, the output is `Child show`; the child method is called at runtime, demonstrating dynamic polymorphism.",
+      "hinglish_answer": "Method overriding mein child class parent ke inherited method ko same signature ke saath apni implementation deti hai. Is example mein Parent reference Child object ko point kar raha hai, isliye runtime par Child ka show() execute hota hai aur output `Child show` aata hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    void show() {\n        System.out.println(\"Parent show\");\n    }\n}\n\nclass Child extends Parent {\n    @Override\n    void show() {\n        System.out.println(\"Child show\");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Parent p = new Child();\n        p.show(); // Runtime polymorphism\n    }\n}",
+        "source_page": 25
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 24
+    },
+    {
+      "id": "OOPS-Q068",
+      "question_number": 68,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Explain what happens when a subclass hides a superclass field with the same name.",
+      "english_answer": "Field hiding occurs when a subclass declares a field with the same name as in its parent. Explanation: Field hiding does not involve polymorphism; the reference type determines which field accessed.",
+      "hinglish_answer": "Field hiding tab hoti hai jab child class parent field ke same naam ka field declare kare. Kaunsa field access hoga ye reference type se decide hota hai, runtime polymorphism se nahi.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    int x = 10;\n}\n\nclass Child extends Parent {\n    int x = 20;\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Child c = new Child();\n        System.out.println(c.x);           // 20 (child field)\n        System.out.println(((Parent) c).x); // 10 (parent field)\n    }\n}",
+        "source_page": 25
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 25
+    },
+    {
+      "id": "OOPS-Q069",
+      "question_number": 69,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "How do you prevent a class from being subclassed?",
+      "english_answer": "Use the final keyword in the class. Explanation: This ensures security and immutability in some cases (e.g., String class in Java).",
+      "hinglish_answer": "Class ko subclass hone se rokne ke liye `final` keyword use karo. PDF String class ko example ke roop mein mention karta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "final class Parent {}\n\nclass Child extends Parent {} // Compile-time error: Parent is final",
+        "source_page": 26
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 26
+    },
+    {
+      "id": "OOPS-Q070",
+      "question_number": 70,
+      "stage_id": "OOPS-STAGE-03",
+      "category_id": "OOPS-CAT-07",
+      "question": "Give a real-world example where inheritance improves code reuse and maintainability.",
+      "english_answer": "Consider a Vehicle superclass with start() and stop() methods. Subclasses like Car, Bike, and Bus inherit these methods. ● No need to write start() in each class → code reuse ● Adding new vehicle types is easy → maintainability ● Polymorphism allows treating all vehicles uniformly: Explanation: This avoids repetitive code and demonstrates hierarchy, reuse, and polymorphism together. STAGE 4: Polymorphism",
+      "hinglish_answer": "Vehicle parent class mein common `start()` aur `stop()` methods rakh sakte hain. Car, Bike aur Bus unhe inherit karte hain, jisse duplicate code kam aur maintenance easy hoti hai.",
+      "code_example": {
+        "language": "java",
+        "code": "Vehicle[] vehicles = { new Car(), new Bike(), new Bus() };\nfor (Vehicle v : vehicles) {\n    v.start();\n}",
+        "source_page": 26
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 26
+    },
+    {
+      "id": "OOPS-Q071",
+      "question_number": 71,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is polymorphism in Java?",
+      "english_answer": "Polymorphism literally means “many forms”. In OOP, it allows a single entity (method or object) to take multiple forms. It’s a way to design flexible and extensible code where one interface can work with different types of objects. Example: Here, the same reference type Animal behaves differently depending on the actual object, demonstrating polymorphism.",
+      "hinglish_answer": "Polymorphism ka matlab many forms hai. Same parent/interface reference different actual objects ko refer kar sakta hai aur same method call par har object ka apna behavior run ho sakta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Animal {\n    void sound() {\n        System.out.println(\"Some sound\");\n    }\n}\n\nclass Dog extends Animal {\n    @Override\n    void sound() {\n        System.out.println(\"Bark\");\n    }\n}\n\nclass Cat extends Animal {\n    @Override\n    void sound() {\n        System.out.println(\"Meow\");\n    }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        Animal a1 = new Dog();\n        Animal a2 = new Cat();\n        a1.sound(); // Bark\n        a2.sound(); // Meow\n    }\n}",
+        "source_page": 27
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 27
+    },
+    {
+      "id": "OOPS-Q072",
+      "question_number": 72,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "Why is polymorphism important in OOP?",
+      "english_answer": "Polymorphism is crucial because it: 1. Reduces code complexity: One method/interface can handle multiple object types. 2. Enhances flexibility and maintainability: New types can be added without changing existing code. 3. Supports dynamic behavior: Subclass-specific behavior can replace superclass behavior at runtime. 4. Encourages loose coupling: Code depends on interfaces or parent classes rather than concrete implementations.",
+      "hinglish_answer": "Polymorphism code complexity aur duplication kam karta hai, flexibility/maintainability badhata hai, runtime par object-specific behavior deta hai aur loose coupling support karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 27
+    },
+    {
+      "id": "OOPS-Q073",
+      "question_number": 73,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What are the two types of polymorphism in Java?",
+      "english_answer": "1. Compile-time (Static) Polymorphism 2. Runtime (Dynamic) Polymorphism ● Compile-time → resolved by the compiler (method overloading, operator overloading) ● Runtime → resolved at runtime (method overriding)",
+      "hinglish_answer": "Java mein compile-time (static) aur runtime (dynamic) polymorphism do types hain. Overloading compile-time par aur overriding runtime par resolve hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 28
+    },
+    {
+      "id": "OOPS-Q074",
+      "question_number": 74,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is compile-time (static) polymorphism?",
+      "english_answer": "This occurs when the compiler decides which method to call at compile time. In Java, this mainly achieved by method overloading . Explanation: The compiler selects the appropriate add method based on parameters — no runtime decision needed.",
+      "hinglish_answer": "Compile-time polymorphism mein compiler compile karte waqt method choose karta hai. Java mein method overloading iska main example hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 28
+    },
+    {
+      "id": "OOPS-Q075",
+      "question_number": 75,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is runtime (dynamic) polymorphism?",
+      "english_answer": "Runtime polymorphism occurs when the method that gets executed is decided at runtime, not compile time. This usually achieved using method overriding and inheritance. The JVM determines at runtime which sound() method to call based on the actual object type (Dog).",
+      "hinglish_answer": "Runtime polymorphism mein JVM runtime par actual object type dekhkar overridden method choose karta hai. Ye inheritance aur method overriding se achieve hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 28
+    },
+    {
+      "id": "OOPS-Q076",
+      "question_number": 76,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "How does method overloading achieve compile-time polymorphism?",
+      "english_answer": "By defining multiple methods with the same name but different parameters, the compiler can determine which method to call based on argument types and count. Explanation: The compiler resolves the method call during compilation → static polymorphism.",
+      "hinglish_answer": "Method overloading mein same naam ke multiple methods different parameter lists ke saath hote hain. Compiler arguments ka type/count dekhkar correct method select karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 29
+    },
+    {
+      "id": "OOPS-Q077",
+      "question_number": 77,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "How does method overriding achieve runtime polymorphism?",
+      "english_answer": "When a subclass provides a specific implementation of a method inherited from the parent class, the JVM decides at runtime which method to execute. This allows flexible behavior depending on the object.",
+      "hinglish_answer": "Method overriding mein child parent method ki specific implementation deta hai. Runtime par actual object type decide karta hai ki kaunsa version execute hoga.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 29
+    },
+    {
+      "id": "OOPS-Q078",
+      "question_number": 78,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "Can constructors be overloaded? Is it polymorphism?",
+      "english_answer": "✅ Yes, constructors can be overloaded (same name, different parameters). ❌ But constructor overloading compile-time polymorphism, not runtime. Explanation: The compiler decides which constructor to call based on parameters → static polymorphism.",
+      "hinglish_answer": "Haan, constructors overload ho sakte hain aur parameters ke basis par compiler constructor choose karta hai. PDF ise compile-time polymorphism batata hai, runtime polymorphism nahi.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 30
+    },
+    {
+      "id": "OOPS-Q079",
+      "question_number": 79,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "Can private methods be overridden? Why or why not?",
+      "english_answer": "No. Private methods belong to the class itself, not the subclass. They are not visible outside the class, so overriding impossible. Here, Child.show() is not overriding, it’s a completely new method.",
+      "hinglish_answer": "Nahi, private methods override nahi ho sakte kyunki subclass unhe directly dekh nahi sakta. Child mein same naam ka private method alag method hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 30
+    },
+    {
+      "id": "OOPS-Q080",
+      "question_number": 80,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is a covariant return type in method overriding?",
+      "english_answer": "Covariant return type allows the overridden method in subclass to return a subtype of the superclass method’s return type.",
+      "hinglish_answer": "Covariant return type allow karta hai ki overriding subclass method parent method ke return type ka subtype return kare. Isse child-specific return type possible hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 30
+    },
+    {
+      "id": "OOPS-Q081",
+      "question_number": 81,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is the difference between method overloading and method overriding?",
+      "english_answer": "Method overloading uses the same method name with different parameters in the same class (or subclass). Method overriding occurs when a subclass provides a new implementation of a superclass method. Overloading is compile-time (static) polymorphism; overriding is runtime (dynamic) polymorphism. Overloaded methods must have different parameter lists; overridden methods must match the method signature (subject to Java overriding rules).",
+      "hinglish_answer": "Overloading mein same method name ke multiple versions hote hain, lekin parameters ki number/type/order different hoti hai. Overriding mein child class parent ke method ko same signature ke saath dobara implement karti hai. Overloading compile-time par aur overriding runtime par resolve hota hai.",
+      "code_example": {
+        "language": "java",
+        "code": "class Calculator {\n    int add(int a, int b) {\n        return a+b;\n    }\n    double add(double a, double b) {\n        return a+b;\n    }\n}\n\nclass Animal {\n    void sound() {\n        System.out.println(\"Some sound\");\n    }\n}\n\nclass Dog extends Animal {\n    @Override void sound() {\n        System.out.println(\"Bark\");\n    }\n}",
+        "source_page": 31
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 31
+    },
+    {
+      "id": "OOPS-Q082",
+      "question_number": 82,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "Can private, final, or static methods be overridden? Why or why not?",
+      "english_answer": "Private methods cannot be overridden because they are not visible to subclasses. Final methods cannot be overridden because `final` prevents modification. Static methods cannot be overridden; declaring a same-signature static method in a subclass is method hiding, not overriding.",
+      "hinglish_answer": "Private methods visible nahi hote, final methods change/override nahi ho sakte, aur static methods class-level hote hain. Static method ko same naam se declare karna method hiding hai, overriding nahi.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    private void privateMethod() {}\n    final void finalMethod() {}\n    static void staticMethod() {}\n}\n\nclass Child extends Parent {\n    // These methods cannot be overridden.\n}",
+        "source_page": 32
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 31
+    },
+    {
+      "id": "OOPS-Q083",
+      "question_number": 83,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is the difference between compile-time and runtime polymorphism in terms of method binding?",
+      "english_answer": "Compile-time polymorphism is early binding: the compiler decides which overloaded method to call based on the method signature. Runtime polymorphism is late binding: the JVM decides which overridden method to call based on the actual object type.",
+      "hinglish_answer": "Compile-time polymorphism early binding hai: compiler method signature se call decide karta hai. Runtime polymorphism late binding hai: JVM actual object type se overridden method decide karta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "Animal a = new Dog(); // Actual object type: Dog\na.sound();            // JVM calls Dog's sound() at runtime",
+        "source_page": 32
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 32
+    },
+    {
+      "id": "OOPS-Q084",
+      "question_number": 84,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "How does Java resolve which method to call at runtime in case of overriding?",
+      "english_answer": "Java uses dynamic method dispatch: at runtime, the JVM checks the actual object type (not just the reference type) and invokes the subclass implementation of the overridden method. The reference type determines which methods are visible; the object type determines which implementation runs.",
+      "hinglish_answer": "Java overriding mein JVM actual object type check karke us class ka overridden method call karta hai. Reference type decide karta hai ki kaunse methods visible hain.",
+      "code_example": {
+        "language": "java",
+        "code": "Animal a = new Dog(); // Reference type: Animal; object type: Dog\na.sound();            // JVM calls Dog's sound()",
+        "source_page": 32
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 32
+    },
+    {
+      "id": "OOPS-Q085",
+      "question_number": 85,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "Can constructors participate in runtime polymorphism? Why or why not?",
+      "english_answer": "❌ No. Constructors cannot be overridden, and hence cannot participate in runtime polymorphism. ● Constructor is specific to the class it belongs to. ● JVM does not use dynamic method dispatch for constructors. ● Constructors are used only to initialize objects, not to provide polymorphic behavior.",
+      "hinglish_answer": "Nahi, constructors runtime polymorphism mein participate nahi karte kyunki constructors inherit ya override nahi hote. Unka kaam object initialization hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 32
+    },
+    {
+      "id": "OOPS-Q086",
+      "question_number": 86,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is dynamic method dispatch in Java, and how is it related to polymorphism?",
+      "english_answer": "Dynamic Method Dispatch (DMD) is the mechanism by which Java resolves overridden method calls at runtime. ● It is the core of runtime polymorphism. ● JVM looks at actual object type and calls the appropriate method. Explanation: ● Animal a reference → visible methods ● Dog object → actual method executed at runtime",
+      "hinglish_answer": "Dynamic Method Dispatch woh process hai jisme JVM runtime par actual object type ke hisaab se overridden method resolve karta hai. Ye runtime polymorphism ka core hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 33
+    },
+    {
+      "id": "OOPS-Q087",
+      "question_number": 87,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "How does polymorphism improve code maintainability and flexibility in large applications?",
+      "english_answer": "Polymorphism decouples code from specific implementations, makes it easier to add new types without changing existing logic, reduces duplicated code, and supports runtime flexibility. The PDF illustrates this with a Payment interface implemented by CreditCard and UPI.",
+      "hinglish_answer": "Polymorphism se code interfaces/superclasses par depend karta hai, concrete classes par nahi. Naye object types add karne par existing calling code ko kam change karna padta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "interface Payment {\n    void pay(double amount);\n}\n\nclass CreditCard implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Paid via card\");\n    }\n}\n\nclass UPI implements Payment {\n    public void pay(double amount) {\n        System.out.println(\"Paid via UPI\");\n    }\n}\n\nPayment payment = new UPI();\npayment.pay(1000);",
+        "source_page": 33
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 33
+    },
+    {
+      "id": "OOPS-Q088",
+      "question_number": 88,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "What is the difference between polymorphism in Java and C++?",
+      "english_answer": "Feature Java C++ Method Binding Compile-time & Runtime Compile-time & Runtime Static Methods Cannot be overridden Can hide static methods (similar to Java) Virtual Keyword Not needed, all non-final instance methods are virtual Required to mark a method as virtual for runtime polymorphism Multiple Inheritance Not allowed for classes, only via interfaces Allowed for classes, can lead to diamond problem Explanation: Java simplifies runtime polymorphism by making all instance methods virtual by default.",
+      "hinglish_answer": "PDF ke comparison ke mutabik Java mein non-final instance methods runtime polymorphism support karte hain aur virtual keyword ki zarurat nahi hoti. C++ mein runtime dispatch ke liye `virtual` mark karna padta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 34
+    },
+    {
+      "id": "OOPS-Q089",
+      "question_number": 89,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "Can you override a superclass method and change its access modifier? What are the rules?",
+      "english_answer": "An overriding method cannot reduce visibility. A public method must remain public; a protected method can remain protected or become public; a package-private method can become protected or public. Visibility may be increased, but not decreased.",
+      "hinglish_answer": "Overriding mein access visibility reduce nahi kar sakte, lekin increase kar sakte ho. Jaise protected method ko subclass mein public bana sakte ho; public ko protected nahi bana sakte.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    protected void show() {\n    }\n}\n\nclass Child extends Parent {\n    public void show() {\n    }\n}",
+        "source_page": 34
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 34
+    },
+    {
+      "id": "OOPS-Q090",
+      "question_number": 90,
+      "stage_id": "OOPS-STAGE-04",
+      "category_id": "OOPS-CAT-08",
+      "question": "Give a real-world analogy to explain polymorphism in Java.",
+      "english_answer": "Analogy – Remote Control for Devices: ● One remote control can work for TV, AC, Fan. ● Pressing the “Power” button sends the same signal, but each device responds differently: TV turns on, AC starts, Fan spins. Explanation: ● The remote is like the reference type (superclass or interface) ● The device is like the actual object ● Dynamic method dispatch decides what happens when the “Power” button is pressed → runtime polymorphism. STAGE 5: Abstraction",
+      "hinglish_answer": "Remote control ek hi Power command se TV, AC ya Fan ko control kar sakta hai, lekin har device alag response deta hai. Ye same call aur different object behavior polymorphism ko samjhata hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 34
+    },
+    {
+      "id": "OOPS-Q091",
+      "question_number": 91,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "What is abstraction in Java?",
+      "english_answer": "Abstraction is the OOP concept of hiding implementation details and showing only essential functionality to the user. It allows you to focus on what an object does, not how it does it. ● Example analogy: When you drive a car, you just press the accelerator, brake, or steering; you don’t need to know how the engine works internally. ● In Java, abstraction is implemented using abstract classes and interfaces .",
+      "hinglish_answer": "Abstraction implementation details hide karke user ko sirf essential functionality dikhata hai. Java mein abstract classes aur interfaces se abstraction implement hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 35
+    },
+    {
+      "id": "OOPS-Q092",
+      "question_number": 92,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "How is abstraction different from encapsulation?",
+      "english_answer": "Feature Abstraction Encapsulation Purpose Hides implementation details, shows only functionality Hides internal state and protects data from direct access How implemented Abstract classes, Interfaces Access modifiers (private, protected) + getters/setters Focus “What an object does” “How an object stores/manages its data” Example Vehicle class exposes start() but hides engine details Car class makes speed private and provides getSpeed()",
+      "hinglish_answer": "Abstraction batata hai object kya functionality provide karta hai aur implementation details hide karta hai. Encapsulation object ka internal data hide/protect karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 35
+    },
+    {
+      "id": "OOPS-Q093",
+      "question_number": 93,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Why do we need abstraction in OOP?",
+      "english_answer": "● To reduce complexity by exposing only essential operations. ● To increase code reusability ; different implementations can be used without changing client code. ● To support polymorphism ; the same interface can represent multiple types. ● To improve maintainability ; changes to implementation do not affect the client.",
+      "hinglish_answer": "Abstraction complexity reduce karta hai, essential operations expose karta hai, different implementations ko same contract se use karne deta hai, polymorphism support karta hai aur maintenance improve karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 35
+    },
+    {
+      "id": "OOPS-Q094",
+      "question_number": 94,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "What is an abstract class in Java?",
+      "english_answer": "● A class declared with the abstract keyword. ● Can contain abstract methods (no body) and concrete methods (with body). ● Cannot be instantiated directly. ● Designed to be extended by subclasses that provide implementations for abstract methods.",
+      "hinglish_answer": "Abstract class `abstract` keyword se declare hoti hai. Isme abstract aur concrete methods dono ho sakte hain; ise directly instantiate nahi kar sakte, subclasses extend karte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 35
+    },
+    {
+      "id": "OOPS-Q095",
+      "question_number": 95,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can an abstract class have a constructor? If yes, why is it useful?",
+      "english_answer": "✅ Yes, abstract classes can have constructors . ● Why: Constructors are used to initialize fields common to all subclasses . ● Example: If Vehicle is abstract, its constructor can initialize speed and fuelType, and all subclasses like Car and Bike will inherit these initializations.",
+      "hinglish_answer": "Haan, abstract class ka constructor ho sakta hai. Jab subclass ka object create hota hai, parent abstract class ka constructor inherited state/fields initialize karne ke liye call hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 36
+    },
+    {
+      "id": "OOPS-Q096",
+      "question_number": 96,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can an abstract class have both abstract and non-abstract (concrete) methods?",
+      "english_answer": "✅ Yes. ● Abstract methods define what subclasses must implement . ● Concrete methods provide default behavior that can be reused. Example: Vehicle has start() abstract, but stop() concrete. Subclasses implement start(), and inherit stop().",
+      "hinglish_answer": "Haan, abstract class mein abstract methods (without body) aur concrete methods (with body) dono ho sakte hain. Subclasses abstract methods implement karti hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 36
+    },
+    {
+      "id": "OOPS-Q097",
+      "question_number": 97,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can you instantiate an abstract class? Why or why not?",
+      "english_answer": "No. An abstract class cannot be instantiated directly because it may contain incomplete implementations (abstract methods). A concrete subclass must extend it and implement the abstract methods before an object can be created.",
+      "hinglish_answer": "Nahi, abstract class ka direct object create nahi kar sakte kyunki usme incomplete behavior ho sakta hai. Lekin uske reference variable mein concrete subclass ka object store kar sakte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 36
+    },
+    {
+      "id": "OOPS-Q098",
+      "question_number": 98,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "What is an interface in Java?",
+      "english_answer": "● An interface is a pure abstraction mechanism that defines a contract — methods that a class must implement. ● From Java 8 onwards, interfaces can also have default, static, and private methods . ● A class can implement multiple interfaces , supporting multiple inheritance.",
+      "hinglish_answer": "Interface ek contract define karta hai jise class implement karti hai. Ye methods ke through batata hai ki implementing class ko kaunsi functionality provide karni hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 36
+    },
+    {
+      "id": "OOPS-Q099",
+      "question_number": 99,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can interfaces have method implementations in Java? If yes, how (default, static, private methods)?",
+      "english_answer": "✅ Yes: ● Default methods: have a body, can be inherited by implementing classes, can be overridden. ● Static methods: belong to interface, cannot be overridden by implementing classes. ● Private methods: used inside interface to share code among default methods, not accessible outside.",
+      "hinglish_answer": "Haan. Java interfaces mein default aur static methods ke implementations Java 8 se aur private helper methods Java 9 se allowed hain; private methods interface ke andar reuse hote hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 36
+    },
+    {
+      "id": "OOPS-Q100",
+      "question_number": 100,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "What is the difference between an abstract class and an interface in Java?",
+      "english_answer": "Feature Abstract Class Interface Multiple inheritance ❌ No ✅ Yes Methods Abstract + concrete Default, static, abstract (all methods are public by default) Variables Instance variables allowed Only public static final (constants) Constructor Allowed ❌ Not allowed Access modifiers Any Methods: public by default, can have private (Java 9+)",
+      "hinglish_answer": "Abstract class mein constructors, instance variables aur concrete methods ho sakte hain. Interface multiple inheritance support karta hai aur uske variables implicitly public static final constants hote hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 36
+    },
+    {
+      "id": "OOPS-Q101",
+      "question_number": 101,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can a class extend multiple abstract classes? Why or why not?",
+      "english_answer": "❌ No, Java does not support multiple inheritance of classes (abstract or concrete) to avoid diamond problem . ● Solution: Use interfaces to achieve multiple inheritance.",
+      "hinglish_answer": "Nahi, Java ek class ko multiple abstract ya concrete classes extend nahi karne deta. Multiple type contracts chahiye hon to interfaces use kar sakte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 37
+    },
+    {
+      "id": "OOPS-Q102",
+      "question_number": 102,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can a class implement multiple interfaces? How is this different from multiple inheritance in classes?",
+      "english_answer": "✅ Yes. ● A class can implement multiple interfaces. ● Unlike multiple class inheritance, there’s no diamond problem , because interfaces contain no state (mostly abstract methods).",
+      "hinglish_answer": "Haan, ek class `implements` ke through multiple interfaces implement kar sakti hai. Java multiple class inheritance allow nahi karta, lekin multiple interface contracts allow karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 37
+    },
+    {
+      "id": "OOPS-Q103",
+      "question_number": 103,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can an interface extend another interface? Can it extend multiple interfaces?",
+      "english_answer": "✅ Yes. ● One interface can extend multiple interfaces. ● This allows combining multiple contracts into a single interface .",
+      "hinglish_answer": "Haan, interface doosre interface ko extend kar sakta hai aur ek interface multiple interfaces bhi extend kar sakta hai. Isse multiple contracts ek interface mein combine hote hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 37
+    },
+    {
+      "id": "OOPS-Q104",
+      "question_number": 104,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can an abstract class implement an interface? Explain.",
+      "english_answer": "✅ Yes. ● An abstract class can implement an interface partially (provide some method implementations) and leave the rest to subclasses.",
+      "hinglish_answer": "Haan, abstract class interface implement kar sakti hai. Woh kuch methods implement kar sakti hai aur baaki implementation subclasses par chhod sakti hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 37
+    },
+    {
+      "id": "OOPS-Q105",
+      "question_number": 105,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "What is the purpose of default methods in interfaces?",
+      "english_answer": "● Introduced in Java 8 to allow adding new methods to interfaces without breaking existing implementations . ● Provides concrete behavior in interfaces.",
+      "hinglish_answer": "Default methods Java 8 mein aaye taaki existing interface mein naye methods add karne par purani implementing classes break na hon. Interface default implementation provide kar sakta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 38
+    },
+    {
+      "id": "OOPS-Q106",
+      "question_number": 106,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can static methods in interfaces be overridden in implementing classes? Why or why not?",
+      "english_answer": "❌ No. ● Static methods belong to interface itself , not instances. ● They cannot participate in polymorphism or be overridden.",
+      "hinglish_answer": "Nahi, interface ke static methods implementing classes mein override nahi hote. Static method interface se belong karta hai, object instance se nahi.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 38
+    },
+    {
+      "id": "OOPS-Q107",
+      "question_number": 107,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can a private method exist in an interface? How is it used?",
+      "english_answer": "✅ Yes, Java 9+ allows private methods in interfaces . ● Purpose: reusable code among default and static methods , keeping implementation hidden.",
+      "hinglish_answer": "Haan, Java 9+ mein interface private methods ho sakte hain. Inka use default/static methods ke beech reusable internal code share karne ke liye hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 38
+    },
+    {
+      "id": "OOPS-Q108",
+      "question_number": 108,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "Can you declare variables in an interface? What are their default modifiers?",
+      "english_answer": "Yes, all variables in an interface are implicitly: ○ public ○ static ○ final (constant) ● They cannot be instance variables.",
+      "hinglish_answer": "Interface ke variables automatically public, static aur final hote hain. Isliye woh constants hote hain, instance variables nahi.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 38
+    },
+    {
+      "id": "OOPS-Q109",
+      "question_number": 109,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "How does abstraction help achieve polymorphism in Java?",
+      "english_answer": "By exposing a common interface or abstract class, client code can treat different concrete objects uniformly. The PDF example uses the same `draw()` call for a Circle and a Rectangle, while runtime polymorphism determines the actual behavior.",
+      "hinglish_answer": "Common interface ya abstract class reference se different concrete objects ko same tarah handle kar sakte hain. Actual object ke hisaab se overridden method alag behavior deta hai.",
+      "code_example": {
+        "language": "java",
+        "code": "Shape s = new Circle();\nShape s2 = new Rectangle();\ns.draw(); // Same method call; behavior depends on the actual object",
+        "source_page": 38
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 38
+    },
+    {
+      "id": "OOPS-Q110",
+      "question_number": 110,
+      "stage_id": "OOPS-STAGE-05",
+      "category_id": "OOPS-CAT-09",
+      "question": "How does abstraction improve code maintainability, flexibility, and scalability in large projects?",
+      "english_answer": "● Maintainability: Changes in concrete implementations don’t affect clients. ● Flexibility: New classes can implement interfaces without changing existing code. ● Scalability: Supports polymorphism , allowing a system to grow and integrate new modules easily. STAGE 6: Object Relationships",
+      "hinglish_answer": "Abstraction clients ko implementation details se separate rakhta hai. Isse implementation badal sakte hain, naye classes add kar sakte hain aur modules ke saath system scale kar sakta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 38
+    },
+    {
+      "id": "OOPS-Q111",
+      "question_number": 111,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "What is object association in Java?",
+      "english_answer": "Association defines a relationship between two separate classes that are connected through their objects. It represents a “uses-a” or “works-with” relationship. Example: A Teacher teaches multiple Students. Both can exist independently.",
+      "hinglish_answer": "Association do separate classes ke objects ke beech connection hai, jaise Teacher aur Student. Dono apne aap independently exist kar sakte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 39
+    },
+    {
+      "id": "OOPS-Q112",
+      "question_number": 112,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "What is aggregation? How is it different from association?",
+      "english_answer": "Aggregation is a special form of association that represents a “has-a” relationship with shared ownership. ● Both objects can exist independently. ● Example: A Library has Books. If the Library is deleted, the Books can still exist. Difference: ● Association = General relationship ● Aggregation = Whole–part relationship with independent lifecycles",
+      "hinglish_answer": "Aggregation association ka special HAS-A relationship hai jahan whole-part relation hota hai, lekin dono objects independently exist kar sakte hain. Example: Library aur Books.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 39
+    },
+    {
+      "id": "OOPS-Q113",
+      "question_number": 113,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "What is composition? How is it different from aggregation?",
+      "english_answer": "It is a strong form of aggregation where one object cannot exist without the other. ● Example: A House has Rooms. If the House is destroyed, the Rooms are too. ● Lifecycle: A child object’s lifecycle is bound to the parent. Difference: ● Aggregation → weak relationship (independent lifecycles) ● Composition → strong relationship (dependent lifecycle)",
+      "hinglish_answer": "Composition strong HAS-A relationship hai. Isme child object ka lifecycle parent se bound hota hai; PDF example House aur Room ka hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 39
+    },
+    {
+      "id": "OOPS-Q114",
+      "question_number": 114,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "Can you give real-world examples of association, aggregation, and composition?",
+      "english_answer": "Relationship Type Real-World Example Description Association Teacher ↔ Student Both exist independently but interact Aggregation Library → Book Books can exist even if library closes Composition House → Room Rooms don’t exist without the house",
+      "hinglish_answer": "Association ka example Teacher–Student hai; aggregation Library–Book hai kyunki books independently reh sakti hain; composition House–Room hai jahan room ka lifecycle house se tied hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 39
+    },
+    {
+      "id": "OOPS-Q115",
+      "question_number": 115,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "What is the difference between HAS-A and IS-A relationships?",
+      "english_answer": "Type Description Example IS-A Inheritance relationship between classes Dog is a Animal HAS-A Association or composition relationship Car has a Engine Key Difference: ● IS-A: established via extends (inheritance) ● HAS-A: established via object references (composition/aggregation)",
+      "hinglish_answer": "IS-A inheritance se banta hai, jaise Dog extends Animal. HAS-A mein ek class doosri class ka object reference rakhti hai, jaise Car ke paas Engine object.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 40
+    },
+    {
+      "id": "OOPS-Q116",
+      "question_number": 116,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "When should you prefer composition over inheritance?",
+      "english_answer": "Prefer composition when: ● You want flexibility and loose coupling . ● Behavior should be changed at runtime (by replacing components). ● You don’t want to expose all superclass behavior. ● Example: Instead of inheriting Engine, Car has an Engine object → you can easily swap engine types.",
+      "hinglish_answer": "Composition prefer karo jab flexibility, loose coupling, runtime par component replace karna ho ya parent class ka unnecessary behavior expose nahi karna ho.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 40
+    },
+    {
+      "id": "OOPS-Q117",
+      "question_number": 117,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "What is dependency in OOP?",
+      "english_answer": "Dependency means one class depends on another to perform its function. It’s a temporary association (used only when needed). Example: Driver depends on Car to drive → if car changes, driver’s behavior may change.",
+      "hinglish_answer": "Dependency tab hoti hai jab ek class kisi doosri class ko kisi task ke liye use karti hai. Ye temporary relationship hota hai, jaise Driver ko drive karne ke liye Car chahiye.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 40
+    },
+    {
+      "id": "OOPS-Q118",
+      "question_number": 118,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "How does dependency differ from aggregation?",
+      "english_answer": "Concept Dependency Aggregation Nature Temporary (method-level) Structural (class-level) Lifetime Exists during method execution Exists as a class member Example PaymentService depends on BankAPI Library aggregates Book objects",
+      "hinglish_answer": "Dependency temporary/method-level use hai, jabki aggregation class-level structural HAS-A relationship hai jahan object class member ke roop mein rakha hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 40
+    },
+    {
+      "id": "OOPS-Q119",
+      "question_number": 119,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "Can a class have multiple associations with another class?",
+      "english_answer": "✅ Yes. A class can have multiple associations with another class if they represent different roles or relationships . Example: ● A Teacher may teach a Student (association 1) ● A Teacher may also mentor a Student (association 2) So, multiple associations between the same classes are allowed if their purpose differs .",
+      "hinglish_answer": "Haan, same classes ke beech multiple associations ho sakti hain agar roles alag hon. Example: Teacher Student ko teach bhi kar sakta hai aur mentor bhi.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 41
+    },
+    {
+      "id": "OOPS-Q120",
+      "question_number": 120,
+      "stage_id": "OOPS-STAGE-06",
+      "category_id": "OOPS-CAT-10",
+      "question": "Can aggregation exist without a “has-a” relationship?",
+      "english_answer": "❌ No. Aggregation always implies a “has-a” relationship because it represents ownership or whole-part structure. If two classes are only loosely connected without ownership, that’s a simple association , not aggregation. ✅ Summary Table for Quick Recall: Relationship Type Ownership Lifecycle Dependency Example Association Uses-a No Independent Teacher–Student Aggregation Has-a (weak) Shared Independent Library–Book Composition Has-a (strong) Exclusive Dependent House–Room Dependency Uses temporarily No Temporary Driver–Car Stage 7: Important OOP Keywords",
+      "hinglish_answer": "Nahi. Aggregation mein HAS-A/whole-part relationship hona zaroori hai. Agar ownership ya whole-part relation nahi hai, to woh simple association hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 41
+    },
+    {
+      "id": "OOPS-Q121",
+      "question_number": 121,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "Can a constructor be declared final, static, or abstract? Why or why not?",
+      "english_answer": "No. ● final: Constructors are not inherited, so making them final makes no sense. ● static: Constructors are called to create objects, but static methods belong to the class, not objects. ● abstract: Constructors must have a body, while abstract methods don’t. Hence, none of these modifiers are valid for constructors.",
+      "hinglish_answer": "Constructor ko final, static ya abstract declare nahi kar sakte. Constructor inherit nahi hota, object create karne ke liye hota hai aur uski apni body hoti hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 42
+    },
+    {
+      "id": "OOPS-Q122",
+      "question_number": 122,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "Can we use this() and super() together in the same constructor? Why or why not?",
+      "english_answer": "No. Both this() and super() must be the first statement inside a constructor. Java doesn’t allow two first statements, so you can only call one — either another constructor of the same class (this()) or the parent constructor (super()).",
+      "hinglish_answer": "Nahi, same constructor mein `this()` aur `super()` dono use nahi kar sakte, kyunki dono first statement hone chahiye. Ek constructor mein sirf ek first call possible hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 42
+    },
+    {
+      "id": "OOPS-Q123",
+      "question_number": 123,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "What is the difference between a static block and an instance initializer block?",
+      "english_answer": "A static block executes once when the class is loaded. An instance initializer block executes every time an object is created. A static block cannot access instance members directly; an instance initializer block can. The PDF example prints the static block once and the instance block for each object.",
+      "hinglish_answer": "Static block class load hone par ek baar execute hota hai. Instance initializer block har object creation par execute hota hai; static block instance members directly access nahi karta.",
+      "code_example": {
+        "language": "java",
+        "code": "class Demo {\n    static {\n        System.out.println(\"Static block\");\n    }\n\n    {\n        System.out.println(\"Instance block\");\n    }\n}\n\n// Output when two objects are created:\n// Static block\n// Instance block\n// Instance block",
+        "source_page": 42
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 42
+    },
+    {
+      "id": "OOPS-Q124",
+      "question_number": 124,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "What happens if you declare a static variable inside a method?",
+      "english_answer": "It’s not allowed in Java. Static variables belong to a class, not to a specific method. Local variables inside methods are stored in the stack, while static variables live in the method area (class memory) — hence they can’t coexist in a local context.",
+      "hinglish_answer": "Java method ke andar static local variable allow nahi karta. Static members class-level hote hain, kisi method ke local scope ke nahi.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 43
+    },
+    {
+      "id": "OOPS-Q125",
+      "question_number": 125,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "Can a class be both abstract and final at the same time?",
+      "english_answer": "No. ● abstract → means “incomplete” and must be subclassed. ● final → means “cannot be subclassed.” These are opposite in meaning, so Java doesn’t allow both together.",
+      "hinglish_answer": "Nahi. Abstract ka matlab class ko extend karke complete karna hota hai, jabki final class ko extend karna mana hota hai; dono meanings opposite hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 43
+    },
+    {
+      "id": "OOPS-Q126",
+      "question_number": 126,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "Can a static method be abstract? Why or why not?",
+      "english_answer": "No. Static methods belong to the class, while abstract methods are meant to be overridden by subclasses. Since static methods cannot be overridden, combining static and abstract makes no sense.",
+      "hinglish_answer": "Nahi. Static methods override nahi hote, jabki abstract methods ko subclass implement/override karti hai. Isliye static aur abstract combine nahi kar sakte.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 43
+    },
+    {
+      "id": "OOPS-Q127",
+      "question_number": 127,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "Can a static method access non-static data members or methods?",
+      "english_answer": "No. A static method belongs to the class, not to a particular object, so it can directly access only static members. To access an instance variable, the method must first create or receive an object reference.",
+      "hinglish_answer": "Static method non-static member ko directly access nahi kar sakta. Pehle object create karo, phir us object reference se instance member access kar sakte ho.",
+      "code_example": {
+        "language": "java",
+        "code": "class Test {\n    int x = 5;\n\n    static void show() {\n        // System.out.println(x); // Not allowed: x is an instance variable\n        Test obj = new Test();\n        System.out.println(obj.x); // Allowed through an object reference\n    }\n}",
+        "source_page": 43
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 43
+    },
+    {
+      "id": "OOPS-Q128",
+      "question_number": 128,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "What happens if you call this() or super() from a normal method (not a constructor)?",
+      "english_answer": "You cannot call this() or super() from a normal method — it causes a compile-time error. These calls are only allowed inside constructors, and must be the first statement. ✅ Why? Because this() and super() are used to control object construction — they determine which constructor executed first in the chain. Once the object constructed, there’s no need (or logical sense) to invoke them again.",
+      "hinglish_answer": "Normal method ke andar `this()` ya `super()` constructor call use karna compile-time error deta hai. Ye calls sirf constructor mein first statement ke roop mein allowed hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 43
+    },
+    {
+      "id": "OOPS-Q129",
+      "question_number": 129,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "Can you override a method and make it static in the subclass?",
+      "english_answer": "No. A static method cannot be overridden because it belongs to the class, not an object. A subclass may declare a static method with the same signature; this is called method hiding. Calls are resolved at compile time, so polymorphism does not apply.",
+      "hinglish_answer": "Nahi, superclass instance method ko subclass mein static nahi bana sakte. Static method redeclare karna method hiding hai, overriding nahi.",
+      "code_example": {
+        "language": "java",
+        "code": "class Parent {\n    static void show() {\n        System.out.println(\"Parent\");\n    }\n}\n\nclass Child extends Parent {\n    static void show() {\n        System.out.println(\"Child\");\n    }\n}\n\n// Parent.show() prints Parent\n// Child.show() prints Child",
+        "source_page": 44
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 44
+    },
+    {
+      "id": "OOPS-Q130",
+      "question_number": 130,
+      "stage_id": "OOPS-STAGE-07",
+      "category_id": "OOPS-CAT-11",
+      "question": "What happens if you make an interface variable non-final or non-static?",
+      "english_answer": "It’s not allowed in Java. All variables declared inside an interface are implicitly:(public, static, final ) That means they behave like constants shared by all implementing classes. You cannot make them non-static or non-final, nor can you reassign their values in implementation classes. ✅ Summary Table: Keyword Meaning Can combine with this Refers to current object Used inside instance methods or constructors super Refers to parent class Used to access parent methods/constructors final Prevent modification Works with classes, methods, variables static Belongs to class, not instance Variables, methods, blocks, nested classes abstract Incomplete element to be implemented Classes, methods STAGE 8: Comparison-Based Topics",
+      "hinglish_answer": "Interface variables ko non-final ya non-static nahi bana sakte. Java unhe implicitly public static final constants treat karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 44
+    },
+    {
+      "id": "OOPS-Q131",
+      "question_number": 131,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Method Overloading and Method Overriding",
+      "english_answer": "Method Overloading happens when multiple methods in the same class have the same name but different parameters (type, number, or order). Method Overriding occurs when a subclass provides a new implementation for a method that already defined in its superclass. Aspect Overloading Overriding Binding Time Compile-time Runtime Parameters Must differ Must be same Return Type Can differ Must be same or covariant Inheritance Not required Requires inheritance",
+      "hinglish_answer": "Overloading mein same naam ke methods ke parameters different hote hain aur inheritance required nahi. Overriding mein subclass same signature ke parent method ko new implementation deta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 45
+    },
+    {
+      "id": "OOPS-Q132",
+      "question_number": 132,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Compile-time Polymorphism and Runtime Polymorphism",
+      "english_answer": "1. Compile-time Polymorphism (Static Polymorphism) Compile-time polymorphism occurs when the method to be executed decided at compile time.How it achieved: ✅ Achieved through Method Overloading (same method name, different parameter lists).Example: 2. Runtime Polymorphism (Dynamic Polymorphism) Definition: Runtime polymorphism occurs when the method to be executed is decided at runtime. How it is achieved: ✅ Achieved through Method Overriding (same method name and parameters in parent and child classes). Basis Compile-time Polymorphism Runtime Polymorphism Definition Method call resolved at compile time Method call resolved at runtime Achieved By Method Overloading Method Overriding Binding Type Static Binding / Early Binding Dynamic Binding / Late Binding Decision Made By Compiler JVM (Java Virtual Machine) Speed Faster Slightly Slower Inheritance Required Not required Required (Parent–Child Relationship) Example void show(int a) , void show(double b) Animal → Dog overriding sound() Flexibility Less flexible (fixed at compile time) More flexible (decided at runtime)",
+      "hinglish_answer": "Compile-time polymorphism mein compiler method overload ko compile time par choose karta hai. Runtime polymorphism mein JVM overridden method ko actual object ke basis par choose karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 45
+    },
+    {
+      "id": "OOPS-Q133",
+      "question_number": 133,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "What is the difference between Static Binding and Dynamic Binding?",
+      "english_answer": "Static Binding is determined at compile-time (used by static, private, and final methods). Dynamic Binding determined at runtime for overridden instance methods. Aspect Static Binding Dynamic Binding Resolved by Compiler JVM Methods Static, final, private Overridden methods Polymorphism No Yes",
+      "hinglish_answer": "Static binding compile time par decide hoti hai, jabki dynamic binding runtime par. PDF static/private/final methods ko static binding aur overridden instance methods ko dynamic binding se relate karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 47
+    },
+    {
+      "id": "OOPS-Q134",
+      "question_number": 134,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Constructor Overloading and Method Overloading",
+      "english_answer": "Both use the same name with different parameters, but constructors initialize objects while methods perform actions. Aspect Constructor Overloading Method Overloading Purpose Initialize objects Perform actions Return Type None Can have any Called by new keyword Directly invoked",
+      "hinglish_answer": "Constructor overloading same class ke multiple constructors ko different parameters se define karta hai aur object initialize karta hai. Method overloading same naam ke methods se different operations perform kar sakti hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 47
+    },
+    {
+      "id": "OOPS-Q135",
+      "question_number": 135,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Constructor and Method Overriding (and why constructors can’t be overridden)",
+      "english_answer": "Constructors cannot be overridden because they are not inherited. Each class has its own constructors that are called via super(). Aspect Constructor Method Inherited No Yes Overridable No Yes Purpose Object creation Behavior definition",
+      "hinglish_answer": "Constructors inherit ya override nahi hote; har class apne constructors rakhti hai aur parent constructor `super()` se call hota hai. Methods inherit ho sakte hain aur subclass mein override ho sakte hain.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 47
+    },
+    {
+      "id": "OOPS-Q136",
+      "question_number": 136,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Instance Method and Static Method (in the context of polymorphism)",
+      "english_answer": "Instance Methods are tied to objects and participate in runtime polymorphism. Static Methods are tied to the class and resolved at compile-time. Aspect Instance Method Static Method Belongs To Object Class Polymorphism Supported Not supported Binding Dynamic Static",
+      "hinglish_answer": "Instance method object se belong karta hai aur runtime polymorphism support kar sakta hai. Static method class se belong karta hai aur compile-time par resolve hota hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 48
+    },
+    {
+      "id": "OOPS-Q137",
+      "question_number": 137,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Superclass Reference and Subclass Reference Behavior in Runtime Polymorphism",
+      "english_answer": "A superclass reference can refer to a subclass object, enabling runtime polymorphism. The reference exposes superclass members, but the actual object type determines which overridden method executes. A subclass reference can access subclass-specific members directly.",
+      "hinglish_answer": "Superclass reference child object ko point kar sakta hai, lekin compile time par sirf superclass ke visible members access kar sakta hai. Overridden method ka execution actual child object ke hisaab se hota hai.",
+      "code_example": {
+        "language": "java",
+        "code": "Parent p = new Child();\np.show(); // Executes Child's overridden show() method",
+        "source_page": 48
+      },
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 48
+    },
+    {
+      "id": "OOPS-Q138",
+      "question_number": 138,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Abstract Class and Interface",
+      "english_answer": "Abstract Class provides partial abstraction (can have both abstract & concrete methods). Interface provides full abstraction (only contracts). Aspect Abstract Class Interface Methods Abstract + Concrete Abstract (and default/static) Constructors Allowed Not allowed Multiple Inheritance Not supported Supported",
+      "hinglish_answer": "Abstract class partial implementation de sakti hai aur constructor rakh sakti hai. Interface mainly contract define karta hai, constructor nahi hota aur multiple interface inheritance support karta hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 48
+    },
+    {
+      "id": "OOPS-Q139",
+      "question_number": 139,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Final Class and Abstract Class",
+      "english_answer": "Final Class cannot be extended — represents complete behavior. Abstract Class must be extended — represents incomplete behavior. Aspect Final Class Abstract Class Inheritance Not allowed Required Purpose Restrict modification Enforce implementation",
+      "hinglish_answer": "Final class ko extend nahi kar sakte, jabki abstract class ko concrete behavior complete karne ke liye subclass karna hota hai. Dono ka inheritance purpose opposite hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 49
+    },
+    {
+      "id": "OOPS-Q140",
+      "question_number": 140,
+      "stage_id": "OOPS-STAGE-08",
+      "category_id": "OOPS-CAT-12",
+      "question": "Difference between Interface Inheritance and Class Inheritance",
+      "english_answer": "Interface Inheritance allows multiple inheritance and defines only contracts. Class Inheritance allows single inheritance and includes data and behavior. Aspect Interface Inheritance Class Inheritance Multiple Inheritance Allowed Not allowed Members Methods only Methods + Variables SHOW SOME LOVE BY FOLLOWING : ○ Instagram: https://www.instagram.com/codewithnishchal/ ○ LinkedIn: https://www.linkedin.com/in/nishchal-muradia/ ○ YouTube: https://www.youtube.com/@ ○ Watch My Latest Time Complexity Series: Time Complexity on YT",
+      "hinglish_answer": "Interface inheritance multiple interfaces/contracts combine kar sakta hai aur methods/contract focus rakhta hai. Class inheritance Java mein single class parent allow karta hai aur data plus behavior inherit karata hai.",
+      "code_example": null,
+      "personal_notes": "",
+      "revision_tracker": {
+        "revisions_completed": 0,
+        "revisions_required": 3,
+        "is_completed": false,
+        "last_revised_at": null
+      },
+      "bookmarked": false,
+      "status": "not_started",
+      "source_page": 49
+    }
+  ]
+}

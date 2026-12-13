@@ -1,0 +1,653 @@
+{
+  "project": "DSA Pattern Identification Hub",
+  "type": "Interactive React Website Section",
+  "purpose": "Teach students how to identify the correct DSA pattern by reading a problem or analyzing its brute-force approach.",
+
+  "design": {
+    "theme": "Dark developer dashboard",
+    "background": "#0B1220",
+    "primary": "#0875D1",
+    "secondary": "#8B5CF6",
+    "accent": "#00BFA6",
+    "text": "#F8FAFC",
+    "style": "Modern, premium, minimal and technical",
+    "layout": "Interactive connected cards with numbered sequence",
+    "responsive": true,
+    "animations": true
+  },
+
+  "main_page": {
+    "heading": "DSA PATTERN IDENTIFICATION",
+    "subtitle": "Learn to recognize patterns before writing code.",
+    "description": "Master how to identify the right algorithm using problem keywords, constraints, brute force signals and decision trees.",
+    "show_progress": true,
+    "show_search": true,
+    "show_filters": [
+      "All Patterns",
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "card_design": {
+      "show_number": true,
+      "show_pattern_name": true,
+      "show_short_description": true,
+      "show_difficulty": true,
+      "clickable": true,
+      "hover_effect": true,
+      "open_details_on_click": true
+    }
+  },
+
+  "learning_order": [
+    {
+      "id": 1,
+      "name": "Two Pointers",
+      "difficulty": "Easy-Medium",
+      "core_rule": "Sorted array + pair/triplet + target sum often indicates Two Pointers.",
+      "identify_when": [
+        "Sorted array + pair or triplet + target sum",
+        "Palindrome or reverse comparison from both ends",
+        "Remove duplicates in-place",
+        "Shift or overwrite array elements",
+        "Merge or intersect two sorted arrays"
+      ],
+      "techniques": [
+        "Opposite Direction Pointers (Left to Right)",
+        "Same Direction Pointers",
+        "Fast and Slow Pointers"
+      ],
+      "examples": [
+        "Two Sum II",
+        "Valid Palindrome",
+        "Remove Duplicates from Sorted Array",
+        "Move Zeroes",
+        "3Sum",
+        "Container With Most Water"
+      ],
+      "diagram": "START -> Is it a pair/triplet problem? -> Is array sorted? -> YES: Opposite Two Pointers -> NO: Consider HashMap. For in-place modification -> Same Direction Two Pointers."
+    },
+
+    {
+      "id": 2,
+      "name": "Sliding Window",
+      "difficulty": "Medium",
+      "core_rule": "Contiguous subarray or substring + longest, shortest, count, maximum or minimum often indicates Sliding Window.",
+      "identify_when": [
+        "Subarray or substring must be contiguous",
+        "Fixed window size K",
+        "Longest or shortest window satisfying a condition",
+        "Maximum or minimum sum within a window",
+        "Unique or distinct character conditions"
+      ],
+      "techniques": [
+        "Fixed Size Sliding Window",
+        "Variable Size Sliding Window"
+      ],
+      "examples": [
+        "Maximum Sum Subarray of Size K",
+        "Maximum Average Subarray",
+        "Longest Substring Without Repeating Characters",
+        "Minimum Size Subarray Sum"
+      ],
+      "special_cases": [
+        "Maximum subarray sum without window constraints -> Kadane's Algorithm",
+        "Exact subarray sum K, especially with negative numbers -> Prefix Sum + HashMap"
+      ],
+      "diagram": "START -> Is it contiguous? -> NO: Check other patterns -> YES -> Fixed K? -> Fixed Sliding Window -> Otherwise, condition-based longest/shortest window? -> Variable Sliding Window."
+    },
+
+    {
+      "id": 3,
+      "name": "HashMap and HashSet",
+      "difficulty": "Easy-Medium",
+      "core_rule": "Hashing is memory for fast lookup and decisions.",
+      "identify_when": [
+        "Count frequency or occurrences",
+        "Check whether an element exists",
+        "Find duplicates, unique or distinct elements",
+        "Unsorted pair sum or complement lookup",
+        "Replace nested loops with faster lookup",
+        "Grouping related elements",
+        "Subarray sum K with Prefix Sum"
+      ],
+      "examples": [
+        "Two Sum",
+        "Contains Duplicate",
+        "Valid Anagram",
+        "First Unique Character",
+        "Group Anagrams",
+        "Subarray Sum Equals K"
+      ],
+      "diagram": "START -> Need frequency/count? -> HashMap -> Need existence/duplicate? -> HashSet or HashMap -> Unsorted pair sum? -> HashMap -> Contiguous exact sum? -> Prefix Sum + HashMap."
+    },
+
+    {
+      "id": 4,
+      "name": "Searching and Binary Search",
+      "difficulty": "Easy-Medium",
+      "core_rule": "If the search space is sorted or can be reduced through a monotonic condition, consider Binary Search.",
+      "identify_when": [
+        "Sorted array + target element or index",
+        "Find first or last occurrence",
+        "Search in rotated sorted array",
+        "Peak or mountain array",
+        "Answer lies in a numeric range and isValid() can check feasibility",
+        "Find minimum or maximum satisfying a monotonic condition"
+      ],
+      "techniques": [
+        "Linear Search",
+        "Iterative Binary Search",
+        "Recursive Binary Search",
+        "First and Last Occurrence",
+        "Binary Search on Answer"
+      ],
+      "examples": [
+        "Binary Search",
+        "Search Insert Position",
+        "Find First and Last Position",
+        "Search in Rotated Sorted Array",
+        "Koko Eating Bananas",
+        "Capacity to Ship Packages"
+      ],
+      "diagram": "START -> No random access? -> Linear Search -> Random access? -> Sorted or monotonic search space? -> YES: Binary Search -> Unsorted with no special structure? -> Linear Search."
+    },
+
+    {
+      "id": 5,
+      "name": "Stack and Monotonic Stack",
+      "difficulty": "Medium",
+      "core_rule": "Order matters + nearest, next or previous element often indicates Stack.",
+      "identify_when": [
+        "Next Greater or Next Smaller Element",
+        "Previous Greater or Previous Smaller Element",
+        "Balanced parentheses",
+        "Expression evaluation",
+        "Undo and reverse-order operations",
+        "Largest rectangle in histogram",
+        "Stock Span and Daily Temperatures"
+      ],
+      "techniques": [
+        "Basic Stack",
+        "Monotonic Increasing Stack",
+        "Monotonic Decreasing Stack"
+      ],
+      "examples": [
+        "Valid Parentheses",
+        "Next Greater Element",
+        "Daily Temperatures",
+        "Stock Span",
+        "Largest Rectangle in Histogram",
+        "Min Stack"
+      ],
+      "brute_force_signal": "If a nested loop repeatedly searches previous or next greater/smaller elements, investigate Monotonic Stack.",
+      "diagram": "START -> Need matching parentheses or reverse order? -> Stack -> Need nearest/next greater or smaller? -> Monotonic Stack."
+    },
+
+    {
+      "id": 6,
+      "name": "Linked List",
+      "difficulty": "Easy-Medium",
+      "core_rule": "Questions involving node connections, pointer manipulation and sequential navigation indicate Linked List.",
+      "identify_when": [
+        "Reverse a linked list",
+        "Detect a cycle or loop",
+        "Find middle node",
+        "Find nth node from the end",
+        "Merge sorted linked lists",
+        "Frequent insertion and deletion",
+        "Browser history or LRU Cache"
+      ],
+      "techniques": [
+        "Fast and Slow Pointers",
+        "Reversal",
+        "Dummy Node",
+        "Merge Lists",
+        "Linked List + HashMap"
+      ],
+      "examples": [
+        "Reverse Linked List",
+        "Middle of Linked List",
+        "Linked List Cycle",
+        "Remove Nth Node From End",
+        "Merge Two Sorted Lists",
+        "LRU Cache"
+      ],
+      "diagram": "START -> Is input a linked list? -> YES -> Cycle/middle/nth from end? -> Fast-Slow Pointers -> Reverse? -> Pointer Reversal -> Merge? -> Merge Technique."
+    },
+
+    {
+      "id": 7,
+      "name": "Trees: DFS and BFS",
+      "difficulty": "Medium",
+      "core_rule": "Path, depth, height and subtree indicate DFS. Level, distance and nearest-node questions indicate BFS.",
+      "identify_when": [
+        "Height, depth or diameter -> DFS",
+        "Root-to-leaf path or path sum -> DFS",
+        "Subtree calculations -> DFS",
+        "Inorder, Preorder and Postorder -> DFS",
+        "Level order traversal -> BFS",
+        "Zigzag or side view -> BFS",
+        "Minimum depth or K-distance -> BFS",
+        "Ancestor and LCA -> DFS + parent tracking"
+      ],
+      "techniques": [
+        "Recursive DFS",
+        "Iterative DFS",
+        "BFS using Queue",
+        "Binary Search Tree"
+      ],
+      "examples": [
+        "Maximum Depth of Binary Tree",
+        "Diameter of Binary Tree",
+        "Level Order Traversal",
+        "Invert Binary Tree",
+        "Lowest Common Ancestor",
+        "Validate BST"
+      ],
+      "diagram": "TREE -> Need path/depth/subtree? -> DFS -> Need level-by-level/distance/nearest? -> BFS."
+    },
+
+    {
+      "id": 8,
+      "name": "Backtracking",
+      "difficulty": "Medium-Hard",
+      "core_rule": "Try all possibilities + undo choices = Backtracking.",
+      "identify_when": [
+        "Generate all subsets or combinations",
+        "Generate permutations",
+        "All possible ways or print all answers",
+        "Pick or not pick decisions when all answers are required",
+        "Constraint validation",
+        "Explore all valid paths"
+      ],
+      "techniques": [
+        "Choose",
+        "Explore",
+        "Unchoose",
+        "Pruning",
+        "Decision Tree"
+      ],
+      "examples": [
+        "Subsets",
+        "Permutations",
+        "Combination Sum",
+        "N-Queens",
+        "Sudoku Solver",
+        "Word Search"
+      ],
+      "diagram": "START -> Need all possible answers? -> YES -> Choose -> Explore -> Valid? -> Save Answer -> Undo Choice -> Try Next Choice."
+    },
+
+    {
+      "id": 9,
+      "name": "Divide and Conquer",
+      "difficulty": "Medium",
+      "core_rule": "Divide -> Solve independent parts -> Combine results.",
+      "identify_when": [
+        "Split array into left and right halves",
+        "Solve independent subproblems",
+        "Combine partial results",
+        "Sorting and searching problems",
+        "Count inversions"
+      ],
+      "examples": [
+        "Merge Sort",
+        "Quick Sort",
+        "Binary Search",
+        "Count Inversions"
+      ],
+      "comparison": "Divide and Conquer uses independent subproblems. Dynamic Programming is useful when overlapping subproblems need reuse.",
+      "diagram": "PROBLEM -> DIVIDE INTO PARTS -> SOLVE EACH PART -> COMBINE RESULTS."
+    },
+
+    {
+      "id": 10,
+      "name": "Graphs",
+      "difficulty": "Medium-Hard",
+      "core_rule": "Connected components, reachability and shortest paths indicate Graph algorithms.",
+      "identify_when": [
+        "Connected components or reachability -> BFS/DFS",
+        "Unweighted shortest path -> BFS",
+        "Weighted non-negative shortest path -> Dijkstra",
+        "Prerequisites or dependency ordering -> Topological Sort",
+        "Cycle detection -> DFS or Union Find",
+        "Dynamic connectivity -> Union Find",
+        "All paths -> DFS"
+      ],
+      "techniques": [
+        "Adjacency List",
+        "Adjacency Matrix",
+        "BFS",
+        "DFS",
+        "Topological Sort",
+        "Union Find",
+        "Shortest Path"
+      ],
+      "examples": [
+        "Number of Islands",
+        "Clone Graph",
+        "Course Schedule",
+        "Rotting Oranges",
+        "Network Delay Time",
+        "Redundant Connection"
+      ],
+      "diagram": "GRAPH -> Shortest unweighted path? -> BFS -> Weighted non-negative path? -> Dijkstra -> Dependencies? -> Topological Sort -> Connectivity? -> DFS/BFS/Union Find."
+    },
+
+    {
+      "id": 11,
+      "name": "Heap and Priority Queue",
+      "difficulty": "Medium",
+      "core_rule": "Top K, Kth element or repeatedly selecting the best element indicates Heap.",
+      "identify_when": [
+        "Find Kth largest or smallest",
+        "Top K frequent elements",
+        "Repeatedly get minimum or maximum",
+        "Scheduling based on priority",
+        "Maintain top elements in a stream",
+        "Merge K sorted arrays or lists",
+        "Running median -> Two Heaps"
+      ],
+      "techniques": [
+        "Min Heap",
+        "Max Heap",
+        "Priority Queue",
+        "Heapify",
+        "Two Heaps"
+      ],
+      "examples": [
+        "Kth Largest Element",
+        "Top K Frequent Elements",
+        "Find Median from Data Stream",
+        "Merge K Sorted Lists"
+      ],
+      "diagram": "START -> Need full sorting? -> Sorting -> Need only Top K or repeated min/max? -> Heap -> Running median? -> Two Heaps."
+    },
+
+    {
+      "id": 12,
+      "name": "Trie",
+      "difficulty": "Medium",
+      "core_rule": "Prefix-based search or matching across multiple strings indicates Trie.",
+      "identify_when": [
+        "Prefix search",
+        "Autocomplete and suggestions",
+        "Wildcard matching",
+        "Dictionary lookup",
+        "Multiple word search on a grid",
+        "Count words with a prefix",
+        "Longest common prefix"
+      ],
+      "techniques": [
+        "Trie Node",
+        "Insert",
+        "Search",
+        "Starts With",
+        "Prefix Counting"
+      ],
+      "examples": [
+        "Implement Trie",
+        "Design Add and Search Words",
+        "Word Search II",
+        "Longest Common Prefix"
+      ],
+      "comparison": "Exact lookup -> HashMap. Prefix lookup -> Trie. Multiple word search on grid -> Trie + DFS.",
+      "diagram": "START -> Prefix-based repeated string queries? -> Trie -> Exact word lookup only? -> HashMap."
+    },
+
+    {
+      "id": 13,
+      "name": "Dynamic Programming",
+      "difficulty": "Hard",
+      "core_rule": "Overlapping subproblems + optimal substructure indicate DP.",
+      "identify_when": [
+        "Same subproblem is solved repeatedly",
+        "Count number of ways",
+        "Minimum or maximum cost",
+        "Is it possible to achieve a target?",
+        "Pick or not pick with count/max/min optimization"
+      ],
+      "techniques": [
+        "Recursion",
+        "Memoization",
+        "Tabulation",
+        "Space Optimization",
+        "1D DP",
+        "2D DP"
+      ],
+      "dp_types": [
+        "Linear DP: Single index i",
+        "Knapsack DP: Index + capacity",
+        "Interval DP: Left + right range",
+        "Grid DP: Row + column",
+        "Tree DP: Tree node",
+        "Bitmask DP: Set of choices",
+        "String DP: Two sequence indices"
+      ],
+      "examples": [
+        "Climbing Stairs",
+        "House Robber",
+        "Coin Change",
+        "0/1 Knapsack",
+        "Longest Common Subsequence",
+        "Longest Increasing Subsequence",
+        "Unique Paths",
+        "Edit Distance"
+      ],
+      "decision_tree": "Can the problem be defined using a state? -> NO: Not DP -> YES: Does the same state repeat? -> NO: Consider Divide and Conquer -> YES: DP -> Identify the state -> Choose the DP type.",
+      "comparison": "All answers required -> Backtracking. Count, maximum, minimum or possibility with overlapping states -> DP. Independent subproblems -> Divide and Conquer."
+    },
+
+    {
+      "id": 14,
+      "name": "Greedy Algorithms",
+      "difficulty": "Medium-Hard",
+      "core_rule": "Make the locally best choice at every step without revisiting decisions.",
+      "identify_when": [
+        "Activity selection",
+        "Interval scheduling",
+        "Maximum events or tasks",
+        "Job scheduling with deadlines",
+        "Minimum platforms or rooms",
+        "Huffman coding",
+        "Choose largest or smallest first when a greedy proof exists"
+      ],
+      "techniques": [
+        "Sorting + Greedy",
+        "Earliest Finish Time",
+        "Local Optimal Choice",
+        "Greedy Proof"
+      ],
+      "examples": [
+        "Activity Selection",
+        "Jump Game",
+        "Gas Station",
+        "Job Sequencing",
+        "Minimum Number of Platforms"
+      ],
+      "comparison": "Greedy makes one choice and moves on. DP evaluates alternatives and reuses overlapping subproblems. Greedy must be justified, not assumed.",
+      "diagram": "START -> Can a locally optimal choice be proven safe? -> YES: Greedy -> NO: Consider DP or other patterns."
+    },
+
+    {
+      "id": 15,
+      "name": "Sorting Algorithms",
+      "difficulty": "Easy-Hard",
+      "core_rule": "Choose a sorting algorithm based on input constraints, stability, memory and performance requirements.",
+      "algorithms": [
+        {
+          "name": "Bubble Sort",
+          "use_when": "Learning basic sorting concepts; generally not used in production."
+        },
+        {
+          "name": "Selection Sort",
+          "use_when": "Learning basic sorting concepts and minimizing swaps."
+        },
+        {
+          "name": "Insertion Sort",
+          "use_when": "Small or almost-sorted arrays."
+        },
+        {
+          "name": "Merge Sort",
+          "use_when": "Stable sorting, linked lists and counting inversions."
+        },
+        {
+          "name": "Quick Sort",
+          "use_when": "General-purpose in-place sorting with good average performance."
+        },
+        {
+          "name": "Heap Sort",
+          "use_when": "In-place sorting with O(n log n) worst-case time."
+        },
+        {
+          "name": "Counting Sort",
+          "use_when": "Small integer range."
+        },
+        {
+          "name": "Radix Sort",
+          "use_when": "Integers with fixed digit representation."
+        },
+        {
+          "name": "Bucket Sort",
+          "use_when": "Suitable uniformly distributed data."
+        }
+      ],
+      "examples": [
+        "Sort an Array",
+        "Sort a Linked List",
+        "Count Inversions",
+        "Sort Colors"
+      ],
+      "diagram": "START -> Almost sorted/small? -> Insertion Sort -> Stable or linked list? -> Merge Sort -> General in-place? -> Quick Sort -> Worst-case guarantee? -> Heap Sort -> Small integer range? -> Counting Sort."
+    }
+  ],
+
+  "special_learning_section": {
+    "title": "Pattern Confusion Zone",
+    "description": "Help students distinguish between similar DSA patterns.",
+    "comparisons": [
+      {
+        "situation": "Sorted pair sum",
+        "pattern": "Two Pointers"
+      },
+      {
+        "situation": "Unsorted pair sum",
+        "pattern": "HashMap"
+      },
+      {
+        "situation": "Fixed size contiguous window",
+        "pattern": "Sliding Window"
+      },
+      {
+        "situation": "Exact subarray sum K with negative values",
+        "pattern": "Prefix Sum + HashMap"
+      },
+      {
+        "situation": "Maximum subarray sum",
+        "pattern": "Kadane's Algorithm"
+      },
+      {
+        "situation": "Next greater or smaller",
+        "pattern": "Monotonic Stack"
+      },
+      {
+        "situation": "Level-by-level traversal",
+        "pattern": "BFS"
+      },
+      {
+        "situation": "Path and subtree exploration",
+        "pattern": "DFS"
+      },
+      {
+        "situation": "All possible combinations",
+        "pattern": "Backtracking"
+      },
+      {
+        "situation": "Count/minimum/maximum with repeated states",
+        "pattern": "Dynamic Programming"
+      },
+      {
+        "situation": "Top K elements",
+        "pattern": "Heap"
+      },
+      {
+        "situation": "Prefix string search",
+        "pattern": "Trie"
+      }
+    ]
+  },
+
+  "interactive_features": {
+    "click_to_open": true,
+    "expandable_topic_details": true,
+    "show_decision_tree": true,
+    "show_mermaid_diagrams": true,
+    "show_examples": true,
+    "show_brute_force_signals": true,
+    "show_pattern_comparisons": true,
+    "difficulty_badges": true,
+    "mark_as_learned": true,
+    "mark_as_revised": true,
+    "practice_checklist": true,
+    "save_progress_in_localStorage": true,
+    "reset_progress": true,
+    "search_patterns": true,
+    "filter_by_difficulty": true
+  },
+
+  "diagram_requirements": {
+    "type": "Original interactive flowcharts and mind maps",
+    "format": "Mermaid.js or React Flow",
+    "show_arrows": true,
+    "show_decisions": true,
+    "show_yes_no_branches": true,
+    "show_start_and_end_nodes": true,
+    "zoom_and_pan": true,
+    "mobile_friendly": true,
+    "example": "START -> Read problem -> Identify keywords -> Check constraints -> Select possible pattern -> Verify with brute force -> Optimize solution"
+  },
+
+  "topic_detail_layout": {
+    "sections_in_order": [
+      "Pattern Overview",
+      "Core Identification Rule",
+      "When to Use This Pattern",
+      "Important Keywords",
+      "Visual Diagram",
+      "Decision Tree",
+      "Brute Force Identification",
+      "Optimization Intuition",
+      "Example Problems",
+      "Similar Pattern Comparison",
+      "Practice Questions",
+      "Completion Checklist"
+    ]
+  },
+
+  "technical_requirements": {
+    "framework": "React",
+    "styling": "Tailwind CSS",
+    "components": "Reusable components",
+    "diagram_library": "Mermaid.js or React Flow",
+    "storage": "localStorage",
+    "routing": "Integrate with existing website routing",
+    "accessibility": true,
+    "responsive": true,
+    "performance": "Lazy load detailed diagrams when a topic opens"
+  },
+
+  "important_instructions": [
+    "Build an actual working interactive feature, not a static image.",
+    "Do not put all topic information on the main page.",
+    "Open complete details only when a user clicks a pattern card.",
+    "Keep all 15 categories in the exact sequence provided.",
+    "Make every decision tree visually understandable.",
+    "Use original diagrams instead of copying source PDF images.",
+    "Explain every pattern in simple student-friendly English.",
+    "Do not invent inaccurate pattern rules or claim that a keyword guarantees a pattern.",
+    "Show alternative patterns where problems can have multiple approaches.",
+    "Do not break existing website components or functionality.",
+    "Use original paraphrased educational content and obtain permission before reproducing copyrighted source material."
+  ]
+}

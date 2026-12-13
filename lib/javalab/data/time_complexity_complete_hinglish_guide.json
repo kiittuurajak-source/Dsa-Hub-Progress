@@ -1,0 +1,1258 @@
+{
+  "document": {
+    "title": "Complete Guide: How to Measure Time Complexity",
+    "subtitle": "Beginner-friendly Hinglish explanation with patterns, examples, dry runs and flowcharts",
+    "language": "Hinglish (technical terms English mein rakhe gaye hain)",
+    "source_file": "GUIDE _ HOW TO MEASURE TIME COMPLEXITY.pdf",
+    "source_pages": 3,
+    "source_structure_preserved": true,
+    "coverage": [
+      "1. Loop-Based Patterns",
+      "2. Recursive Patterns",
+      "3. Divide and Conquer Patterns",
+      "4. Dynamic Programming Patterns",
+      "5. Graph Algorithms",
+      "6. Sorting Algorithms",
+      "7. Logarithmic and Amortized Complexities",
+      "8. Special Cases"
+    ],
+    "reading_note": "PDF ke original 8 sections aur unmein diye gaye complexity results ko preserve kiya gaya hai. Jahan PDF ki table broad, ambiguous ya simplified hai, wahan 'important_clarification' mein detail di gayi hai; correction ko chupaya nahi gaya hai. Extra foundational explanations ko 'expanded_learning_material' ke roop mein add kiya gaya hai.",
+    "source_page_map": {
+      "page_1": "Loop-Based Patterns aur Recursive Patterns",
+      "page_2": "Divide and Conquer, Dynamic Programming aur Graph Algorithms",
+      "page_3": "Sorting Algorithms, Logarithmic and Amortized Complexities aur Special Cases"
+    }
+  },
+  "how_to_use": {
+    "recommended_order": [
+      "Pehle foundations samjho: n, Big-O, dominant term aur loop counting.",
+      "Phir loop-based patterns ko code mein identify karo.",
+      "Uske baad recursion aur recurrence relation samjho.",
+      "Divide & Conquer, DP aur Graph algorithms ke patterns padho.",
+      "Sorting aur special cases ko comparison table se revise karo.",
+      "Last mein recognition flowcharts aur practice questions solve karo."
+    ],
+    "study_tip": "Har code ko dekhkar pehle input size identify karo, phir count karo ki important operation kitni baar execute hota hai. Direct complexity guess mat karo.",
+    "notation_tip": "O(n) ko 'order of n' ya 'Big-O of n' bolo. Iska matlab exact seconds nahi, growth rate hai."
+  },
+  "expanded_learning_material": {
+    "foundations": {
+      "what_is_time_complexity": {
+        "definition": "Time Complexity batati hai ki input size badhne par algorithm ke operations/steps kitni tezi se badhte hain.",
+        "hinglish_explanation": "Socho array mein 10 elements hain ya 10,000. Algorithm ko kitna kaam karna padega, hum us growth ko measure karte hain. Hum normally machine ke actual seconds nahi naapte; hum operations ke growth pattern ko analyze karte hain.",
+        "why_it_matters": [
+          "Large input par algorithm scalable rahega ya nahi, ye samajh aata hai.",
+          "Do solutions mein kaunsa better grow karega, compare kar sakte hain.",
+          "Interview mein brute force aur optimized approach ka difference explain kar sakte hain."
+        ],
+        "example": {
+          "input": "Array of n elements",
+          "operation": "Har element ko ek baar visit karna",
+          "growth": "n visits",
+          "complexity": "O(n)"
+        }
+      },
+      "input_size": {
+        "n": "Usually array/string ke elements ya problem ke input items ki count.",
+        "V": "Graph mein vertices/nodes ki count.",
+        "E": "Graph mein edges/connections ki count.",
+        "W": "Knapsack jaise problems mein capacity ya weight-limit parameter.",
+        "k": "Kabhi-kabhi number of groups, buckets, digits ya requested items ko represent karta hai. Meaning problem ke context se decide hota hai.",
+        "important": "Har problem mein n ka meaning same nahi hota. Sabse pehle input dimensions identify karo."
+      },
+      "asymptotic_notations": [
+        {
+          "notation": "Big-O: O(f(n))",
+          "meaning": "Upper-bound / commonly used growth description.",
+          "hinglish": "Input bada hone par algorithm ka work f(n) ke order se zyada fast grow nahi karta, constants ignore karke.",
+          "usage": "Interview mein jab log time complexity poochte hain, usually Big-O bataya jata hai."
+        },
+        {
+          "notation": "Big-Omega: Ω(f(n))",
+          "meaning": "Lower-bound growth description.",
+          "hinglish": "Algorithm ko kam-se-kam is order ka work karna padega, relevant mathematical assumptions ke andar."
+        },
+        {
+          "notation": "Big-Theta: Θ(f(n))",
+          "meaning": "Tight bound: upper aur lower dono same growth order ke hain.",
+          "hinglish": "Growth dono taraf se f(n) ke order mein bound hai."
+        }
+      ],
+      "best_average_worst_case": {
+        "best_case": "Input ka sabse favourable arrangement ho aur algorithm sabse kam work kare.",
+        "average_case": "Assumed input distribution ke hisaab se expected/average work.",
+        "worst_case": "Input ka aisa arrangement jahan maximum work hota hai.",
+        "example_linear_search": {
+          "array": [
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "target": 20,
+          "best_case": "First position par mil gaya: O(1).",
+          "worst_case": "Last position par mila: O(n).",
+          "target_absent": "Target nahi mila, poora array scan: O(n)."
+        }
+      },
+      "common_simplification_rules": [
+        {
+          "rule": "Drop constants",
+          "before": "O(3n)",
+          "after": "O(n)",
+          "why": "Asymptotic growth mein constant multiplier ko ignore karte hain."
+        },
+        {
+          "rule": "Keep dominant term",
+          "before": "O(n² + n + 10)",
+          "after": "O(n²)",
+          "why": "Large n par n² term baaki terms se zyada dominate karti hai."
+        },
+        {
+          "rule": "Sequential loops add hote hain",
+          "before": "O(n) + O(n) = O(2n)",
+          "after": "O(n)",
+          "why": "Same order ke sequential scans ka total still linear hota hai."
+        },
+        {
+          "rule": "Nested loops usually multiply hote hain",
+          "before": "n iterations outside × n iterations inside",
+          "after": "O(n²)",
+          "why": "Inner loop har outer iteration ke liye run hota hai."
+        },
+        {
+          "rule": "Halving/doubling indicates logarithm",
+          "before": "n, n/2, n/4, n/8, ...",
+          "after": "O(log n)",
+          "why": "Problem size har step mein fixed factor se shrink hota hai."
+        },
+        {
+          "rule": "Independent variables ko separately count karo",
+          "before": "Outer loop n times, inner loop m times",
+          "after": "O(n × m)",
+          "why": "Agar dono input dimensions independent hain, n² likhna zaroori nahi."
+        }
+      ],
+      "growth_order_fast_to_slow": [
+        {
+          "complexity": "O(1)",
+          "name": "Constant",
+          "hinglish": "Input size se work practically change nahi hota."
+        },
+        {
+          "complexity": "O(log n)",
+          "name": "Logarithmic",
+          "hinglish": "Har step par problem ka size half/double-factor se change hota hai."
+        },
+        {
+          "complexity": "O(n)",
+          "name": "Linear",
+          "hinglish": "Input double, work roughly double."
+        },
+        {
+          "complexity": "O(n log n)",
+          "name": "Linearithmic",
+          "hinglish": "Har level par n work aur around log n levels."
+        },
+        {
+          "complexity": "O(n²)",
+          "name": "Quadratic",
+          "hinglish": "Do full nested scans jaisa growth."
+        },
+        {
+          "complexity": "O(n³)",
+          "name": "Cubic",
+          "hinglish": "Teen full nested scans jaisa growth."
+        },
+        {
+          "complexity": "O(2ⁿ)",
+          "name": "Exponential",
+          "hinglish": "Input mein har extra item se possibilities lagbhag double."
+        },
+        {
+          "complexity": "O(n!)",
+          "name": "Factorial",
+          "hinglish": "Har possible ordering/permutation explore karna."
+        }
+      ],
+      "time_vs_space": {
+        "time_complexity": "Kitna computational work/operations hota hai.",
+        "space_complexity": "Algorithm extra memory kitni use karta hai. Kuch analyses input storage ko exclude karke auxiliary space batate hain.",
+        "example": "Array ko loop se scan karna O(n) time le sakta hai aur O(1) auxiliary space use kar sakta hai.",
+        "warning": "Recursion mein function call stack bhi space use karta hai. Time aur space complexity ko mix mat karo."
+      },
+      "step_by_step_analysis_method": [
+        "Input size identify karo: n, V, E, n × m, etc.",
+        "Dominant operation identify karo: comparison, assignment, visit, merge, recursive call, edge relaxation.",
+        "Loop ke iterations count karo. Start, end condition aur increment/decrement dhyan se dekho.",
+        "Nested loops mein inner loop kitni baar chalta hai, outer loop ke har round ke liye calculate karo.",
+        "Recursion mein recurrence relation likho: current work + subproblem work.",
+        "Best/average/worst case alag ho to clearly mention karo.",
+        "Constants aur lower-order terms drop karke final Big-O simplify karo.",
+        "Agar multiple variables hain, unhe tab tak alag rakho jab tak problem relation establish na kare."
+      ]
+    },
+    "how_to_recognize_patterns": [
+      {
+        "code_signal": "Loop variable har baar +1 ya -1 hota hai aur n tak jaata hai",
+        "likely_pattern": "O(n) linear loop"
+      },
+      {
+        "code_signal": "Loop ke andar ek aur full n-loop",
+        "likely_pattern": "O(n²) nested loops"
+      },
+      {
+        "code_signal": "Three full nested loops",
+        "likely_pattern": "O(n³) triple nested loops"
+      },
+      {
+        "code_signal": "i *= 2, i /= 2, low/high range half",
+        "likely_pattern": "O(log n) logarithmic"
+      },
+      {
+        "code_signal": "Har recursive call n ko 1 se reduce karti hai",
+        "likely_pattern": "Often O(n), recurrence verify karo"
+      },
+      {
+        "code_signal": "Har call 2 subproblems of size n/2 banati hai",
+        "likely_pattern": "Recurrence solve karo; O(n) ya O(n log n), depending on work per level"
+      },
+      {
+        "code_signal": "Divide, solve subproblems, then combine",
+        "likely_pattern": "Divide & Conquer"
+      },
+      {
+        "code_signal": "Same subproblem repeat hota hai aur result cache hota hai",
+        "likely_pattern": "Dynamic Programming / Memoization"
+      },
+      {
+        "code_signal": "Vertices aur edges traverse hote hain",
+        "likely_pattern": "Graph complexity, usually V and E"
+      },
+      {
+        "code_signal": "All subsets ya all permutations generate hote hain",
+        "likely_pattern": "Exponential O(2ⁿ) ya factorial O(n!)"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": 1,
+      "title": "Loop-Based Patterns",
+      "source_page": 1,
+      "source_intro": "PDF page 1 par single, nested, triple nested, doubling aur halving loops diye gaye hain.",
+      "core_idea": "Loop kitni baar execute hota hai, usse time complexity ka base estimate milta hai.",
+      "patterns": [
+        {
+          "pattern": "Single Loop",
+          "complexity": "O(n)",
+          "code": "for (let i = 0; i < n; i++) {\n  process(i);\n}",
+          "hinglish_explanation": "i zero se start hota hai aur har round mein 1 se badhta hai. Loop total n ke aas-paas baar chalta hai. Har round ka kaam constant ho to total work n ke proportional hota hai.",
+          "recognition": "Ek loop jo input ke har element ko ek baar visit kare.",
+          "dry_run": {
+            "n": 5,
+            "i_values": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "iterations": 5,
+            "conclusion": "5 iterations; general n ke liye O(n)."
+          },
+          "common_uses": [
+            "Array traversal",
+            "Linear search",
+            "Array sum",
+            "Maximum/minimum find karna"
+          ],
+          "pitfall": "Loop ke andar agar O(n) operation hai, to total O(n × n) ho sakta hai. Sirf outer loop dekhkar answer mat do."
+        },
+        {
+          "pattern": "Nested Loops",
+          "complexity": "O(n²)",
+          "code": "for (let i = 0; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    process(i, j);\n  }\n}",
+          "hinglish_explanation": "Outer loop n baar chalta hai. Har outer iteration ke liye inner loop bhi n baar chalta hai. Total operations n × n = n².",
+          "recognition": "Ek full n-loop ke andar doosra full n-loop.",
+          "dry_run": {
+            "n": 3,
+            "outer_iterations": 3,
+            "inner_iterations_per_outer": 3,
+            "total_operations": 9,
+            "conclusion": "3 × 3 = 9; general n ke liye O(n²)."
+          },
+          "common_uses": [
+            "All pairs compare karna",
+            "Basic duplicate checking",
+            "Simple matrix traversal"
+          ],
+          "important_clarification": "Nested hone se automatically O(n²) nahi hota. Agar inner loop m tak jaata hai to O(nm); agar triangular range hai to exact sum check karo, though common triangular loops O(n²) hote hain.",
+          "pitfall": "Do sequential loops O(n²) nahi hote. Har loop n baar chale to O(n) + O(n) = O(n)."
+        },
+        {
+          "pattern": "Triple Nested Loops",
+          "complexity": "O(n³)",
+          "code": "for (let i = 0; i < n; i++) {\n  for (let j = 0; j < n; j++) {\n    for (let k = 0; k < n; k++) {\n      process(i, j, k);\n    }\n  }\n}",
+          "hinglish_explanation": "Teen loops ek doosre ke andar hain. Har i ke liye n j-values aur har (i, j) pair ke liye n k-values. Total n × n × n = n³.",
+          "recognition": "Three independent full loops nested hain.",
+          "dry_run": {
+            "n": 2,
+            "iterations": "2 × 2 × 2",
+            "total_operations": 8,
+            "conclusion": "2³ = 8; general n ke liye O(n³)."
+          },
+          "common_uses": [
+            "Three-dimensional matrix operations",
+            "Brute-force triplets",
+            "Simple cubic DP transitions"
+          ],
+          "pitfall": "Loop count ke saath bounds bhi dekho; agar ek loop constant times chalta hai, woh asymptotically n ka factor nahi add karega."
+        },
+        {
+          "pattern": "Loop with Doubling / Geometric Increment",
+          "complexity": "O(log n)",
+          "code": "for (let i = 1; i < n; i *= 2) {\n  process(i);\n}",
+          "hinglish_explanation": "i har round mein double hota hai: 1, 2, 4, 8, 16... n cross karne ke liye roughly log base 2 of n rounds chahiye. Isliye O(log n). PDF ke code example mein i *= 2 diya gaya hai.",
+          "recognition": "Loop variable arithmetic addition ke bajay fixed factor se multiply hota hai.",
+          "dry_run": {
+            "n": 17,
+            "i_values": [
+              1,
+              2,
+              4,
+              8,
+              16
+            ],
+            "iterations": 5,
+            "conclusion": "2⁵ = 32, so 17 cross karne ke liye 5 rounds; O(log n)."
+          },
+          "common_uses": [
+            "Repeated doubling",
+            "Power-of-two jumps",
+            "Some tree-height traversals"
+          ],
+          "pitfall": "i += 2 aur i *= 2 alag hain. i += 2 roughly O(n) iterations hai; i *= 2 O(log n)."
+        },
+        {
+          "pattern": "Loop with Halving / Geometric Decrement",
+          "complexity": "O(log n)",
+          "code": "for (let i = n; i > 0; i = Math.floor(i / 2)) {\n  process(i);\n}",
+          "hinglish_explanation": "Har round mein i half hota hai: n, n/2, n/4, n/8... Zero ke paas pahunchne tak roughly log n rounds. Isliye O(log n).",
+          "recognition": "Loop variable har iteration mein fixed factor se divide hota hai.",
+          "dry_run": {
+            "n": 16,
+            "i_values": [
+              16,
+              8,
+              4,
+              2,
+              1
+            ],
+            "iterations": 5,
+            "conclusion": "16 ko half karte hue 5 positive values; O(log n)."
+          },
+          "common_uses": [
+            "Binary search range reduction",
+            "Repeated halving",
+            "Heap level movement"
+          ],
+          "pitfall": "Integer division/floor behavior aur stopping condition ko check karo; exact iterations thodi vary kar sakti hain, asymptotic order log n rahega."
+        }
+      ],
+      "extra_loop_examples": [
+        {
+          "name": "Two sequential loops",
+          "code": "for (let i = 0; i < n; i++) visit(i);\nfor (let j = 0; j < n; j++) visit(j);",
+          "complexity": "O(n)",
+          "why": "n + n = 2n; constants drop karne par O(n)."
+        },
+        {
+          "name": "Different input dimensions",
+          "code": "for (let i = 0; i < n; i++) {\n  for (let j = 0; j < m; j++) visit(i, j);\n}",
+          "complexity": "O(nm)",
+          "why": "Outer n aur inner m; inputs alag hain to n² assume mat karo."
+        },
+        {
+          "name": "Triangular nested loop",
+          "code": "for (let i = 0; i < n; i++) {\n  for (let j = 0; j < i; j++) visit(i, j);\n}",
+          "complexity": "O(n²)",
+          "why": "Total work 0 + 1 + 2 + ... + (n-1) = n(n-1)/2, which is O(n²)."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Recursive Patterns",
+      "source_page": 1,
+      "source_intro": "PDF page 1 par linear recursion, binary recursion, divide-and-conquer recurrence aur exponential recursion diye gaye hain.",
+      "core_idea": "Recursion mein function khud ko call karta hai. Time complexity nikalne ke liye har call ka work aur total recursive calls dono count karne hote hain.",
+      "recurrence_basics": {
+        "meaning": "Recurrence relation ek equation hai jo input size n ke runtime ko smaller input sizes ke runtime se express karti hai.",
+        "format": "T(n) = (recursive subproblem work) + (current call ka work)",
+        "symbols": {
+          "T(n)": "Input size n ke liye total runtime",
+          "T(n-1)": "Size n-1 subproblem ka runtime",
+          "O(1)": "Har call ka constant extra work",
+          "O(n)": "Har call ka linear combine/scan work"
+        },
+        "method": [
+          "Recursive calls ki count identify karo.",
+          "Har subproblem ka size likho.",
+          "Current call ka extra work likho.",
+          "Base case mention karo.",
+          "Recurrence solve karo ya known pattern se match karo."
+        ]
+      },
+      "patterns": [
+        {
+          "pattern": "Linear Recursion",
+          "recurrence": "T(n) = T(n - 1) + O(1)",
+          "complexity": "O(n)",
+          "hinglish_explanation": "Har call ek hi next call banati hai aur n ko 1 se reduce karti hai. Isliye total around n calls hoti hain. Har call constant work kare to total O(n).",
+          "example": "function countDown(n) {\n  if (n <= 0) return;\n  countDown(n - 1);\n}",
+          "call_chain_for_n_4": [
+            "countDown(4)",
+            "countDown(3)",
+            "countDown(2)",
+            "countDown(1)",
+            "countDown(0)"
+          ],
+          "recognition": "Single recursive call per function call, input usually one step se reduce hota hai.",
+          "important_clarification": "Agar har call mein O(n) scan bhi hota hai, recurrence T(n)=T(n-1)+O(n) banegi aur runtime O(n²) ho sakta hai. Sirf call chain dekhna enough nahi."
+        },
+        {
+          "pattern": "Binary Recursion on Half-Sized Inputs",
+          "recurrence": "T(n) = 2T(n/2) + O(1)",
+          "complexity": "O(n)",
+          "hinglish_explanation": "Har call do recursive calls banati hai, aur dono ka input half size ka hota hai. Har level par total subproblem size n ke proportional hota hai; levels around log n. Is recurrence ka total O(n) hota hai.",
+          "example": "function explore(n) {\n  if (n <= 1) return;\n  explore(n / 2);\n  explore(n / 2);\n}",
+          "recognition": "Do recursive calls, dono approximately n/2 size ke, aur per-call extra work constant.",
+          "important_clarification": "'Binary recursion' naam akela complexity decide nahi karta. PDF mein jo specific recurrence di hai uska result O(n) hai. General recurrence mein subproblem sizes aur current work verify karna zaroori hai."
+        },
+        {
+          "pattern": "Divide & Conquer Recursion (Merge Sort-style)",
+          "recurrence": "T(n) = 2T(n/2) + O(n)",
+          "complexity": "O(n log n)",
+          "hinglish_explanation": "Har level par data ke dono halves process hote hain aur merge/combining ke liye total O(n) work hota hai. Aise log n levels hote hain. Total n × log n = O(n log n).",
+          "example": "function mergeSortLike(arr) {\n  if (arr.length <= 1) return arr;\n  const mid = Math.floor(arr.length / 2);\n  const left = mergeSortLike(arr.slice(0, mid));\n  const right = mergeSortLike(arr.slice(mid));\n  return merge(left, right); // merge takes O(n) for this subproblem\n}",
+          "recognition": "Input split hota hai, multiple smaller calls banti hain, phir results combine hote hain.",
+          "note": "PDF is row mein Merge Sort aur Quick Sort worst case ka naam saath mention karta hai; Quick Sort worst case ki recurrence alag hoti hai aur O(n²) hoti hai, jo page 2 par correctly alag di gayi hai."
+        },
+        {
+          "pattern": "Exponential Recursion / Naive Fibonacci-style branching",
+          "recurrence": "T(n) = T(n - 1) + T(n - 2) + O(1)",
+          "complexity": "O(2ⁿ) (upper-bound simplification used in the PDF)",
+          "hinglish_explanation": "Ek call do further calls create karti hai aur overlapping work dobara repeat hota hai. Call tree bahut tezi se grow karta hai, isliye naive Fibonacci recursion exponential hoti hai.",
+          "example": "function fib(n) {\n  if (n <= 1) return n;\n  return fib(n - 1) + fib(n - 2);\n}",
+          "recognition": "Same subproblem values baar-baar recompute ho rahi hain aur branching recursion hai.",
+          "important_clarification": "Naive Fibonacci ka tighter asymptotic form Θ(φⁿ) hai; O(2ⁿ) ek valid, simpler upper bound hai jo PDF mein diya gaya hai. Memoization se isi problem ko O(n) time tak optimize kar sakte hain."
+        }
+      ],
+      "recursion_checklist": [
+        "Base case hai? Base case recursion ko stop karta hai.",
+        "Har call mein input smaller ho raha hai? Kitna smaller?",
+        "Ek call kitni recursive calls banati hai?",
+        "Call ke bahar extra work kitna hai?",
+        "Kya same subproblems repeat ho rahe hain? Agar haan, DP/memoization possible hai?",
+        "Time aur recursion stack space alag-alag analyze kiya?"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Divide and Conquer Patterns",
+      "source_page": 2,
+      "source_intro": "PDF page 2 par Binary Search, Merge Sort, Quick Sort best/average aur worst cases listed hain.",
+      "core_idea": "Problem ko smaller parts mein divide karo, subproblems solve karo, phir result combine karo (algorithm ke nature ke hisaab se combine step ho bhi sakta hai aur nahi bhi).",
+      "algorithms": [
+        {
+          "algorithm": "Binary Search",
+          "recurrence": "T(n) = T(n/2) + O(1)",
+          "complexity": "O(log n)",
+          "precondition": "Input sorted hona chahiye, aur random access array par typical implementation O(1) mid access use karti hai.",
+          "hinglish_explanation": "Har comparison ke baad search space aadha ho jaata hai. n se n/2, phir n/4, phir n/8... Isliye log n comparisons.",
+          "example": "function binarySearch(arr, target) {\n  let low = 0, high = arr.length - 1;\n  while (low <= high) {\n    const mid = Math.floor((low + high) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}",
+          "recognition": "Sorted search space; each comparison discards about half the remaining candidates.",
+          "dry_run": {
+            "array": [
+              2,
+              5,
+              8,
+              12,
+              16,
+              23,
+              38
+            ],
+            "target": 16,
+            "steps": [
+              "Mid value 12; target larger, left half discard.",
+              "New range has 16, 23, 38; mid value 23; target smaller, right side discard.",
+              "Remaining value 16 found."
+            ],
+            "takeaway": "7 elements mein 3 comparisons; growth logarithmic hai."
+          },
+          "pitfalls": [
+            "Unsorted array par normal binary search valid nahi.",
+            "Loop boundary low <= high aur updates mid ± 1 sahi rakho.",
+            "Binary search ka O(log n) time hai; recursive version mein stack O(log n), iterative version generally O(1) auxiliary space hota hai."
+          ]
+        },
+        {
+          "algorithm": "Merge Sort",
+          "recurrence": "T(n) = 2T(n/2) + O(n)",
+          "complexity": "O(n log n)",
+          "hinglish_explanation": "Array ko half-half divide karte hain jab tak single element na bache. Phir har level par sorted pieces merge hote hain. Har level ka merge work O(n), levels log n; total O(n log n).",
+          "example": "function mergeSort(arr) {\n  if (arr.length <= 1) return arr;\n  const mid = Math.floor(arr.length / 2);\n  const left = mergeSort(arr.slice(0, mid));\n  const right = mergeSort(arr.slice(mid));\n  return mergeTwoSortedArrays(left, right);\n}",
+          "recognition": "Two half-size recursive calls + linear merge/combine.",
+          "case_complexity": {
+            "best": "O(n log n)",
+            "average": "O(n log n)",
+            "worst": "O(n log n)"
+          },
+          "space_note": "Typical array-based merge sort ko O(n) auxiliary array space chahiye; implementation ke hisaab se recursion stack bhi hota hai."
+        },
+        {
+          "algorithm": "Quick Sort - Best and Average Case",
+          "recurrence": "Balanced partition ke liye standard recurrence: T(n) = 2T(n/2) + O(n)",
+          "pdf_recurrence_as_printed": "T(n) = T(n/2) + O(n)",
+          "complexity": "O(n log n)",
+          "hinglish_explanation": "Pivot array ko roughly equal partitions mein baant de to recursion depth log n hoti hai. Har level par partitioning ka total work O(n), isliye O(n log n).",
+          "important_clarification": "PDF page 2 par recurrence T(n)=T(n/2)+O(n) printed hai, lekin balanced Quick Sort mein usually dono partitions recursively sort hote hain, isliye standard recurrence 2T(n/2)+O(n) hoti hai. Dono discussions mein intended complexity O(n log n) hai; accurate recurrence yahan explicitly clarify ki gayi hai.",
+          "case_complexity": {
+            "best": "O(n log n)",
+            "average": "O(n log n)",
+            "worst": "O(n²)"
+          },
+          "recognition": "Pivot partition roughly balanced ho; each level total partition work linear ho."
+        },
+        {
+          "algorithm": "Quick Sort - Worst Case",
+          "recurrence": "T(n) = T(n - 1) + O(n)",
+          "complexity": "O(n²)",
+          "hinglish_explanation": "Agar pivot har baar smallest ya largest element ban jaaye, ek side mein n-1 elements aur doosri side empty reh sakti hai. Har level par partition work n, n-1, n-2... hota hai. Sum quadratic hota hai.",
+          "recognition": "Repeatedly highly unbalanced partitions; sorted input worst case ho sakta hai jab pivot strategy first/last element ho.",
+          "dry_run": {
+            "n": 4,
+            "partition_sizes": [
+              "4 -> 3 + 0",
+              "3 -> 2 + 0",
+              "2 -> 1 + 0"
+            ],
+            "work_shape": "4 + 3 + 2 + 1",
+            "conclusion": "n(n+1)/2 type sum = O(n²)."
+          },
+          "important_clarification": "Sorted array har Quick Sort implementation mein automatically worst case nahi hota. Ye pivot selection par depend karta hai. Randomized ya median-based strategies worst-case pattern ki likelihood reduce kar sakti hain, lekin ordinary Quick Sort ka theoretical worst case O(n²) hi rehta hai."
+        }
+      ],
+      "master_theorem_intuition": {
+        "purpose": "Divide-and-Conquer recurrences ka order estimate karne ka shortcut.",
+        "general_form": "T(n) = aT(n/b) + f(n)",
+        "symbols": {
+          "a": "Kitne recursive subproblems bante hain",
+          "b": "Har subproblem original input ka kitna fraction hai",
+          "f(n)": "Divide/combine/current-level work"
+        },
+        "common_examples": [
+          {
+            "recurrence": "T(n)=T(n/2)+O(1)",
+            "result": "O(log n)",
+            "algorithm": "Binary Search"
+          },
+          {
+            "recurrence": "T(n)=2T(n/2)+O(1)",
+            "result": "O(n)",
+            "algorithm": "Two half-size branches with constant work per node"
+          },
+          {
+            "recurrence": "T(n)=2T(n/2)+O(n)",
+            "result": "O(n log n)",
+            "algorithm": "Merge Sort"
+          }
+        ],
+        "caution": "Master Theorem har recurrence par blindly apply nahi hota; recurrence form aur regularity conditions check karni padti hain."
+      }
+    },
+    {
+      "id": 4,
+      "title": "Dynamic Programming Patterns",
+      "source_page": 2,
+      "source_intro": "PDF page 2 par Memoization Fibonacci O(n), Bottom-Up DP (Knapsack/LIS) O(n²) ya O(n³), aur Matrix Chain Multiplication O(n³) diya hai.",
+      "core_idea": "DP tab useful hoti hai jab problem mein overlapping subproblems aur optimal substructure ho. Repeated answers store karke recomputation avoid karte hain.",
+      "key_terms": [
+        {
+          "term": "Overlapping Subproblems",
+          "hinglish": "Same subproblem baar-baar solve ho raha hai."
+        },
+        {
+          "term": "Optimal Substructure",
+          "hinglish": "Bade problem ka optimal answer smaller subproblems ke answers se ban sakta hai."
+        },
+        {
+          "term": "State",
+          "hinglish": "DP table/cache ka ek cell kis subproblem ka answer represent karta hai."
+        },
+        {
+          "term": "Transition",
+          "hinglish": "Current state ko pehle se solved states se calculate karne ka formula."
+        }
+      ],
+      "patterns": [
+        {
+          "pattern": "Memoization (Top-Down DP)",
+          "example": "Fibonacci DP",
+          "complexity": "O(n) time for Fibonacci with cache",
+          "hinglish_explanation": "Recursion use hoti hai, lekin jo state pehle solve ho chuki hai uska answer cache mein save kar dete hain. Dobara same state aaye to calculation repeat nahi hoti. Fibonacci mein fib(0) se fib(n) tak har state ek baar solve hoti hai, isliye O(n).",
+          "example_code": "function fib(n, memo = {}) {\n  if (n <= 1) return n;\n  if (memo[n] !== undefined) return memo[n];\n  memo[n] = fib(n - 1, memo) + fib(n - 2, memo);\n  return memo[n];\n}",
+          "recognition": "Recursion tree mein same input/state repeat hota hai; cache lagane se har state ek baar compute ho sakti hai.",
+          "pitfall": "O(n) tab hai jab states ki count O(n) aur per-state transition work O(1) ho. Kisi aur DP mein states × transitions calculate karna zaroori hai."
+        },
+        {
+          "pattern": "Bottom-Up Iterative DP (Tabulation)",
+          "examples": [
+            "Knapsack",
+            "Longest Increasing Subsequence (LIS)"
+          ],
+          "complexity_in_pdf": "O(n²) or O(n³), depending on the DP problem and transitions",
+          "hinglish_explanation": "Base states se start karke table fill karte hain. Recursion ki jagah loops se smaller answers ko use karke larger answers banate hain.",
+          "recognition": "DP array/table ko iterative loops se fill kiya jaata hai.",
+          "important_clarification": "PDF ek broad range O(n²) ya O(n³) deti hai. Exact complexity specific DP state count aur har state ke transitions par depend karti hai. Classic 0/1 Knapsack common implementation O(nW) hoti hai (n items, capacity W); classic O(n²) LIS DP hoti hai. More optimized LIS algorithms O(n log n) achieve kar sakte hain."
+        },
+        {
+          "pattern": "Matrix Chain Multiplication",
+          "recurrence_or_result": "T(n) = O(n³) (as listed in the PDF)",
+          "complexity": "O(n³)",
+          "hinglish_explanation": "Matrix chain ko kis split point par divide karein, ye try karte hain. Typical interval DP mein O(n²) ranges/states aur har state ke liye up to O(n) split points check hote hain. Isliye total O(n³).",
+          "recognition": "Interval DP: dp[i][j] mein subarray/chain i se j tak ka best answer store hota hai; har possible split try hota hai.",
+          "state_hint": "dp[i][j] = matrices i se j tak multiply karne ki minimum cost.",
+          "pitfall": "State count aur transition count alag se calculate karo; sirf 2D table hone se O(n²) final answer nahi hota."
+        }
+      ],
+      "dp_complexity_formula": {
+        "rule": "Total DP time ≈ number of states × work/transitions per state.",
+        "example": "n² states × n transitions per state = O(n³).",
+        "questions_to_ask": [
+          "Kitne distinct states hain?",
+          "Har state calculate karne mein kitna work?",
+          "Kya transition loop extra factor add kar raha hai?",
+          "Space table/cache kitna bada hai?"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Graph Algorithms",
+      "source_page": 2,
+      "source_intro": "PDF page 2 par BFS/DFS, Dijkstra, Bellman-Ford, Floyd-Warshall aur Prim/Kruskal MST diye gaye hain.",
+      "core_idea": "Graph algorithms mein complexity usually vertices V aur edges E ke terms mein likhi jaati hai. Graph representation complexity ko affect karti hai.",
+      "graph_terms": {
+        "vertex_V": "Graph ka node/point.",
+        "edge_E": "Do vertices ke beech connection.",
+        "adjacency_list": "Har vertex ke neighbours ki list store hoti hai; sparse graphs ke liye space-efficient.",
+        "adjacency_matrix": "V × V matrix; edge existence direct lookup hota hai, but memory O(V²)."
+      },
+      "algorithms": [
+        {
+          "algorithm": "BFS / DFS (Adjacency List)",
+          "complexity": "O(V + E)",
+          "hinglish_explanation": "Har vertex ko visited mark karke maximum ek baar process karte hain; adjacency-list representation mein edges bhi total traversal ke dauran bounded number of times inspect hote hain. Isliye V + E.",
+          "recognition": "Graph traversal with visited set/array and adjacency list.",
+          "use_cases": [
+            "Reachability",
+            "Connected components",
+            "Unweighted shortest path with BFS",
+            "Cycle-related traversal tasks"
+          ],
+          "representation_warning": "O(V+E) adjacency list ke liye hai. Adjacency matrix ke saath simple traversal O(V²) ho sakta hai.",
+          "space_note": "Visited array O(V); queue/stack can be O(V) in worst case."
+        },
+        {
+          "algorithm": "Dijkstra (Min Heap / Priority Queue)",
+          "complexity": "O((V + E) log V) as listed in the PDF",
+          "hinglish_explanation": "Shortest paths ke liye har vertex ki tentative distance maintain hoti hai. Min-heap se smallest current distance quickly nikaalte hain; heap operations logarithmic hoti hain. Isliye heap-based implementation efficient hoti hai.",
+          "recognition": "Weighted graph + non-negative edge weights + min-priority queue.",
+          "precondition": "Dijkstra non-negative edge weights ke liye use hota hai; negative weights ke liye Bellman-Ford consider karo.",
+          "clarification": "Implementation aur graph assumptions ke hisaab se complexity O((V+E) log V) ya commonly O(E log V) likhi ja sakti hai. PDF ka stated form O((V+E) log V) preserve kiya hai."
+        },
+        {
+          "algorithm": "Bellman-Ford",
+          "complexity": "O(VE)",
+          "hinglish_explanation": "Algorithm maximum V-1 rounds tak har edge relax karta hai. Har round O(E), aur rounds O(V), isliye O(VE). Negative edge weights handle kar sakta hai aur reachable negative cycle detect kar sakta hai.",
+          "recognition": "Repeatedly all edges relax karna; iteration count vertices ke proportional.",
+          "use_cases": [
+            "Negative edge weights",
+            "Negative cycle detection (reachable from source)"
+          ],
+          "pitfall": "Dijkstra aur Bellman-Ford ka choice edge weights aur required behavior par depend karta hai."
+        },
+        {
+          "algorithm": "Floyd-Warshall (All-Pairs Shortest Path)",
+          "complexity": "O(V³)",
+          "hinglish_explanation": "Har pair (i, j) ke shortest path ko har possible intermediate vertex k ke through improve karne ka check karte hain. Teen nested loops: k, i, j; therefore O(V³).",
+          "recognition": "All-pairs distances and triple nested loops over vertices.",
+          "space_note": "Distance matrix O(V²).",
+          "pitfall": "Large V ke liye cubic runtime expensive hota hai."
+        },
+        {
+          "algorithm": "Prim's / Kruskal's Minimum Spanning Tree",
+          "complexity": "O(E log V) as listed in the PDF",
+          "hinglish_explanation": "Dono algorithms connected weighted undirected graph ka Minimum Spanning Tree banate hain. Prim minimum connecting edge choose karta hai; Kruskal edges ko weight order mein sort karke DSU se cycle avoid karta hai.",
+          "recognition": "Minimum Spanning Tree (MST), weighted undirected graph.",
+          "clarification": "Kruskal ko often O(E log E) likhte hain because edges sort hoti hain; simple graphs mein E aur V ke relation ki wajah se ise commonly O(E log V) ke equivalent order mein express kiya jaata hai. Prim ki exact bound implementation/heap par depend karti hai."
+        }
+      ],
+      "graph_analysis_steps": [
+        "V aur E identify karo.",
+        "Graph representation dekho: adjacency list ya matrix.",
+        "Vertices kitni baar process hote hain count karo.",
+        "Edges kitni baar inspect/relax/sort hoti hain count karo.",
+        "Heap, sorting, DSU jaise data structure operation ki cost add karo."
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Sorting Algorithms",
+      "source_page": 3,
+      "source_intro": "PDF page 3 par Bubble/Insertion, Merge, Quick aur Heap Sort ke best aur worst cases compare kiye gaye hain.",
+      "comparison_table": [
+        {
+          "algorithm": "Bubble Sort",
+          "best": "O(n)",
+          "average": "O(n²)",
+          "worst": "O(n²)"
+        },
+        {
+          "algorithm": "Insertion Sort",
+          "best": "O(n)",
+          "average": "O(n²)",
+          "worst": "O(n²)"
+        },
+        {
+          "algorithm": "Merge Sort",
+          "best": "O(n log n)",
+          "average": "O(n log n)",
+          "worst": "O(n log n)"
+        },
+        {
+          "algorithm": "Quick Sort",
+          "best": "O(n log n)",
+          "average": "O(n log n)",
+          "worst": "O(n²)"
+        },
+        {
+          "algorithm": "Heap Sort",
+          "best": "O(n log n)",
+          "average": "O(n log n)",
+          "worst": "O(n log n)"
+        }
+      ],
+      "algorithms": [
+        {
+          "algorithm": "Bubble Sort",
+          "best": "O(n)",
+          "average": "O(n²)",
+          "worst": "O(n²)",
+          "hinglish_explanation": "Adjacent elements compare karke galat order mein ho to swap karte hain. Har pass mein largest unsorted element end tak bubble ho jaata hai.",
+          "best_case_condition": "Optimized implementation mein agar ek full pass mein koi swap na ho, to early stop; already sorted input par O(n).",
+          "important_clarification": "Agar early-stop flag nahi hai aur implementation fixed passes chalati hai, best case bhi O(n²) ho sakta hai. PDF ka O(n) best case optimized Bubble Sort ko imply karta hai.",
+          "space": "O(1) auxiliary space for in-place implementation."
+        },
+        {
+          "algorithm": "Insertion Sort",
+          "best": "O(n)",
+          "average": "O(n²)",
+          "worst": "O(n²)",
+          "hinglish_explanation": "Left side ko sorted maan kar next item ko uski correct position par insert karte hain. Already sorted array mein har item ke liye ek comparison ke aas-paas hota hai; reverse order mein shifts zyada hote hain.",
+          "best_case_condition": "Array already sorted ho.",
+          "worst_case_condition": "Array reverse sorted ho; har new item ko almost poori sorted portion cross karni pade.",
+          "space": "O(1) auxiliary space."
+        },
+        {
+          "algorithm": "Merge Sort",
+          "best": "O(n log n)",
+          "average": "O(n log n)",
+          "worst": "O(n log n)",
+          "hinglish_explanation": "Divide into halves, recursively sort, then merge. Input arrangement se asymptotic number of levels aur merge work change nahi hota.",
+          "space": "Typical array implementation O(n) extra space."
+        },
+        {
+          "algorithm": "Quick Sort",
+          "best": "O(n log n)",
+          "average": "O(n log n)",
+          "worst": "O(n²)",
+          "hinglish_explanation": "Pivot choose karke smaller aur larger elements partitions mein divide karte hain. Balanced split fast; repeatedly unbalanced split slow.",
+          "space": "Average recursion stack often O(log n); worst case can reach O(n), excluding implementation details.",
+          "pitfall": "Worst-case pivot behavior ko ignore mat karo."
+        },
+        {
+          "algorithm": "Heap Sort",
+          "best": "O(n log n)",
+          "average": "O(n log n)",
+          "worst": "O(n log n)",
+          "hinglish_explanation": "Pehle heap build hota hai; phir repeatedly root element remove/extract karke heap property restore karte hain. Extraction/heapify operations logarithmic height ke hote hain.",
+          "space": "Typical in-place Heap Sort O(1) auxiliary space use karta hai.",
+          "pitfall": "Build-heap O(n) hota hai, lekin n extractions O(n log n); total O(n log n)."
+        }
+      ],
+      "sorting_takeaways": [
+        "O(n log n) comparison sorts large inputs par generally O(n²) sorts se better scale karte hain.",
+        "Insertion Sort small ya nearly sorted arrays par useful ho sakta hai.",
+        "Merge Sort ka runtime stable hota hai but typical array implementation extra memory leti hai.",
+        "Quick Sort average fast hota hai, lekin worst case O(n²) possible hai.",
+        "Heap Sort worst-case O(n log n) guarantee deta hai aur typical in-place implementation hai."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Logarithmic and Amortized Complexities",
+      "source_page": 3,
+      "source_intro": "PDF page 3 par Binary Search, Heap operations, Balanced BST operations aur Union-Find diya gaya hai.",
+      "patterns": [
+        {
+          "pattern": "Binary Search",
+          "example": "Search in a sorted array",
+          "complexity": "O(log n)",
+          "hinglish_explanation": "Har comparison ke baad half search range remove hoti hai. Isliye logarithmic number of comparisons."
+        },
+        {
+          "pattern": "Heap Operations (Insert / Delete or Extract)",
+          "example": "Priority Queue, Dijkstra",
+          "complexity": "O(log n)",
+          "hinglish_explanation": "Binary heap ki height O(log n) hoti hai. Insert ya root remove ke baad element ko upar/neeche adjust karte waqt maximum heap height travel hoti hai.",
+          "clarification": "Heap peek/top operation usually O(1) hota hai; insert aur extract/delete-min/max usually O(log n). PDF row insert/delete ko O(log n) list karti hai."
+        },
+        {
+          "pattern": "Balanced BST Operations",
+          "examples": [
+            "AVL Tree",
+            "Red-Black Tree"
+          ],
+          "operations": [
+            "Search",
+            "Insertion",
+            "Deletion"
+          ],
+          "complexity": "O(log n)",
+          "hinglish_explanation": "Balanced tree apni height O(log n) ke aas-paas maintain karta hai. Root se leaf tak search/update mein height ke proportional steps lagte hain.",
+          "clarification": "Unbalanced ordinary BST mein height O(n) ho sakti hai, isliye search/insert/delete worst case O(n) ho sakte hain. Balanced guarantee important hai."
+        },
+        {
+          "pattern": "Union-Find / Disjoint Set Union with Path Compression and Union by Rank",
+          "example": "DSU operations",
+          "complexity": "O(α(n)) amortized per operation (near constant)",
+          "hinglish_explanation": "DSU groups/sets manage karta hai. Path compression find ke waqt nodes ko root ke paas directly connect karta hai; union by rank/size shallow trees banata hai. In dono optimizations ke saath amortized cost inverse Ackermann function α(n) hoti hai, jo practical input sizes par bahut hi slow grow karti hai.",
+          "recognition": "Repeated Find/Union operations, connected components ya Kruskal MST.",
+          "clarification": "α(n) ko O(1) kehna practical simplification ho sakta hai, lekin theoretical notation O(α(n)) zyada precise hai. PDF mein inverse Ackermann mention hai."
+        }
+      ],
+      "what_is_amortized": {
+        "definition": "Amortized analysis operations ki sequence ka average cost per operation bound karta hai, even if kabhi-kabhi ek operation expensive ho.",
+        "hinglish_explanation": "Har single operation ka cost same hona zaroori nahi. Kuch operations costly ho sakti hain, lekin bahut saari operations ko saath analyze karne par average per-operation cost small rehti hai.",
+        "example": "Dynamic array mein kabhi resize karte waqt O(n) copying hoti hai, lekin append operations ki sequence ka amortized append cost O(1) hota hai.",
+        "difference_from_average_case": "Average-case analysis input distribution par depend karta hai; amortized analysis operation sequence ke total cost ko bound karta hai, aur usually probability assume nahi karta."
+      }
+    },
+    {
+      "id": 8,
+      "title": "Special Cases",
+      "source_page": 3,
+      "source_intro": "PDF page 3 par all subsets O(2ⁿ), all permutations O(n!) aur all-pairs brute force O(n²) diye gaye hain.",
+      "cases": [
+        {
+          "case": "Iterating All Subsets",
+          "complexity_in_pdf": "O(2ⁿ)",
+          "hinglish_explanation": "Har element ke liye do choices hoti hain: subset mein include karo ya exclude. n elements ke liye total 2 × 2 × ... × 2 = 2ⁿ subsets.",
+          "recognition": "Bitmask/subset generation ya include-exclude recursion.",
+          "example": {
+            "n": 3,
+            "elements": [
+              "A",
+              "B",
+              "C"
+            ],
+            "subset_count": 8,
+            "subsets": [
+              "{}",
+              "{A}",
+              "{B}",
+              "{C}",
+              "{A,B}",
+              "{A,C}",
+              "{B,C}",
+              "{A,B,C}"
+            ]
+          },
+          "important_clarification": "PDF ka O(2ⁿ) subsets ki count/constant work per subset ke liye hai. Agar har subset ko copy/print karte waqt uske elements bhi process karte ho, total output work O(n·2ⁿ) tak ho sakta hai."
+        },
+        {
+          "case": "Iterating All Permutations",
+          "complexity": "O(n!)",
+          "hinglish_explanation": "n distinct items ko arrange karne ke total ways n! hote hain: first position ke n choices, next ke n-1, phir n-2... Multiply karne par n factorial.",
+          "recognition": "Every possible ordering / arrangement generate karna.",
+          "example": {
+            "n": 3,
+            "permutation_count": 6,
+            "permutations": [
+              "ABC",
+              "ACB",
+              "BAC",
+              "BCA",
+              "CAB",
+              "CBA"
+            ]
+          },
+          "important_clarification": "Agar har permutation ko length n mein output/process karna hai, total work O(n·n!) ho sakta hai. O(n!) count ke liye basic generation-step model hai."
+        },
+        {
+          "case": "Brute Force Checking All Pairs",
+          "complexity": "O(n²)",
+          "hinglish_explanation": "n elements mein har possible pair compare karne par around n(n-1)/2 pairs bante hain. Constant aur lower-order factors drop karne par O(n²).",
+          "recognition": "Har i ke liye baaki elements ke saath comparison; nested pair loops.",
+          "example": {
+            "n": 4,
+            "unique_unordered_pairs": 6,
+            "formula": "n(n-1)/2",
+            "conclusion": "O(n²)"
+          },
+          "pitfall": "Agar pairs ko optimize karke hashing/two-pointer use karte ho, algorithm ki complexity different ho sakti hai; brute force all-pairs ka result O(n²) hai."
+        }
+      ]
+    }
+  ],
+  "flowcharts": [
+    {
+      "id": "overall_time_complexity_decision_tree",
+      "title": "Overall Time Complexity Identify Karne Ka Flowchart",
+      "description": "Code dekhte hi pattern identify karne ke liye high-level decision tree.",
+      "format": "Mermaid flowchart",
+      "mermaid": "flowchart TD\n A[Start: code and input size dekho] --> B{Loop present hai?}\n B -->|Single linear loop| C[O(n) if constant work per iteration]\n B -->|Nested full loops| D[Multiply iteration counts: e.g. O(n²)]\n B -->|Variable doubles or halves| E[O(log n)]\n B -->|No / also recursion| F{Recursive calls?}\n F -->|One call, n decreases by 1| G[Write recurrence; often O(n)]\n F -->|One call, n halves| H[Often O(log n) if extra work O(1)]\n F -->|Two half-size calls| I[Write T(n)=2T(n/2)+f(n)]\n I --> J[If f(n)=O(1): O(n); if f(n)=O(n): O(n log n)]\n F -->|Repeated same subproblems| K[Consider DP / memoization]\n B -->|Graph problem| L[Count V and E; inspect representation]\n B -->|Generate subsets/permutations| M[O(2ⁿ) / O(n!)]\n C --> N[Simplify: drop constants, keep dominant term]\n D --> N\n E --> N\n G --> N\n H --> N\n J --> N\n K --> N\n L --> N\n M --> N\n N[Final: state assumptions and best/average/worst case]"
+    },
+    {
+      "id": "loop_pattern_flowchart",
+      "title": "Loop Pattern Flowchart",
+      "description": "Loop variable aur nesting dekhkar complexity guess karne ka flowchart.",
+      "format": "Mermaid flowchart",
+      "mermaid": "flowchart TD\n A[Loop ko inspect karo] --> B{Nested loops hain?}\n B -->|No| C{Variable +1/-1 jaisa fixed step?}\n C -->|Yes| D[O(n)]\n C -->|No| E{Variable *= c ya /= c?}\n E -->|Yes| F[O(log n)]\n E -->|No| G[Iterations ka exact count nikalo]\n B -->|Yes| H{Har loop ka range kya hai?}\n H -->|n and n| I[O(n²)]\n H -->|n, n, n| J[O(n³)]\n H -->|n and m| K[O(nm)]\n H -->|Dependent/triangular| L[Sum iterations; often O(n²)]\n D --> M[Inner operation cost check karo]\n F --> M\n G --> M\n I --> M\n J --> M\n K --> M\n L --> M\n M[Multiply by per-iteration work, then simplify]"
+    },
+    {
+      "id": "recursion_analysis_flowchart",
+      "title": "Recursion Analysis Flowchart",
+      "description": "Recursive function ka recurrence identify karne ke liye.",
+      "format": "Mermaid flowchart",
+      "mermaid": "flowchart TD\n A[Recursive function] --> B[Base case identify karo]\n B --> C[Recursive calls count karo]\n C --> D[Har call ka input size likho]\n D --> E[Current call ka extra work f(n) count karo]\n E --> F{Calls per level / subproblem size?}\n F -->|One call: n-1| G[T(n)=T(n-1)+f(n)]\n F -->|One call: n/2| H[T(n)=T(n/2)+f(n)]\n F -->|Two calls: each n/2| I[T(n)=2T(n/2)+f(n)]\n F -->|Repeated overlapping states| J[Memoization/DP check karo]\n G --> K[Recurrence solve karo]\n H --> K\n I --> K\n J --> L[States × transitions estimate karo]\n K --> M[Time complexity]\n L --> M"
+    },
+    {
+      "id": "graph_algorithm_selection_flowchart",
+      "title": "Graph Algorithm Selection Flowchart",
+      "description": "PDF ke graph algorithms ko high-level purpose aur edge weights ke hisaab se recognize karne mein help.",
+      "format": "Mermaid flowchart",
+      "mermaid": "flowchart TD\n A[Graph problem] --> B{Sirf traversal / reachability?}\n B -->|Yes| C[BFS or DFS: adjacency list O(V+E)]\n B -->|No| D{Shortest path chahiye?}\n D -->|Yes| E{Negative edge weights?}\n E -->|No| F[Dijkstra with min heap]\n E -->|Yes| G[Bellman-Ford O(VE)]\n D -->|All pairs shortest paths| H[Floyd-Warshall O(V³)]\n D -->|No| I{Minimum Spanning Tree?}\n I -->|Yes| J[Prim or Kruskal]\n I -->|No| K[Problem-specific graph algorithm]"
+    }
+  ],
+  "quick_revision_tables": {
+    "loops": [
+      {
+        "pattern": "Single loop",
+        "complexity": "O(n)"
+      },
+      {
+        "pattern": "Two full nested loops",
+        "complexity": "O(n²)"
+      },
+      {
+        "pattern": "Three full nested loops",
+        "complexity": "O(n³)"
+      },
+      {
+        "pattern": "Doubling/halving loop",
+        "complexity": "O(log n)"
+      },
+      {
+        "pattern": "Two independent input dimensions",
+        "complexity": "O(nm)"
+      }
+    ],
+    "recursion_and_divide_conquer": [
+      {
+        "pattern": "T(n)=T(n-1)+O(1)",
+        "complexity": "O(n)"
+      },
+      {
+        "pattern": "T(n)=2T(n/2)+O(1)",
+        "complexity": "O(n)"
+      },
+      {
+        "pattern": "T(n)=2T(n/2)+O(n)",
+        "complexity": "O(n log n)"
+      },
+      {
+        "pattern": "T(n)=T(n/2)+O(1)",
+        "complexity": "O(log n)"
+      },
+      {
+        "pattern": "T(n)=T(n-1)+O(n)",
+        "complexity": "O(n²)"
+      },
+      {
+        "pattern": "Naive Fibonacci branching",
+        "complexity": "O(2ⁿ) upper bound"
+      }
+    ],
+    "graphs": [
+      {
+        "algorithm": "BFS/DFS adjacency list",
+        "complexity": "O(V+E)"
+      },
+      {
+        "algorithm": "Dijkstra min heap",
+        "complexity": "O((V+E) log V)"
+      },
+      {
+        "algorithm": "Bellman-Ford",
+        "complexity": "O(VE)"
+      },
+      {
+        "algorithm": "Floyd-Warshall",
+        "complexity": "O(V³)"
+      },
+      {
+        "algorithm": "Prim/Kruskal MST",
+        "complexity": "O(E log V) (implementation assumptions apply)"
+      }
+    ],
+    "sorting": [
+      {
+        "algorithm": "Bubble Sort (optimized)",
+        "best": "O(n)",
+        "average": "O(n²)",
+        "worst": "O(n²)"
+      },
+      {
+        "algorithm": "Insertion Sort",
+        "best": "O(n)",
+        "average": "O(n²)",
+        "worst": "O(n²)"
+      },
+      {
+        "algorithm": "Merge Sort",
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n log n)"
+      },
+      {
+        "algorithm": "Quick Sort",
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n²)"
+      },
+      {
+        "algorithm": "Heap Sort",
+        "best": "O(n log n)",
+        "average": "O(n log n)",
+        "worst": "O(n log n)"
+      }
+    ],
+    "special": [
+      {
+        "case": "All subsets",
+        "complexity": "O(2ⁿ) count; outputting full subsets may take O(n·2ⁿ)"
+      },
+      {
+        "case": "All permutations",
+        "complexity": "O(n!) count; outputting each length-n permutation may take O(n·n!)"
+      },
+      {
+        "case": "All pairs brute force",
+        "complexity": "O(n²)"
+      }
+    ]
+  },
+  "common_mistakes": [
+    {
+      "mistake": "Har nested loop ko O(n²) bol dena",
+      "correction": "Har loop ke start/end/step count karo; n×m, triangular ya constant-bound loops alag ho sakte hain."
+    },
+    {
+      "mistake": "Do sequential loops ko O(n²) samajhna",
+      "correction": "Sequential work add hota hai: O(n)+O(n)=O(n)."
+    },
+    {
+      "mistake": "i += 2 ko O(log n) samajhna",
+      "correction": "Fixed addition usually O(n); fixed-factor multiplication/division O(log n)."
+    },
+    {
+      "mistake": "Recursion mein sirf recursive calls count karna",
+      "correction": "Per-call extra work bhi recurrence mein include karo."
+    },
+    {
+      "mistake": "Binary Search bina sorted input ke apply karna",
+      "correction": "Normal binary search ke liye sorted search space required hai."
+    },
+    {
+      "mistake": "Quick Sort hamesha O(n log n) bolna",
+      "correction": "Average O(n log n), worst O(n²). Pivot split matter karta hai."
+    },
+    {
+      "mistake": "BFS/DFS ko har graph representation mein O(V+E) bolna",
+      "correction": "Ye adjacency-list analysis hai; adjacency matrix traversal O(V²) ho sakta hai."
+    },
+    {
+      "mistake": "DP ka answer sirf table dimensions dekhkar dena",
+      "correction": "States × per-state transition work count karo."
+    },
+    {
+      "mistake": "Time aur space complexity mix karna",
+      "correction": "Operations aur extra memory separately analyze karo."
+    },
+    {
+      "mistake": "Big-O mein constants ko retain karna",
+      "correction": "Asymptotic Big-O simplify karo: O(5n+3) = O(n)."
+    }
+  ],
+  "practice_questions": [
+    {
+      "id": "TC01",
+      "difficulty": "Easy",
+      "pattern": "Single Loop",
+      "question": "A loop runs from i = 0 to i < n and increments i by 1. Find its time complexity.",
+      "hint": "Total iterations count karo."
+    },
+    {
+      "id": "TC02",
+      "difficulty": "Easy",
+      "pattern": "Sequential Loops",
+      "question": "Two separate loops each run n times. Find total complexity.",
+      "hint": "Dono loop counts add karo, multiply nahi."
+    },
+    {
+      "id": "TC03",
+      "difficulty": "Easy",
+      "pattern": "Nested Loops",
+      "question": "An n-loop contains another n-loop. Find total operations order.",
+      "hint": "Outer count × inner count."
+    },
+    {
+      "id": "TC04",
+      "difficulty": "Easy",
+      "pattern": "Logarithmic Loop",
+      "question": "i starts at 1 and doubles every iteration until i >= n. Find complexity.",
+      "hint": "Sequence 1, 2, 4, 8... dekho."
+    },
+    {
+      "id": "TC05",
+      "difficulty": "Medium",
+      "pattern": "Different Input Sizes",
+      "question": "Outer loop runs n times and inner loop runs m times. Find complexity.",
+      "hint": "n aur m ko independent rakho."
+    },
+    {
+      "id": "TC06",
+      "difficulty": "Medium",
+      "pattern": "Triangular Loop",
+      "question": "For each i from 0 to n-1, inner j loop runs from 0 to i-1. Find complexity.",
+      "hint": "0+1+2+...+(n-1) ka sum use karo."
+    },
+    {
+      "id": "TC07",
+      "difficulty": "Medium",
+      "pattern": "Recursion",
+      "question": "T(n) = T(n-1) + O(1). Find complexity and explain number of calls.",
+      "hint": "Call chain n, n-1, n-2..."
+    },
+    {
+      "id": "TC08",
+      "difficulty": "Medium",
+      "pattern": "Recurrence",
+      "question": "T(n) = 2T(n/2) + O(1). Find complexity.",
+      "hint": "Recursion tree ke har level par total nodes aur levels count karo."
+    },
+    {
+      "id": "TC09",
+      "difficulty": "Medium",
+      "pattern": "Divide and Conquer",
+      "question": "T(n) = 2T(n/2) + O(n). Find complexity.",
+      "hint": "Har level ka total work O(n), levels log n."
+    },
+    {
+      "id": "TC10",
+      "difficulty": "Medium",
+      "pattern": "Graph",
+      "question": "BFS uses an adjacency list. Express runtime in V and E.",
+      "hint": "Vertices aur edges dono inspect hote hain."
+    },
+    {
+      "id": "TC11",
+      "difficulty": "Medium",
+      "pattern": "Sorting",
+      "question": "Quick Sort picks a pivot that repeatedly creates partitions of size n-1 and 0. Find worst-case complexity.",
+      "hint": "n+(n-1)+...+1 sum karo."
+    },
+    {
+      "id": "TC12",
+      "difficulty": "Hard",
+      "pattern": "Special Case",
+      "question": "An algorithm generates every subset and prints every element of each subset. Estimate total output work.",
+      "hint": "Subset count aur per-subset output size dono consider karo."
+    }
+  ],
+  "interview_answer_framework": {
+    "template": [
+      "Input size: 'Yahan n array ke elements ko represent karta hai.'",
+      "Dominant work: 'Har iteration mein constant-time comparison/assignment hoti hai.'",
+      "Counting: 'Loop n baar / nested loop n×n baar / recursion log n levels chalta hai.'",
+      "Simplification: 'Constants aur lower-order terms drop karne par...'",
+      "Final answer: 'Time Complexity O(...). Space Complexity O(...) (agar poochha ho).'",
+      "Assumptions: 'Ye result adjacency list / sorted input / balanced partition / optimized implementation assume karta hai.'"
+    ],
+    "sample_answer": "Is code mein array ke n elements ko ek baar visit kiya ja raha hai. Har iteration ka work O(1) hai, isliye total work n × O(1) = O(n). Auxiliary space O(1) hai, kyunki input size ke saath extra data structure grow nahi hota."
+  },
+  "final_checklist": [
+    "Kya maine input size clearly define kiya?",
+    "Kya maine loop bounds aur increments check kiye?",
+    "Kya sequential vs nested loops ka difference samjha?",
+    "Kya recursive calls ki number, size aur extra work count kiya?",
+    "Kya best/average/worst cases ko separate rakha?",
+    "Kya graph mein V, E aur representation mention ki?",
+    "Kya DP mein states × transitions calculate kiya?",
+    "Kya output generation ki cost include ki?",
+    "Kya final answer simplify karke assumptions mention ki?"
+  ],
+  "source_accuracy_notes": [
+    {
+      "topic": "Quick Sort recurrence",
+      "source_location": "PDF page 2, Divide and Conquer Patterns",
+      "source_text": "Quick Sort (Best & Avg) is shown with T(n) = T(n/2) + O(n).",
+      "clarification": "Balanced Quick Sort normally has two recursive partitions, so its standard recurrence is T(n)=2T(n/2)+O(n). Both correspond to O(n log n)."
+    },
+    {
+      "topic": "Quick Sort worst case naming in recursion table",
+      "source_location": "PDF page 1, Recursive Patterns",
+      "source_text": "The divide-and-conquer row mentions Merge Sort and Quick Sort Worst Case beside T(n)=2T(n/2)+O(n).",
+      "clarification": "That recurrence is Merge Sort / balanced split style. Quick Sort worst case is T(n)=T(n-1)+O(n)=O(n²), which the PDF separately lists on page 2."
+    },
+    {
+      "topic": "Binary Recursion",
+      "source_location": "PDF page 1, Recursive Patterns",
+      "source_text": "T(n)=2T(n/2)+O(1) with O(n).",
+      "clarification": "This result is correct for that specific recurrence. 'Binary recursion' can describe other recurrences too, so always inspect subproblem sizes and per-call work."
+    },
+    {
+      "topic": "Bubble Sort best case",
+      "source_location": "PDF page 3, Sorting Algorithms",
+      "source_text": "Bubble Sort / Insertion Sort best case shown as O(n).",
+      "clarification": "Bubble Sort reaches O(n) best case when an early-exit flag stops after a no-swap pass. Without early exit, some implementations still take O(n²). Insertion Sort best case is O(n)."
+    },
+    {
+      "topic": "DP complexity range",
+      "source_location": "PDF page 2, Dynamic Programming Patterns",
+      "source_text": "Bottom-Up Iterative DP examples Knapsack, LIS are shown as O(n²) or O(n³).",
+      "clarification": "This is a broad range, not a universal bound for both algorithms. Exact complexity depends on state dimensions and transitions; common 0/1 Knapsack is O(nW), and classic O(n²) LIS DP is O(n²)."
+    },
+    {
+      "topic": "All subsets and permutations output cost",
+      "source_location": "PDF page 3, Special Cases",
+      "source_text": "Iterating all subsets O(2ⁿ), all permutations O(n!).",
+      "clarification": "These represent the number of generated candidates / constant work per candidate. Copying or printing every element can add a factor of n."
+    }
+  ]
+}

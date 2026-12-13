@@ -1,0 +1,696 @@
+{
+  "title": "Time Complexity Problem Set - Complete Hinglish Analysis",
+  "language": "English + Hinglish",
+  "source": "Time Complexity Problems Set.pdf (25 questions)",
+  "purpose": "Code ko run ya rewrite karna compulsory nahi hai. Har question ka code read karke loop/recursion execution count aur final Big-O identify karna hai.",
+  "how_to_use": [
+    "Har question ka code pehle khud read karo.",
+    "Har loop ki starting value, condition aur update expression identify karo.",
+    "Nested loops mein iterations multiply karo only when each loop has an independent fixed count.",
+    "Variable-dependent loop ranges ke liye summation use karo.",
+    "Recursive questions mein recursive calls, depth aur work per call identify karo.",
+    "Pehle apna Big-O likho, phir English aur Hinglish analysis se compare karo."
+  ],
+  "important_rules": [
+    {
+      "pattern": "i++ / i += constant",
+      "complexity": "O(n)",
+      "hinglish": "Fixed amount se increment ho raha hai, toh linear iterations."
+    },
+    {
+      "pattern": "i *= c or i /= c, where c > 1",
+      "complexity": "O(log n)",
+      "hinglish": "Value multiply/divide hoti hai, toh logarithmic iterations."
+    },
+    {
+      "pattern": "Two independent nested n loops",
+      "complexity": "O(n^2)",
+      "hinglish": "n × n executions."
+    },
+    {
+      "pattern": "Three independent nested n loops",
+      "complexity": "O(n^3)",
+      "hinglish": "n × n × n executions."
+    },
+    {
+      "pattern": "i*i <= n",
+      "complexity": "O(√n)",
+      "hinglish": "i ki maximum value square root n hai."
+    },
+    {
+      "pattern": "1 + 2 + ... + n",
+      "complexity": "O(n^2)",
+      "hinglish": "Triangular sum n(n+1)/2."
+    },
+    {
+      "pattern": "1² + 2² + ... + n²",
+      "complexity": "O(n^3)",
+      "hinglish": "Sum of squares cubic growth deta hai."
+    },
+    {
+      "pattern": "1 + 1/2 + ... + 1/n",
+      "complexity": "O(log n)",
+      "hinglish": "Harmonic series logarithmic grow karti hai."
+    },
+    {
+      "pattern": "T(n)=T(n-1)+O(1)",
+      "complexity": "O(n)",
+      "hinglish": "One recursive call, input one-by-one kam hota hai."
+    },
+    {
+      "pattern": "T(n)=2T(n/2)+O(n)",
+      "complexity": "O(n log n)",
+      "hinglish": "Do half-size calls aur har level par linear work."
+    }
+  ],
+  "questions": [
+    {
+      "id": "TC-01",
+      "question_number": 1,
+      "title": "Single loop: linear traversal",
+      "difficulty": "Easy",
+      "pattern": "Single Loop / Constant Increment",
+      "code_language": "Java",
+      "code": "void printNumbers(int n) {\n    for (int i = 1; i <= n; i++) {\n        System.out.print(i + \" \");\n    }\n}",
+      "expected_time_complexity": "O(n)",
+      "analysis_english": [
+        "The loop starts at 1 and increments i by 1 until n.",
+        "It executes approximately n times.",
+        "Each iteration performs constant work, O(1).",
+        "Total = n × O(1) = O(n)."
+      ],
+      "analysis_hinglish": [
+        "Loop 1 se start hota hai aur har baar i ko 1 se badhata hai.",
+        "n tak pahunchne ke liye lagbhag n iterations hongi.",
+        "Har iteration mein sirf print operation hai, jise O(1) maana gaya hai.",
+        "Isliye total complexity O(n) hai."
+      ],
+      "recognition_tip": "Ek loop jo i++ ke saath n tak jaata hai, usually O(n) hota hai.",
+      "important_note": "Loop ke start/end aur increment ko identify karo; constant operations ko multiply nahi karna.",
+      "source_page": 1
+    },
+    {
+      "id": "TC-02",
+      "question_number": 2,
+      "title": "Two nested loops: n by n",
+      "difficulty": "Easy",
+      "pattern": "Nested Loops",
+      "code_language": "Java",
+      "code": "void printPairs(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            System.out.println(i + \" \" + j);\n        }\n    }\n}",
+      "expected_time_complexity": "O(n^2)",
+      "analysis_english": [
+        "The outer loop runs n times.",
+        "For every outer-loop iteration, the inner loop also runs n times.",
+        "Total inner-body executions = n × n = n².",
+        "Each body execution is O(1), so total is O(n²)."
+      ],
+      "analysis_hinglish": [
+        "Outer loop n baar chalega.",
+        "Outer loop ke har ek round mein inner loop poore n baar chalega.",
+        "Isliye total executions n × n = n² hongi.",
+        "Final complexity O(n²) hai."
+      ],
+      "recognition_tip": "Do independent nested loops, dono n tak: O(n²).",
+      "important_note": "Inner loop ki iterations outer loop ke har round mein count hoti hain.",
+      "source_page": 1
+    },
+    {
+      "id": "TC-03",
+      "question_number": 3,
+      "title": "Three nested loops",
+      "difficulty": "Medium",
+      "pattern": "Three Nested Loops",
+      "code_language": "Java",
+      "code": "void printTriples(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            for (int k = 1; k <= n; k++) {\n                System.out.println(i + \" \" + j + \" \" + k);\n            }\n        }\n    }\n}",
+      "expected_time_complexity": "O(n^3)",
+      "analysis_english": [
+        "The outer loop runs n times.",
+        "For each i, j runs n times.",
+        "For each pair (i, j), k runs n times.",
+        "Total = n × n × n = n³."
+      ],
+      "analysis_hinglish": [
+        "Pehla loop n baar, uske har round mein doosra n baar.",
+        "Doosre loop ke har round mein teesra bhi n baar.",
+        "Total n × n × n = n³ executions hongi.",
+        "Isliye O(n³)."
+      ],
+      "recognition_tip": "Three fully nested loops, each running n times: O(n³).",
+      "important_note": "Nested loop count ko multiply karo; har loop ka actual range check karo.",
+      "source_page": 2
+    },
+    {
+      "id": "TC-04",
+      "question_number": 4,
+      "title": "Loop variable doubles",
+      "difficulty": "Easy",
+      "pattern": "Logarithmic Loop / Multiplication",
+      "code_language": "Java",
+      "code": "void printPowersOfTwo(int n) {\n    for (int i = 1; i <= n; i *= 2) {\n        System.out.print(i + \" \");\n    }\n}",
+      "expected_time_complexity": "O(log n)",
+      "analysis_english": [
+        "The values of i are 1, 2, 4, 8, 16, ...",
+        "After k iterations, i = 2^k.",
+        "The loop stops when 2^k exceeds n, so k is about log₂(n)."
+      ],
+      "analysis_hinglish": [
+        "i ki values 1, 2, 4, 8, 16 ... hongi.",
+        "Har iteration mein value double ho rahi hai.",
+        "n tak pahunchne ke liye lagbhag log₂(n) steps chahiye.",
+        "Isliye O(log n)."
+      ],
+      "recognition_tip": "Variable ko har baar fixed factor se multiply/divide kiya jaaye, logarithmic pattern pehchano.",
+      "important_note": "i++ aur i*=2 alag patterns hain: pehla linear, doosra logarithmic.",
+      "source_page": 2
+    },
+    {
+      "id": "TC-05",
+      "question_number": 5,
+      "title": "Three nested loops (repeated pattern)",
+      "difficulty": "Medium",
+      "pattern": "Three Nested Loops",
+      "code_language": "Java",
+      "code": "void printTriplets(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            for (int k = 1; k <= n; k++) {\n                System.out.println(i + \" \" + j + \" \" + k);\n            }\n        }\n    }\n}",
+      "expected_time_complexity": "O(n^3)",
+      "analysis_english": [
+        "All three loops independently run from 1 through n.",
+        "The innermost statement executes n³ times.",
+        "Constant factors and lower-order terms are ignored."
+      ],
+      "analysis_hinglish": [
+        "Teeno loops 1 se n tak jaate hain.",
+        "Har outer iteration ke andar middle n baar aur har middle iteration mein inner n baar chalega.",
+        "Total n³; answer O(n³)."
+      ],
+      "recognition_tip": "Q3 jaisa hi pattern: teen n-sized nested loops.",
+      "important_note": "Repeated-looking questions ko bhi independently code se verify karo.",
+      "source_page": 2
+    },
+    {
+      "id": "TC-06",
+      "question_number": 6,
+      "title": "Loop variable is halved",
+      "difficulty": "Easy",
+      "pattern": "Logarithmic Loop / Division",
+      "code_language": "Java",
+      "code": "void printHalving(int n) {\n    for (int i = n; i > 0; i /= 2) {\n        System.out.print(i + \" \");\n    }\n}",
+      "expected_time_complexity": "O(log n)",
+      "analysis_english": [
+        "The values are n, n/2, n/4, n/8, ...",
+        "After k iterations, the value is approximately n/2^k.",
+        "The loop stops near 1, giving k ≈ log₂(n)."
+      ],
+      "analysis_hinglish": [
+        "i ki value n se start hoti hai aur har baar half hoti hai.",
+        "Sequence n, n/2, n/4, n/8 ... banegi.",
+        "1 tak aane ke liye log₂(n) steps lagenge.",
+        "Complexity O(log n)."
+      ],
+      "recognition_tip": "Repeated division by 2 until a constant threshold: O(log n).",
+      "important_note": "Division by a fixed number changes the logarithm base, but Big-O base is ignored.",
+      "source_page": 3
+    },
+    {
+      "id": "TC-07",
+      "question_number": 7,
+      "title": "Loop increments by three",
+      "difficulty": "Easy",
+      "pattern": "Constant Step Increment",
+      "code_language": "Java",
+      "code": "void printWithStep(int n) {\n    for (int i = 1; i <= n; i += 3) {\n        System.out.print(i + \" \");\n    }\n}",
+      "expected_time_complexity": "O(n)",
+      "analysis_english": [
+        "The loop visits 1, 4, 7, 10, ...",
+        "It runs about n/3 times.",
+        "Big-O ignores constant factors, so O(n/3) becomes O(n)."
+      ],
+      "analysis_hinglish": [
+        "i har baar 3 se badh raha hai, isliye around n/3 iterations hongi.",
+        "Big-O mein 1/3 jaise constant factor ignore karte hain.",
+        "Final answer O(n) hai."
+      ],
+      "recognition_tip": "Fixed additive step such as i += 2 or i += 3 remains linear.",
+      "important_note": "Constant step ko logarithmic mat samajhna; logarithmic tab hota hai jab value multiply/divide hoti hai.",
+      "source_page": 3
+    },
+    {
+      "id": "TC-08",
+      "question_number": 8,
+      "title": "Two logarithmic nested loops",
+      "difficulty": "Medium",
+      "pattern": "Logarithmic Nested Loops",
+      "code_language": "Java",
+      "code": "void printLogPairs(int n) {\n    for (int i = 1; i <= n; i *= 2) {\n        for (int j = n; j > 0; j /= 2) {\n            System.out.println(i + \" \" + j);\n        }\n    }\n}",
+      "expected_time_complexity": "O((log n)^2)",
+      "analysis_english": [
+        "The outer loop doubles i, so it runs O(log n) times.",
+        "The inner loop halves j, so it also runs O(log n) times for each outer iteration.",
+        "Multiply the counts: log n × log n = (log n)²."
+      ],
+      "analysis_hinglish": [
+        "Outer loop mein i double hota hai, toh O(log n) baar chalega.",
+        "Inner loop mein j half hota hai, toh har outer round ke liye O(log n) baar chalega.",
+        "Dono counts multiply: O(log² n)."
+      ],
+      "recognition_tip": "Nested loops that each halve/double their own variable: O(log² n).",
+      "important_note": "Har nested loop ka count separately nikaalo, phir multiply karo.",
+      "source_page": 3
+    },
+    {
+      "id": "TC-09",
+      "question_number": 9,
+      "title": "Linear outer loop and logarithmic inner loop",
+      "difficulty": "Medium",
+      "pattern": "Linear × Logarithmic",
+      "code_language": "Java",
+      "code": "void printGrowingLoop(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j *= 2) {\n            System.out.println(i + \" \" + j);\n        }\n    }\n}",
+      "expected_time_complexity": "O(n log n)",
+      "analysis_english": [
+        "The outer loop increments by one and runs n times.",
+        "The inner loop doubles j and runs O(log n) times per outer iteration.",
+        "Total = n × log n."
+      ],
+      "analysis_hinglish": [
+        "Outer loop normal i++ hai, isliye n baar.",
+        "Inner loop j ko double karta hai, isliye har baar O(log n).",
+        "Total n × log n = O(n log n)."
+      ],
+      "recognition_tip": "One linear loop containing one logarithmic loop gives O(n log n).",
+      "important_note": "Inner loop ke log n rounds har outer iteration mein repeat hote hain.",
+      "source_page": 4
+    },
+    {
+      "id": "TC-10",
+      "question_number": 10,
+      "title": "Halving outer loop with shrinking inner range",
+      "difficulty": "Medium",
+      "pattern": "Logarithmic Loop + Summation",
+      "code_language": "Java",
+      "code": "void printDecreasingSteps(int n) {\n    for (int i = n; i > 0; i /= 2) {\n        for (int j = 1; j <= i; j++) {\n            System.out.print(j + \" \");\n        }\n        System.out.println();\n    }\n}",
+      "expected_time_complexity": "O(n)",
+      "analysis_english": [
+        "The outer loop takes values n, n/2, n/4, ... and runs O(log n) times.",
+        "The inner-loop work across all outer iterations is n + n/2 + n/4 + ... .",
+        "This geometric series is less than 2n, so total work is O(n)."
+      ],
+      "analysis_hinglish": [
+        "Outer loop log n baar chalega, lekin inner loop har baar current i tak chalta hai.",
+        "Total work n + n/2 + n/4 + ... hai.",
+        "Ye geometric series 2n se chhoti hoti hai; isliye O(n), O(n log n) nahi."
+      ],
+      "recognition_tip": "Shrinking inner ranges often require summing work, not simply multiplying max counts.",
+      "important_note": "Har outer round mein inner loop n baar nahi chalta; uski range kam hoti jaati hai.",
+      "source_page": 4
+    },
+    {
+      "id": "TC-11",
+      "question_number": 11,
+      "title": "Three linear loops plus doubling while loop",
+      "difficulty": "Hard",
+      "pattern": "Nested Loops + Logarithmic Inner Loop",
+      "code_language": "Java",
+      "code": "void complexLoop(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j++) {\n            for (int k = 1; k <= n; k++) {\n                int x = 1;\n                while (x <= k) {\n                    System.out.println(\"CodeN\");\n                    x *= 2;\n                }\n            }\n        }\n    }\n}",
+      "expected_time_complexity": "O(n^3 log n)",
+      "analysis_english": [
+        "The i, j and k loops each contribute n iterations, giving n³ combinations.",
+        "For a fixed k, x doubles until it exceeds k, so the while loop takes O(log k).",
+        "Since k ≤ n, this is at most O(log n).",
+        "Total upper bound = O(n³ log n)."
+      ],
+      "analysis_hinglish": [
+        "i, j aur k teeno loops n-n baar chal rahe hain, isliye combinations n³ hain.",
+        "Har combination mein x=1 se start hota hai aur double hota hai: 1,2,4,8...",
+        "Ye while loop maximum O(log n) chalega.",
+        "Total O(n³ × log n) = O(n³ log n)."
+      ],
+      "recognition_tip": "Nested n³ work with an inner doubling loop adds a log n factor.",
+      "important_note": "While loop ki cost k par depend karti hai, aur k ≤ n hai.",
+      "source_page": 4
+    },
+    {
+      "id": "TC-12",
+      "question_number": 12,
+      "title": "Cumulative sum loop",
+      "difficulty": "Medium",
+      "pattern": "Triangular Sum / Square Root",
+      "code_language": "Java",
+      "code": "void specialLoop(int n) {\n    int i = 1, s = 1;\n    while (s <= n) {\n        System.out.println(\"CodeN\");\n        i++;\n        s = s + i;\n    }\n}",
+      "expected_time_complexity": "O(√n)",
+      "analysis_english": [
+        "The value s accumulates consecutive integers: 1 + 2 + 3 + ... .",
+        "After k updates, the sum grows proportionally to k²/2.",
+        "The loop stops when the accumulated sum exceeds n, so k² is about n and k is about √n."
+      ],
+      "analysis_hinglish": [
+        "s mein consecutive numbers add hote jaate hain: 1+2+3+...",
+        "k steps ke baad sum roughly k²/2 hota hai.",
+        "Loop tab rukta hai jab sum n se bada ho jaata hai; k² ≈ n, isliye k ≈ √n.",
+        "Complexity O(√n)."
+      ],
+      "recognition_tip": "When a loop variable is a running triangular sum, solve k(k+1)/2 ≈ n.",
+      "important_note": "Sirf i++ dekhkar O(n) mat bolo; while condition s par based hai.",
+      "source_page": 5
+    },
+    {
+      "id": "TC-13",
+      "question_number": 13,
+      "title": "Loop condition uses i squared",
+      "difficulty": "Medium",
+      "pattern": "Square Root Bound",
+      "code_language": "Java",
+      "code": "void specialLoop(int n) {\n    for (int i = 1; i * i <= n; i++) {\n        System.out.println(\"CodeN\");\n    }\n}",
+      "expected_time_complexity": "O(√n)",
+      "analysis_english": [
+        "The condition i² ≤ n is equivalent to i ≤ √n for positive i.",
+        "i increases by one until √n.",
+        "Therefore, the loop executes about √n times."
+      ],
+      "analysis_hinglish": [
+        "Condition i*i <= n hai.",
+        "Iska matlab i ki maximum value √n tak jaayegi.",
+        "i++ ke saath total around √n iterations hongi.",
+        "Answer O(√n)."
+      ],
+      "recognition_tip": "Whenever a counter runs while i² ≤ n, think square-root bound.",
+      "important_note": "Condition ko algebraically simplify karo: i² ≤ n ⇒ i ≤ √n.",
+      "source_page": 6
+    },
+    {
+      "id": "TC-14",
+      "question_number": 14,
+      "title": "Nested triangular loop and constant inner loop",
+      "difficulty": "Medium",
+      "pattern": "Nested Loop + Summation",
+      "code_language": "Java",
+      "code": "void nestedLoop(int n) {\n    int i, j, k;\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++) {\n            for (k = 1; k <= 11; k++) {\n                System.out.println(\"CodeN\");\n            }\n        }\n    }\n}",
+      "expected_time_complexity": "O(n^2)",
+      "analysis_english": [
+        "For each i, j runs i times.",
+        "The k loop runs 11 times, which is a constant O(1).",
+        "Total = 11 × (1 + 2 + ... + n) = 11 × n(n+1)/2.",
+        "The dominant term is n²."
+      ],
+      "analysis_hinglish": [
+        "Outer loop n baar.",
+        "Har i ke liye j, 1 se i tak chalega: 1+2+3+...+n.",
+        "k loop sirf 11 baar hai, ye constant hai.",
+        "Total 11 × n(n+1)/2, isliye O(n²)."
+      ],
+      "recognition_tip": "An inner loop with a fixed limit is O(1); triangular summation gives O(n²).",
+      "important_note": "i-dependent loop ko n baar blindly multiply mat karo; 1+2+...+n sum karo.",
+      "source_page": 6
+    },
+    {
+      "id": "TC-15",
+      "question_number": 15,
+      "title": "Square-count middle loop and n/2 inner loop",
+      "difficulty": "Hard",
+      "pattern": "Square Summation",
+      "code_language": "Java",
+      "code": "void nestedLoop(int n, int q) {\n    int i, j, k;\n    for (i = q; i <= n; i++) {\n        for (j = 1; j <= i * i; j++) {\n            for (k = 1; k <= n / 2; k++) {\n                System.out.println(\"CodeN\");\n            }\n        }\n    }\n}",
+      "expected_time_complexity": "O(n^4) (assuming q is a fixed lower bound)",
+      "analysis_english": [
+        "For each i, j runs i² times.",
+        "The k loop runs n/2 times, which is O(n).",
+        "Total work is proportional to n × Σ(i²), for i from q to n.",
+        "The sum of squares is Θ(n³), so total is Θ(n⁴)."
+      ],
+      "analysis_hinglish": [
+        "Har i ke liye j, i² baar chalega.",
+        "Har j ke andar k, n/2 baar chalega, yaani O(n).",
+        "Total roughly n × (1²+2²+...+n²).",
+        "Squares ka sum Θ(n³) hota hai; extra n multiply karne par Θ(n⁴)."
+      ],
+      "recognition_tip": "Σ i² grows as n³; multiplying by another n-sized loop gives n⁴.",
+      "important_note": "q fixed maana gaya hai; agar q bhi n par depend karta ho toh range ko separately analyze karo.",
+      "source_page": 7
+    },
+    {
+      "id": "TC-16",
+      "question_number": 16,
+      "title": "Half-range loops with doubling inner loop",
+      "difficulty": "Medium",
+      "pattern": "Linear × Linear × Logarithmic",
+      "code_language": "Java",
+      "code": "void nestedLoop(int n) {\n    int i, j, k;\n    for (i = n / 2; i <= n; i++) {\n        for (j = 1; j <= n / 2; j++) {\n            for (k = 1; k <= n; k = k * 2) {\n                System.out.println(\"CodeN\");\n            }\n        }\n    }\n}",
+      "expected_time_complexity": "O(n^2 log n)",
+      "analysis_english": [
+        "The outer loop runs about n/2 times = O(n).",
+        "The middle loop runs about n/2 times = O(n).",
+        "The inner loop doubles k, so it runs O(log n) times.",
+        "Total = O(n × n × log n)."
+      ],
+      "analysis_hinglish": [
+        "Outer loop n/2 se n tak, roughly O(n) baar.",
+        "Middle loop 1 se n/2 tak, O(n) baar.",
+        "Inner loop k ko double karta hai, isliye O(log n).",
+        "Multiply karne par O(n² log n)."
+      ],
+      "recognition_tip": "Two linear-sized loops plus one doubling loop: O(n² log n).",
+      "important_note": "n/2 ko Big-O mein n treat karte hain; constants ignore hote hain.",
+      "source_page": 8
+    },
+    {
+      "id": "TC-17",
+      "question_number": 17,
+      "title": "Outer loop increments by twice its current value",
+      "difficulty": "Hard",
+      "pattern": "Loop Update / Important Source Correction",
+      "code_language": "Java",
+      "code": "void nestedLoop(int n) {\n    int i, j, k;\n    for (i = n / 2; i <= n; i += 2 * i) {\n        for (j = 1; j <= n; j++) {\n            for (k = 1; k <= n; k *= 2) {\n                System.out.println(\"CodeN\");\n            }\n        }\n    }\n}",
+      "expected_time_complexity": "O(n log n) for the code as printed",
+      "analysis_english": [
+        "The outer loop starts at n/2. Its update is i = i + 2i = 3i, so the next value is 3n/2, which is already greater than n (for positive n). Thus the outer loop runs only once: O(1).",
+        "The middle loop runs n times.",
+        "The inner loop doubles k and runs O(log n) times.",
+        "Actual total = O(1 × n × log n) = O(n log n)."
+      ],
+      "analysis_hinglish": [
+        "Outer loop i=n/2 se start hota hai. Update i += 2*i ka matlab next i = 3*i hoga, yaani 3n/2, jo n se bada hai.",
+        "Isliye outer loop sirf ek baar chalega: O(1), O(log n) nahi.",
+        "Middle loop n baar aur inner loop log n baar.",
+        "Printed code ke hisaab se final O(n log n) hai."
+      ],
+      "recognition_tip": "Always calculate the exact next value after an update expression.",
+      "important_note": "PDF ki printed explanation outer loop ko O(log n) batati hai, lekin code i += 2*i ke saath sirf one iteration karta hai. Isliye PDF ka O(n log² n) result code se match nahi karta. Agar update i *= 2 hota, tab outer O(1) bhi nahi balki O(1) here from n/2 to n: i becomes n then 2n, giving 2 iterations; still O(1).",
+      "source_page": 8
+    },
+    {
+      "id": "TC-18",
+      "question_number": 18,
+      "title": "Repeatedly divide n by two",
+      "difficulty": "Easy",
+      "pattern": "Logarithmic While Loop",
+      "code_language": "Java",
+      "code": "void specialLoop(int n) {\n    while (n > 1) {\n        n = n / 2;\n    }\n}",
+      "expected_time_complexity": "O(log n)",
+      "analysis_english": [
+        "Each iteration halves n.",
+        "After k iterations, n is approximately original_n / 2^k.",
+        "The loop stops when this becomes at most 1, so k = O(log n)."
+      ],
+      "analysis_hinglish": [
+        "Har iteration mein n half hota hai.",
+        "Sequence n, n/2, n/4, n/8 ... banegi.",
+        "Jab value 1 ya usse kam ho jaati hai tab loop rukta hai.",
+        "Iterations log n hain, isliye O(log n)."
+      ],
+      "recognition_tip": "Repeatedly halving the input until a constant threshold gives O(log n).",
+      "important_note": "Yahan n variable modify ho raha hai, lekin halving pattern hi complexity decide karta hai.",
+      "source_page": 9
+    },
+    {
+      "id": "TC-19",
+      "question_number": 19,
+      "title": "Nested loop with j incremented by i",
+      "difficulty": "Hard",
+      "pattern": "Harmonic Series",
+      "code_language": "Java",
+      "code": "void specialLoop(int n) {\n    for (int i = 1; i <= n; i++) {\n        for (int j = 1; j <= n; j += i) {\n            System.out.println(i + \" \" + j);\n        }\n    }\n}",
+      "expected_time_complexity": "O(n log n)",
+      "analysis_english": [
+        "For a fixed i, j increases by i, so the inner loop runs about n/i times.",
+        "Total work = Σ(n/i) = n × (1 + 1/2 + 1/3 + ... + 1/n).",
+        "The harmonic sum grows as Θ(log n), so total is Θ(n log n)."
+      ],
+      "analysis_hinglish": [
+        "Outer loop i=1 se n tak.",
+        "Har fixed i par j, i-i se increase hota hai; inner loop around n/i baar chalega.",
+        "Total n(1 + 1/2 + 1/3 + ... + 1/n) banta hai.",
+        "Harmonic series Θ(log n) hoti hai, isliye O(n log n)."
+      ],
+      "recognition_tip": "When inner iterations are n/i, recognize the harmonic series and O(n log n).",
+      "important_note": "Is question mein inner loop ka count har i ke liye alag hai; n × n mat likhna.",
+      "source_page": 9
+    },
+    {
+      "id": "TC-20",
+      "question_number": 20,
+      "title": "Naive recursive Fibonacci",
+      "difficulty": "Hard",
+      "pattern": "Recursion Tree / Exponential",
+      "code_language": "Java",
+      "code": "int fibonacci(int n) {\n    if (n <= 1) return n;\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}",
+      "expected_time_complexity": "O(2^n) (common upper-bound notation; tighter bound is Θ(φ^n))",
+      "analysis_english": [
+        "Each non-base call makes two recursive calls: fibonacci(n-1) and fibonacci(n-2).",
+        "The recursion tree branches repeatedly and contains exponentially many calls.",
+        "The commonly taught upper bound is O(2^n)."
+      ],
+      "analysis_hinglish": [
+        "Base case n<=1 par recursion ruk jaati hai.",
+        "Baaki har call do calls banati hai: fib(n-1) aur fib(n-2).",
+        "Same values baar-baar calculate hoti hain, isliye calls exponential grow karti hain.",
+        "Common interview answer O(2^n) hai; tighter bound Θ(φ^n) hota hai."
+      ],
+      "recognition_tip": "Two recursive branches with overlapping subproblems can create exponential work.",
+      "important_note": "Memoization ya DP use karne par Fibonacci O(n) time mein ho sakta hai.",
+      "source_page": 10
+    },
+    {
+      "id": "TC-21",
+      "question_number": 21,
+      "title": "Generate all permutations",
+      "difficulty": "Hard",
+      "pattern": "Backtracking / Permutations",
+      "code_language": "Java",
+      "code": "void permute(String str, String answer) {\n    if (str.length() == 0) {\n        System.out.println(answer);\n        return;\n    }\n    for (int i = 0; i < str.length(); i++) {\n        char ch = str.charAt(i);\n        String left = str.substring(0, i);\n        String right = str.substring(i + 1);\n        permute(left + right, answer + ch);\n    }\n}",
+      "expected_time_complexity": "O(n · n!) for the shown Java-style implementation; source states O(n!)",
+      "analysis_english": [
+        "There are n! possible permutations.",
+        "The recursion reaches one leaf per permutation.",
+        "In this implementation, string building/substrings can cost up to O(n) per node/output, so a more implementation-aware bound is O(n · n!).",
+        "The PDF counts the permutation generation itself as O(n!)."
+      ],
+      "analysis_hinglish": [
+        "n characters ke total n! permutations bante hain.",
+        "Har permutation generate karne ke liye recursion tree mein ek leaf hoti hai.",
+        "PDF ka simplified answer O(n!) hai.",
+        "Lekin is Java implementation mein substring/string concatenation ka extra O(n) work bhi ho sakta hai; detailed bound O(n·n!) maana ja sakta hai."
+      ],
+      "recognition_tip": "Generating every permutation is factorial growth; output construction can add an n factor.",
+      "important_note": "Output size ko ignore karna hai ya include, ye question ke convention par depend karta hai.",
+      "source_page": 12
+    },
+    {
+      "id": "TC-22",
+      "question_number": 22,
+      "title": "Recursive sum from n to 1",
+      "difficulty": "Easy",
+      "pattern": "Linear Recursion",
+      "code_language": "Java",
+      "code": "int sum(int n) {\n    if (n == 0) return 0;\n    return n + sum(n - 1);\n}",
+      "expected_time_complexity": "O(n)",
+      "analysis_english": [
+        "The function makes one recursive call with n-1 each time.",
+        "The input decreases by one until it reaches zero, giving about n calls.",
+        "Each call does O(1) extra work, so T(n)=T(n-1)+O(1)=O(n)."
+      ],
+      "analysis_hinglish": [
+        "Har function call sirf ek recursive call karta hai: sum(n-1).",
+        "n, n-1, n-2 ... 0 tak total around n calls hongi.",
+        "Har call mein constant addition ka kaam hai.",
+        "Isliye O(n)."
+      ],
+      "recognition_tip": "One recursive call that decreases n by 1 gives linear recursion depth.",
+      "important_note": "Calls ki count n hai; har call ke work ko bhi consider karo.",
+      "source_page": 13
+    },
+    {
+      "id": "TC-23",
+      "question_number": 23,
+      "title": "Recursive factorial",
+      "difficulty": "Easy",
+      "pattern": "Linear Recursion",
+      "code_language": "Java",
+      "code": "int factorial(int n) {\n    if (n == 0 || n == 1) return 1;\n    return n * factorial(n - 1);\n}",
+      "expected_time_complexity": "O(n)",
+      "analysis_english": [
+        "Each call makes exactly one call with n-1.",
+        "The recursion continues until n reaches 1 or 0, so there are O(n) calls.",
+        "Each call performs constant work apart from the recursive call."
+      ],
+      "analysis_hinglish": [
+        "Factorial function har baar factorial(n-1) call karta hai.",
+        "n se 1 tak one-by-one calls hoti hain, total O(n) calls.",
+        "Har call mein multiplication constant work hai.",
+        "Final complexity O(n)."
+      ],
+      "recognition_tip": "Factorial recursion has a single branch and depth n: O(n).",
+      "important_note": "Recursive function mein branching factor aur depth dono dekho; yahan branching sirf 1 hai.",
+      "source_page": 13
+    },
+    {
+      "id": "TC-24",
+      "question_number": 24,
+      "title": "Merge sort recurrence",
+      "difficulty": "Hard",
+      "pattern": "Divide and Conquer / Master Theorem",
+      "code_language": "Java",
+      "code": "void mergeSort(int[] arr, int left, int right) {\n    if (left >= right) return;\n    int mid = left + (right - left) / 2;\n    mergeSort(arr, left, mid);\n    mergeSort(arr, mid + 1, right);\n    merge(arr, left, mid, right);\n}",
+      "expected_time_complexity": "O(n log n)",
+      "analysis_english": [
+        "The array is divided into two subproblems of size n/2.",
+        "Merging the two sorted halves takes O(n) work per recursion level.",
+        "Recurrence: T(n) = 2T(n/2) + O(n).",
+        "There are O(log n) levels and O(n) work per level, giving O(n log n)."
+      ],
+      "analysis_hinglish": [
+        "Array do halves mein divide hota hai, aur dono halves par recursive call hoti hai.",
+        "Har level par merge karne mein total O(n) work hota hai.",
+        "Recurrence T(n)=2T(n/2)+O(n).",
+        "Levels log n hain aur har level ka work n hai; total O(n log n)."
+      ],
+      "recognition_tip": "Two half-size recursive calls plus linear merge work: O(n log n).",
+      "important_note": "Master Theorem se bhi solve kar sakte ho: a=2, b=2, f(n)=n.",
+      "source_page": 14
+    },
+    {
+      "id": "TC-25",
+      "question_number": 25,
+      "title": "Quick sort recurrence (balanced partitions assumption)",
+      "difficulty": "Hard",
+      "pattern": "Divide and Conquer / Partitioning",
+      "code_language": "Java",
+      "code": "void quickSort(int[] arr, int low, int high) {\n    if (low < high) {\n        int pi = partition(arr, low, high);\n        quickSort(arr, low, pi - 1);\n        quickSort(arr, pi + 1, high);\n    }\n}",
+      "expected_time_complexity": "Average/best: O(n log n); worst: O(n^2)",
+      "analysis_english": [
+        "Partitioning scans the current subarray and costs O(n) at the top level.",
+        "If the pivot splits the array into roughly equal halves, recurrence is T(n)=2T(n/2)+O(n), giving O(n log n).",
+        "If partitions are highly unbalanced (for example, sizes 0 and n-1), recurrence becomes T(n)=T(n-1)+O(n), giving O(n²)."
+      ],
+      "analysis_hinglish": [
+        "Partition step current subarray ko scan karta hai, top level par O(n) work.",
+        "Agar pivot array ko almost equal halves mein baante, recurrence 2T(n/2)+O(n) hogi aur complexity O(n log n).",
+        "Agar pivot repeatedly bahut unbalanced split kare, worst case O(n²) hota hai.",
+        "Isliye Quick Sort ka average/best O(n log n), worst O(n²)."
+      ],
+      "recognition_tip": "Quick Sort complexity depends on how balanced the pivot partitions are.",
+      "important_note": "PDF ne balanced n/2 split assume karke O(n log n) diya hai; Quick Sort ka worst case bhi yaad rakho.",
+      "source_page": 15
+    }
+  ],
+  "source_accuracy_notes": [
+    {
+      "question_id": "TC-10",
+      "note": "PDF analysis claims O(n log n), but the shown loop's total inner work is n + n/2 + n/4 + ... = O(n). The code-based result is O(n)."
+    },
+    {
+      "question_id": "TC-13",
+      "note": "The PDF's explanatory sentence appears to contain a typo in one place. For i*i <= n, the correct loop count is O(√n)."
+    },
+    {
+      "question_id": "TC-17",
+      "note": "The printed update is i += 2*i. Starting at n/2, the next i becomes 3n/2 and exits, so the outer loop is O(1). The code as printed is O(n log n), not O(n log² n) as the PDF states."
+    },
+    {
+      "question_id": "TC-21",
+      "note": "The PDF states O(n!). That counts the number of permutations. For the shown implementation, string creation/output work can add an O(n) factor, so an implementation-aware bound is O(n*n!)."
+    },
+    {
+      "question_id": "TC-25",
+      "note": "The PDF assumes balanced partitions. Quick Sort is O(n log n) on average/best case, but O(n²) in the worst case."
+    }
+  ],
+  "final_reminder": "Is worksheet ka main goal code likhna nahi, code ko read karke complexity identify karna hai. Q1-Q19 loops aur summations hain; Q20-Q25 recursion/backtracking/divide-and-conquer patterns hain."
+}
