@@ -288,13 +288,13 @@ function ReminderRow({ i }: { i: ReturnType<typeof buildReminders>[number] }) {
     </div>
   </li>;
 }
-export function RevisionPage() {
+export function RevisionPage({ title = 'Revision', eyebrow = 'SMART REVISION', intro }: { title?: string; eyebrow?: string; intro?: string } = {}) {
   const c = useRevision(); const [askAll, setAskAll] = useState(false);
   const items = useMemo(() => (c ? buildReminders((Object.values(c.rows) as TrackerRow[]).filter((r) => !r.qkey.startsWith('tech:')), c.today, c.resolve) : []), [c?.rows, c?.today, c?.resolve]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!c) return null;
   const late = items.filter((i) => i.state === 'overdue').length, due = items.filter((i) => i.state === 'due').length;
   return <div className="page-stack rev-page">
-    <div className="page-title-row"><div><div className="eyebrow">SMART REVISION</div><h1>Revision</h1><p>Every question you open is scheduled for revision on day 5, 10 and 15. The 2nd revision shows up only after the 1st is done, the 3rd after the 2nd.</p></div></div>
+    <div className="page-title-row"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{intro || 'Every question you open is scheduled for revision on day 5, 10 and 15. The 2nd revision shows up only after the 1st is done, the 3rd after the 2nd.'}</p></div></div>
     <div className="rev-summary">
       <span className="rev-state rev-overdue">{late} overdue</span><span className="rev-state rev-due">{due} due today</span><span className="rev-state rev-upcoming">{items.length - late - due} upcoming</span>
       {items.length > 0 && (askAll
