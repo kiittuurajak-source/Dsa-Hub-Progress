@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { RevisionProvider, RevisionMini, RevisionPanel, RevisionPage, TechRevisionPage, StatusPill, type RevisionCtx } from '@/components/RevisionTracker';
 import * as REV from '@/lib/revision';
 import { buildWorkerSource } from '@/lib/jsRunner';
+const JavaLab:any=dynamic(()=>import('@/components/javalab/JavaLab'),{ssr:false,loading:()=><div className="editor-loading">Loading Java DSA Lab…</div>});
 import { QuestionFields, CustomProblemView, EMPTY_QFORM, qFormFrom, qFormPayload, type QForm } from '@/components/QuestionForm';
 import { toTrackerRow, mergeTracker } from '@/lib/revision';
 import type { TrackerMap, TrackerRow, RevNo, Resolver } from '@/lib/revision';
@@ -136,7 +137,7 @@ async function editorFilesCached():Promise<boolean>{
 }
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
-type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered'|'technical'|'revision'|'techrevision';
+type Module = 'dashboard'|'dsa'|'placement'|'notes'|'progress'|'settings'|'my'|'covered'|'technical'|'revision'|'techrevision'|'javalab';
 // ---------- Offline-first: local cache + write outbox ----------
 type OutboxItem = { key:string; table:string; row:any; ts:number };
 function cacheKey(uid:string){ return `dph_cache_${uid}`; }
@@ -1198,6 +1199,7 @@ export default function Home(){
         <NavButton active={module==='progress'} icon={<Archive size={18}/>} text="Progress" onClick={()=>{setModule('progress');setMobileOpen(false)}}/>
         <NavButton active={module==='my'} icon={<ClipboardList size={18}/>} text="My Questions" onClick={()=>{setModule('my');setMobileOpen(false)}}/>
         <NavButton active={module==='covered'} icon={<BookCheck size={18}/>} text="Covered Questions" onClick={()=>{setModule('covered');setMobileOpen(false)}}/>
+        <NavButton active={module==='javalab'} icon={<Code2 size={18}/>} text="Java DSA Lab" onClick={()=>{setModule('javalab');setMobileOpen(false)}}/>
         <NavButton active={module==='revision'} icon={<CalendarClock size={18}/>} text="Revision" onClick={()=>{setModule('revision');setMobileOpen(false)}}/>
         <NavButton active={module==='techrevision'} icon={<BookCheck size={18}/>} text="Technical Revision" onClick={()=>{setModule('techrevision');setMobileOpen(false)}}/>
         <NavButton active={module==='settings'} icon={<Settings size={18}/>} text="Settings" onClick={()=>{setModule('settings');setMobileOpen(false)}}/>
@@ -1205,7 +1207,7 @@ export default function Home(){
       <div className="sidebar-bottom"><button className="nav-button logout" onClick={logout}><LogOut size={18}/><span>Logout</span></button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':module==='revision'?'Revision':module==='techrevision'?'Technical Revision':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':module==='revision'?'Revision':module==='techrevision'?'Technical Revision':module==='javalab'?'Java DSA Lab':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
       <div className="content">
         {module==='dashboard' && <Dashboard heatStart={heatStart} displayName={displayName} dsaSolved={dsaSolved} placementSolved={placementSolved} dsaStreak={dsaStreak} placementStreak={pStreak} lastDsa={lastDsa} lastPlacement={lastPlacement} dsaChart={dsaChart} pChart={pChart} combinedActivity={combinedActivity} setModule={setModule} theme={theme} animations={animations} thought={thoughtIdx>=0?THOUGHTS[thoughtIdx]:null} onNextThought={nextThought} onCopyThought={copyThought} thoughtCopied={thoughtCopied}/>}        
         {module==='dsa' && <ProblemPage title="DSA Problems" subtitle="355 curated" questions={dsaFiltered} progress={progress} filters={filters} setFilters={setFilters} type="dsa" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'dsa',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('dsa',String(id))} onEditor={(id:any)=>setEditorSel({type:'dsa',id:String(id)})}/>} 
@@ -1215,6 +1217,7 @@ export default function Home(){
         {module==='technical' && <TechnicalRound manage={techManage} subjects={techSubjects} progress={techProgress} view={techView} setView={setTechView} open={techOpen} setOpen={setTechOpen} handlers={techHandlers}/>}
         {module==='notes' && <NotesPage techData={techSubjects} techProgress={techProgress} onOpenTech={openTechQuestion} dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
         {module==='progress' && <ProgressPage techData={techSubjects} techProgress={techProgress} dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
+        {module==='javalab' && <JavaLab supa={supa} userId={session?.user?.id} runJava={runJava} kit={{Editor:MonacoEditor,themeName:MONACO_THEME_MAP[theme]?.name||'dph-sepia',beforeMount:(monaco:any)=>{ Object.values(MONACO_THEME_MAP).forEach(t=>monaco.editor.defineTheme(t.name,{base:t.base,inherit:true,rules:[],colors:t.colors})); }}}/>}
         {module==='revision' && <RevisionPage/>}
         {module==='techrevision' && <TechRevisionPage subjects={techSubjects as any} progress={techProgress as any} onOpen={openTechQuestion} onArchive={(sub:any,id:number,a:boolean)=>techHandlers.onArchiveRevision(sub,id,a)} onRemove={(sub:any,id:number)=>techHandlers.onRemoveRevision(sub,id)}/>}
         {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
