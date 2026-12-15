@@ -106,12 +106,12 @@ export function RevisionMini({ qkey }: { qkey: string }) {
 }
 
 // full: used in the question detail, the code editor and the Technical Round question page
-export function RevisionPanel({ qkey, className }: { qkey: string; className?: string }) {
+export function RevisionPanel({ qkey, className, idleText }: { qkey: string; className?: string; idleText?: string }) {
   const c = useRevision(); if (!c) return null;
   const row = c.rowFor(qkey); const n = doneCount(row);
   return <section className={`rev-panel ${className || ''}`} aria-label="Revision tracker">
     <div className="rev-panel-head">
-      <div><strong>Revision tracker</strong><span>{row?.first_seen_at ? `Tracking since ${fmtWhen(row.first_seen_at)} · ${n} of 3 revisions done` : 'Tracking starts the moment you open this question'}</span></div>
+      <div><strong>Revision tracker</strong><span>{row?.first_seen_at ? `Tracking since ${fmtWhen(row.first_seen_at)} · ${n} of 3 revisions done` : (idleText || 'Tracking starts the moment you open this question')}</span></div>
       <StatusPill qkey={qkey} />
     </div>
     <ul className="rev-list">
