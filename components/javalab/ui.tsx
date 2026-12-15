@@ -1,6 +1,7 @@
 'use client';
 // Small shared building blocks for the Java DSA Lab (all colours come from the site's theme variables).
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Copy } from 'lucide-react';
 
 export type Tone = 'accent' | 'good' | 'hint' | 'info' | 'purple' | 'danger';
@@ -73,4 +74,43 @@ export class LabBoundary extends React.Component<{ children: React.ReactNode; on
 export function useEscape(onEscape: () => void) {
   const ref = useRef(onEscape); ref.current = onEscape;
   useEffect(() => { const h = (e: KeyboardEvent) => { if (e.key === 'Escape') ref.current(); }; window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h); }, []);
+}
+
+// ---- Yes / No permission box (used before editing or deleting anything) ----
+export function AskDialog({ title, text, yes = 'Yes', no = 'No', danger, onYes, onNo }: { title: string; text?: string; yes?: string; no?: string; danger?: boolean; onYes: () => void; onNo: () => void }) {
+  useEscape(onNo);
+  return createPortal(<div className="jl-modal-back" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onNo(); }}>
+    <div className="jl-ask" role="alertdialog" aria-modal="true" aria-label={title}>
+      <h3>{title}</h3>{text && <p>{text}</p>}
+      <div className="jl-ask-actions"><button type="button" className={`jl-btn${danger ? ' danger' : ' primary'}`} onClick={onYes} autoFocus>{yes}</button><button type="button" className="jl-btn" onClick={onNo}>{no}</button></div>
+    </div>
+  </div>, document.body);
+}
+
+// ---- "How did it go?" — shown by Mark solved / Mark completed / Submit, everywhere in the lab ----
+export type SolveModeId = 'solved' | 'hint' | 'seen';
+const MODE_TEXT: Record<'coding' | 'learn', Record<SolveModeId, [string, string]>> = {
+  coding: { solved: ['Solved on my own', 'Did it without looking at anything'], hint: ['Used a hint', 'Needed a hint to get there'], seen: ['Saw the solution', 'Had to look at the solution'] },
+  learn: { solved: ['Knew it', 'Answered it on my own'], hint: ['Needed a hint', 'Got there with some help'], seen: ['Read the answer', 'Had to read the answer'] },
+};
+export const modeLabel = (kind: 'coding' | 'learn', m: SolveModeId) => MODE_TEXT[kind][m][0];
+export function ModeMenu({ anchor, kind, current, solved, onPick, onUnsolve, onClose }: { anchor: DOMRect; kind: 'coding' | 'learn'; current?: SolveModeId | null; solved: boolean; onPick: (m: SolveModeId) => void; onUnsolve?: () => void; onClose: () => void }) {
+  useEscape(onClose);
+  const W = 270; const left = Math.max(8, Math.min(anchor.left, window.innerWidth - W - 8));
+  const below = anchor.bottom + 8 + 260 < window.innerHeight; const top = below ? anchor.bottom + 8 : Math.max(8, anchor.top - 8 - 236);
+  return createPortal(<>
+    <div className="rev-menu-backdrop" onClick={onClose} />
+    <div className="rev-menu" role="dialog" aria-label="How did it go?" style={{ top, left, width: W }}>
+      <div className="rev-menu-title">{solved ? 'Change how it went' : kind === 'coding' ? 'How did you solve it?' : 'How did it go?'}</div>
+      {(['solved', 'hint', 'seen'] as SolveModeId[]).map((m) => <button key={m} type="button" className={`rev-menu-opt m-${m}${current === m ? ' on' : ''}`} onClick={() => onPick(m)}><i /><span><b>{MODE_TEXT[kind][m][0]}</b><small>{MODE_TEXT[kind][m][1]}</small></span>{current === m && <Check size={14} />}</button>)}
+      {solved && onUnsolve && <button type="button" className="rev-menu-undo" onClick={onUnsolve}>Mark as not {kind === 'coding' ? 'solved' : 'completed'}</button>}
+    </div>
+  </>, document.body);
+}
+
+// Text and style of a question's status chip. A solved question keeps the colour of HOW it was solved: green (on my own), yellow (hint), red (saw the solution).
+export function statusView(it: { status?: string; solve_mode?: string | null } | undefined, coding: boolean): { text: string; cls: string } {
+  const st = it?.status || 'todo';
+  if (st === 'solved') { const m = it?.solve_mode || 'solved'; return { text: `${coding ? 'Solved' : 'Completed'}${m === 'hint' ? ' · hint' : m === 'seen' ? (coding ? ' · saw solution' : ' · read answer') : ''}`, cls: `s-solved m-${m}` }; }
+  return { text: st === 'attempted' ? 'Attempted' : 'To do', cls: `s-${st}` };
 }

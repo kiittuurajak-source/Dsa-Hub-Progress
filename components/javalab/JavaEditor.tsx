@@ -9,6 +9,7 @@ import type { JavaLabStore } from './useJavaLabStore';
 import { JAVA_EDITOR_OPTIONS, registerJavaCompletions } from './javaCompletions';
 import { QuestionBody } from './QuestionBody';
 import { RevisionPanel } from '@/components/RevisionTracker';
+import { ModeMenu } from './ui';
 
 export type MonacoKit = { Editor: any; themeName: string; beforeMount: (monaco: any) => void };
 export type RunOut = { ok: boolean; logs: string[]; error?: string; line?: number | null; infra?: boolean };
@@ -31,6 +32,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
   const [confirmReset, setConfirmReset] = useState(false);
   const [msg, setMsg] = useState('');
   const [tab, setTab] = useState<'problem' | 'code'>('code');
+  const [solveMenu, setSolveMenu] = useState<DOMRect | null>(null); const submitBtn = useRef<HTMLButtonElement | null>(null);
   const edited = useRef(false); const codeRef = useRef(code); const stdinRef = useRef(stdin); const dirty = useRef(false);
   const timer = useRef<any>(null); const ed = useRef<any>(null); const mon = useRef<any>(null);
   codeRef.current = code; stdinRef.current = stdin;
@@ -49,7 +51,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
   }, [key, starter]);
   const queueSave = () => { dirty.current = true; setSaved('dirty'); if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(persist, 900); };
   useEffect(() => () => { persist(); }, [persist]);   // leaving the editor never loses what was typed
-  useEffect(() => { store.touch(key); store.markOpened(key); }, [key]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { store.markOpened(key); }, [key]);   // eslint-disable-line react-hooks/exhaustive-deps   (opening or running never schedules a revision — marking the question solved does)
 
   const setMarkers = (res: RunOut | null) => {
     const m = mon.current, e = ed.current; if (!m || !e) return; const model = e.getModel(); if (!model) return;
@@ -58,12 +60,11 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
   const run = async (submit: boolean) => {
     if (running) return; persist(); setMsg(''); setRunning(true); setOut(null); setMarkers(null);
     if (submit && codeRef.current.trim() === starter.trim()) { setRunning(false); setMsg('Write your solution before submitting.'); return; }
-    store.markAttempted(key);
     let res: RunOut;
     try { res = await runJava(codeRef.current, stdinRef.current); } catch (e: any) { res = { ok: false, logs: [], error: String(e?.message || e), infra: true }; }
     setOut(res); setRunning(false); setMarkers(res);
     if (submit) {
-      if (res.ok) { store.setStatus(key, 'solved'); setMsg('Submitted — this question is now marked as Solved ✓'); }
+      if (res.ok) { setMsg('Clean run ✓ — choose how you solved it to mark it done.'); setSolveMenu(submitBtn.current ? submitBtn.current.getBoundingClientRect() : new DOMRect(window.innerWidth - 300, 60, 120, 36)); }
       else setMsg(res.infra ? 'Could not submit: the code runner is unavailable right now.' : 'Not submitted — fix the error first.');
     }
   };
@@ -83,7 +84,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
           {confirmReset
             ? <span className="jl-confirm">Reset to starter? <button type="button" className="jl-btn danger" onClick={doReset}>Yes, reset</button><button type="button" className="jl-btn" onClick={() => setConfirmReset(false)}>Keep</button></span>
             : <button type="button" className="jl-btn" onClick={() => setConfirmReset(true)}><RotateCcw size={15} /> Reset</button>}
-          <button type="button" className="jl-btn primary" onClick={() => run(true)} disabled={running}><Send size={15} /> Submit</button>
+          <button type="button" ref={submitBtn} className="jl-btn primary" onClick={() => run(true)} disabled={running}><Send size={15} /> Submit</button>
           <button type="button" className="jl-icon" onClick={() => { persist(); onClose(); }} aria-label="Close editor"><X size={18} /></button>
         </div>
       </header>
@@ -91,7 +92,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
       <div className="jl-editor-body">
         <aside className={`jl-editor-problem${tab === 'problem' ? ' show' : ''}`}>
           <QuestionBody q={q} onUseInput={(t) => { setStdinState(t); stdinRef.current = t; edited.current = true; queueSave(); }} />
-          <RevisionPanel qkey={key} />
+          <RevisionPanel qkey={key} idleText="Revisions (Day 5 · 10 · 15) start when you mark this question solved" />
         </aside>
         <section className={`jl-editor-main${tab === 'code' ? ' show' : ''}`}>
           <div className="jl-monaco">
@@ -116,5 +117,6 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
         </section>
       </div>
     </div>
+    {solveMenu && <ModeMenu anchor={solveMenu} kind={q.kind === 'oops' ? 'learn' : 'coding'} current={item?.solve_mode} solved={item?.status === 'solved'} onPick={(m) => { store.markSolved(key, m); setSolveMenu(null); setMsg('Submitted — marked as solved ✓'); }} onClose={() => { setSolveMenu(null); setMsg('Not marked as solved yet.'); }} />}
   </div>;
 }

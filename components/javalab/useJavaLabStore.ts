@@ -5,27 +5,28 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as REV from '@/lib/revision';
 import type { RevisionCtx } from '@/components/RevisionTracker';
-import { QUESTION_BY_KEY } from '@/lib/javalab/data';
+import { QUESTION_BY_KEY, type LabQuestion } from '@/lib/javalab/data';
 import {
   CONFLICT, TABLE_KEY, TABLE_NAME, emptyItem, emptyPending, isMissingTable, isOfflineError, mergeActivity, mergeRows, statusAfterSave,
-  type ActivityRow, type ComplexityRow, type ItemRow, type ItemStatus, type LabTable, type Pending, type TopicRow,
+  type ActivityRow, type ComplexityRow, type ContentRow, type ItemRow, type ItemStatus, type LabTable, type Pending, type SolveMode, type TopicRow,
 } from '@/lib/javalab/sync';
 
-export type LabState = { items: Record<string, ItemRow>; tracker: REV.TrackerMap; complexity: Record<string, ComplexityRow>; topics: Record<string, TopicRow>; activity: Record<string, ActivityRow> };
+export type LabState = { items: Record<string, ItemRow>; tracker: REV.TrackerMap; complexity: Record<string, ComplexityRow>; topics: Record<string, TopicRow>; activity: Record<string, ActivityRow>; content: Record<string, ContentRow> };
 export type SyncState = 'saved' | 'saving' | 'offline' | 'setup' | 'error';
-const EMPTY: LabState = { items: {}, tracker: {}, complexity: {}, topics: {}, activity: {} };
-const TABLES: LabTable[] = ['items', 'tracker', 'complexity', 'topics', 'activity'];
+const EMPTY: LabState = { items: {}, tracker: {}, complexity: {}, topics: {}, activity: {}, content: {} };
+const TABLES: LabTable[] = ['items', 'tracker', 'complexity', 'topics', 'activity', 'content'];
 const nowIso = () => new Date().toISOString();
 
 const fromServer = {
-  items: (r: any): ItemRow => ({ qkey: r.qkey, status: r.status, bookmarked: !!r.bookmarked, notes: r.notes || '', code: r.code || '', stdin: r.stdin || '', solved_at: r.solved_at || null, last_opened_at: r.last_opened_at || null, updated_at: r.updated_at }),
+  items: (r: any): ItemRow => ({ qkey: r.qkey, status: r.status, solve_mode: r.solve_mode === 'solved' || r.solve_mode === 'hint' || r.solve_mode === 'seen' ? r.solve_mode : null, bookmarked: !!r.bookmarked, notes: r.notes || '', code: r.code || '', stdin: r.stdin || '', solved_at: r.solved_at || null, last_opened_at: r.last_opened_at || null, updated_at: r.updated_at }),
   tracker: (r: any): REV.TrackerRow => REV.toTrackerRow(r),
   complexity: (r: any): ComplexityRow => ({ question_id: r.question_id, selected: r.selected, correct: !!r.correct, attempts: r.attempts || 1, first_try_correct: !!r.first_try_correct, updated_at: r.updated_at }),
   topics: (r: any): TopicRow => ({ key: r.key, learned: !!r.learned, revised: !!r.revised, checks: r.checks && typeof r.checks === 'object' ? r.checks : {}, updated_at: r.updated_at }),
   activity: (r: any): ActivityRow => ({ day: String(r.day).slice(0, 10), count: r.count || 0, updated_at: r.updated_at }),
+  content: (r: any): ContentRow => ({ id: r.id, type: r.type, bank: r.bank, phase_id: r.phase_id || '', group_id: r.group_id || '', title: r.title || '', body: r.body && typeof r.body === 'object' ? r.body : {}, deleted: !!r.deleted, updated_at: r.updated_at }),
 };
 function rowFor(t: LabTable, key: string, s: LabState): any | null {
-  const src: Record<string, any> = s[t === 'items' ? 'items' : t === 'tracker' ? 'tracker' : t === 'complexity' ? 'complexity' : t === 'topics' ? 'topics' : 'activity'];
+  const src: Record<string, any> = s[t];
   return src[key] || null;
 }
 
@@ -42,6 +43,8 @@ export function useJavaLabStore(supa: any, userId: string | undefined) {
   const [notice, setNoticeState] = useState('');
   const [today, setToday] = useState(() => REV.localDateStr(new Date()));
   const lastLoad = useRef(0);
+  // JavaLab sets this to a lookup that knows the student's own questions and edits (the built-in lookup is the fallback)
+  const resolverRef = useRef<((qkey: string) => LabQuestion | undefined) | null>(null);
 
   const persist = useCallback(() => {
     if (!cacheKey) return;
@@ -95,6 +98,7 @@ export function useJavaLabStore(supa: any, userId: string | undefined) {
       complexity: mergeRows(server.complexity, cur.complexity, p.complexity),
       topics: mergeRows(server.topics, cur.topics, p.topics),
       activity: mergeActivity(server.activity, cur.activity),
+      content: mergeRows(server.content, cur.content, p.content),
     });
     setLoading(false); setSync(hasPending() ? 'saving' : 'saved'); setSyncError('');
     if (hasPending()) schedule(200);
@@ -122,11 +126,19 @@ export function useJavaLabStore(supa: any, userId: string | undefined) {
     const prev = ref.current.items[qkey] || emptyItem(qkey); const next: ItemRow = { ...prev, ...patch, qkey, updated_at: nowIso() };
     commit({ items: { ...ref.current.items, [qkey]: next } }); enqueue('items', qkey, next.updated_at); return next;
   }, [commit, enqueue]);
-  const setStatus = useCallback((qkey: string, status: ItemStatus) => {
-    const prev = ref.current.items[qkey]; if (prev?.status === status) return;
-    patchItem(qkey, { status, solved_at: status === 'solved' ? nowIso() : null });
-    if (status === 'solved') bump();
-  }, [patchItem, bump]);
+  // "Mark solved / completed" always says HOW: on my own, with a hint, or after seeing the solution. The revision schedule (Day 5 / 10 / 15)
+  // starts at this moment — merely opening or running a question never schedules anything.
+  const markSolved = useCallback((qkey: string, mode: SolveMode = 'solved') => {
+    const prev = ref.current.items[qkey]; const wasSolved = prev?.status === 'solved';
+    patchItem(qkey, { status: 'solved', solve_mode: mode, solved_at: wasSolved && prev?.solved_at ? prev.solved_at : nowIso() });
+    if (!wasSolved) bump();
+    touch(qkey);
+  }, [patchItem, bump]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const markUnsolved = useCallback((qkey: string) => {
+    const prev = ref.current.items[qkey]; if (!prev || prev.status !== 'solved') return;
+    patchItem(qkey, { status: prev.code.trim() ? 'attempted' : 'todo', solve_mode: null, solved_at: null });
+  }, [patchItem]);
+  const setStatus = useCallback((qkey: string, status: ItemStatus) => { if (status === 'solved') markSolved(qkey, 'solved'); else markUnsolved(qkey); }, [markSolved, markUnsolved]);
   const toggleBookmark = useCallback((qkey: string) => { patchItem(qkey, { bookmarked: !ref.current.items[qkey]?.bookmarked }); }, [patchItem]);
   const setNotes = useCallback((qkey: string, notes: string) => { patchItem(qkey, { notes: notes.slice(0, 20000) }); }, [patchItem]);
   const setStdin = useCallback((qkey: string, stdin: string) => { patchItem(qkey, { stdin: stdin.slice(0, 20000) }); }, [patchItem]);
@@ -154,8 +166,20 @@ export function useJavaLabStore(supa: any, userId: string | undefined) {
     if ((patch.learned && !prev.learned) || (patch.revised && !prev.revised)) bump();
   }, [commit, enqueue, bump]);
 
+  // ---- the student's own categories / questions and edits of built-in ones ----
+  const saveContent = useCallback((r: Omit<ContentRow, 'updated_at' | 'deleted'> & { deleted?: boolean }) => {
+    const row: ContentRow = { ...r, deleted: !!r.deleted, updated_at: nowIso() };
+    commit({ content: { ...ref.current.content, [row.id]: row } }); enqueue('content', row.id, row.updated_at); return row;
+  }, [commit, enqueue]);
+  const removeContent = useCallback((id: string) => {   // soft delete: the row stays (hidden) so the deletion reaches your other devices
+    const prev = ref.current.content[id]; if (!prev) return;
+    const row = { ...prev, deleted: true, updated_at: nowIso() };
+    commit({ content: { ...ref.current.content, [id]: row } }); enqueue('content', id, row.updated_at);
+  }, [commit, enqueue]);
+
   // ---- Java revision tracker (Day 5 / 10 / 15, three independent ticks) ----
-  const metaOf = (qkey: string) => { const q = QUESTION_BY_KEY[qkey]; return q ? { module: q.module, title: q.title, category: `${q.groupTitle}` } : null; };
+  const lookup = (qkey: string) => resolverRef.current?.(qkey) || QUESTION_BY_KEY[qkey];
+  const metaOf = (qkey: string) => { const q = lookup(qkey); return q ? { module: q.module, title: q.title, category: `${q.groupTitle}` } : null; };
   const commitTracker = useCallback((row: REV.TrackerRow) => {
     commit({ tracker: { ...ref.current.tracker, [row.qkey]: row } }); enqueue('tracker', row.qkey, row.updated_at);
   }, [commit, enqueue]);
@@ -198,7 +222,8 @@ export function useJavaLabStore(supa: any, userId: string | undefined) {
   return {
     state, loading, sync, syncError, notice, today, say,
     reload: load, flushNow: flush,
-    patchItem, setStatus, toggleBookmark, setNotes, setStdin, setCode, markOpened,
+    patchItem, setStatus, markSolved, markUnsolved, toggleBookmark, setNotes, setStdin, setCode, markOpened,
+    saveContent, removeContent, resolverRef,
     answerComplexity, setTopic, bump,
     touch, markAttempted, tick, archive, clearTracker, revBase,
   };
