@@ -108,3 +108,10 @@ A self-contained section with 7 hubs, all built from the 7 supplied JSON files (
 - **Sync:** every change is saved immediately on the device and uploaded to Supabase; changes made offline are queued and uploaded when the connection returns. The lab re-reads your account on open, on focus and when it comes back online, so PC and phone stay in step.
 - **Diagrams:** the flowcharts in the guide and the roadmap are drawn by a small built-in engine (`lib/javalab/mermaid.ts`) — zoom, drag, fullscreen, click a box to follow its path.
 - Tests: `npm run test:javalab`.
+
+
+### Java DSA Lab — v51 changes
+- **Mark solved / completed / Submit** always asks *how*: on my own (green) · with a hint (yellow) · after seeing the solution (red). The colour stays on the question's chip. Opening or running a question never schedules a revision or shows "Seen" — the Day 5 / 10 / 15 schedule starts when you mark the question.
+- **Arrays & Strings phases 1 and 3:** every operation task is now a full practice item (Java editor, notes, bookmark, revision), not just a checkbox.
+- **Add and edit:** every hub can take new categories and questions (same fields and layout as the built-in ones). Any question, task or category can be edited — an edit first asks *Yes / No*. Built-in content is never changed: your version is stored in `java_lab_content` and "Reset to original" brings the original back. "What to do / What not to do" stay hidden until you press *Show*, like a hint.
+- Run the **`v51`** block of `supabase/schema.sql` (adds `java_lab_items.solve_mode` and the `java_lab_content` table).
