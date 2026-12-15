@@ -477,3 +477,25 @@ drop policy if exists java_lab_topics_self on java_lab_topics;
 create policy java_lab_topics_self on java_lab_topics for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
 drop policy if exists java_lab_activity_self on java_lab_activity;
 create policy java_lab_activity_self on java_lab_activity for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+
+-- ============================================================================================================
+-- v51: Java DSA Lab — how a question was solved (on my own / with a hint / after seeing the solution), plus the student's own
+-- categories, questions and edits of the built-in ones. Built-in data is never changed: edits are stored here and shown instead.
+-- ============================================================================================================
+alter table java_lab_items add column if not exists solve_mode text check (solve_mode in ('solved','hint','seen'));
+create table if not exists java_lab_content (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  id text not null check (char_length(id) between 3 and 140),          -- custom question / custom category id, or the id of the built-in item that was edited
+  type text not null check (type in ('question','group','override')),
+  bank text not null check (bank in ('logic','arr','oops')),
+  phase_id text not null default '',
+  group_id text not null default '',
+  title text not null default '' check (char_length(title) <= 400),
+  body jsonb not null default '{}'::jsonb,
+  deleted boolean not null default false,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, id)
+);
+alter table java_lab_content enable row level security;
+drop policy if exists java_lab_content_self on java_lab_content;
+create policy java_lab_content_self on java_lab_content for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
