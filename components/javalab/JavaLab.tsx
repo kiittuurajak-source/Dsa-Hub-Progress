@@ -3,15 +3,17 @@
 // Progress lives in its own Supabase tables and is completely separate from DSA / Placement / Technical Round statistics.
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Bookmark, Boxes, Brain, CalendarClock, Check, Compass, Gauge, Layers, RefreshCw, Target, WifiOff } from 'lucide-react';
-import { ARRSTR, COMPLEXITY, LOGIC, OOPS, PATTERNS, QUESTION_BY_KEY, type LabQuestion } from '@/lib/javalab/data';
+import { ARRSTR, COMPLEXITY, LOGIC, OOPS, PATTERNS, type LabBank, type LabGroup, type LabKind, type LabPhase, type LabQuestion } from '@/lib/javalab/data';
+import { applyContent, customQKey, newContentId, questionIndex } from '@/lib/javalab/content';
 import { ROADMAP, roadmapKey } from '@/lib/javalab/roadmap';
 import { activitySeries, activityStreak, bankStats, complexityStats, hasNotes, topicStats } from '@/lib/javalab/stats';
 import { buildReminders, type Reminder, type TrackerRow } from '@/lib/revision';
-import type { ItemRow } from '@/lib/javalab/sync';
+import type { ContentRow, ItemRow } from '@/lib/javalab/sync';
 import { RevisionPage, RevisionProvider, type RevisionCtx } from '@/components/RevisionTracker';
 import { useJavaLabStore, type JavaLabStore } from './useJavaLabStore';
-import { Bar, BarChart, Chip, Empty, LabBoundary, Ring } from './ui';
-import { QuestionBrowser, QuestionRow } from './QuestionBrowser';
+import { AskDialog, Bar, BarChart, Chip, Empty, LabBoundary, Ring } from './ui';
+import { GroupFormModal, QuestionFormModal, type QuestionFormResult } from './ContentForms';
+import { QuestionBrowser, QuestionRow, type BrowserActions } from './QuestionBrowser';
 import { QuestionDrawer } from './QuestionDrawer';
 import { JavaEditor, type MonacoKit, type RunOut } from './JavaEditor';
 import { ComplexityPractice } from './ComplexityPractice';
@@ -34,15 +36,29 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
   const [drawerQ, setDrawerQ] = useState<LabQuestion | null>(null);
   const [editorQ, setEditorQ] = useState<LabQuestion | null>(null);
   const st = store.state;
+  // the built-in data with the student's own categories / questions and edits laid over it
+  const rows = useMemo(() => Object.values(st.content) as ContentRow[], [st.content]);
+  const logicBank = useMemo(() => applyContent(LOGIC, rows), [rows]);
+  const arrBank = useMemo(() => applyContent(ARRSTR, rows), [rows]);
+  const oopsBank = useMemo(() => applyContent(OOPS, rows), [rows]);
+  const index = useMemo(() => questionIndex([logicBank, arrBank, oopsBank]), [logicBank, arrBank, oopsBank]);
+  store.resolverRef.current = (k: string) => index[k];
+  const bankOf = (k: LabKind): LabBank => (k === 'logic' ? logicBank : k === 'arr' ? arrBank : oopsBank);
+  type FormState = { mode: 'add' | 'edit'; kind: LabKind; phaseId?: string; groupId?: string; q?: LabQuestion };
+  const [form, setForm] = useState<FormState | null>(null);
+  const [groupForm, setGroupForm] = useState<{ kind: LabKind; phase: LabPhase; group?: LabGroup } | null>(null);
+  const [ask, setAsk] = useState<{ title: string; text?: string; yes: string; danger?: boolean; run: () => void } | null>(null);
+  const listFor = (q: LabQuestion): LabQuestion[] => { const b = bankOf(q.kind); return q.isTask ? b.phases.flatMap((p) => p.tasks) : b.questions; };
 
   const openQ = (q: LabQuestion) => { setDrawerQ(q); };
   const openEditor = (q: LabQuestion) => { setDrawerQ(null); setEditorQ(q); };
-  const rev: RevisionCtx = useMemo(() => ({ ...store.revBase, open: (qkey: string) => { const q = QUESTION_BY_KEY[qkey]; if (q) { if (q.kind === 'oops') setDrawerQ(q); else { setDrawerQ(null); setEditorQ(q); } } } }), [store.revBase]);
+  const fresh = (q: LabQuestion) => index[q.qkey] || q;   // always show the latest version of an edited question
+  const rev: RevisionCtx = useMemo(() => ({ ...store.revBase, open: (qkey: string) => { const q = index[qkey]; if (q) { if (q.kind === 'oops') setDrawerQ(q); else { setDrawerQ(null); setEditorQ(q); } } } }), [store.revBase, index]);
 
   // ---- statistics (all from saved rows) ----
-  const logic = useMemo(() => bankStats(LOGIC, st.items, st.topics), [st.items, st.topics]);
-  const arrs = useMemo(() => bankStats(ARRSTR, st.items, st.topics), [st.items, st.topics]);
-  const oops = useMemo(() => bankStats(OOPS, st.items, st.topics), [st.items, st.topics]);
+  const logic = useMemo(() => bankStats(logicBank, st.items, st.topics), [logicBank, st.items, st.topics]);
+  const arrs = useMemo(() => bankStats(arrBank, st.items, st.topics), [arrBank, st.items, st.topics]);
+  const oops = useMemo(() => bankStats(oopsBank, st.items, st.topics), [oopsBank, st.items, st.topics]);
   const cx = useMemo(() => complexityStats(COMPLEXITY, st.complexity), [st.complexity]);
   const guide = useMemo(() => topicStats(guideKeys(), st.topics), [st.topics]);
   const road = useMemo(() => topicStats(ROADMAP.map((t) => roadmapKey(t.id)), st.topics), [st.topics]);
@@ -52,23 +68,53 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
   const series = useMemo(() => activitySeries(st.activity, 14, store.today), [st.activity, store.today]);
   const streak = activityStreak(st.activity, store.today);
   const solvedAll = logic.overall.solved + arrs.overall.solved; const codingTotal = logic.overall.total + arrs.overall.total;
-  const marked = (Object.values(st.items) as ItemRow[]).filter((i) => i.bookmarked && QUESTION_BY_KEY[i.qkey]); const noted = (Object.values(st.items) as ItemRow[]).filter((i) => hasNotes(i) && QUESTION_BY_KEY[i.qkey]);
+  const marked = (Object.values(st.items) as ItemRow[]).filter((i) => i.bookmarked && index[i.qkey]); const noted = (Object.values(st.items) as ItemRow[]).filter((i) => hasNotes(i) && index[i.qkey]);
   const topicsDone = guide.learned + road.learned + pats.learned, topicsTotal = guide.total + road.total + pats.total;
 
+  // ---- adding and editing (every edit asks for permission first) ----
+  const actions: Record<LabKind, BrowserActions> = (['logic', 'arr', 'oops'] as LabKind[]).reduce((acc, kind) => { acc[kind] = {
+    addQuestion: (phase, group) => setForm({ mode: 'add', kind, phaseId: phase.id, groupId: group?.id }),
+    addGroup: (phase) => setGroupForm({ kind, phase }),
+    editGroup: (phase, group) => setAsk({ title: 'Edit this category?', text: `You are about to rename “${group.title}”.`, yes: 'Yes, edit', run: () => setGroupForm({ kind, phase, group }) }),
+    deleteGroup: (phase, group) => setAsk({ title: 'Delete this category?', text: `“${group.title}” and the ${group.questions.length} question${group.questions.length === 1 ? '' : 's'} you added in it will be removed.`, yes: 'Yes, delete', danger: true, run: () => { group.questions.forEach((q) => { store.removeContent(q.id); store.clearTracker([q.qkey]); }); store.removeContent(group.id); } }),
+  }; return acc; }, {} as Record<LabKind, BrowserActions>);
+  const askEdit = (q: LabQuestion) => setAsk({ title: `Edit this ${q.isTask ? 'task' : 'question'}?`, text: `“${q.title}”${q.custom ? '' : ' — the original stays safe; your version is shown instead and you can reset it any time.'}`, yes: 'Yes, edit', run: () => { setDrawerQ(null); setForm({ mode: 'edit', kind: q.kind, q }); } });
+  const askDelete = (q: LabQuestion) => setAsk({ title: 'Delete this question?', text: `“${q.title}” will be removed from your lab.`, yes: 'Yes, delete', danger: true, run: () => { store.removeContent(q.id); store.clearTracker([q.qkey]); setDrawerQ(null); } });
+  const saveQuestion = (r: QuestionFormResult) => {
+    const f = form!; const bank = bankOf(f.kind);
+    if (f.mode === 'edit' && f.q) {
+      const q = f.q;
+      if (q.custom) store.saveContent({ id: q.id, type: 'question', bank: q.kind, phase_id: q.phaseId, group_id: q.groupId, title: r.title, body: r.body });
+      else store.saveContent({ id: q.qkey, type: 'override', bank: q.kind, phase_id: q.phaseId, group_id: q.groupId, title: r.title, body: r.body });
+      setForm(null); store.say('Saved ✓'); return;
+    }
+    let groupId = r.groupId;
+    if (r.newGroupTitle) { groupId = newContentId(); store.saveContent({ id: groupId, type: 'group', bank: f.kind, phase_id: r.phaseId, group_id: '', title: r.newGroupTitle, body: {} }); }
+    const id = newContentId();
+    store.saveContent({ id, type: 'question', bank: f.kind, phase_id: r.phaseId, group_id: groupId, title: r.title, body: r.body });
+    void bank; setForm(null); store.say('Added ✓');
+  };
+  const saveGroup = (title: string) => {
+    const g = groupForm!;
+    if (g.group) { if (g.group.custom) store.saveContent({ id: g.group.id, type: 'group', bank: g.kind, phase_id: g.phase.id, group_id: '', title, body: {} }); else store.saveContent({ id: `group:${g.group.id}`, type: 'override', bank: g.kind, phase_id: g.phase.id, group_id: g.group.id, title, body: {} }); }
+    else store.saveContent({ id: newContentId(), type: 'group', bank: g.kind, phase_id: g.phase.id, group_id: '', title, body: {} });
+    setGroupForm(null); store.say('Saved ✓');
+  };
+
   const cards: { id: View; icon: React.ReactNode; title: string; sub: string; line: string; pct: number; tone: 'accent' | 'good' | 'info' | 'purple' | 'hint' }[] = [
-    { id: 'logic', icon: <Brain size={22} />, title: 'Logic Mastery', sub: '6 phases · 280 questions', line: `${logic.overall.solved}/${logic.overall.total} solved · ${logic.overall.attempted} attempted`, pct: logic.overall.pct, tone: 'accent' },
-    { id: 'arrays', icon: <Layers size={22} />, title: 'Arrays & Strings Practice Hub', sub: '6 phases · 210 questions', line: `${arrs.overall.solved}/${arrs.overall.total} solved · ${arrs.tasks.done}/${arrs.tasks.total} operation tasks`, pct: arrs.overall.pct, tone: 'good' },
+    { id: 'logic', icon: <Brain size={22} />, title: 'Logic Mastery', sub: `${logicBank.phases.length} phases · ${logicBank.questions.length} questions`, line: `${logic.overall.solved}/${logic.overall.total} solved · ${logic.overall.attempted} attempted`, pct: logic.overall.pct, tone: 'accent' },
+    { id: 'arrays', icon: <Layers size={22} />, title: 'Arrays & Strings Practice Hub', sub: `${arrBank.phases.length} phases · ${arrBank.questions.length} questions`, line: `${arrs.overall.solved}/${arrs.overall.total} solved · ${arrs.tasks.done}/${arrs.tasks.total} operation tasks`, pct: arrs.overall.pct, tone: 'good' },
     { id: 'complexity', icon: <Gauge size={22} />, title: 'Complexity Analysis – Practice Set', sub: '25 questions · pick the Big-O', line: `${cx.answered}/${cx.total} answered · accuracy ${cx.accuracy}%`, pct: Math.round((cx.answered / cx.total) * 100), tone: 'info' },
     { id: 'guide', icon: <BookOpen size={22} />, title: 'Time Complexity Master Guide', sub: 'Hinglish guide · tables · flowcharts', line: `${guide.learned}/${guide.total} parts read`, pct: guide.pct, tone: 'hint' },
     { id: 'roadmap', icon: <Compass size={22} />, title: 'DSA Learning Hub', sub: '21 topics · 2 phases', line: `${road.learned}/${road.total} topics completed`, pct: road.pct, tone: 'purple' },
     { id: 'patterns', icon: <Target size={22} />, title: 'DSA Pattern Identification', sub: '15 patterns · decision trees', line: `${pats.learned}/${pats.total} learned · ${pats.revised} revised`, pct: pats.pct, tone: 'good' },
-    { id: 'oops', icon: <Boxes size={22} />, title: 'Java OOPS – Interview Preparation Hub', sub: '8 stages · 12 categories · 140 questions', line: `${oops.overall.solved}/${oops.overall.total} completed`, pct: oops.overall.pct, tone: 'accent' },
+    { id: 'oops', icon: <Boxes size={22} />, title: 'Java OOPS – Interview Preparation Hub', sub: `${oopsBank.phases.length} stages · ${oopsBank.phases.reduce((n, p) => n + p.groups.length, 0)} categories · ${oopsBank.questions.length} questions`, line: `${oops.overall.solved}/${oops.overall.total} completed`, pct: oops.overall.pct, tone: 'accent' },
   ];
 
   const body = (() => {
-    if (view === 'logic') return <QuestionBrowser bank={LOGIC} store={store} onOpen={openQ} coding title="Logic Mastery" intro="Build programming logic phase by phase — from simple conditions to full problem solving." />;
-    if (view === 'arrays') return <QuestionBrowser bank={ARRSTR} store={store} onOpen={openQ} coding title="Arrays & Strings Practice Hub" intro="Phase-wise and category-wise array and string practice with operation checklists." />;
-    if (view === 'oops') return <QuestionBrowser bank={OOPS} store={store} onOpen={openQ} coding={false} title="Java OOPS – Interview Preparation Hub" intro="English and Hinglish answers with Java code examples, stage by stage." />;
+    if (view === 'logic') return <QuestionBrowser bank={logicBank} actions={actions.logic} store={store} onOpen={openQ} coding title="Logic Mastery" intro="Build programming logic phase by phase — from simple conditions to full problem solving." />;
+    if (view === 'arrays') return <QuestionBrowser bank={arrBank} actions={actions.arr} store={store} onOpen={openQ} coding title="Arrays & Strings Practice Hub" intro="Phase-wise and category-wise array and string practice with operation checklists." />;
+    if (view === 'oops') return <QuestionBrowser bank={oopsBank} actions={actions.oops} store={store} onOpen={openQ} coding={false} title="Java OOPS – Interview Preparation Hub" intro="English and Hinglish answers with Java code examples, stage by stage." />;
     if (view === 'complexity') return <ComplexityPractice store={store} />;
     if (view === 'guide') return <GuideView store={store} />;
     if (view === 'roadmap') return <RoadmapHub store={store} />;
@@ -76,8 +122,8 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
     if (view === 'revision') return <RevisionPage title="Java Revision Tracker" eyebrow="JAVA DSA LAB" intro="Every Java DSA Lab question you open is scheduled for revision on day 5, 10 and 15. The 2nd revision shows up after the 1st is done, the 3rd after the 2nd. Tick each revision and say how it went." />;
     if (view === 'saved') return <div className="jl-saved">
       <div className="jl-hero"><div className="jl-hero-text"><h2>Bookmarks &amp; Notes</h2><p>Your bookmarked Java DSA Lab questions and the questions you wrote notes for.</p></div></div>
-      <section className="jl-group"><div className="jl-group-head"><h3>Bookmarked ({marked.length})</h3></div>{marked.length === 0 ? <Empty>No bookmarks yet — use the bookmark icon on any question.</Empty> : <ul className="jl-rows">{marked.map((i) => { const q = QUESTION_BY_KEY[i.qkey]; return <QuestionRow key={q.qkey} q={q} store={store} onOpen={openQ} coding={q.kind !== 'oops'} />; })}</ul>}</section>
-      <section className="jl-group"><div className="jl-group-head"><h3>With personal notes ({noted.length})</h3></div>{noted.length === 0 ? <Empty>No notes yet — open a question and write your own notes.</Empty> : <ul className="jl-rows">{noted.map((i) => { const q = QUESTION_BY_KEY[i.qkey]; return <li key={q.qkey} className="jl-notecard"><button type="button" onClick={() => openQ(q)}><strong>{q.title}</strong><span className="jl-muted">{q.module} · {q.groupTitle}</span><p>{i.notes.slice(0, 220)}{i.notes.length > 220 ? '…' : ''}</p></button></li>; })}</ul>}</section>
+      <section className="jl-group"><div className="jl-group-head"><h3>Bookmarked ({marked.length})</h3></div>{marked.length === 0 ? <Empty>No bookmarks yet — use the bookmark icon on any question.</Empty> : <ul className="jl-rows">{marked.map((i) => { const q = index[i.qkey]; return <QuestionRow key={q.qkey} q={q} store={store} onOpen={openQ} coding={q.kind !== 'oops' || !!q.isTask} />; })}</ul>}</section>
+      <section className="jl-group"><div className="jl-group-head"><h3>With personal notes ({noted.length})</h3></div>{noted.length === 0 ? <Empty>No notes yet — open a question and write your own notes.</Empty> : <ul className="jl-rows">{noted.map((i) => { const q = index[i.qkey]; return <li key={q.qkey} className="jl-notecard"><button type="button" onClick={() => openQ(q)}><strong>{q.title}</strong><span className="jl-muted">{q.module} · {q.groupTitle}</span><p>{i.notes.slice(0, 220)}{i.notes.length > 220 ? '…' : ''}</p></button></li>; })}</ul>}</section>
     </div>;
     return null;
   })();
@@ -113,8 +159,12 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
           </div>
         </div>) : body}
       </LabBoundary>
-      {drawerQ && <QuestionDrawer key={drawerQ.qkey} q={drawerQ} store={store} onClose={() => setDrawerQ(null)} onNavigate={setDrawerQ} onEditor={openEditor} />}
-      {editorQ && <JavaEditor key={editorQ.qkey} q={editorQ} store={store} kit={kit} runJava={runJava} onClose={() => setEditorQ(null)} />}
+      {drawerQ && <QuestionDrawer key={drawerQ.qkey} q={fresh(drawerQ)} list={listFor(fresh(drawerQ))} store={store} onClose={() => setDrawerQ(null)} onNavigate={setDrawerQ} onEditor={openEditor} onEdit={askEdit} onDelete={askDelete} />}
+      {editorQ && <JavaEditor key={editorQ.qkey} q={fresh(editorQ)} store={store} kit={kit} runJava={runJava} onClose={() => setEditorQ(null)} />}
+      {form && <QuestionFormModal mode={form.mode} bank={bankOf(form.kind)} question={form.q ? fresh(form.q) : undefined} phaseId={form.phaseId} groupId={form.groupId} onSave={saveQuestion} onClose={() => setForm(null)}
+        onReset={form.q && form.q.edited ? () => { const q = form.q!; setAsk({ title: 'Reset to the original?', text: 'Your edits to this question will be thrown away.', yes: 'Yes, reset', danger: true, run: () => { store.removeContent(q.qkey); setForm(null); } }); } : undefined} />}
+      {groupForm && <GroupFormModal heading={groupForm.group ? 'Rename category' : 'Add a category'} title={groupForm.group?.title} onSave={saveGroup} onClose={() => setGroupForm(null)} />}
+      {ask && <AskDialog title={ask.title} text={ask.text} yes={ask.yes} danger={ask.danger} onYes={() => { const a = ask; setAsk(null); a.run(); }} onNo={() => setAsk(null)} />}
     </div>
   </RevisionProvider>;
 }
