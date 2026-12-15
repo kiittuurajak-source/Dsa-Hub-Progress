@@ -2,7 +2,7 @@
 // Java DSA Lab — the module opened from the sidebar. Dashboard with 7 cards, each opening its own hub, plus the Java Revision Tracker.
 // Progress lives in its own Supabase tables and is completely separate from DSA / Placement / Technical Round statistics.
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Bookmark, Boxes, Brain, CalendarClock, Check, Compass, Gauge, Layers, RefreshCw, Target, WifiOff } from 'lucide-react';
+import { ArrowLeft, BookOpen, Bookmark, Boxes, Brain, CalendarClock, Check, Compass, Gauge, Layers, RefreshCw, Target, TerminalSquare, WifiOff } from 'lucide-react';
 import { ARRSTR, COMPLEXITY, LOGIC, OOPS, PATTERNS, type LabBank, type LabGroup, type LabKind, type LabPhase, type LabQuestion } from '@/lib/javalab/data';
 import { applyContent, customQKey, newContentId, questionIndex } from '@/lib/javalab/content';
 import { ROADMAP, roadmapKey } from '@/lib/javalab/roadmap';
@@ -20,9 +20,10 @@ import { ComplexityPractice } from './ComplexityPractice';
 import { GuideView, guideKeys } from './GuideView';
 import { RoadmapHub } from './RoadmapHub';
 import { PatternHub } from './PatternHub';
+import { RoughEditor } from './RoughEditor';
 
-type View = 'home' | 'logic' | 'arrays' | 'complexity' | 'guide' | 'roadmap' | 'patterns' | 'oops' | 'revision' | 'saved';
-const TITLES: Record<View, string> = { home: 'Java DSA Lab', logic: 'Logic Mastery', arrays: 'Arrays & Strings Practice Hub', complexity: 'Complexity Analysis – Practice Set', guide: 'Time Complexity Master Guide', roadmap: 'DSA Learning Hub', patterns: 'DSA Pattern Identification', oops: 'Java OOPS – Interview Preparation Hub', revision: 'Java Revision Tracker', saved: 'Bookmarks & Notes' };
+type View = 'home' | 'logic' | 'arrays' | 'complexity' | 'guide' | 'roadmap' | 'patterns' | 'oops' | 'revision' | 'saved' | 'rough';
+const TITLES: Record<View, string> = { home: 'Java DSA Lab', logic: 'Logic Mastery', arrays: 'Arrays & Strings Practice Hub', complexity: 'Complexity Analysis – Practice Set', guide: 'Time Complexity Master Guide', roadmap: 'DSA Learning Hub', patterns: 'DSA Pattern Identification', oops: 'Java OOPS – Interview Preparation Hub', revision: 'Java Revision Tracker', saved: 'Bookmarks & Notes', rough: 'Java Editor – Rough Practice' };
 
 function SyncPill({ store }: { store: JavaLabStore }) {
   const s = store.sync;
@@ -101,7 +102,8 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
     setGroupForm(null); store.say('Saved ✓');
   };
 
-  const cards: { id: View; icon: React.ReactNode; title: string; sub: string; line: string; pct: number; tone: 'accent' | 'good' | 'info' | 'purple' | 'hint' }[] = [
+  const roughCount = rows.filter((r) => r.type === 'snippet' && r.bank === 'rough' && !r.deleted).length;
+  const cards: { id: View; icon: React.ReactNode; title: string; sub: string; line: string; pct: number; tone: 'accent' | 'good' | 'info' | 'purple' | 'hint'; noBar?: boolean }[] = [
     { id: 'logic', icon: <Brain size={22} />, title: 'Logic Mastery', sub: `${logicBank.phases.length} phases · ${logicBank.questions.length} questions`, line: `${logic.overall.solved}/${logic.overall.total} solved · ${logic.overall.attempted} attempted`, pct: logic.overall.pct, tone: 'accent' },
     { id: 'arrays', icon: <Layers size={22} />, title: 'Arrays & Strings Practice Hub', sub: `${arrBank.phases.length} phases · ${arrBank.questions.length} questions`, line: `${arrs.overall.solved}/${arrs.overall.total} solved · ${arrs.tasks.done}/${arrs.tasks.total} operation tasks`, pct: arrs.overall.pct, tone: 'good' },
     { id: 'complexity', icon: <Gauge size={22} />, title: 'Complexity Analysis – Practice Set', sub: '25 questions · pick the Big-O', line: `${cx.answered}/${cx.total} answered · accuracy ${cx.accuracy}%`, pct: Math.round((cx.answered / cx.total) * 100), tone: 'info' },
@@ -109,12 +111,14 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
     { id: 'roadmap', icon: <Compass size={22} />, title: 'DSA Learning Hub', sub: '21 topics · 2 phases', line: `${road.learned}/${road.total} topics completed`, pct: road.pct, tone: 'purple' },
     { id: 'patterns', icon: <Target size={22} />, title: 'DSA Pattern Identification', sub: '15 patterns · decision trees', line: `${pats.learned}/${pats.total} learned · ${pats.revised} revised`, pct: pats.pct, tone: 'good' },
     { id: 'oops', icon: <Boxes size={22} />, title: 'Java OOPS – Interview Preparation Hub', sub: `${oopsBank.phases.length} stages · ${oopsBank.phases.reduce((n, p) => n + p.groups.length, 0)} categories · ${oopsBank.questions.length} questions`, line: `${oops.overall.solved}/${oops.overall.total} completed`, pct: oops.overall.pct, tone: 'accent' },
+    { id: 'rough', icon: <TerminalSquare size={22} />, title: 'Java Editor – Rough Practice', sub: 'Scratch pad · run, save with a name, edit later', line: `${roughCount} saved snippet${roughCount === 1 ? '' : 's'}`, pct: 0, tone: 'info', noBar: true },
   ];
 
   const body = (() => {
     if (view === 'logic') return <QuestionBrowser bank={logicBank} actions={actions.logic} store={store} onOpen={openQ} coding title="Logic Mastery" intro="Build programming logic phase by phase — from simple conditions to full problem solving." />;
     if (view === 'arrays') return <QuestionBrowser bank={arrBank} actions={actions.arr} store={store} onOpen={openQ} coding title="Arrays & Strings Practice Hub" intro="Phase-wise and category-wise array and string practice with operation checklists." />;
     if (view === 'oops') return <QuestionBrowser bank={oopsBank} actions={actions.oops} store={store} onOpen={openQ} coding={false} title="Java OOPS – Interview Preparation Hub" intro="English and Hinglish answers with Java code examples, stage by stage." />;
+    if (view === 'rough') return <RoughEditor store={store} kit={kit} runJava={runJava} userId={userId} />;
     if (view === 'complexity') return <ComplexityPractice store={store} />;
     if (view === 'guide') return <GuideView store={store} />;
     if (view === 'roadmap') return <RoadmapHub store={store} />;
@@ -138,7 +142,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
       {store.sync === 'setup' && <div className="jl-banner" role="alert"><b>One-time database setup needed.</b> Run the new SQL from <code>supabase/schema.sql</code> (the “v50: Java DSA Lab” block) in the Supabase SQL editor. Until then your work is kept on this device only.</div>}
       {store.notice && <div className="jl-toast" role="status">{store.notice}</div>}
       <LabBoundary key={view}>
-        {view === 'home' ? (store.loading ? <div className="jl-skeleton" aria-busy="true" aria-label="Loading your Java DSA Lab">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div> : <div className="jl-home">
+        {view === 'home' ? (store.loading ? <div className="jl-skeleton" aria-busy="true" aria-label="Loading your Java DSA Lab">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div> : <div className="jl-home">
           <section className="jl-overview">
             <div className="jl-overview-main"><Ring pct={codingTotal ? Math.round((solvedAll / codingTotal) * 100) : 0} size={92} label="Coding questions solved" />
               <div><h2>Your Java DSA Lab</h2><p><b>{solvedAll}</b> of {codingTotal} coding questions solved · <b>{oops.overall.solved}</b>/{oops.overall.total} OOPS questions · <b>{topicsDone}</b>/{topicsTotal} topics learned</p>
@@ -146,7 +150,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
             <div className="jl-overview-side"><div className="jl-mini"><b>{marked.length}</b><span>bookmarked</span></div><div className="jl-mini"><b>{noted.length}</b><span>with notes</span></div><button type="button" className="jl-btn" onClick={() => setView('saved')}><Bookmark size={14} /> Bookmarks &amp; notes</button></div>
           </section>
           <div className="jl-cards-grid big">{cards.map((c) => <button key={c.id} type="button" className={`jl-card t-${c.tone}`} onClick={() => setView(c.id)}>
-            <span className="jl-card-icon">{c.icon}</span><strong>{c.title}</strong><span className="jl-muted">{c.sub}</span><Bar pct={c.pct} tone={c.tone} /><span className="jl-card-line">{c.line}</span><span className="jl-card-go">Open →</span></button>)}</div>
+            <span className="jl-card-icon">{c.icon}</span><strong>{c.title}</strong><span className="jl-muted">{c.sub}</span>{c.noBar ? <span className="jl-card-spacer" /> : <Bar pct={c.pct} tone={c.tone} />}<span className="jl-card-line">{c.line}</span><span className="jl-card-go">Open →</span></button>)}</div>
           <div className="jl-dash-row">
             <section className="jl-panelbox"><div className="jl-panelbox-head"><h3>Learning activity · last 14 days</h3><span className="jl-muted">{(() => { const n = series.reduce((a, d) => a + d.count, 0); return `${n} action${n === 1 ? '' : 's'}`; })()}</span></div>
               <BarChart data={series.map((d) => ({ label: d.day, value: d.count, sub: d.day.slice(8) }))} height={120} />
@@ -155,7 +159,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
               <div className="jl-revsum"><div className={late ? 'bad' : ''}><b>{late}</b><span>overdue</span></div><div className={due ? 'warn' : ''}><b>{due}</b><span>due today</span></div><div><b>{soon}</b><span>upcoming</span></div></div>
               <button type="button" className="jl-btn primary" onClick={() => setView('revision')}>Open Java Revision Tracker</button></section>
             <section className="jl-panelbox"><div className="jl-panelbox-head"><h3>Progress by module</h3></div>
-              <div className="jl-modbars">{cards.map((c) => <div key={c.id}><span>{c.title.replace(' – Interview Preparation Hub', '').replace(' Practice Hub', '').replace(' – Practice Set', '')}</span><Bar pct={c.pct} tone={c.tone} /><b>{c.pct}%</b></div>)}</div></section>
+              <div className="jl-modbars">{cards.filter((c) => !c.noBar).map((c) => <div key={c.id}><span>{c.title.replace(' – Interview Preparation Hub', '').replace(' Practice Hub', '').replace(' – Practice Set', '')}</span><Bar pct={c.pct} tone={c.tone} /><b>{c.pct}%</b></div>)}</div></section>
           </div>
         </div>) : body}
       </LabBoundary>
