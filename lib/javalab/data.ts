@@ -9,9 +9,9 @@ import oopsRaw from './data/OOPS_Interview_Questions__1_.json';
 import treesRaw from './data/roadmap_decision_trees.json';
 
 export type LabKind = 'logic' | 'arr' | 'oops';
-export type LabQuestion = { qkey: string; kind: LabKind; id: string; title: string; module: string; phaseId: string; groupId: string; groupTitle: string; order: number; raw: any };
-export type LabGroup = { id: string; title: string; note?: string; questions: LabQuestion[]; tasks: { key: string; text: string }[] };
-export type LabPhase = { id: string; label: string; title: string; subtitle?: string; goal?: string; color?: string; groups: LabGroup[]; questions: LabQuestion[]; tasks: { key: string; text: string }[] };
+export type LabQuestion = { qkey: string; kind: LabKind; id: string; title: string; module: string; phaseId: string; groupId: string; groupTitle: string; order: number; raw: any; isTask?: boolean; custom?: boolean; edited?: boolean };
+export type LabGroup = { id: string; title: string; note?: string; questions: LabQuestion[]; tasks: LabQuestion[]; custom?: boolean };
+export type LabPhase = { id: string; label: string; title: string; subtitle?: string; goal?: string; color?: string; groups: LabGroup[]; questions: LabQuestion[]; tasks: LabQuestion[] };
 export type LabBank = { kind: LabKind; module: string; phases: LabPhase[]; questions: LabQuestion[]; byKey: Record<string, LabQuestion> };
 
 export const qkeyOf = (kind: LabKind, id: string) => `${kind}:${id}`;
@@ -44,7 +44,8 @@ function buildArr(): LabBank {
   const phases: LabPhase[] = raw.phases.map((p: any, pi: number) => {
     const groups: LabGroup[] = p.categories.map((c: any) => {
       const questions: LabQuestion[] = (c.question_ids || []).map((id: string) => { const q = byId[id]; return { qkey: qkeyOf('arr', id), kind: 'arr' as const, id, title: q.title, module: ARR_MODULE, phaseId: p.phase_id, groupId: c.category_id, groupTitle: c.name, order: ++order, raw: q }; });
-      const tasks = (c.tasks || []).map((t: string, i: number) => ({ key: `arrtask:${c.category_id}:${i + 1}`, text: t }));
+      // the operation checklists of phases 1 and 3 are practice tasks: each one opens the Java editor, has notes, a bookmark and revisions like a question
+      const tasks: LabQuestion[] = (c.tasks || []).map((t: string, i: number) => ({ qkey: `arrtask:${c.category_id}:${i + 1}`, kind: 'arr' as const, id: `${c.category_id}:${i + 1}`, title: t, module: ARR_MODULE, phaseId: p.phase_id, groupId: c.category_id, groupTitle: c.name, order: i + 1, isTask: true, raw: { task: true, description: `Practice task from “${c.name}”. Write a Java program (or method) that does this, then run it with your own input in the Custom input box.` } }));
       return { id: c.category_id, title: c.name, questions, tasks };
     });
     return { id: p.phase_id, label: `Phase ${pi + 1}`, title: p.title, groups, questions: groups.flatMap((g) => g.questions), tasks: groups.flatMap((g) => g.tasks) };
@@ -72,7 +73,8 @@ export const ARRSTR = buildArr();
 export const OOPS = buildOops();
 export const BANKS: Record<LabKind, LabBank> = { logic: LOGIC, arr: ARRSTR, oops: OOPS };
 export const ALL_QUESTIONS: LabQuestion[] = [...LOGIC.questions, ...ARRSTR.questions, ...OOPS.questions];
-export const QUESTION_BY_KEY: Record<string, LabQuestion> = Object.fromEntries(ALL_QUESTIONS.map((q) => [q.qkey, q]));
+export const ALL_TASKS: LabQuestion[] = ARRSTR.phases.flatMap((p) => p.tasks);
+export const QUESTION_BY_KEY: Record<string, LabQuestion> = Object.fromEntries([...ALL_QUESTIONS, ...ALL_TASKS].map((q) => [q.qkey, q]));
 export const LOGIC_META = (logicRaw as any).metadata;
 export const LOGIC_HOW_TO = (logicRaw as any).how_to_use_this_sheet as string[];
 export const LOGIC_CONVENTIONS = (logicRaw as any).format_conventions as Record<string, string>;

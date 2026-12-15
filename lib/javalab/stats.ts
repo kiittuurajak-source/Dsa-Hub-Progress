@@ -12,7 +12,7 @@ export function countQuestions(questions: LabQuestion[], items: Record<string, I
 }
 export type PhaseStat = { phase: LabPhase; count: Count; groups: { id: string; title: string; count: Count; tasks: { total: number; done: number } }[]; tasks: { total: number; done: number } };
 export function bankStats(bank: LabBank, items: Record<string, ItemRow>, topics: Record<string, TopicRow> = {}): { overall: Count; phases: PhaseStat[]; tasks: { total: number; done: number } } {
-  const taskDone = (keys: { key: string }[]) => keys.filter((t) => topics[t.key]?.learned).length;
+  const taskDone = (ts: LabQuestion[]) => ts.filter((t) => items[t.qkey]?.status === 'solved' || topics[t.qkey]?.learned).length;
   const phases: PhaseStat[] = bank.phases.map((p) => ({
     phase: p, count: countQuestions(p.questions, items), tasks: { total: p.tasks.length, done: taskDone(p.tasks) },
     groups: p.groups.map((g) => ({ id: g.id, title: g.title, count: countQuestions(g.questions, items), tasks: { total: g.tasks.length, done: taskDone(g.tasks) } })),

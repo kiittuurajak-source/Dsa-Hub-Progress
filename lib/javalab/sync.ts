@@ -1,18 +1,20 @@
 // Java DSA Lab — row types and the pure merge logic used when this device and Supabase are brought together (PC ↔ mobile).
 export type ItemStatus = 'todo' | 'attempted' | 'solved';
-export type ItemRow = { qkey: string; status: ItemStatus; bookmarked: boolean; notes: string; code: string; stdin: string; solved_at: string | null; last_opened_at: string | null; updated_at: string };
+export type SolveMode = 'solved' | 'hint' | 'seen';   // solved on my own · needed a hint · looked at the solution
+export type ItemRow = { qkey: string; status: ItemStatus; solve_mode: SolveMode | null; bookmarked: boolean; notes: string; code: string; stdin: string; solved_at: string | null; last_opened_at: string | null; updated_at: string };
 export type ComplexityRow = { question_id: string; selected: string; correct: boolean; attempts: number; first_try_correct: boolean; updated_at: string };
 export type TopicRow = { key: string; learned: boolean; revised: boolean; checks: Record<string, boolean>; updated_at: string };
 export type ActivityRow = { day: string; count: number; updated_at: string };
-export type LabTable = 'items' | 'tracker' | 'complexity' | 'topics' | 'activity';
-export const TABLE_NAME: Record<LabTable, string> = { items: 'java_lab_items', tracker: 'java_lab_tracker', complexity: 'java_lab_complexity', topics: 'java_lab_topics', activity: 'java_lab_activity' };
-export const TABLE_KEY: Record<LabTable, string> = { items: 'qkey', tracker: 'qkey', complexity: 'question_id', topics: 'key', activity: 'day' };
-export const CONFLICT: Record<LabTable, string> = { items: 'user_id,qkey', tracker: 'user_id,qkey', complexity: 'user_id,question_id', topics: 'user_id,key', activity: 'user_id,day' };
+export type ContentRow = { id: string; type: 'question' | 'group' | 'override'; bank: 'logic' | 'arr' | 'oops'; phase_id: string; group_id: string; title: string; body: Record<string, any>; deleted: boolean; updated_at: string };
+export type LabTable = 'items' | 'tracker' | 'complexity' | 'topics' | 'activity' | 'content';
+export const TABLE_NAME: Record<LabTable, string> = { items: 'java_lab_items', tracker: 'java_lab_tracker', complexity: 'java_lab_complexity', topics: 'java_lab_topics', activity: 'java_lab_activity', content: 'java_lab_content' };
+export const TABLE_KEY: Record<LabTable, string> = { items: 'qkey', tracker: 'qkey', complexity: 'question_id', topics: 'key', activity: 'day', content: 'id' };
+export const CONFLICT: Record<LabTable, string> = { items: 'user_id,qkey', tracker: 'user_id,qkey', complexity: 'user_id,question_id', topics: 'user_id,key', activity: 'user_id,day', content: 'user_id,id' };
 // pending[table][key] = the updated_at the row had when it was queued; a key stays queued until the server confirms that same version
 export type Pending = Record<LabTable, Record<string, string>>;
-export const emptyPending = (): Pending => ({ items: {}, tracker: {}, complexity: {}, topics: {}, activity: {} });
+export const emptyPending = (): Pending => ({ items: {}, tracker: {}, complexity: {}, topics: {}, activity: {}, content: {} });
 
-export const emptyItem = (qkey: string): ItemRow => ({ qkey, status: 'todo', bookmarked: false, notes: '', code: '', stdin: '', solved_at: null, last_opened_at: null, updated_at: '' });
+export const emptyItem = (qkey: string): ItemRow => ({ qkey, status: 'todo', solve_mode: null, bookmarked: false, notes: '', code: '', stdin: '', solved_at: null, last_opened_at: null, updated_at: '' });
 
 // Server rows + local rows. A row that still waits to be uploaded wins (it is the newest thing the student did on this device);
 // otherwise the row changed most recently wins. Rows that exist on only one side are kept.
