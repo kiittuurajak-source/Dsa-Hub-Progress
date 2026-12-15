@@ -1194,12 +1194,12 @@ export default function Home(){
         <NavButton active={module==='dashboard'} icon={<Grid2X2 size={18}/>} text="Dashboard" onClick={()=>{setModule('dashboard');setMobileOpen(false)}}/>
         <NavButton active={module==='dsa'} icon={<Target size={18}/>} text="DSA Problems" onClick={()=>{setModule('dsa');setMobileOpen(false)}}/>
         <NavButton active={module==='placement'} icon={<Flame size={18}/>} text="Placement" onClick={()=>{setModule('placement');setMobileOpen(false)}}/>
+        <NavButton active={module==='javalab'} icon={<Code2 size={18}/>} text="Java DSA Lab" onClick={()=>{setModule('javalab');setMobileOpen(false)}}/>
         <NavButton active={module==='technical'} icon={<GraduationCap size={18}/>} text="Technical Round" onClick={()=>{setModule('technical');setTechView({subject:null,category:null});setTechOpen(null);setMobileOpen(false)}}/>
         <NavButton active={module==='notes'} icon={<NotebookPen size={18}/>} text="Bookmarks / Notes" onClick={()=>{setModule('notes');setMobileOpen(false)}}/>
         <NavButton active={module==='progress'} icon={<Archive size={18}/>} text="Progress" onClick={()=>{setModule('progress');setMobileOpen(false)}}/>
         <NavButton active={module==='my'} icon={<ClipboardList size={18}/>} text="My Questions" onClick={()=>{setModule('my');setMobileOpen(false)}}/>
         <NavButton active={module==='covered'} icon={<BookCheck size={18}/>} text="Covered Questions" onClick={()=>{setModule('covered');setMobileOpen(false)}}/>
-        <NavButton active={module==='javalab'} icon={<Code2 size={18}/>} text="Java DSA Lab" onClick={()=>{setModule('javalab');setMobileOpen(false)}}/>
         <NavButton active={module==='revision'} icon={<CalendarClock size={18}/>} text="Revision" onClick={()=>{setModule('revision');setMobileOpen(false)}}/>
         <NavButton active={module==='techrevision'} icon={<BookCheck size={18}/>} text="Technical Revision" onClick={()=>{setModule('techrevision');setMobileOpen(false)}}/>
         <NavButton active={module==='settings'} icon={<Settings size={18}/>} text="Settings" onClick={()=>{setModule('settings');setMobileOpen(false)}}/>

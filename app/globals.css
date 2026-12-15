@@ -1438,3 +1438,39 @@ html[data-theme=cyberpunk] .jl-card:hover,html[data-theme=cyberpunk] .jl-topic:h
 /* themes whose accent is a light colour get dark text on the primary button (the site's own themed buttons already do this where needed) */
 html[data-theme=dark] .jl-btn.primary,html[data-theme=coffee] .jl-btn.primary,html[data-theme=space] .jl-btn.primary{color:black}
 .jl-filters select{max-width:100%;min-width:0;text-overflow:ellipsis}
+
+/* ---- Java DSA Lab v51: clearer text, add / edit forms, Yes-No permission box, solve-mode colours ---- */
+.jl-root,.jl-overlay,.jl-modal-back{--jl-dim:color-mix(in srgb,var(--muted) 50%,var(--text))}
+.jl-muted,.jl-label,.jl-countline,.jl-row-num,.jl-chart-labels,.jl-phase-tabs button span,.jl-phase-tabs button small,.jl-qblock h4,.jl-panel-label,.jl-tasks-head span,.jl-diagram-note,.jl-example-head,.jl-codeblock-head,.jl-table th,.jl-pcard p,.jl-hero p,.jl-status-line .jl-muted{color:var(--jl-dim)}
+.jl-countline b{color:var(--text)}
+.jl-muted{font-size:12.5px}.jl-label{font-size:10.5px}.jl-qblock h4{font-size:11px}.jl-chip,.jl-status{font-size:11px}.jl-countline{font-size:12.5px}.jl-p,.jl-list{font-size:14px}
+.jl-row-title{font-size:14px}
+.jl-row-title .jl-chip{margin-left:8px;vertical-align:middle}
+.jl-status.s-solved.m-hint{color:var(--hint);border-color:color-mix(in srgb,var(--hint) 50%,var(--border));background:color-mix(in srgb,var(--hint) 14%,transparent)}
+.jl-status.s-solved.m-seen{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 50%,var(--border));background:color-mix(in srgb,var(--danger) 13%,transparent)}
+.jl-row.s-solved{border-color:color-mix(in srgb,var(--good) 40%,var(--border))}
+.jl-actions{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.jl-phase-intro-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.jl-reveal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.jl-reveal-head h4{margin:0}
+.jl-icon.sm{width:28px;height:28px;border-radius:9px}
+.jl-grow{flex:1}
+.jl-modal-back{position:fixed;inset:0;z-index:420;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,black 60%,transparent)}
+.jl-ask{width:min(420px,100%);display:grid;gap:12px;padding:22px;border-radius:20px;border:1px solid var(--border);background:var(--panel2);color:var(--text);box-shadow:var(--shadow);font-family:Inter,sans-serif}
+.jl-ask h3{margin:0;font-size:17px}.jl-ask p{margin:0;font-size:13.5px;line-height:1.55;color:var(--jl-dim)}
+.jl-ask-actions{display:flex;gap:10px;justify-content:flex-end}
+.jl-form-modal{width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--border);background:var(--panel2);color:var(--text);box-shadow:var(--shadow);font-family:Inter,sans-serif}
+.jl-form-modal.small{width:min(460px,100%)}
+.jl-form-modal header,.jl-form-modal footer{display:flex;align-items:center;gap:10px;padding:14px 20px}
+.jl-form-modal header{justify-content:space-between;border-bottom:1px solid var(--border)}.jl-form-modal header h3{margin:0;font-size:17px}
+.jl-form-modal footer{border-top:1px solid var(--border)}
+.jl-form-body{overflow:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.jl-form-body label{display:grid;gap:5px;font:700 12px Inter,sans-serif;color:var(--text)}
+.jl-form-body label small{font-weight:500;color:var(--jl-dim)}
+.jl-form-body input,.jl-form-body select,.jl-form-body textarea{width:100%;padding:9px 11px;border-radius:11px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:13.5px/1.5 Inter,sans-serif;outline:0}
+.jl-form-body textarea{resize:vertical}.jl-form-body textarea.mono{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.jl-form-body input:focus,.jl-form-body select:focus,.jl-form-body textarea:focus{border-color:var(--accent)}
+.jl-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jl-form-examples{display:grid;gap:10px}.jl-form-ex{display:grid;gap:8px;padding:12px;border:1px dashed var(--border);border-radius:14px;background:var(--soft)}
+.jl-form-exhead{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+@media (max-width:640px){.jl-form-row{grid-template-columns:1fr}.jl-modal-back{padding:0;place-items:end stretch}.jl-form-modal{max-height:96vh;border-radius:20px 20px 0 0}}
+html[data-theme=brutalism] .jl-ask,html[data-theme=brutalism] .jl-form-modal{border:3px solid black;border-radius:12px}
