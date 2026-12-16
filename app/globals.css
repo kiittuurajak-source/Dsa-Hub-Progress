@@ -1503,7 +1503,7 @@ html[data-theme=brutalism] .jl-ask,html[data-theme=brutalism] .jl-form-modal{bor
   .app-shell.nav-hidden .main{margin-left:0;width:100%}
 }
 /* DSA / Placement / My / Covered editor: "Full editor" hides the problem panel; the editor takes the whole window */
-.editor-focus-toggle{position:absolute;right:62px;top:16px;z-index:5;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:700 12px Inter,sans-serif;cursor:pointer}
+.editor-focus-toggle{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font:700 12px Inter,sans-serif;cursor:pointer}
 .editor-focus-toggle:hover{border-color:var(--accent);color:var(--accent)}
 @media(min-width:761px){
   .editor-modal[data-focus="1"]{grid-template-columns:1fr;width:99vw;height:97vh;height:97dvh}
@@ -1659,3 +1659,12 @@ html[data-theme=brutalism] .jl-ask,html[data-theme=brutalism] .jl-form-modal{bor
   .jn-doc{padding:14px 13px}
   .jn-tabs{width:100%}.jn-tabs button{flex:1;justify-content:center;padding:0 8px;font-size:12.5px}
 }
+
+/* ---- v52 fix: the code box must never shrink away on small screens — the right panel scrolls instead ---- */
+.editor-row-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;padding-right:44px}
+.editor-right>*{flex-shrink:0}
+.editor-right .editor-shell{flex:0 0 auto;min-height:320px}
+.editor-modal:not([data-focus="1"]) .editor-shell{height:clamp(320px,50vh,540px);height:clamp(320px,50dvh,540px)}
+.editor-modal[data-focus="1"] .editor-shell{height:clamp(340px,58vh,680px);height:clamp(340px,58dvh,680px)}
+.editor-modal .editor-right{overscroll-behavior:contain}
+@media(max-width:760px){.editor-row-actions{padding-right:0;margin-left:0;width:100%}.editor-row-actions .primary{flex:1}.editor-right .editor-shell{min-height:300px}}

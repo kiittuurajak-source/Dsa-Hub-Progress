@@ -1827,7 +1827,6 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const [mobileView,setMobileView]=useState<'problem'|'code'>('problem');
   const [focusEd,setFocusEd]=useFlag('dph_editor_focus',false);   // hide the problem panel on desktop → editor full width
   return <div className="overlay editor-overlay"><div className="editor-modal" data-mobile-view={mobileView} data-focus={focusEd?'1':'0'}>
-    <button className="editor-focus-toggle" onClick={()=>setFocusEd()} aria-pressed={focusEd} title={focusEd?'Show the problem again':'Hide the problem — editor full width'}>{focusEd?<PanelLeftOpen size={15}/>:<PanelLeftClose size={15}/>} {focusEd?'Show problem':'Full editor'}</button>
     <button className="mobile-view-toggle" onClick={()=>setMobileView(v=>v==='problem'?'code':'problem')}>
       {mobileView==='problem' ? <><Code2 size={15}/> Open Code Editor</> : <><ArrowLeft size={15}/> View Problem</>}
     </button>
@@ -1866,7 +1865,10 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
             <span className={`m-ico m-${pStatus}`} title={langTitle('Python Method',pStatus)} aria-label={langTitle('Python Method',pStatus)}>{pStatus==='passed'?<Check size={12}/>:pStatus==='stale'?'!':null}</span>
           </button>
         </div>
-        <button className="primary" disabled={running||submitting2||submittingL} onClick={run}><Play size={15}/> {running?'Running…':'Run Code'}</button>
+        <div className="editor-row-actions">
+          <button type="button" className="editor-focus-toggle" onClick={()=>setFocusEd()} aria-pressed={focusEd} title={focusEd?'Show the problem again':'Hide the problem — editor full width'}>{focusEd?<PanelLeftOpen size={15}/>:<PanelLeftClose size={15}/>} {focusEd?'Show problem':'Full editor'}</button>
+          <button className="primary" disabled={running||submitting2||submittingL} onClick={run}><Play size={15}/> {running?'Running…':'Run Code'}</button>
+        </div>
       </div>
       <div className="editor-tools" role="toolbar" aria-label="Editor tools">
         <button className="thought-btn" onClick={selAll}>Select all</button>
