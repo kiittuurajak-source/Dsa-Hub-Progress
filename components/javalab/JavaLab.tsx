@@ -2,7 +2,7 @@
 // Java DSA Lab — the module opened from the sidebar. Dashboard with 7 cards, each opening its own hub, plus the Java Revision Tracker.
 // Progress lives in its own Supabase tables and is completely separate from DSA / Placement / Technical Round statistics.
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpen, Bookmark, Boxes, Brain, CalendarClock, Check, Compass, Gauge, Layers, RefreshCw, Target, TerminalSquare, WifiOff } from 'lucide-react';
+import { ArrowLeft, BookOpen, Bookmark, Boxes, Brain, CalendarClock, Check, Compass, Gauge, Layers, RefreshCw, Target, TerminalSquare, BookText, WifiOff } from 'lucide-react';
 import { ARRSTR, COMPLEXITY, LOGIC, OOPS, PATTERNS, type LabBank, type LabGroup, type LabKind, type LabPhase, type LabQuestion } from '@/lib/javalab/data';
 import { applyContent, customQKey, newContentId, questionIndex } from '@/lib/javalab/content';
 import { ROADMAP, roadmapKey } from '@/lib/javalab/roadmap';
@@ -21,9 +21,11 @@ import { GuideView, guideKeys } from './GuideView';
 import { RoadmapHub } from './RoadmapHub';
 import { PatternHub } from './PatternHub';
 import { RoughEditor } from './RoughEditor';
+import { NotesView } from './NotesView';
+import { notesKeys } from '@/lib/javalab/notes';
 
-type View = 'home' | 'logic' | 'arrays' | 'complexity' | 'guide' | 'roadmap' | 'patterns' | 'oops' | 'revision' | 'saved' | 'rough';
-const TITLES: Record<View, string> = { home: 'Java DSA Lab', logic: 'Logic Mastery', arrays: 'Arrays & Strings Practice Hub', complexity: 'Complexity Analysis – Practice Set', guide: 'Time Complexity Master Guide', roadmap: 'DSA Learning Hub', patterns: 'DSA Pattern Identification', oops: 'Java OOPS – Interview Preparation Hub', revision: 'Java Revision Tracker', saved: 'Bookmarks & Notes', rough: 'Java Editor – Rough Practice' };
+type View = 'home' | 'logic' | 'arrays' | 'complexity' | 'guide' | 'roadmap' | 'patterns' | 'oops' | 'revision' | 'saved' | 'rough' | 'notes';
+const TITLES: Record<View, string> = { home: 'Java DSA Lab', logic: 'Logic Mastery', arrays: 'Arrays & Strings Practice Hub', complexity: 'Complexity Analysis – Practice Set', guide: 'Time Complexity Master Guide', roadmap: 'DSA Learning Hub', patterns: 'DSA Pattern Identification', oops: 'Java OOPS – Interview Preparation Hub', revision: 'Java Revision Tracker', saved: 'Bookmarks & Notes', rough: 'Java Editor – Rough Practice', notes: 'Java Notes' };
 
 function SyncPill({ store }: { store: JavaLabStore }) {
   const s = store.sync;
@@ -61,6 +63,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
   const arrs = useMemo(() => bankStats(arrBank, st.items, st.topics), [arrBank, st.items, st.topics]);
   const oops = useMemo(() => bankStats(oopsBank, st.items, st.topics), [oopsBank, st.items, st.topics]);
   const cx = useMemo(() => complexityStats(COMPLEXITY, st.complexity), [st.complexity]);
+  const notes = useMemo(() => topicStats(notesKeys(), st.topics), [st.topics]);
   const guide = useMemo(() => topicStats(guideKeys(), st.topics), [st.topics]);
   const road = useMemo(() => topicStats(ROADMAP.map((t) => roadmapKey(t.id)), st.topics), [st.topics]);
   const pats = useMemo(() => topicStats(PATTERNS.map((p) => `pattern:${p.id}`), st.topics), [st.topics]);
@@ -111,6 +114,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
     { id: 'roadmap', icon: <Compass size={22} />, title: 'DSA Learning Hub', sub: '21 topics · 2 phases', line: `${road.learned}/${road.total} topics completed`, pct: road.pct, tone: 'purple' },
     { id: 'patterns', icon: <Target size={22} />, title: 'DSA Pattern Identification', sub: '15 patterns · decision trees', line: `${pats.learned}/${pats.total} learned · ${pats.revised} revised`, pct: pats.pct, tone: 'good' },
     { id: 'oops', icon: <Boxes size={22} />, title: 'Java OOPS – Interview Preparation Hub', sub: `${oopsBank.phases.length} stages · ${oopsBank.phases.reduce((n, p) => n + p.groups.length, 0)} categories · ${oopsBank.questions.length} questions`, line: `${oops.overall.solved}/${oops.overall.total} completed`, pct: oops.overall.pct, tone: 'accent' },
+    { id: 'notes', icon: <BookText size={22} />, title: 'Java Notes', sub: '17 categories · English + Hinglish · syntax, examples, tables', line: `${notes.learned}/${notes.total} topics read`, pct: notes.pct, tone: 'purple' },
     { id: 'rough', icon: <TerminalSquare size={22} />, title: 'Java Editor – Rough Practice', sub: 'Scratch pad · run, save with a name, edit later', line: `${roughCount} saved snippet${roughCount === 1 ? '' : 's'}`, pct: 0, tone: 'info', noBar: true },
   ];
 
@@ -118,6 +122,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
     if (view === 'logic') return <QuestionBrowser bank={logicBank} actions={actions.logic} store={store} onOpen={openQ} coding title="Logic Mastery" intro="Build programming logic phase by phase — from simple conditions to full problem solving." />;
     if (view === 'arrays') return <QuestionBrowser bank={arrBank} actions={actions.arr} store={store} onOpen={openQ} coding title="Arrays & Strings Practice Hub" intro="Phase-wise and category-wise array and string practice with operation checklists." />;
     if (view === 'oops') return <QuestionBrowser bank={oopsBank} actions={actions.oops} store={store} onOpen={openQ} coding={false} title="Java OOPS – Interview Preparation Hub" intro="English and Hinglish answers with Java code examples, stage by stage." />;
+    if (view === 'notes') return <NotesView store={store} />;
     if (view === 'rough') return <RoughEditor store={store} kit={kit} runJava={runJava} userId={userId} />;
     if (view === 'complexity') return <ComplexityPractice store={store} />;
     if (view === 'guide') return <GuideView store={store} />;

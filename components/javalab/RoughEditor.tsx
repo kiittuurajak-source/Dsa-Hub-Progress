@@ -5,7 +5,8 @@
 // Storage: the existing `java_lab_content` table (type 'snippet', bank 'rough') — synced to Supabase, offline-safe, PC ↔ phone.
 // An unsaved scratch is also kept on this device, so a refresh never loses what you were typing.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, FilePlus2, Play, Save, Search, Trash2 } from 'lucide-react';
+import { Check, Copy, FilePlus2, PanelLeftClose, PanelLeftOpen, Play, Save, Search, Trash2 } from 'lucide-react';
+import { useFlag } from '@/lib/useFlag';
 import { newContentId } from '@/lib/javalab/content';
 import type { ContentRow } from '@/lib/javalab/sync';
 import type { JavaLabStore } from './useJavaLabStore';
@@ -36,6 +37,7 @@ export function RoughEditor({ store, kit, runJava, userId }: { store: JavaLabSto
   const [running, setRunning] = useState(false);
   const [msg, setMsg] = useState('');
   const [q, setQ] = useState('');
+  const [hideList, setHideList] = useFlag('dph_rough_list_hidden', () => typeof window !== 'undefined' && window.innerWidth < 1200);   // small screens: list starts hidden
   const [ask, setAsk] = useState<{ title: string; text?: string; yes: string; danger?: boolean; run: () => void } | null>(null);
   const titleEl = useRef<HTMLInputElement | null>(null); const ed = useRef<any>(null); const mon = useRef<any>(null);
   const live = useRef({ title, code, stdin, curId }); live.current = { title, code, stdin, curId };
@@ -82,15 +84,22 @@ export function RoughEditor({ store, kit, runJava, userId }: { store: JavaLabSto
 
   const list = snippets.filter((s) => !q.trim() || s.title.toLowerCase().includes(q.trim().toLowerCase()));
   const Editor = kit.Editor;
-  return <div className="jl-rough">
-    <aside className="jl-rough-list" aria-label="Saved snippets">
-      <button type="button" className="jl-btn primary" onClick={() => guard(() => load(null))}><FilePlus2 size={15} /> New snippet</button>
-      <label className="jl-rough-search"><Search size={14} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search saved snippets" aria-label="Search saved snippets" /></label>
-      <div className="jl-rough-count">{snippets.length} saved snippet{snippets.length === 1 ? '' : 's'}</div>
-      {snippets.length === 0 ? <Empty>Nothing saved yet — write some Java, give it a name and press Save.</Empty>
-        : list.length === 0 ? <Empty>No snippet matches “{q}”.</Empty>
-        : <ul>{list.map((s) => <li key={s.id}><button type="button" className={s.id === curId ? 'on' : ''} onClick={() => s.id !== curId && guard(() => load(s))}><strong>{s.title}</strong><span>{when(s.updated_at)} · {s.code.split('\n').length} lines</span></button></li>)}</ul>}
-    </aside>
+  return <div className={`jl-rough${hideList ? ' collapsed' : ''}`}>
+    {hideList
+      ? <aside className="jl-rough-list mini" aria-label="Saved snippets (hidden)">
+          <button type="button" className="jl-rough-iconbtn" onClick={() => setHideList(false)} title="Show saved snippets" aria-label="Show saved snippets"><PanelLeftOpen size={17} /></button>
+          <button type="button" className="jl-rough-iconbtn primary" onClick={() => guard(() => load(null))} title="New snippet" aria-label="New snippet"><FilePlus2 size={17} /></button>
+          <span className="jl-rough-total" title="Saved snippets">{snippets.length}</span>
+        </aside>
+      : <aside className="jl-rough-list" aria-label="Saved snippets">
+          <div className="jl-rough-head"><b>Snippets</b><button type="button" className="jl-rough-iconbtn" onClick={() => setHideList(true)} title="Hide the list — bigger editor" aria-label="Hide saved snippets"><PanelLeftClose size={17} /></button></div>
+          <button type="button" className="jl-btn primary" onClick={() => guard(() => load(null))}><FilePlus2 size={15} /> New snippet</button>
+          <label className="jl-rough-search"><Search size={14} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search saved snippets" aria-label="Search saved snippets" /></label>
+          <div className="jl-rough-count">{snippets.length} saved snippet{snippets.length === 1 ? '' : 's'}</div>
+          {snippets.length === 0 ? <Empty>Nothing saved yet — write some Java, give it a name and press Save.</Empty>
+            : list.length === 0 ? <Empty>No snippet matches “{q}”.</Empty>
+            : <ul>{list.map((s) => <li key={s.id}><button type="button" className={s.id === curId ? 'on' : ''} onClick={() => s.id !== curId && guard(() => load(s))}><strong>{s.title}</strong><span>{when(s.updated_at)} · {s.code.split('\n').length} lines</span></button></li>)}</ul>}
+        </aside>}
     <section className="jl-rough-main">
       <div className="jl-rough-bar">
         <input ref={titleEl} className="jl-rough-name" value={title} maxLength={120} placeholder="Snippet name (e.g. Reverse a string)" aria-label="Snippet name" onChange={(e) => setTitle(e.target.value)} />

@@ -3,7 +3,8 @@
 // It reuses the site's Java runner (`runJava` → /api/run → OnlineCompiler / sandbox) and Monaco setup (themes, offline copy).
 // Code and custom input are autosaved per question in Supabase (java_lab_items) and restored when the question is opened again.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Play, RotateCcw, Save, Send, X } from 'lucide-react';
+import { Check, PanelLeftClose, PanelLeftOpen, Play, RotateCcw, Save, Send, X } from 'lucide-react';
+import { useFlag } from '@/lib/useFlag';
 import type { LabQuestion } from '@/lib/javalab/data';
 import type { JavaLabStore } from './useJavaLabStore';
 import { JAVA_EDITOR_OPTIONS, registerJavaCompletions } from './javaCompletions';
@@ -32,6 +33,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
   const [confirmReset, setConfirmReset] = useState(false);
   const [msg, setMsg] = useState('');
   const [tab, setTab] = useState<'problem' | 'code'>('code');
+  const [wide, setWide] = useFlag('dph_editor_focus', false);   // hide the problem panel → editor gets the full width (laptop / small screens)
   const [solveMenu, setSolveMenu] = useState<DOMRect | null>(null); const submitBtn = useRef<HTMLButtonElement | null>(null);
   const edited = useRef(false); const codeRef = useRef(code); const stdinRef = useRef(stdin); const dirty = useRef(false);
   const timer = useRef<any>(null); const ed = useRef<any>(null); const mon = useRef<any>(null);
@@ -79,6 +81,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
       <header className="jl-editor-head">
         <div className="jl-editor-title"><span className="jl-eyebrow">{q.module} · {q.groupTitle}</span><h2>{q.title}</h2></div>
         <div className="jl-editor-actions">
+          <button type="button" className="jl-btn jl-desk-only" onClick={() => setWide()} aria-pressed={wide} title={wide ? 'Show the problem again' : 'Hide the problem — editor full width'}>{wide ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />} {wide ? 'Show problem' : 'Full editor'}</button>
           <button type="button" className="jl-btn" onClick={() => run(false)} disabled={running}><Play size={15} /> {running ? 'Running…' : 'Run'}</button>
           <button type="button" className="jl-btn" onClick={save}><Save size={15} /> Save</button>
           {confirmReset
@@ -89,7 +92,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
         </div>
       </header>
       <div className="jl-editor-tabs" role="tablist"><button type="button" role="tab" aria-selected={tab === 'problem'} className={tab === 'problem' ? 'on' : ''} onClick={() => setTab('problem')}>Problem</button><button type="button" role="tab" aria-selected={tab === 'code'} className={tab === 'code' ? 'on' : ''} onClick={() => setTab('code')}>Code</button></div>
-      <div className="jl-editor-body">
+      <div className={`jl-editor-body${wide ? ' wide' : ''}`}>
         <aside className={`jl-editor-problem${tab === 'problem' ? ' show' : ''}`}>
           <QuestionBody q={q} onUseInput={(t) => { setStdinState(t); stdinRef.current = t; edited.current = true; queueSave(); }} />
           <RevisionPanel qkey={key} idleText="Revisions (Day 5 · 10 · 15) start when you mark this question solved" />
