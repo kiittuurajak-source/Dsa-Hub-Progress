@@ -2,7 +2,7 @@
 // Java Notes: the Core Java notes (English + Hinglish) shown category-wise — category boxes → topic cards with definition,
 // Hinglish explanation, syntax, example + output, dry run, important points, common mistakes. Read / Revised tracking per topic.
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, BookOpenCheck, Check, ChevronDown, ChevronRight, ListChecks, Minus, Plus, Search, Table2, TriangleAlert, Info, Lightbulb, BookText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, BookOpenCheck, BookText, Check, Code2, Info, Lightbulb, ListChecks, Minus, Plus, Search, Table2, TriangleAlert } from 'lucide-react';
 import { CHECKLIST_KEY, NOTES_ACCURACY, NOTES_CATEGORIES, NOTES_CHECKLIST, NOTES_COVERAGE, NOTES_INFO, NOTES_READING, NOTES_ROADMAP, NOTES_TABLES, notesKey, type NoteCategory, type NoteTopic } from '@/lib/javalab/notes';
 import { topicStats } from '@/lib/javalab/stats';
 import type { JavaLabStore } from './useJavaLabStore';
@@ -26,32 +26,54 @@ function Bullets({ items, tone }: { items: string[]; tone?: 'good' | 'warn' }) {
   return <ul className={`jn-bullets${tone ? ` ${tone}` : ''}`}>{items.map((x, i) => <li key={i}>{x}</li>)}</ul>;
 }
 
-function TopicCard({ t, store, lang, open, onToggle, tag }: { t: NoteTopic; store: JavaLabStore; lang: Lang; open: boolean; onToggle: () => void; tag?: string }) {
+type Tab = 'learn' | 'code' | 'points';
+function TopicReader({ c, t, idx, store, lang, tab, setTab, onPick }: { c: NoteCategory; t: NoteTopic; idx: number; store: JavaLabStore; lang: Lang; tab: Tab; setTab: (t: Tab) => void; onPick: (i: number) => void }) {
   const row = store.state.topics[notesKey(t.id)]; const read = !!row?.learned, rev = !!row?.revised;
-  return <article className={`jn-topic${open ? ' open' : ''}${read ? ' read' : ''}`} id={`note-${t.id}`}>
-    <button type="button" className="jn-topic-head" onClick={onToggle} aria-expanded={open}>
-      {open ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-      <span className="jn-topic-title">{t.title}{tag && <small>{tag}</small>}</span>
-      {read && <em className="jn-pill good"><BookOpenCheck size={13} /> Read</em>}{rev && <em className="jn-pill info"><Check size={13} /> Revised</em>}
-    </button>
-    {open && <div className="jn-topic-body">
-      {(lang === 'both' || lang === 'en') && t.english && <Section label="In simple English" tone="en"><p className="jn-p">{t.english}</p></Section>}
-      {(lang === 'both' || lang === 'hi') && t.hinglish && <Section label="Hinglish me samjho" tone="hi"><p className="jn-p">{t.hinglish}</p></Section>}
-      {t.why && <Section icon={<Lightbulb size={14} />} label="Why it matters" tone="why"><p className="jn-p">{t.why}</p></Section>}
-      {t.syntax && <Section label="Syntax"><CodeBlock code={t.syntax} title="SYNTAX" /></Section>}
-      {t.code && <Section label="Example"><CodeBlock code={t.code} title="EXAMPLE" />{t.output && <div className="jn-output"><span>OUTPUT</span><pre>{t.output}</pre></div>}</Section>}
-      {t.dryRun.length > 0 && <Section label="Dry run — step by step"><ol className="jn-steps">{t.dryRun.map((x, i) => <li key={i}>{x}</li>)}</ol></Section>}
-      {t.points.length > 0 && <Section icon={<Check size={14} />} label="Important points" tone="pts"><Bullets items={t.points} tone="good" /></Section>}
-      {t.mistakes.length > 0 && <Section icon={<TriangleAlert size={14} />} label="Common mistakes" tone="warn"><Bullets items={t.mistakes} tone="warn" /></Section>}
-      {t.extra && <Section icon={<Info size={14} />} label="Extra note" tone="why"><p className="jn-p">{t.extra}</p></Section>}
-      <div className="jn-topic-foot">
-        <span className="jn-src">{pagesText(t.pages)}</span>
-        <div className="jn-foot-actions">
-          <button type="button" className={`jl-btn${read ? ' primary' : ''}`} aria-pressed={read} onClick={() => store.setTopic(notesKey(t.id), { learned: !read })}>{read ? '✓ Marked as read' : 'Mark as read'}</button>
-          <button type="button" className={`jl-btn${rev ? ' primary' : ''}`} aria-pressed={rev} onClick={() => store.setTopic(notesKey(t.id), { revised: !rev })}>{rev ? '✓ Revised' : 'Mark revised'}</button>
-        </div>
+  const hasCode = !!(t.syntax || t.code || t.dryRun.length); const hasPts = t.points.length + t.mistakes.length > 0;
+  const cur: Tab = tab === 'code' && !hasCode ? 'learn' : tab === 'points' && !hasPts ? 'learn' : tab;
+  const n = c.topics.length;
+  const showEn = (lang === 'both' || lang === 'en') && !!t.english, showHi = (lang === 'both' || lang === 'hi') && !!t.hinglish;
+  const markRead = () => store.setTopic(notesKey(t.id), { learned: !read });
+  const readNext = () => { if (!read) store.setTopic(notesKey(t.id), { learned: true }); if (idx < n - 1) onPick(idx + 1); };
+  return <article className="jn-doc" id="jn-doc">
+    <header className="jn-doc-head">
+      <div className="jn-doc-title"><span className="jn-eyebrow">{c.title} · Topic {idx + 1} of {n}</span><h3>{t.title}</h3>
+        <div className="jn-pills">{read && <em className="jn-pill good"><BookOpenCheck size={13} /> Read</em>}{rev && <em className="jn-pill info"><Check size={13} /> Revised</em>}{t.pages.length > 0 && <span className="jn-src">{pagesText(t.pages)}</span>}</div></div>
+      <div className="jn-foot-actions">
+        <button type="button" className={`jl-btn${read ? ' primary' : ''}`} aria-pressed={read} onClick={markRead}>{read ? '✓ Read' : 'Mark as read'}</button>
+        <button type="button" className={`jl-btn${rev ? ' primary' : ''}`} aria-pressed={rev} onClick={() => store.setTopic(notesKey(t.id), { revised: !rev })}>{rev ? '✓ Revised' : 'Mark revised'}</button>
       </div>
-    </div>}
+    </header>
+    <div className="jn-tabs" role="tablist" aria-label="Topic sections">
+      <button type="button" role="tab" aria-selected={cur === 'learn'} className={cur === 'learn' ? 'on' : ''} onClick={() => setTab('learn')}><BookOpen size={15} /> Samjho</button>
+      {hasCode && <button type="button" role="tab" aria-selected={cur === 'code'} className={cur === 'code' ? 'on' : ''} onClick={() => setTab('code')}><Code2 size={15} /> Code &amp; Example</button>}
+      {hasPts && <button type="button" role="tab" aria-selected={cur === 'points'} className={cur === 'points' ? 'on' : ''} onClick={() => setTab('points')}><ListChecks size={15} /> Points &amp; Mistakes<small>{t.points.length + t.mistakes.length}</small></button>}
+    </div>
+    <div className="jn-panel" role="tabpanel">
+      {cur === 'learn' && <>
+        <div className={`jn-two${showEn && showHi ? '' : ' one'}`}>
+          {showEn && <Section label="In simple English" tone="en"><p className="jn-p">{t.english}</p></Section>}
+          {showHi && <Section label="Hinglish me samjho" tone="hi"><p className="jn-p">{t.hinglish}</p></Section>}
+        </div>
+        {t.why && <Section icon={<Lightbulb size={14} />} label="Why it matters" tone="why"><p className="jn-p">{t.why}</p></Section>}
+        {t.extra && <Section icon={<Info size={14} />} label="Extra note" tone="why"><p className="jn-p">{t.extra}</p></Section>}
+        {!showEn && !showHi && <Empty>Is topic me is language ka text nahi hai — language switch badlo.</Empty>}
+      </>}
+      {cur === 'code' && <>
+        {t.syntax && <Section label="Syntax"><CodeBlock code={t.syntax} title="SYNTAX" /></Section>}
+        {t.code && <Section label="Example"><CodeBlock code={t.code} title="EXAMPLE" />{t.output && <div className="jn-output"><span>OUTPUT</span><pre>{t.output}</pre></div>}</Section>}
+        {t.dryRun.length > 0 && <Section label="Dry run — step by step"><ol className="jn-steps">{t.dryRun.map((x, i) => <li key={i}>{x}</li>)}</ol></Section>}
+      </>}
+      {cur === 'points' && <div className={`jn-two${t.points.length && t.mistakes.length ? '' : ' one'}`}>
+        {t.points.length > 0 && <Section icon={<Check size={14} />} label="Important points" tone="pts"><Bullets items={t.points} tone="good" /></Section>}
+        {t.mistakes.length > 0 && <Section icon={<TriangleAlert size={14} />} label="Common mistakes" tone="warn"><Bullets items={t.mistakes} tone="warn" /></Section>}
+      </div>}
+    </div>
+    <footer className="jn-doc-nav">
+      <button type="button" className="jl-btn" disabled={idx === 0} onClick={() => onPick(idx - 1)}><ArrowLeft size={15} /> Previous</button>
+      <span className="jn-src">{idx + 1} / {n}</span>
+      {idx < n - 1 ? <button type="button" className="jl-btn primary" onClick={readNext}>{read ? 'Next topic' : 'Mark read & next'} <ArrowRight size={15} /></button> : <button type="button" className={`jl-btn${read ? ' primary' : ''}`} onClick={markRead}>{read ? '✓ Category topic read' : 'Mark as read'}</button>}
+    </footer>
   </article>;
 }
 
@@ -71,35 +93,41 @@ export function NotesView({ store }: { store: JavaLabStore }) {
   const [lang, setLang] = usePref('dph_notes_lang', 'both');
   const [sizeI, setSizeI] = usePref('dph_notes_fs', '1');
   const fs = SIZES[Math.min(SIZES.length - 1, Math.max(0, Number(sizeI) || 0))];
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
+  const [selMap, setSelMap] = useState<Record<string, number>>({});   // chosen topic (index) per category
+  const [tab, setTab] = useState<Tab>('learn');
   const topics = store.state.topics;
   const main = NOTES_CATEGORIES.filter((c) => c.group === 'main'), supp = NOTES_CATEGORIES.filter((c) => c.group === 'supp');
   const all = NOTES_CATEGORIES.flatMap((c) => c.topics.map((t) => notesKey(t.id)));
   const st = topicStats(all, topics);
   const lc = (l: Lang) => (lang === l ? ' on' : '');
   const setSize = (d: number) => setSizeI(String(Math.min(SIZES.length - 1, Math.max(0, (Number(sizeI) || 0) + d))));
-  const toggle = (id: string, dflt = false) => setOpenIds((o) => ({ ...o, [id]: !(id in o ? o[id] : dflt) }));
-  const isOpen = (id: string, dflt = false) => (id in openIds ? openIds[id] : dflt);
-  const go = (p: Page) => { setPage(p); setQ(''); if (typeof window !== 'undefined') window.scrollTo({ top: 0 }); };
+  const go = (p: Page, topicIdx?: number) => { setPage(p); setQ(''); if (topicIdx !== undefined) setSelMap((m) => ({ ...m, [p]: topicIdx })); setTab('learn'); if (typeof window !== 'undefined') window.scrollTo({ top: 0 }); };
+  const pick = (cid: string, i: number) => { setSelMap((m) => ({ ...m, [cid]: i })); setTab('learn'); setTimeout(() => document.getElementById('jn-doc')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 30); };
 
   const hits = useMemo(() => {
     const s = q.trim().toLowerCase(); if (!s) return [];
     return NOTES_CATEGORIES.flatMap((c) => c.topics.filter((t) => t.search.includes(s)).map((t) => ({ c, t })));
   }, [q]);
 
+  const langSeg = (
+<div className="jn-seg" role="group" aria-label="Language"><button type="button" className={`${lc('both')}`} onClick={() => setLang('both')}>English + Hinglish</button><button type="button" className={`${lc('en')}`} onClick={() => setLang('en')}>English</button><button type="button" className={`${lc('hi')}`} onClick={() => setLang('hi')}>Hinglish</button></div>
+  );
+  const sizeCtl = (
+<div className="jn-size" role="group" aria-label="Text size"><button type="button" onClick={() => setSize(-1)} aria-label="Smaller text" disabled={Number(sizeI) <= 0}><Minus size={14} /></button><span>Aa</span><button type="button" onClick={() => setSize(1)} aria-label="Bigger text" disabled={Number(sizeI) >= SIZES.length - 1}><Plus size={14} /></button></div>
+  );
   const toolbar = <div className="jn-toolbar">
     <label className="jl-search wide"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the notes (static, constructor, HashMap, thread …)" aria-label="Search the notes" /></label>
-    <div className="jn-seg" role="group" aria-label="Language"><button type="button" className={`${lc('both')}`} onClick={() => setLang('both')}>English + Hinglish</button><button type="button" className={`${lc('en')}`} onClick={() => setLang('en')}>English</button><button type="button" className={`${lc('hi')}`} onClick={() => setLang('hi')}>Hinglish</button></div>
-    <div className="jn-size" role="group" aria-label="Text size"><button type="button" onClick={() => setSize(-1)} aria-label="Smaller text" disabled={Number(sizeI) <= 0}><Minus size={14} /></button><span>Aa</span><button type="button" onClick={() => setSize(1)} aria-label="Bigger text" disabled={Number(sizeI) >= SIZES.length - 1}><Plus size={14} /></button></div>
+    {langSeg}
+    {sizeCtl}
   </div>;
-
+  const toolbarLite = <div className="jn-toolbar lite">{langSeg}{sizeCtl}</div>;
   const back = (label = 'All categories') => <button type="button" className="jl-btn jn-back" onClick={() => go('home')}><ArrowLeft size={15} /> {label}</button>;
   let body: React.ReactNode;
 
   if (q.trim()) {
     body = <>{toolbar}<div className="jn-count">{hits.length} topic{hits.length === 1 ? '' : 's'} match “{q.trim()}”</div>
       {hits.length === 0 ? <Empty>Nothing in the notes matches “{q.trim()}”.</Empty>
-        : <div className="jn-topics">{hits.slice(0, 60).map(({ c, t }) => <TopicCard key={t.id} t={t} store={store} lang={lang as Lang} tag={c.title} open={isOpen(t.id)} onToggle={() => toggle(t.id)} />)}</div>}</>;
+        : <div className="jn-results">{hits.slice(0, 60).map(({ c, t }) => <button key={t.id} type="button" className="jn-result" onClick={() => go(c.id, c.topics.indexOf(t))}><span className="jn-cat-no">{c.group === 'main' ? String(c.no).padStart(2, '0') : '+'}</span><span><strong>{t.title}</strong><small>{c.title}</small><em>{(lang === 'hi' ? t.hinglish : t.english).slice(0, 150)}…</em></span>{topics[notesKey(t.id)]?.learned && <Check size={16} />}</button>)}</div>}</>;
   } else if (page === 'tables') {
     body = <>{back()}<div className="jn-pagehead"><h2><Table2 size={22} /> Quick revision tables</h2><p>One-glance comparison tables — perfect the night before an interview.</p></div>
       {NOTES_TABLES.map((t) => { const cols = t.rows[0] ? Object.keys(t.rows[0]) : [];
@@ -125,12 +153,15 @@ export function NotesView({ store }: { store: JavaLabStore }) {
   } else if (page !== 'home') {
     const c = NOTES_CATEGORIES.find((x) => x.id === page);
     if (!c) body = <>{back()}<Empty>This category could not be found.</Empty></>;
-    else { const cs = topicStats(c.topics.map((t) => notesKey(t.id)), topics); const allOpen = c.topics.every((t) => isOpen(t.id, c.topics.length === 1));
+    else { const cs = topicStats(c.topics.map((t) => notesKey(t.id)), topics); const si = Math.min(selMap[c.id] ?? 0, c.topics.length - 1); const t = c.topics[si];
       body = <>{back()}<div className="jn-pagehead"><span className="jn-cat-no big">{c.group === 'main' ? String(c.no).padStart(2, '0') : '+'}</span><div><h2>{c.title}</h2><p>{c.overview}</p><span className="jn-src">{pagesText(c.pages)}</span></div></div>
-        <div className="jn-cat-foot big"><Bar pct={cs.pct} tone="good" /><span><b>{cs.learned}</b>/{cs.total} read</span>
-          <button type="button" className="jl-btn" onClick={() => setOpenIds((o) => ({ ...o, ...Object.fromEntries(c.topics.map((t) => [t.id, !allOpen])) }))}>{allOpen ? 'Collapse all' : 'Expand all'}</button></div>
-        {c.topics.length > 1 && <nav className="jn-index" aria-label="Topics in this category">{c.topics.map((t, i) => <button key={t.id} type="button" onClick={() => { setOpenIds((o) => ({ ...o, [t.id]: true })); setTimeout(() => document.getElementById(`note-${t.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30); }}><span>{i + 1}</span>{t.title}{topics[notesKey(t.id)]?.learned && <Check size={12} />}</button>)}</nav>}
-        <div className="jn-topics">{c.topics.map((t) => <TopicCard key={t.id} t={t} store={store} lang={lang as Lang} open={isOpen(t.id, c.topics.length === 1)} onToggle={() => toggle(t.id, c.topics.length === 1)} />)}</div></>; }
+        <div className="jn-cat-foot big"><Bar pct={cs.pct} tone="good" /><span><b>{cs.learned}</b>/{cs.total} read</span></div>
+        {toolbarLite}
+        <div className={`jn-reader${c.topics.length === 1 ? ' solo' : ''}`}>
+          {c.topics.length > 1 && <nav className="jn-rail" aria-label="Topics in this category"><div className="jn-rail-title">Topics</div>{c.topics.map((x, i) => { const r = topics[notesKey(x.id)];
+            return <button key={x.id} type="button" className={`${i === si ? 'on' : ''}${r?.learned ? ' read' : ''}`} onClick={() => pick(c.id, i)} aria-current={i === si}><span>{r?.learned ? <Check size={12} /> : i + 1}</span><b>{x.title}</b></button>; })}</nav>}
+          <TopicReader c={c} t={t} idx={si} store={store} lang={lang as Lang} tab={tab} setTab={setTab} onPick={(i) => pick(c.id, i)} />
+        </div></>; }
   } else {
     body = <>
       <div className="jl-hero"><div className="jl-hero-text"><h2>Java Notes</h2><p>Core Java ke saare topics category-wise — simple English + Hinglish, syntax, examples with output, common mistakes aur quick revision.</p>
