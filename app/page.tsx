@@ -175,9 +175,9 @@ function priorityTone(p?:string){return p==='TOP PRIORITY'?'top':p==='HIGH'?'hig
 
 
 function themeFromLocal():Theme { if(typeof window==='undefined') return 'sepia'; const v=localStorage.getItem('dph-theme'); return (THEMES.includes(v as Theme)?v:'sepia') as Theme; }
-type Theme='light'|'mist'|'sepia'|'coffee'|'dark'|'space'|'universe'|'linear'|'cyberpunk'|'brutalism'|'apple';
-const THEMES:Theme[]=['light','mist','sepia','coffee','dark','space','universe','linear','cyberpunk','brutalism','apple'];
-const THEME_LABEL:Record<Theme,string>={light:'Light',mist:'Mist',sepia:'Sepia',coffee:'Coffee',dark:'Dark',space:'Space',universe:'SpaceVerse',linear:'Dark Minimal',cyberpunk:'Cyberpunk',brutalism:'Neo-Brutalism',apple:'Apple Minimal'};
+type Theme='light'|'mist'|'sepia'|'coffee'|'dark'|'space'|'universe'|'linear'|'cyberpunk'|'brutalism'|'apple'|'cherry'|'titanium'|'aurora'|'indigo';
+const THEMES:Theme[]=['light','mist','sepia','coffee','dark','space','universe','linear','cyberpunk','brutalism','apple','cherry','titanium','aurora','indigo'];
+const THEME_LABEL:Record<Theme,string>={light:'Light',mist:'Mist',sepia:'Sepia',coffee:'Coffee',dark:'Dark',space:'Space',universe:'SpaceVerse',linear:'Dark Minimal',cyberpunk:'Cyberpunk',brutalism:'Neo-Brutalism',apple:'Apple Minimal',cherry:'Cherry Cola',titanium:'Titanium',aurora:'Aurora',indigo:'Royal Indigo'};
 // SpaceVerse background. Built to be light: ONE static full-screen layer (nebula + stars + vignette painted once),
 // plus a few small animated pieces (planets, comet, twinkling stars). Only the planets follow the mouse (parallax).
 // Mounted only while the theme is SpaceVerse AND animations are ON; in Performance Mode it is not rendered at all.
@@ -371,6 +371,8 @@ export default function Home(){
   useEffect(()=>{
     const d=document.documentElement;
     d.dataset.theme=theme; localStorage.setItem('dph-theme',theme);
+    // phones: colour the browser address bar / status bar like the page background
+    requestAnimationFrame(()=>{ try{ const bg=getComputedStyle(d).getPropertyValue('--bg').trim(); if(!bg) return; let m=document.querySelector('meta[name="theme-color"]') as HTMLMetaElement|null; if(!m){ m=document.createElement('meta'); m.name='theme-color'; document.head.appendChild(m); } m.content=bg; }catch{} });
     if(prevThemeRef.current===theme) return;
     prevThemeRef.current=theme;
     d.dataset.themeSwitching='1';
@@ -1260,6 +1262,10 @@ const CHART_COLORS:Record<Theme,{solved:string;remaining:string}>={
   cyberpunk:{solved:'#00ff9f',remaining:'#14394a'},
   brutalism:{solved:'#ff3d81',remaining:'#ffe066'},
   apple:{solved:'#0071e3',remaining:'#e5e5ea'},
+  cherry:{solved:'#ff6682',remaining:'#4a1a2a'},
+  titanium:{solved:'#a9bfd8',remaining:'#2e333b'},
+  aurora:{solved:'#4ee3b5',remaining:'#26306b'},
+  indigo:{solved:'#a587ff',remaining:'#2f2578'},
 };
 function Dashboard({heatStart,displayName,dsaSolved,placementSolved,dsaStreak,placementStreak,lastDsa,lastPlacement,dsaChart,pChart,combinedActivity,setModule,theme,animations,thought,onNextThought,onCopyThought,thoughtCopied}:any){
   const colors=CHART_COLORS[(theme as Theme)]||CHART_COLORS.sepia;
@@ -1351,6 +1357,10 @@ const MONACO_THEME_MAP:Record<Theme,{base:'vs'|'vs-dark';name:string;colors:Reco
   cyberpunk:{base:'vs-dark',name:'dph-cyberpunk',colors:{'editor.background':'#04060c','editor.foreground':'#d9fff2','editorLineNumber.foreground':'#2d6d62','editorCursor.foreground':'#00ff9f','editor.selectionBackground':'#00ff9f33','editor.lineHighlightBackground':'#00ff9f0d'}},
   brutalism:{base:'vs',name:'dph-brutalism',colors:{'editor.background':'#ffffff','editor.foreground':'#000000','editorLineNumber.foreground':'#555555','editorCursor.foreground':'#000000','editor.selectionBackground':'#ffde5988','editor.lineHighlightBackground':'#fff3b8'}},
   apple:{base:'vs',name:'dph-apple',colors:{'editor.background':'#ffffff','editor.foreground':'#1d1d1f','editorLineNumber.foreground':'#aeaeb2','editorCursor.foreground':'#0071e3','editor.selectionBackground':'#0071e326','editor.lineHighlightBackground':'#f5f5f7'}},
+  cherry:{base:'vs-dark',name:'dph-cherry',colors:{'editor.background':'#2a0f19','editor.foreground':'#fbeaee','editorLineNumber.foreground':'#8a5565','editorLineNumber.activeForeground':'#ffb3c2','editorCursor.foreground':'#ff5b79','editor.selectionBackground':'#ff5b7940','editor.lineHighlightBackground':'#ffffff0d','editorIndentGuide.background1':'#ffffff14'}},
+  titanium:{base:'vs-dark',name:'dph-titanium',colors:{'editor.background':'#1a1d22','editor.foreground':'#e9edf2','editorLineNumber.foreground':'#5f6874','editorLineNumber.activeForeground':'#c7d2de','editorCursor.foreground':'#a9bfd8','editor.selectionBackground':'#8fb3d93a','editor.lineHighlightBackground':'#ffffff0b','editorIndentGuide.background1':'#ffffff14'}},
+  aurora:{base:'vs-dark',name:'dph-aurora',colors:{'editor.background':'#101533','editor.foreground':'#eaf0ff','editorLineNumber.foreground':'#5b6499','editorLineNumber.activeForeground':'#b9a4ff','editorCursor.foreground':'#4ee3b5','editor.selectionBackground':'#4ee3b533','editor.lineHighlightBackground':'#b9a4ff14','editorIndentGuide.background1':'#ffffff12'}},
+  indigo:{base:'vs-dark',name:'dph-indigo',colors:{'editor.background':'#160f45','editor.foreground':'#ece9ff','editorLineNumber.foreground':'#6c5fb5','editorLineNumber.activeForeground':'#c9b8ff','editorCursor.foreground':'#b69cff','editor.selectionBackground':'#9d7bff40','editor.lineHighlightBackground':'#ffffff0f','editorIndentGuide.background1':'#ffffff14'}},
 };
 function starterCodeFor(q:any,sampleCase?:TestCase,method:1|2=1){
   const cat=q.topic||q.section;

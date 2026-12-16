@@ -1584,7 +1584,7 @@ html[data-theme=brutalism] .jl-ask,html[data-theme=brutalism] .jl-form-modal{bor
 .jn-topic-body{display:grid;gap:14px;padding:4px 16px 18px}
 .jn-sec{display:grid;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--panel2)}
 .jn-sec-label{display:flex;align-items:center;gap:6px;font:800 11.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.jn-sec.en{border-left:4px solid var(--accent)}.jn-sec.hi{border-left:4px solid #e0a13a}.jn-sec.hi .jn-sec-label{color:#e0a13a}
+.jn-sec.en{border-left:4px solid var(--accent)}.jn-sec.hi{border-left:4px solid var(--hint)}.jn-sec.hi .jn-sec-label{color:var(--hint)}
 .jn-sec.why,.jn-sec.pts{background:var(--soft)}
 .jn-sec.warn{border-color:color-mix(in srgb,var(--danger) 40%,var(--border));background:color-mix(in srgb,var(--danger) 7%,var(--panel2))}.jn-sec.warn .jn-sec-label{color:var(--danger)}
 .jn-p{margin:0;font-size:var(--fs);line-height:1.8;white-space:pre-line;overflow-wrap:anywhere;color:var(--text)}
@@ -1680,3 +1680,85 @@ html[data-theme=brutalism] .jl-ask,html[data-theme=brutalism] .jl-form-modal{bor
 .jl-editor-main .jl-panel{min-height:150px}
 .jl-editor-main .jl-panel .jl-textarea{min-height:90px}
 @media(max-width:900px){.jl-editor-main>.jl-monaco{height:clamp(340px,62vh,680px);height:clamp(340px,62dvh,680px)}}
+
+/* =====================================================================================================
+   v52 — FOUR PREMIUM THEMES: Cherry Cola (cherry) · Titanium (titanium) · Aurora (aurora) · Royal Indigo (indigo)
+   Every colour comes from variables, so cards, buttons, nav, text, borders, charts and the dashboard all follow.
+   ===================================================================================================== */
+html[data-theme=cherry]{color-scheme:dark;--bg:#18080f;--panel:rgba(44,15,26,.9);--panel2:#2a0f19;--text:#fbeaee;--muted:#d0a5b0;--border:rgba(255,170,190,.16);--shadow:0 14px 44px rgba(0,0,0,.45);--accent:#ff6682;--accent2:#ffa8bb;--accent-fill:#d4213f;--on-accent:#ffffff;--good:#5fd9a0;--hint:#f2bb62;--danger:#ff8f7a;--info:#86b8ff;--soft:rgba(255,120,150,.09);--top:#ffd8e0;--top-bg:rgba(212,33,63,.4);--high:#5fd9a0;--med:#f2bb62;--low:#a8808b;--heat0:#2a111a;--heat1:#5a1a2e;--heat2:#912746;--heat3:#d4405f;--heat4:#ffa6b8;--purple:#dba6ff;--sidebar-bg:#1d0a12;--topbar-bg:rgba(24,8,15,.92);--btn-grad:linear-gradient(135deg,#e0294a,#b3163a);--btn-shadow:0 8px 22px rgba(212,33,63,.32);--brand-grad:linear-gradient(135deg,#e0294a,#ff7d95);--glow:radial-gradient(ellipse 70% 45% at 50% -8%,rgba(212,33,63,.22),transparent 70%),radial-gradient(ellipse 40% 35% at 100% 100%,rgba(255,150,175,.09),transparent 70%);--drawer-bg:#210c15}
+html[data-theme=titanium]{color-scheme:dark;--bg:#111316;--panel:rgba(31,34,40,.92);--panel2:#1b1e23;--text:#e9edf2;--muted:#9ea8b5;--border:rgba(200,212,228,.15);--shadow:0 14px 42px rgba(0,0,0,.45);--accent:#9bbbdd;--accent2:#d3dce8;--accent-fill:#a9bfd8;--on-accent:#0d141c;--good:#62d0a0;--hint:#e3bd6a;--danger:#ef7471;--info:#7db4ea;--soft:rgba(190,205,225,.07);--top:#e9eff7;--top-bg:rgba(150,175,205,.28);--high:#62d0a0;--med:#e3bd6a;--low:#7f8a98;--heat0:#1d2025;--heat1:#2f3a47;--heat2:#4a6078;--heat3:#7a9bbd;--heat4:#cbd9ea;--purple:#aaa5e8;--sidebar-bg:#15171b;--topbar-bg:rgba(17,19,22,.92);--btn-grad:linear-gradient(180deg,#c3d3e6,#93a9c4);--btn-shadow:0 6px 18px rgba(147,169,196,.22);--brand-grad:linear-gradient(135deg,#d3dce8,#7f97b4);--glow:radial-gradient(ellipse 70% 40% at 50% -10%,rgba(190,210,235,.13),transparent 70%);--drawer-bg:#171a1e;--sheen:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 55%)}
+html[data-theme=aurora]{color-scheme:dark;--bg:#080c22;--panel:rgba(19,24,58,.86);--panel2:#111637;--text:#eaf0ff;--muted:#a6b0dc;--border:rgba(175,165,255,.19);--shadow:0 14px 44px rgba(0,0,0,.5);--accent:#4ee3b5;--accent2:#bda9ff;--accent-fill:#4ee3b5;--on-accent:#04241b;--good:#6ee7a8;--hint:#ffd27a;--danger:#ff6f93;--info:#7cc4ff;--soft:rgba(150,140,255,.12);--top:#e0f8ef;--top-bg:rgba(78,227,181,.22);--high:#6ee7a8;--med:#ffd27a;--low:#8591c4;--heat0:#121740;--heat1:#1f3f5c;--heat2:#2a7a7a;--heat3:#4ee3b5;--heat4:#d6c9ff;--purple:#c6aaff;--pink:#ff9fcf;--sidebar-bg:#0b1030;--topbar-bg:rgba(8,12,34,.9);--btn-grad:linear-gradient(135deg,#4ee3b5,#9bd6ff 55%,#bda9ff);--btn-shadow:0 8px 24px rgba(78,227,181,.25);--brand-grad:linear-gradient(135deg,#4ee3b5,#bda9ff);--glow:radial-gradient(ellipse 60% 42% at 12% -6%,rgba(189,169,255,.24),transparent 70%),radial-gradient(ellipse 50% 40% at 92% 4%,rgba(78,227,181,.14),transparent 70%),radial-gradient(ellipse 45% 35% at 100% 100%,rgba(255,159,207,.1),transparent 70%);--drawer-bg:#0d1233}
+html[data-theme=indigo]{color-scheme:dark;--bg:#0d0928;--panel:rgba(30,22,82,.88);--panel2:#1a1250;--text:#ece9ff;--muted:#b2aae8;--border:rgba(165,145,255,.21);--shadow:0 14px 46px rgba(0,0,0,.5);--accent:#a587ff;--accent2:#cdbdff;--accent-fill:#7a4df0;--on-accent:#ffffff;--good:#5fe0b0;--hint:#f2c55f;--danger:#ff7192;--info:#80baff;--soft:rgba(150,120,255,.13);--top:#e6e0ff;--top-bg:rgba(122,77,240,.42);--high:#5fe0b0;--med:#f2c55f;--low:#857bc4;--heat0:#1a1450;--heat1:#35278f;--heat2:#5a3fd1;--heat3:#8f6bff;--heat4:#d6c7ff;--purple:#d2aaff;--sidebar-bg:#120c36;--topbar-bg:rgba(13,9,40,.92);--btn-grad:linear-gradient(135deg,#8a5cf6,#6a3fe0);--btn-shadow:0 8px 24px rgba(122,77,240,.36);--brand-grad:linear-gradient(135deg,#7a4df0,#c1a9ff);--glow:radial-gradient(ellipse 70% 45% at 50% -8%,rgba(122,77,240,.3),transparent 70%),radial-gradient(ellipse 40% 35% at 0% 100%,rgba(205,189,255,.1),transparent 70%);--drawer-bg:#150e42}
+
+/* swatches in the theme menu / settings */
+.swatch-cherry .swatch-preview{background:linear-gradient(90deg,#2a0f19,#2a0f19 40%,#d4213f 40%,#d4213f 72%,#ffa8bb 72%)}
+.swatch-titanium .swatch-preview{background:linear-gradient(90deg,#1b1e23,#2c3037 40%,#a9bfd8 40%,#d3dce8 75%,#7f97b4 75%)}
+.swatch-aurora .swatch-preview{background:linear-gradient(90deg,#111637,#111637 28%,#4ee3b5 28%,#4ee3b5 52%,#bda9ff 52%,#bda9ff 78%,#ff9fcf 78%)}
+.swatch-indigo .swatch-preview{background:linear-gradient(90deg,#1a1250,#1a1250 38%,#7a4df0 38%,#7a4df0 72%,#cdbdff 72%)}
+
+/* shared look of the four premium themes (everything reads the variables above) */
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--glow) fixed,var(--bg);-webkit-font-smoothing:antialiased}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) :is(.hero h1,.page-title-row h1,.panel-head h2,.stat-card strong,.drawer-head h2,.editor-left h2,.auth-card h2,.jl-hero h2,.jn-pagehead h2,.jn-doc-title h3){font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .sidebar{background:var(--sidebar-bg);border-right:1px solid var(--border)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .topbar{background:var(--topbar-bg);border-bottom:1px solid var(--border);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .brand-mark{background:var(--brand-grad);color:var(--on-accent);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .nav-button{border-radius:11px}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .nav-button:hover{background:var(--soft);color:var(--text)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .nav-button.active{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--text);box-shadow:inset 3px 0 0 var(--accent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .nav-button.active svg{color:var(--accent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) :is(.panel,.stat-card){border-radius:16px;background:var(--sheen,linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 50%)),var(--panel);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) :is(.panel,.stat-card):hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--border))}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .hero{border-radius:20px;background:radial-gradient(ellipse 60% 130% at 100% 0%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 62%),var(--sheen,linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))),var(--panel)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .primary{background:var(--btn-grad);color:var(--on-accent);box-shadow:var(--btn-shadow),inset 0 1px 0 rgba(255,255,255,.18);font-weight:700}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .jl-btn.primary,html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .jl-rough-list.mini .jl-rough-iconbtn.primary{background:var(--btn-grad);color:var(--on-accent);border-color:transparent}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .avatar{background:var(--brand-grad);color:var(--on-accent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .badge-top{background:var(--top-bg);color:var(--top)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .badge-purple{background:color-mix(in srgb,var(--purple) 16%,transparent);color:var(--purple);border-color:color-mix(in srgb,var(--purple) 32%,transparent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .drawer{background:var(--drawer-bg)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .editor-modal{background:var(--drawer-bg);border-radius:20px;box-shadow:0 0 0 1px var(--border),0 40px 100px rgba(0,0,0,.6)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .editor-left{background:var(--panel)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .overlay{background:rgba(4,2,12,.66)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .eyebrow{color:var(--accent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) ::selection{background:color-mix(in srgb,var(--accent) 35%,transparent)}
+/* Aurora: a soft pink highlight on hover, lavender-to-mint progress */
+html[data-theme=aurora] :is(.panel,.stat-card):hover{border-color:color-mix(in srgb,var(--pink) 45%,var(--border))}
+html[data-theme=aurora] .jn-cat:hover,html[data-theme=aurora] .jl-card:hover{border-color:var(--pink)}
+/* Titanium: brushed-metal sheen on the sidebar */
+html[data-theme=titanium] .sidebar{background:linear-gradient(180deg,#191c21,#121417)}
+
+/* ---- the same four themes + the "modern" four share these accent-fill rules ---- */
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) :is(.seg button.on,.mobile-view-toggle,.offline-save-btn:hover){background:var(--accent-fill);color:var(--on-accent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) button:focus-visible,html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) a:focus-visible,html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) select:focus-visible,html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) :is(.filter-search:focus-within,.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus,.auth-card input:focus,.notes-drawer textarea:focus,.select-wrap select:focus){border-color:var(--accent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .theme-swatch.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .question-row:not(.solved-row):not(.hint-seen):not(.solution-seen):hover{background:var(--soft)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .recharts-cartesian-axis-tick-value{fill:var(--muted)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .recharts-cartesian-grid line,html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .recharts-cartesian-axis-line,html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .recharts-cartesian-axis-tick-line{stroke:var(--border)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .recharts-default-tooltip{background-color:var(--panel2)!important;border-color:var(--border)!important;border-radius:10px!important;color:var(--text)}
+html:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) .recharts-tooltip-cursor{fill:var(--soft)}
+html[data-motion=off]:is([data-theme=cherry],[data-theme=titanium],[data-theme=aurora],[data-theme=indigo]) :is(.panel,.stat-card,.hero){background:var(--panel2)}
+
+/* =====================================================================================================
+   v52 — all 15 themes: shared defaults so every component (buttons, tabs, pills, Java Lab, Notes, editors) is readable everywhere
+   ===================================================================================================== */
+/* native controls / scrollbars follow light vs dark */
+:root,html[data-theme=light],html[data-theme=mist],html[data-theme=sepia]{color-scheme:light}
+html[data-theme=coffee],html[data-theme=dark],html[data-theme=space],html[data-theme=universe]{color-scheme:dark}
+/* solid accent fill + a readable text colour for the original themes (the newer themes define their own) */
+:root,html[data-theme=light]{--accent-fill:#1f5c3f;--on-accent:#ffffff}
+html[data-theme=mist]{--accent-fill:#2b5f8a;--on-accent:#ffffff}
+html[data-theme=sepia]{--accent-fill:#1f5c3f;--on-accent:#ffffff}
+html[data-theme=coffee]{--accent-fill:#c98a4b;--on-accent:#1a0f08}
+html[data-theme=dark]{--accent-fill:#31c07a;--on-accent:#04150c}
+html[data-theme=space]{--accent-fill:#8b9cff;--on-accent:#0b1030}
+html[data-theme=universe]{--accent-fill:#7aa2ff;--on-accent:#040a24}
+/* components added in v52 + the Java Lab primary button read these */
+.jl-btn.primary{background:linear-gradient(135deg,var(--accent-fill),color-mix(in srgb,var(--accent-fill) 78%,var(--accent2)));color:var(--on-accent);border-color:transparent}
+.jl-rough-list.mini .jl-rough-iconbtn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+.jn-seg button.on,.jn-tabs button.on{background:var(--accent-fill);color:var(--on-accent)}
+.jn-tabs button.on{box-shadow:0 4px 14px color-mix(in srgb,var(--accent-fill) 35%,transparent)}
+.jn-rail button.read span{background:var(--good);color:var(--bg)}
+/* brutalism / apple keep their own look for these */
+html[data-theme=brutalism] .jn-tabs button.on,html[data-theme=brutalism] .jn-seg button.on{border:2px solid #000}
+/* phones: the theme menu never runs off the screen */
+@media(max-width:420px){.theme-menu{width:min(260px,calc(100vw - 24px));right:-6px}}
