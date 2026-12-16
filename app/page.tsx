@@ -44,6 +44,7 @@ import {
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useFlag } from '@/lib/useFlag';
+import { CURSOR_STYLES, isCursorStyle, startCursorFx, type CursorStyle } from '@/lib/cursorFx';
 // The code editor (Monaco) is served from this app (public/monaco, copied on npm install)
 // instead of a CDN, so the service worker can cache it and it works offline.
 // Falls back to the CDN only if the local files are missing (404).
@@ -448,54 +449,11 @@ export default function Home(){
     return ()=>clearTimeout(t);
   },[session?.user?.id,online]);
 
-  // Animated cursor: a dot + a trailing ring (grows over clickable things, ripples on click, leaves a few
-  // tiny stars in Space themes). The normal cursor stays visible. Work is done at most once per frame.
-  useEffect(()=>{
-    if(!animations) return;
-    if(typeof window==='undefined' || typeof window.matchMedia!=='function') return;
-    if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const dot=document.createElement('div'); dot.className='cfx-dot';
-    const ring=document.createElement('div'); ring.className='cfx-ring';
-    document.body.appendChild(ring); document.body.appendChild(dot);
-    let x=-100,y=-100,rx=-100,ry=-100,raf=0,shown=false,lastStar=0,stars=0,target:Element|null=null,dirty=false;
-    const interactive='a,button,[role="button"],input,select,textarea,label,summary,.heat,.nav-button,.notes-btn,.row-arrow,.status';
-    const tick=()=>{
-      rx+=(x-rx)*0.22; ry+=(y-ry)*0.22;
-      dot.style.transform=`translate3d(${x}px,${y}px,0)`; ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;
-      if(dirty){ dirty=false; const hot=!!target?.closest?.(interactive); ring.classList.toggle('hot',hot); dot.classList.toggle('hot',hot); }
-      raf=(dirty||Math.abs(x-rx)>0.2||Math.abs(y-ry)>0.2)?requestAnimationFrame(tick):0;
-    };
-    const onMove=(e:MouseEvent)=>{
-      x=e.clientX; y=e.clientY; target=e.target as Element|null; dirty=true;
-      if(!shown){ shown=true; rx=x; ry=y; ring.classList.add('on'); dot.classList.add('on'); }
-      if(!raf) raf=requestAnimationFrame(tick);
-      const th=document.documentElement.dataset.theme;
-      if((th==='space' || th==='universe') && stars<10){
-        const now=performance.now();
-        if(now-lastStar>100){
-          lastStar=now; stars++;
-          const st=document.createElement('div'); st.className='cfx-star';
-          st.style.left=x+'px'; st.style.top=y+'px';
-          st.style.setProperty('--dx',(Math.random()*36-18)+'px'); st.style.setProperty('--dy',(Math.random()*36-6)+'px');
-          st.addEventListener('animationend',()=>{ st.remove(); stars--; });
-          document.body.appendChild(st);
-        }
-      }
-    };
-    const onDown=()=>{
-      ring.classList.add('down');
-      const r=document.createElement('div'); r.className='cfx-ripple'; r.style.left=x+'px'; r.style.top=y+'px';
-      r.addEventListener('animationend',()=>r.remove()); document.body.appendChild(r);
-    };
-    const onUp=()=>ring.classList.remove('down');
-    const onLeave=()=>{ shown=false; ring.classList.remove('on'); dot.classList.remove('on'); };
-    window.addEventListener('mousemove',onMove,{passive:true}); window.addEventListener('mousedown',onDown); window.addEventListener('mouseup',onUp); document.addEventListener('mouseleave',onLeave);
-    return ()=>{
-      window.removeEventListener('mousemove',onMove); window.removeEventListener('mousedown',onDown); window.removeEventListener('mouseup',onUp); document.removeEventListener('mouseleave',onLeave);
-      if(raf) cancelAnimationFrame(raf); ring.remove(); dot.remove();
-    };
-  },[animations]);
+  // Cursor design (Settings → Cursor style). Runs only while Animation Effects are ON — switching animations OFF removes it instantly.
+  const [cursorStyle,setCursorStyle]=useState<CursorStyle>('classic');
+  useEffect(()=>{ try{ const c=localStorage.getItem('dph-cursor'); if(isCursorStyle(c)) setCursorStyle(c); }catch{} },[]);
+  function changeCursor(v:CursorStyle){ setCursorStyle(v); try{ localStorage.setItem('dph-cursor',v); }catch{} }
+  useEffect(()=>{ if(!animations) return; return startCursorFx(cursorStyle); },[animations,cursorStyle]);
 
   useEffect(()=>{
     if(!session?.user?.id || session.offline) return;
@@ -1225,7 +1183,7 @@ export default function Home(){
         {module==='javalab' && <JavaLab supa={supa} userId={session?.user?.id} runJava={runJava} kit={{Editor:MonacoEditor,themeName:MONACO_THEME_MAP[theme]?.name||'dph-sepia',beforeMount:(monaco:any)=>{ Object.values(MONACO_THEME_MAP).forEach(t=>monaco.editor.defineTheme(t.name,{base:t.base,inherit:true,rules:[],colors:t.colors})); }}}/>}
         {module==='revision' && <RevisionPage/>}
         {module==='techrevision' && <TechRevisionPage subjects={techSubjects as any} progress={techProgress as any} onOpen={openTechQuestion} onArchive={(sub:any,id:number,a:boolean)=>techHandlers.onArchiveRevision(sub,id,a)} onRemove={(sub:any,id:number)=>techHandlers.onRemoveRevision(sub,id)}/>}
-        {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
+        {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} cursorStyle={cursorStyle} onCursorChange={changeCursor} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
       </div>
     </main>
     {notice && <div className="toast"><Zap size={15}/>{notice}</div>}
@@ -1262,10 +1220,10 @@ const CHART_COLORS:Record<Theme,{solved:string;remaining:string}>={
   cyberpunk:{solved:'#00ff9f',remaining:'#14394a'},
   brutalism:{solved:'#ff3d81',remaining:'#ffe066'},
   apple:{solved:'#0071e3',remaining:'#e5e5ea'},
-  cherry:{solved:'#ff6682',remaining:'#4a1a2a'},
-  titanium:{solved:'#a9bfd8',remaining:'#2e333b'},
-  aurora:{solved:'#4ee3b5',remaining:'#26306b'},
-  indigo:{solved:'#a587ff',remaining:'#2f2578'},
+  cherry:{solved:'#ff6682',remaining:'#5a2238'},
+  titanium:{solved:'#a9bfd8',remaining:'#4a515c'},
+  aurora:{solved:'#4ee3b5',remaining:'#1f3d66'},
+  indigo:{solved:'#a587ff',remaining:'#40309a'},
 };
 function Dashboard({heatStart,displayName,dsaSolved,placementSolved,dsaStreak,placementStreak,lastDsa,lastPlacement,dsaChart,pChart,combinedActivity,setModule,theme,animations,thought,onNextThought,onCopyThought,thoughtCopied}:any){
   const colors=CHART_COLORS[(theme as Theme)]||CHART_COLORS.sepia;
@@ -1306,7 +1264,7 @@ function QuestionRow({q,p,type,onToggle,onNotes,onDetail,onEditor}:any){const ro
 function NotesPage({techData,techProgress,onOpenTech,dsa,placement,custom,progress,placementProgress,customProgress,notes,onOpen}:any){const rows=[...dsa.filter((q:any)=>notes[`dsa-${q.id}`]).map((q:any)=>({type:'dsa',id:q.id,title:q.title,meta:q.section})),...placement.filter((q:any)=>notes[`placement-${q.id}`]).map((q:any)=>({type:'placement',id:q.id,title:q.title,meta:q.topic})),...custom.filter((q:any)=>notes[`custom-${q.id}`]).map((q:any)=>({type:'custom',id:q.id,title:q.title,meta:q.topic}))];return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">PRIVATE WORKSPACE</div><h1>Bookmarks / Notes</h1><p>Your saved notes across DSA, Placement and My Questions.</p></div></div><section className="panel notes-list">{rows.length===0?<div className="empty">No saved notes yet. Open any question and start writing.</div>:rows.map(r=><button key={`${r.type}-${r.id}`} className="saved-note" onClick={()=>onOpen(r.type,r.id)}><NotebookPen size={17}/><div><strong>{r.title}</strong><span>{r.meta}</span></div><ArrowRight size={16}/></button>)}</section><TechnicalSavedSection subjects={techData} progress={techProgress} onOpen={onOpenTech}/></div>}
 function ProgressPage({techData,techProgress,dsa,placement,progress,placementProgress,activity,placementActivity}:any){const easy=dsa.filter((q:any)=>q.difficulty==='Easy'&&progress[String(q.id)]?.solved).length;const med=dsa.filter((q:any)=>q.difficulty==='Medium'&&progress[String(q.id)]?.solved).length;const hard=dsa.filter((q:any)=>q.difficulty==='Hard'&&progress[String(q.id)]?.solved).length;const pe=placement.filter((q:any)=>placementProgress[String(q.id)]?.solved).length;return <div className="page-stack"><div className="page-title-row"><div><div className="eyebrow">ANALYTICS</div><h1>Progress</h1><p>Official DSA and Placement metrics stay completely independent.</p></div></div><div className="stats-grid"><StatCard title="DSA solved" value={`${Object.values(progress).filter((p:any)=>p.solved).length} / 355`} meta={`${Math.round(Object.values(progress).filter((p:any)=>p.solved).length/355*100)}%`} icon={<Target/>} tone="purple"/><StatCard title="Easy / Medium / Hard" value={`${easy} / ${med} / ${hard}`} meta="DSA solved by difficulty" icon={<ListFilter/>} tone="green"/><StatCard title="Placement solved" value={`${pe} / 281`} meta={`${Math.round(pe/281*100)}%`} icon={<Flame/>} tone="amber"/><StatCard title="Active days" value={`${Object.values(activity).filter(Boolean).length} / ${Object.values(placementActivity).filter(Boolean).length}`} meta="DSA / Placement" icon={<Zap/>} tone="red"/></div><div className="two-col"><section className="panel"><div className="panel-head"><div><h2>DSA completion by section</h2><p>Real-time from your progress rows.</p></div></div><ProgressBars items={dsa} progress={progress}/></section><section className="panel"><div className="panel-head"><div><h2>Placement completion by topic</h2><p>Real-time from your placement rows.</p></div></div><ProgressBars items={placement} placement progress={placementProgress}/></section></div><TechnicalProgressSection subjects={techData} progress={techProgress}/></div>}
 function ProgressBars({items,progress}:any){const groups:any={};items.forEach((q:any)=>{const k=q.section||q.topic;if(!groups[k])groups[k]={total:0,solved:0};groups[k].total++;if(progress[String(q.id)]?.solved)groups[k].solved++;});return <div className="progress-bars">{Object.entries(groups).map(([k,v]:any)=><div className="bar-row" key={k}><div className="bar-label"><span>{k}</span><strong>{v.solved}/{v.total}</strong></div><div className="track"><div className="fill" style={{width:`${v.solved/v.total*100}%`}}/></div></div>)}</div>}
-function SettingsPage({heatStart,heatIsCustom,onHeatStart,theme,setTheme,displayName,animPref,reducedMotion,onAnimChange,onSaveName,offlineStatus,savingOffline,onSaveOffline}:any){
+function SettingsPage({heatStart,heatIsCustom,onHeatStart,theme,setTheme,displayName,animPref,reducedMotion,onAnimChange,cursorStyle,onCursorChange,onSaveName,offlineStatus,savingOffline,onSaveOffline}:any){
   const ofs=offlineStatusText(offlineStatus||{data:false,editor:false,pending:0,savedAt:null});
   const [draft,setDraft]=useState<string>(displayName);
   const [msg,setMsg]=useState<{ok:boolean;text:string}|null>(null);
@@ -1322,6 +1280,8 @@ function SettingsPage({heatStart,heatIsCustom,onHeatStart,theme,setTheme,display
       <div className="setting-row"><div><strong>Animation Effects</strong><span>{animOn?'ON — cursor effects, animated backgrounds, 3D space scenes and smooth transitions.':'OFF — Performance Mode: static and lightweight, best for low-end PCs.'}</span></div>
         <div className="seg" role="group" aria-label="Animation Effects"><button className={animOn?'on':''} disabled={reducedMotion} onClick={()=>onAnimChange('on')}>On</button><button className={!animOn?'on':''} onClick={()=>onAnimChange('off')}>Off</button></div></div>
       {reducedMotion && <div className="setting-note">Your device has “reduce motion” turned on, so animations stay off.</div>}
+      <div className="setting-row cursor-row"><div><strong>Cursor style</strong><span>{animOn?'Pick how your mouse pointer looks on the website. Saved on this device (desktop / laptop with a mouse).':'Animation Effects are OFF, so the pointer stays plain. Your choice is saved — it shows again when you turn animations On.'}</span></div></div>
+      <CursorPicker current={cursorStyle} onPick={onCursorChange} active={animOn}/>
       <div className="setting-row"><div><strong>Offline access</strong><span>Save your latest data and the code editor on this device so the site works without internet. Safe to tap again — nothing gets duplicated.</span><span className={`offline-line ${ofs.ready?'ok':''}`}>{ofs.text}</span></div>
         <button className="offline-save-btn" disabled={savingOffline} onClick={onSaveOffline}>{savingOffline?<><span className="mini-spin"/> Saving…</>:<><Download size={15}/> Save for offline</>}</button></div>
       <div className="setting-row"><div><strong>Heatmap start date</strong><span>The Activity heatmap begins on this day. By default it is the day your account was created — pick a new date if you reset your progress and want a fresh start.</span><span>Currently: {format(heatStart,'d MMM yyyy')}{heatIsCustom?'':' (account start)'}</span></div>
@@ -1330,6 +1290,14 @@ function SettingsPage({heatStart,heatIsCustom,onHeatStart,theme,setTheme,display
         <div className="name-edit"><input value={draft} maxLength={40} aria-label="Display name" onChange={e=>{setDraft(e.target.value);setMsg(null);}} onKeyDown={e=>{ if(e.key==='Enter' && changed && !saving && draft.trim()) save(); }}/><button className="primary" disabled={!changed||saving||!draft.trim()} onClick={save}>{saving?'Saving…':'Save'}</button></div></div>
       {msg && <div className={`setting-note ${msg.ok?'ok':'err'}`}>{msg.text}</div>}
     </section></div>}
+function CursorPicker({current,onPick,active}:{current:CursorStyle;onPick:(c:CursorStyle)=>void;active:boolean}){
+  return <div className={`cursor-picker${active?'':' idle'}`} role="radiogroup" aria-label="Cursor style">
+    {CURSOR_STYLES.map(c=><button key={c.id} type="button" role="radio" aria-checked={current===c.id} className={`cursor-opt${current===c.id?' active':''}`} onClick={()=>onPick(c.id)}>
+      <span className={`cursor-demo demo-${c.id}`} aria-hidden="true"><i/><i/><i/><i/></span>
+      <strong>{c.name}</strong><small>{c.desc}</small>{current===c.id && <em><Check size={12}/> Selected</em>}
+    </button>)}
+  </div>;
+}
 function WhatToDo({steps}:{steps:string[]}){
   const [open,setOpen]=useState(false);
   if(steps.length===0) return null;
@@ -1357,10 +1325,10 @@ const MONACO_THEME_MAP:Record<Theme,{base:'vs'|'vs-dark';name:string;colors:Reco
   cyberpunk:{base:'vs-dark',name:'dph-cyberpunk',colors:{'editor.background':'#04060c','editor.foreground':'#d9fff2','editorLineNumber.foreground':'#2d6d62','editorCursor.foreground':'#00ff9f','editor.selectionBackground':'#00ff9f33','editor.lineHighlightBackground':'#00ff9f0d'}},
   brutalism:{base:'vs',name:'dph-brutalism',colors:{'editor.background':'#ffffff','editor.foreground':'#000000','editorLineNumber.foreground':'#555555','editorCursor.foreground':'#000000','editor.selectionBackground':'#ffde5988','editor.lineHighlightBackground':'#fff3b8'}},
   apple:{base:'vs',name:'dph-apple',colors:{'editor.background':'#ffffff','editor.foreground':'#1d1d1f','editorLineNumber.foreground':'#aeaeb2','editorCursor.foreground':'#0071e3','editor.selectionBackground':'#0071e326','editor.lineHighlightBackground':'#f5f5f7'}},
-  cherry:{base:'vs-dark',name:'dph-cherry',colors:{'editor.background':'#2a0f19','editor.foreground':'#fbeaee','editorLineNumber.foreground':'#8a5565','editorLineNumber.activeForeground':'#ffb3c2','editorCursor.foreground':'#ff5b79','editor.selectionBackground':'#ff5b7940','editor.lineHighlightBackground':'#ffffff0d','editorIndentGuide.background1':'#ffffff14'}},
-  titanium:{base:'vs-dark',name:'dph-titanium',colors:{'editor.background':'#1a1d22','editor.foreground':'#e9edf2','editorLineNumber.foreground':'#5f6874','editorLineNumber.activeForeground':'#c7d2de','editorCursor.foreground':'#a9bfd8','editor.selectionBackground':'#8fb3d93a','editor.lineHighlightBackground':'#ffffff0b','editorIndentGuide.background1':'#ffffff14'}},
-  aurora:{base:'vs-dark',name:'dph-aurora',colors:{'editor.background':'#101533','editor.foreground':'#eaf0ff','editorLineNumber.foreground':'#5b6499','editorLineNumber.activeForeground':'#b9a4ff','editorCursor.foreground':'#4ee3b5','editor.selectionBackground':'#4ee3b533','editor.lineHighlightBackground':'#b9a4ff14','editorIndentGuide.background1':'#ffffff12'}},
-  indigo:{base:'vs-dark',name:'dph-indigo',colors:{'editor.background':'#160f45','editor.foreground':'#ece9ff','editorLineNumber.foreground':'#6c5fb5','editorLineNumber.activeForeground':'#c9b8ff','editorCursor.foreground':'#b69cff','editor.selectionBackground':'#9d7bff40','editor.lineHighlightBackground':'#ffffff0f','editorIndentGuide.background1':'#ffffff14'}},
+  cherry:{base:'vs-dark',name:'dph-cherry',colors:{'editor.background':'#481a2d','editor.foreground':'#fff1f4','editorLineNumber.foreground':'#8a5565','editorLineNumber.activeForeground':'#ffb3c2','editorCursor.foreground':'#ff5b79','editor.selectionBackground':'#ff5b7940','editor.lineHighlightBackground':'#ffffff0d','editorIndentGuide.background1':'#ffffff14'}},
+  titanium:{base:'vs-dark',name:'dph-titanium',colors:{'editor.background':'#2a2e35','editor.foreground':'#f5f7fa','editorLineNumber.foreground':'#5f6874','editorLineNumber.activeForeground':'#c7d2de','editorCursor.foreground':'#a9bfd8','editor.selectionBackground':'#8fb3d93a','editor.lineHighlightBackground':'#ffffff0b','editorIndentGuide.background1':'#ffffff14'}},
+  aurora:{base:'vs-dark',name:'dph-aurora',colors:{'editor.background':'#0d2040','editor.foreground':'#eaf4ff','editorLineNumber.foreground':'#5b6499','editorLineNumber.activeForeground':'#b9a4ff','editorCursor.foreground':'#4ee3b5','editor.selectionBackground':'#4ee3b533','editor.lineHighlightBackground':'#b9a4ff14','editorIndentGuide.background1':'#ffffff12'}},
+  indigo:{base:'vs-dark',name:'dph-indigo',colors:{'editor.background':'#231870','editor.foreground':'#f2efff','editorLineNumber.foreground':'#6c5fb5','editorLineNumber.activeForeground':'#c9b8ff','editorCursor.foreground':'#b69cff','editor.selectionBackground':'#9d7bff40','editor.lineHighlightBackground':'#ffffff0f','editorIndentGuide.background1':'#ffffff14'}},
 };
 function starterCodeFor(q:any,sampleCase?:TestCase,method:1|2=1){
   const cat=q.topic||q.section;
