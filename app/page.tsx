@@ -39,10 +39,11 @@ import type { CustomQuestion, DsaQuestion, PlacementQuestion, ProgressRow, TestC
 import { addDays, addMonths, addYears, differenceInYears, format, startOfDay, subDays, subMonths } from 'date-fns';
 import {
   Archive, ArrowLeft, CalendarClock, ArrowRight, BookOpen, Check, ChevronDown, ClipboardList,
-  Code2, Copy, Download, Eye, Filter, Flame, Grid2X2, Lightbulb, ListFilter, LogOut, Menu, Palette,
+  Code2, Copy, Download, Eye, Filter, Flame, Grid2X2, Lightbulb, ListFilter, LogOut, Menu, Palette, PanelLeftClose, PanelLeftOpen,
   BookCheck, GraduationCap, NotebookPen, Pencil, Play, Plus, RefreshCw, RotateCcw, Save, Search, Settings, Sparkles, Target, WifiOff, X, Zap
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import { useFlag } from '@/lib/useFlag';
 // The code editor (Monaco) is served from this app (public/monaco, copied on npm install)
 // instead of a CDN, so the service worker can cache it and it works offline.
 // Falls back to the CDN only if the local files are missing (404).
@@ -353,6 +354,8 @@ export default function Home(){
   const [addCoveredOpen,setAddCoveredOpen]=useState(false);
   const [editOpen,setEditOpen]=useState(false);
   const [mobileOpen,setMobileOpen]=useState(false);
+  const [navHidden,setNavHidden]=useFlag('dph_nav_hidden',false);   // desktop: hide the left menu to give pages/editors the full width
+  const toggleMenu=()=>{ if(typeof window!=='undefined'&&window.innerWidth>760) setNavHidden(); else setMobileOpen(v=>!v); };
   const [displayName,setDisplayName]=useState('Student');
   const [online,setOnline]=useState(true);
   const [offlineStatus,setOfflineStatus]=useState<{data:boolean;editor:boolean;pending:number;savedAt:string|null}>({data:false,editor:false,pending:0,savedAt:null});
@@ -1187,9 +1190,9 @@ export default function Home(){
   function openDetail(type:'dsa'|'placement'|'custom',id:string){setSelected({type,id});}
   const selectedQuestion=selected ? (selected.type==='dsa'?dsa.find(x=>String(x.id)===selected.id):selected.type==='placement'?placement.find(x=>String(x.id)===selected.id):custom.find(x=>x.id===selected.id)) : null;
 
-  return <RevisionProvider value={revCtx}>{sceneEl}<div className="app-shell">
+  return <RevisionProvider value={revCtx}>{sceneEl}<div className={`app-shell${navHidden?' nav-hidden':''}`}>
     <aside className={`sidebar ${mobileOpen?'open':''}`}>
-      <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>DSA Progress Hub</strong><small>Placement-ready practice</small></div></div>
+      <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>DSA Progress Hub</strong><small>Placement-ready practice</small></div><button type="button" className="nav-hide" onClick={()=>{setNavHidden(true);setMobileOpen(false)}} aria-label="Hide menu" title="Hide menu"><PanelLeftClose size={17}/></button></div>
       <nav>
         <NavButton active={module==='dashboard'} icon={<Grid2X2 size={18}/>} text="Dashboard" onClick={()=>{setModule('dashboard');setMobileOpen(false)}}/>
         <NavButton active={module==='dsa'} icon={<Target size={18}/>} text="DSA Problems" onClick={()=>{setModule('dsa');setMobileOpen(false)}}/>
@@ -1207,7 +1210,7 @@ export default function Home(){
       <div className="sidebar-bottom"><button className="nav-button logout" onClick={logout}><LogOut size={18}/><span>Logout</span></button></div>
     </aside>
     <main className="main">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileOpen(v=>!v)}><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':module==='revision'?'Revision':module==='techrevision'?'Technical Revision':module==='javalab'?'Java DSA Lab':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={toggleMenu} aria-label="Show / hide menu" title="Show / hide menu"><Menu size={21}/></button><div className="crumb">{module==='dashboard'?'Overview':module==='dsa'?'DSA Problems':module==='placement'?'Placement Preparation':module==='my'?'My Questions':module==='covered'?'Covered Questions':module==='technical'?'Technical Round':module==='progress'?'Progress':module==='notes'?'Bookmarks / Notes':module==='revision'?'Revision':module==='techrevision'?'Technical Revision':module==='javalab'?'Java DSA Lab':'Settings'}</div><div className="topbar-actions">{!online && <span className="offline-badge" title="You're offline — changes are saved locally and will sync automatically"><WifiOff size={13}/> Offline</span>}<span className="user-pill">{session.user.email}</span><div className="theme-menu-wrap"><button className="icon-btn" onClick={()=>setThemeOpen(v=>!v)} title="Appearance"><Palette size={17}/></button>{themeOpen && <ThemeMenu current={theme} onPick={(t)=>{setTheme(t);setThemeOpen(false)}} onClose={()=>setThemeOpen(false)}/>}</div><div className="avatar">{displayName.slice(0,2).toUpperCase()}</div></div></header>
       <div className="content">
         {module==='dashboard' && <Dashboard heatStart={heatStart} displayName={displayName} dsaSolved={dsaSolved} placementSolved={placementSolved} dsaStreak={dsaStreak} placementStreak={pStreak} lastDsa={lastDsa} lastPlacement={lastPlacement} dsaChart={dsaChart} pChart={pChart} combinedActivity={combinedActivity} setModule={setModule} theme={theme} animations={animations} thought={thoughtIdx>=0?THOUGHTS[thoughtIdx]:null} onNextThought={nextThought} onCopyThought={copyThought} thoughtCopied={thoughtCopied}/>}        
         {module==='dsa' && <ProblemPage title="DSA Problems" subtitle="355 curated" questions={dsaFiltered} progress={progress} filters={filters} setFilters={setFilters} type="dsa" onToggle={toggleStatus} onNotes={(id:any)=>{setSelected({type:'dsa',id:String(id)});setNotesOpen(true)}} onDetail={(id:any)=>openDetail('dsa',String(id))} onEditor={(id:any)=>setEditorSel({type:'dsa',id:String(id)})}/>} 
@@ -1822,7 +1825,9 @@ function CodeEditorDrawer({q,qType,p,testCases,theme,userId,onClose,onSaveCode,o
   const shownCode=lang==='java'?codeJ:lang==='python'?codeP:code;
   const activeOut:RunOut|null=lang==='javascript'?out[method]:outL[lang];
   const [mobileView,setMobileView]=useState<'problem'|'code'>('problem');
-  return <div className="overlay editor-overlay"><div className="editor-modal" data-mobile-view={mobileView}>
+  const [focusEd,setFocusEd]=useFlag('dph_editor_focus',false);   // hide the problem panel on desktop → editor full width
+  return <div className="overlay editor-overlay"><div className="editor-modal" data-mobile-view={mobileView} data-focus={focusEd?'1':'0'}>
+    <button className="editor-focus-toggle" onClick={()=>setFocusEd()} aria-pressed={focusEd} title={focusEd?'Show the problem again':'Hide the problem — editor full width'}>{focusEd?<PanelLeftOpen size={15}/>:<PanelLeftClose size={15}/>} {focusEd?'Show problem':'Full editor'}</button>
     <button className="mobile-view-toggle" onClick={()=>setMobileView(v=>v==='problem'?'code':'problem')}>
       {mobileView==='problem' ? <><Code2 size={15}/> Open Code Editor</> : <><ArrowLeft size={15}/> View Problem</>}
     </button>
