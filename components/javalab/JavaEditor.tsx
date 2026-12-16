@@ -11,6 +11,7 @@ import { JAVA_EDITOR_OPTIONS, registerJavaCompletions } from './javaCompletions'
 import { QuestionBody } from './QuestionBody';
 import { RevisionPanel } from '@/components/RevisionTracker';
 import { ModeMenu } from './ui';
+import { EditorTools } from './EditorTools';
 
 export type MonacoKit = { Editor: any; themeName: string; beforeMount: (monaco: any) => void };
 export type RunOut = { ok: boolean; logs: string[]; error?: string; line?: number | null; infra?: boolean };
@@ -98,6 +99,7 @@ export function JavaEditor({ q, store, kit, runJava, onClose }: { q: LabQuestion
           <RevisionPanel qkey={key} idleText="Revisions (Day 5 · 10 · 15) start when you mark this question solved" />
         </aside>
         <section className={`jl-editor-main${tab === 'code' ? ' show' : ''}`}>
+          <EditorTools editorRef={ed} />
           <div className="jl-monaco">
             <Editor height="100%" language="java" theme={kit.themeName} path={`javalab-${key}.java`} value={code} beforeMount={kit.beforeMount} options={JAVA_EDITOR_OPTIONS}
               onChange={(v: string | undefined) => { edited.current = true; setCodeState(v ?? ''); codeRef.current = v ?? ''; queueSave(); if (out) setMarkers(null); }}

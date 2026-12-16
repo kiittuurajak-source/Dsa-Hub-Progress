@@ -13,6 +13,7 @@ import type { JavaLabStore } from './useJavaLabStore';
 import { JAVA_EDITOR_OPTIONS, registerJavaCompletions } from './javaCompletions';
 import type { MonacoKit, RunOut } from './JavaEditor';
 import { AskDialog, Empty } from './ui';
+import { EditorTools } from './EditorTools';
 
 // Every new / empty editor opens with this Java boilerplate, always.
 const STARTER = `import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n    }\n}\n`;
@@ -110,6 +111,7 @@ export function RoughEditor({ store, kit, runJava, userId }: { store: JavaLabSto
           {curId && <button type="button" className="jl-btn danger" onClick={del}><Trash2 size={15} /> Delete</button>}
         </div>
       </div>
+      <EditorTools editorRef={ed} />
       <div className="jl-rough-monaco">
         <Editor key={`${curId || 'new'}-${nonce}`} height="100%" language="java" theme={kit.themeName} path={`javalab-rough-${curId || 'new'}-${nonce}.java`} value={code} beforeMount={kit.beforeMount} options={JAVA_EDITOR_OPTIONS}
           onChange={(v: string | undefined) => { setCode(v ?? ''); if (out) setMarkers(null); }}
