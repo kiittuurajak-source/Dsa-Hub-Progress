@@ -1668,3 +1668,15 @@ html[data-theme=brutalism] .jl-ask,html[data-theme=brutalism] .jl-form-modal{bor
 .editor-modal[data-focus="1"] .editor-shell{height:clamp(340px,58vh,680px);height:clamp(340px,58dvh,680px)}
 .editor-modal .editor-right{overscroll-behavior:contain}
 @media(max-width:760px){.editor-row-actions{padding-right:0;margin-left:0;width:100%}.editor-row-actions .primary{flex:1}.editor-right .editor-shell{min-height:300px}}
+
+/* ---- v52: Java Lab editors — copy/paste tools + a big editor that never shrinks (page part scrolls instead) ---- */
+.jl-tools{display:none;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--panel2)}
+.jl-tools-msg{font-size:11px;color:var(--muted)}
+@media(pointer:coarse),(max-width:900px){.jl-tools{display:flex}}
+.jl-editor-main{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.jl-editor-main>*{flex-shrink:0}
+.jl-editor-main>.jl-monaco{flex:0 0 auto;height:clamp(320px,56vh,720px);height:clamp(320px,56dvh,720px)}
+.jl-editor-main .jl-panels{max-height:none}
+.jl-editor-main .jl-panel{min-height:150px}
+.jl-editor-main .jl-panel .jl-textarea{min-height:90px}
+@media(max-width:900px){.jl-editor-main>.jl-monaco{height:clamp(340px,62vh,680px);height:clamp(340px,62dvh,680px)}}
