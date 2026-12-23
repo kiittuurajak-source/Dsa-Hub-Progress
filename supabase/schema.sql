@@ -499,3 +499,13 @@ create table if not exists java_lab_content (
 alter table java_lab_content enable row level security;
 drop policy if exists java_lab_content_self on java_lab_content;
 create policy java_lab_content_self on java_lab_content for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+
+-- ============================================================================================================
+-- v52 / v53 — Java DSA Lab: "Rough Practice" snippets (type 'snippet', bank 'rough') and editable Java Notes
+-- (type 'note', bank 'notes'). Only widens the two check constraints on java_lab_content; nothing existing changes.
+-- Run it ONCE in the Supabase SQL editor (safe to run again).
+-- ============================================================================================================
+alter table java_lab_content drop constraint if exists java_lab_content_type_check;
+alter table java_lab_content add constraint java_lab_content_type_check check (type in ('question','group','override','snippet','note'));
+alter table java_lab_content drop constraint if exists java_lab_content_bank_check;
+alter table java_lab_content add constraint java_lab_content_bank_check check (bank in ('logic','arr','oops','rough','notes'));
