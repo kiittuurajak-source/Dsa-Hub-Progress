@@ -1180,7 +1180,7 @@ export default function Home(){
         {module==='technical' && <TechnicalRound manage={techManage} subjects={techSubjects} progress={techProgress} view={techView} setView={setTechView} open={techOpen} setOpen={setTechOpen} handlers={techHandlers}/>}
         {module==='notes' && <NotesPage techData={techSubjects} techProgress={techProgress} onOpenTech={openTechQuestion} dsa={dsa} placement={placement} custom={custom} progress={progress} placementProgress={placementProgress} customProgress={customProgress} notes={notes} onOpen={(type:any,id:any)=>{setSelected({type,id:String(id)});setNotesOpen(true)}}/>}
         {module==='progress' && <ProgressPage techData={techSubjects} techProgress={techProgress} dsa={dsa} placement={placement} progress={progress} placementProgress={placementProgress} activity={activity} placementActivity={placementActivity} />}
-        {module==='javalab' && <JavaLab supa={supa} userId={session?.user?.id} runJava={runJava} kit={{Editor:MonacoEditor,themeName:MONACO_THEME_MAP[theme]?.name||'dph-sepia',beforeMount:(monaco:any)=>{ Object.values(MONACO_THEME_MAP).forEach(t=>monaco.editor.defineTheme(t.name,{base:t.base,inherit:true,rules:[],colors:t.colors})); }}}/>}
+        {module==='javalab' && <JavaLab supa={supa} userId={session?.user?.id} runJava={runJava} runLang={runLab} kit={{Editor:MonacoEditor,themeName:MONACO_THEME_MAP[theme]?.name||'dph-sepia',beforeMount:(monaco:any)=>{ Object.values(MONACO_THEME_MAP).forEach(t=>monaco.editor.defineTheme(t.name,{base:t.base,inherit:true,rules:[],colors:t.colors})); }}}/>}
         {module==='revision' && <RevisionPage/>}
         {module==='techrevision' && <TechRevisionPage subjects={techSubjects as any} progress={techProgress as any} onOpen={openTechQuestion} onArchive={(sub:any,id:number,a:boolean)=>techHandlers.onArchiveRevision(sub,id,a)} onRemove={(sub:any,id:number)=>techHandlers.onRemoveRevision(sub,id)}/>}
         {module==='settings' && <SettingsPage heatStart={heatStart} heatIsCustom={!!heatPref} onHeatStart={saveHeatStart} theme={theme} setTheme={setTheme} displayName={displayName} animPref={animPref} cursorStyle={cursorStyle} onCursorChange={changeCursor} reducedMotion={reducedMotion} onAnimChange={changeAnim} onSaveName={saveDisplayName} offlineStatus={offlineStatus} savingOffline={savingOffline} onSaveOffline={saveForOffline}/>}      
@@ -1527,6 +1527,12 @@ async function runJava(code:string,input=''):Promise<RunOut>{
   finally{ clearTimeout(t); }
 }
 function runLanguage(lang:ExtraLang,code:string,onLoading?:(note:string)=>void,input=''):Promise<RunOut>{ return lang==='java'?runJava(code,input):runPython(code,onLoading,5000,input); }
+// Java DSA Lab editor: one entry point for the 3 languages
+async function runLab(lang:'java'|'javascript'|'python',code:string,input:string,onLoading?:(note:string)=>void):Promise<RunOut>{
+  if(lang==='java') return runJava(code,input);
+  if(lang==='python') return runPython(code,onLoading,8000,input);
+  const r=await runInWorker(code,4000,input); return {ok:!!r.ok,logs:r.logs||[],error:r.error,line:r.line??null};
+}
 const WORKER_PREAMBLE_LINES=4;
 function extractErrorLine(stack:string|undefined):number|null{
   if(!stack) return null;

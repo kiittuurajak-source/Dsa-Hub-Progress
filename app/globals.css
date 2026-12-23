@@ -1813,3 +1813,31 @@ html[data-motion=off] .cfx-spark{display:none}
 @keyframes demo-pulse{0%,100%{transform:scale(.8);opacity:1}50%{transform:scale(1.1);opacity:.55}}
 @keyframes demo-twinkle{0%,100%{transform:scale(.5);opacity:.35}50%{transform:scale(1.1);opacity:1}}
 html[data-motion=off] .cursor-demo i{animation:none!important}
+
+/* ---- v52: Java DSA Lab editor — language + 3 methods ---- */
+.jl-lang-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--border)}
+.jl-select{height:38px;padding:0 12px;border-radius:11px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font:700 13px Inter,sans-serif;cursor:pointer}
+.jl-method-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.jl-method-tab{display:inline-flex;align-items:center;border-radius:12px;border:1px solid var(--border);background:var(--panel2);overflow:hidden}
+.jl-method-tab>button{border:0;background:transparent;color:var(--muted);font:700 13px Inter,sans-serif;cursor:pointer;height:38px}
+.jl-method-tab>button:first-child{padding:0 8px 0 13px}
+.jl-method-tab.has>button:first-child::after{content:'';display:inline-block;width:6px;height:6px;margin-left:7px;border-radius:50%;background:var(--accent);vertical-align:middle}
+.jl-method-tab.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--panel2))}
+.jl-method-tab.on>button:first-child{color:var(--text)}
+.jl-method-done{display:grid;place-items:center;width:34px;padding:0;color:var(--muted)}
+.jl-method-done[aria-pressed=true]{color:var(--good)}
+.jl-method-done:hover{color:var(--accent)}
+@media(max-width:560px){.jl-method-tab>button:first-child{padding:0 5px 0 10px;font-size:12.5px}.jl-select{height:36px}}
+
+/* ---- v52: Java Notes — editing / adding ---- */
+.jn-pagehead{flex-wrap:wrap}
+.jn-head-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.jn-pill.mine{color:var(--purple,var(--accent));background:color-mix(in srgb,var(--purple,var(--accent)) 15%,transparent)}
+.jn-cat.add{border-style:dashed;background:transparent;box-shadow:none}
+.jn-cat.add:hover{background:var(--soft)}
+.jn-form{width:min(860px,100%)}
+.jn-form textarea{font:14px/1.6 Inter,sans-serif;resize:vertical;min-height:64px}
+.jn-form textarea.mono,.jn-form textarea.code{font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;tab-size:4}
+.jn-form-note{margin:0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13px;line-height:1.55;color:var(--muted)}
+.jn-form-foot{flex-wrap:wrap}.jn-form-spacer{flex:1}
+@media(max-width:700px){.jn-form{max-height:100dvh;height:100dvh;border-radius:0}.jl-modal-back:has(.jn-form){padding:0}.jn-head-actions{margin-left:0;width:100%}}
