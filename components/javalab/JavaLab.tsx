@@ -15,14 +15,14 @@ import { AskDialog, Bar, BarChart, Chip, Empty, LabBoundary, Ring } from './ui';
 import { GroupFormModal, QuestionFormModal, type QuestionFormResult } from './ContentForms';
 import { QuestionBrowser, QuestionRow, type BrowserActions } from './QuestionBrowser';
 import { QuestionDrawer } from './QuestionDrawer';
-import { JavaEditor, type MonacoKit, type RunOut } from './JavaEditor';
+import { JavaEditor, type MonacoKit, type RunLang, type RunOut } from './JavaEditor';
 import { ComplexityPractice } from './ComplexityPractice';
 import { GuideView, guideKeys } from './GuideView';
 import { RoadmapHub } from './RoadmapHub';
 import { PatternHub } from './PatternHub';
 import { RoughEditor } from './RoughEditor';
 import { NotesView } from './NotesView';
-import { notesKeys } from '@/lib/javalab/notes';
+import { buildNotes, notesKey } from '@/lib/javalab/notes';
 
 type View = 'home' | 'logic' | 'arrays' | 'complexity' | 'guide' | 'roadmap' | 'patterns' | 'oops' | 'revision' | 'saved' | 'rough' | 'notes';
 const TITLES: Record<View, string> = { home: 'Java DSA Lab', logic: 'Logic Mastery', arrays: 'Arrays & Strings Practice Hub', complexity: 'Complexity Analysis – Practice Set', guide: 'Time Complexity Master Guide', roadmap: 'DSA Learning Hub', patterns: 'DSA Pattern Identification', oops: 'Java OOPS – Interview Preparation Hub', revision: 'Java Revision Tracker', saved: 'Bookmarks & Notes', rough: 'Java Editor – Rough Practice', notes: 'Java Notes' };
@@ -33,7 +33,7 @@ function SyncPill({ store }: { store: JavaLabStore }) {
   return <span className={`jl-sync s-${s}`} role="status">{s === 'offline' ? <WifiOff size={13} /> : s === 'saved' ? <Check size={13} /> : null}{text}</span>;
 }
 
-export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: string; kit: MonacoKit; runJava: (code: string, input: string) => Promise<RunOut> }) {
+export function JavaLab({ supa, userId, kit, runJava, runLang }: { supa: any; userId?: string; kit: MonacoKit; runJava: (code: string, input: string) => Promise<RunOut>; runLang: RunLang }) {
   const store = useJavaLabStore(supa, userId);
   const [view, setView] = useState<View>('home');
   const [drawerQ, setDrawerQ] = useState<LabQuestion | null>(null);
@@ -63,7 +63,8 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
   const arrs = useMemo(() => bankStats(arrBank, st.items, st.topics), [arrBank, st.items, st.topics]);
   const oops = useMemo(() => bankStats(oopsBank, st.items, st.topics), [oopsBank, st.items, st.topics]);
   const cx = useMemo(() => complexityStats(COMPLEXITY, st.complexity), [st.complexity]);
-  const notes = useMemo(() => topicStats(notesKeys(), st.topics), [st.topics]);
+  const noteCats = useMemo(() => buildNotes(Object.values(st.content) as any[]), [st.content]);
+  const notes = useMemo(() => topicStats(noteCats.flatMap((c) => c.topics.map((t) => notesKey(t.id))), st.topics), [noteCats, st.topics]);
   const guide = useMemo(() => topicStats(guideKeys(), st.topics), [st.topics]);
   const road = useMemo(() => topicStats(ROADMAP.map((t) => roadmapKey(t.id)), st.topics), [st.topics]);
   const pats = useMemo(() => topicStats(PATTERNS.map((p) => `pattern:${p.id}`), st.topics), [st.topics]);
@@ -114,7 +115,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
     { id: 'roadmap', icon: <Compass size={22} />, title: 'DSA Learning Hub', sub: '21 topics · 2 phases', line: `${road.learned}/${road.total} topics completed`, pct: road.pct, tone: 'purple' },
     { id: 'patterns', icon: <Target size={22} />, title: 'DSA Pattern Identification', sub: '15 patterns · decision trees', line: `${pats.learned}/${pats.total} learned · ${pats.revised} revised`, pct: pats.pct, tone: 'good' },
     { id: 'oops', icon: <Boxes size={22} />, title: 'Java OOPS – Interview Preparation Hub', sub: `${oopsBank.phases.length} stages · ${oopsBank.phases.reduce((n, p) => n + p.groups.length, 0)} categories · ${oopsBank.questions.length} questions`, line: `${oops.overall.solved}/${oops.overall.total} completed`, pct: oops.overall.pct, tone: 'accent' },
-    { id: 'notes', icon: <BookText size={22} />, title: 'Java Notes', sub: '17 categories · English + Hinglish · syntax, examples, tables', line: `${notes.learned}/${notes.total} topics read`, pct: notes.pct, tone: 'purple' },
+    { id: 'notes', icon: <BookText size={22} />, title: 'Java Notes', sub: `${noteCats.length} categories · English + Hinglish · edit & add your own`, line: `${notes.learned}/${notes.total} topics read`, pct: notes.pct, tone: 'purple' },
     { id: 'rough', icon: <TerminalSquare size={22} />, title: 'Java Editor – Rough Practice', sub: 'Scratch pad · run, save with a name, edit later', line: `${roughCount} saved snippet${roughCount === 1 ? '' : 's'}`, pct: 0, tone: 'info', noBar: true },
   ];
 
@@ -169,7 +170,7 @@ export function JavaLab({ supa, userId, kit, runJava }: { supa: any; userId?: st
         </div>) : body}
       </LabBoundary>
       {drawerQ && <QuestionDrawer key={drawerQ.qkey} q={fresh(drawerQ)} list={listFor(fresh(drawerQ))} store={store} onClose={() => setDrawerQ(null)} onNavigate={setDrawerQ} onEditor={openEditor} onEdit={askEdit} onDelete={askDelete} />}
-      {editorQ && <JavaEditor key={editorQ.qkey} q={fresh(editorQ)} store={store} kit={kit} runJava={runJava} onClose={() => setEditorQ(null)} />}
+      {editorQ && <JavaEditor key={editorQ.qkey} q={fresh(editorQ)} store={store} kit={kit} runLang={runLang} onClose={() => setEditorQ(null)} />}
       {form && <QuestionFormModal mode={form.mode} bank={bankOf(form.kind)} question={form.q ? fresh(form.q) : undefined} phaseId={form.phaseId} groupId={form.groupId} onSave={saveQuestion} onClose={() => setForm(null)}
         onReset={form.q && form.q.edited ? () => { const q = form.q!; setAsk({ title: 'Reset to the original?', text: 'Your edits to this question will be thrown away.', yes: 'Yes, reset', danger: true, run: () => { store.removeContent(q.qkey); setForm(null); } }); } : undefined} />}
       {groupForm && <GroupFormModal heading={groupForm.group ? 'Rename category' : 'Add a category'} title={groupForm.group?.title} onSave={saveGroup} onClose={() => setGroupForm(null)} />}
